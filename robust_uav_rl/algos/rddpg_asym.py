@@ -1,0 +1,431 @@
+"""
+비대칭(Asymmetric) RDDPG — Phase 2: privileged POMDP용 RDDPG 확장.
+
+■ 왜 비대칭인가 (Phase2 수행계획서 Section 0·1)
+    Phase 2에서 사용자는 기만당한 관측 õ만 본다 → 문제가 POMDP가 된다.
+    그런데 DPG(결정론적 정책 그래디언트) 이론은 MDP를 전제하므로 그대로 쓰면
+    이론적 근거가 흔들린다. 해법:
+        - 액터는 õ로 행동한다  (배포 시 드론이 실제로 보는 것 — deployable)
+        - 크리틱은 진짜 상태 x로 채점한다 (시뮬레이터 훈련 특권 — privileged)
+    크리틱은 배포 시 버려지므로 특권 정보를 써도 되고, 크리틱이 진짜 마르코프
+    상태 x 위에서 동작하므로 가치 학습은 이론 토대가 MDP로 유지된다.
+    (근거: Pinto et al. RSS 2017; Ernst group ICML 2025; Ebi et al. 2025)
+
+■ 용어 주의: "비대칭"은 [액터 입력]과 [크리틱 입력] "사이"의 비대칭이다
+    비대칭(b) = 액터는 õ, 크리틱은 x  → 둘이 "달라서" 비대칭. 크리틱이 진짜 x.
+    대칭(a)   = 액터도 õ, 크리틱도 õ  → 둘이 "같아서" 대칭.  (Phase 1 방식 그대로
+                기만 환경에 얹은 대조군 — 크리틱까지 속은 눈으로 채점한다.)
+    ※ "비대칭인데 크리틱이 õ"가 아니다. 크리틱이 특권(진짜 x)을 갖는 쪽이 비대칭.
+
+■ Phase 1 RDDPG(rddpg.py)에서 실질적으로 바뀐 곳은 "딱 두 군데"
+    1. 액터 호출: π_θ(x) → π_θ(õ)   (타깃 액터도 ũ = π'_θ(õ'))
+    2. 리플레이 버퍼: (x,u,w,c,x') → (x, õ, u, μ, c, x', õ') 비대칭 스키마
+    나머지(twin critic, 지연 업데이트 d=2, 타깃 스무딩, Gaussian 노이즈,
+    cost 부호, soft update τ)는 Phase 1과 완전히 동일하다.
+
+■ 비대칭 액터 그래디언트 (수행계획서 Section 1 말미 — 구현 시 주의)
+        ∇_θ L = (1/|B|) Σ ∇_θ π_θ(õ) · ∇_u Q_φ(x, u, μ)|_{u=π_θ(õ)}
+    "행동 생성은 흐린 눈(õ), 채점은 밝은 눈(x)"의 분리.
+    코드에선 u_pred = user_actor(obs) 를 critic(state, u_pred, μ_pred)에 넣고
+    backward() 하면 자동미분이 위 식을 정확히 계산해 준다.
+
+■ ablation 스위치: asymmetric 플래그 (수행계획서 Section 4의 (a)/(b))
+    - asymmetric=True  → (b) 비대칭 critic: 크리틱 입력 = 진짜 x   (Phase 2 본안)
+    - asymmetric=False → (a) 대칭 baseline: 크리틱 입력 = 피조 õ.
+      "적이 천천히 속이면 스태킹 창 안에서 못 알아챈다"는 실패를 재현하는
+      대조군 — 이 실패 자체가 논문의 동기 부여 그림이 된다.
+    두 경우 모두 액터는 õ, 적대자는 god-view x를 쓴다 (적은 항상 특권적).
+
+■ 적대자 행동 공간이 축별로 다르다 (Phase 1과의 또 다른 차이)
+    μ = [μx, μy, μz], 한계 [1.0, 1.0, 0.3] m (수직이 더 엄격).
+    → adv_max_action을 "벡터"로 받고, 노이즈·클리핑도 축별 스케일로 처리한다.
+"""
+
+import copy         # 타깃 네트워크를 원본의 깊은 복사로 생성
+import numpy as np
+import torch
+import torch.nn as nn
+import torch.optim as optim
+from typing import Dict
+
+from .networks import Actor, TwinCritic
+from .replay_buffer import AsymmetricReplayBuffer
+
+
+class RDDPGAsym:
+    """
+    Parameters
+    ----------
+    state_dim        : 진짜 상태 스택 차원 (크리틱 입력, 13×4 = 52)
+    obs_dim          : 피조 관측 스택 차원 (액터 입력, 13×4 = 52)
+                       (지금은 같지만 개념적으로 다른 공간이므로 분리해 받는다)
+    user_dim         : 사용자 행동 차원 (RPM 4개 → 4)
+    adv_dim          : 적대자 행동 차원 (위치 왜곡 3축 → 3)
+    user_max_action  : 사용자 행동 클리핑 한계 (기본 1.0)
+    adv_max_action   : 적대자 행동 축별 한계 "벡터" (기본 [1.0, 1.0, 0.3] m)
+    asymmetric       : True=(b) 크리틱이 진짜 x 사용 / False=(a) 대칭 baseline
+    lr_actor         : 사용자 액터 학습률       (논문: 1e-4)
+    lr_adv           : 적대자 액터 학습률       (논문: 1e-4)
+    lr_critic        : 크리틱 학습률            (논문: 1e-3)
+    gamma            : 할인율                   (논문: 0.99)
+    tau              : 타깃 소프트업데이트 계수  (TD3 기본: 0.005)
+    sigma            : 탐험 노이즈 표준편차      (논문: 0.2 — 정규화 스케일)
+    target_noise     : 타깃 스무딩 노이즈 표준편차 (TD3 기본: 0.2 — 정규화 스케일)
+    target_noise_clip: 타깃 스무딩 노이즈 클립   (TD3 기본: 0.5 — 정규화 스케일)
+    policy_freq      : 액터 지연 업데이트 주기   (TD3 기본: 2)
+    actor_delay      : 학습 시작 후 이 그래디언트 스텝 수만큼 "액터 갱신을 동결"
+                       하고 크리틱만 학습한다 (크리틱 워밍업). warm-start와
+                       함께 쓸 때 필수적: 무작위 초기화된 크리틱의 그래디언트로
+                       액터를 바로 갱신하면, Phase 1에서 이식한 hover 정책이
+                       수백 에피소드 안에 파괴된다(2026-07-09 2차 학습 진단 —
+                       ep 100 시점에 이미 crash 80~100%). 동결 동안 크리틱은
+                       "고정된 warm 정책"의 Q를 학습(policy evaluation)하므로,
+                       해제 시점의 액터 그래디언트가 비로소 신뢰할 만해진다.
+    batch_size       : 미니배치 크기            (논문: 256)
+    buffer_size      : 리플레이 버퍼 용량
+    hidden_dim       : 은닉층 폭 (TD3 기본 256)
+    device           : "auto" | "cpu" | "cuda"
+
+    노이즈 스케일 규약: sigma/target_noise/target_noise_clip은 "행동 범위 대비
+    비율"로 해석한다. 사용자는 범위가 1.0이라 Phase 1과 수치가 같고, 적대자는
+    축별 한계 벡터를 곱해 축마다 적절한 크기의 노이즈가 들어간다.
+    (예: z축 한계 0.3 m → z축 탐험 노이즈 σ_z = 0.2×0.3 = 0.06 m.
+     한계가 좁은 z축에 수평축과 같은 크기의 노이즈를 넣으면 사실상
+     무작위 행동이 되어 학습이 안 되므로 반드시 축별 스케일링이 필요하다.)
+    """
+
+    def __init__(
+        self,
+        state_dim: int,
+        obs_dim: int,
+        user_dim: int,
+        adv_dim: int,
+        user_max_action: float = 1.0,
+        adv_max_action = (1.0, 1.0, 0.3),
+        asymmetric: bool = True,
+        lr_actor: float  = 1e-4,
+        lr_adv: float    = 1e-4,
+        lr_critic: float = 1e-3,
+        gamma: float     = 0.99,
+        tau: float       = 0.005,
+        sigma: float     = 0.2,
+        target_noise: float      = 0.2,
+        target_noise_clip: float = 0.5,
+        policy_freq: int = 2,
+        actor_delay: int = 0,
+        batch_size: int  = 256,
+        buffer_size: int = int(1e6),
+        hidden_dim: int  = 256,
+        device: str      = "auto",
+    ):
+        # --- 연산 장치 결정 (GPU 있으면 cuda, 없으면 cpu) ---
+        if device == "auto":
+            self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        else:
+            self.device = torch.device(device)
+
+        # --- 하이퍼파라미터 보관 ---
+        self.user_max_action   = user_max_action
+        self.asymmetric        = bool(asymmetric)
+        self.gamma             = gamma
+        self.tau               = tau
+        self.sigma             = sigma
+        self.target_noise      = target_noise
+        self.target_noise_clip = target_noise_clip
+        self.policy_freq       = policy_freq
+        self.actor_delay       = int(actor_delay)
+        self.batch_size        = batch_size
+        self._total_it         = 0   # 총 학습 스텝 수 (액터 지연 업데이트 판단에 사용)
+
+        # 적대자 축별 한계: numpy(행동 선택용)와 tensor(학습 클램프용) 두 벌 보관.
+        self.adv_max_np = np.asarray(adv_max_action, dtype=np.float32)
+        assert self.adv_max_np.shape == (adv_dim,), \
+            "adv_max_action은 adv_dim 길이의 축별 한계 벡터여야 한다"
+        self._adv_max_t = torch.as_tensor(self.adv_max_np).to(self.device)
+
+        # ---- 사용자 액터 (최소화자) — 입력은 "피조 관측 õ" ----
+        # 원본 네트워크, 타깃 네트워크(deepcopy), 옵티마이저를 각각 준비.
+        self.user_actor        = Actor(obs_dim, user_dim, user_max_action, hidden_dim).to(self.device)
+        self.user_actor_target = copy.deepcopy(self.user_actor)
+        self.user_actor_opt    = optim.Adam(self.user_actor.parameters(), lr=lr_actor)
+
+        # ---- 적대자 액터 (최대화자) — 입력은 "진짜 상태 x" (god-view) ----
+        # Actor의 max_action에 축별 한계 벡터를 그대로 넘긴다 (networks.py가 지원).
+        self.adv_actor        = Actor(state_dim, adv_dim, self.adv_max_np, hidden_dim).to(self.device)
+        self.adv_actor_target = copy.deepcopy(self.adv_actor)
+        self.adv_actor_opt    = optim.Adam(self.adv_actor.parameters(), lr=lr_adv)
+
+        # ---- 쌍둥이 크리틱 ----
+        # (b) 비대칭: Q(x, u, μ)   /   (a) 대칭 baseline: Q(õ, u, μ)
+        # 입력 차원은 지금 둘 다 52로 같지만, 의미상 어느 쪽을 먹일지는
+        # train()에서 asymmetric 플래그로 갈라진다.
+        critic_in_dim = state_dim if self.asymmetric else obs_dim
+        self.critic        = TwinCritic(critic_in_dim, user_dim, adv_dim, hidden_dim).to(self.device)
+        self.critic_target = copy.deepcopy(self.critic)
+        self.critic_opt    = optim.Adam(self.critic.parameters(), lr=lr_critic)
+
+        # ---- 경험 리플레이 버퍼 (비대칭 스키마: x와 õ 둘 다 저장) ----
+        self.replay_buffer = AsymmetricReplayBuffer(
+            state_dim, obs_dim, user_dim, adv_dim, buffer_size)
+
+        print(f"[RDDPGAsym] device={self.device}  "
+              f"x_dim={state_dim}  o_dim={obs_dim}  u_dim={user_dim}  "
+              f"mu_dim={adv_dim}  critic={'비대칭(진짜 x)' if self.asymmetric else '대칭(피조 õ)'}")
+
+    # ------------------------------------------------------------------ #
+    # 행동 선택
+    # ------------------------------------------------------------------ #
+
+    def select_user_action(self, obs: np.ndarray,
+                           add_noise: bool = True) -> np.ndarray:
+        """
+        사용자 행동 선택 — 입력은 반드시 "피조 관측 õ" (배포 조건과 동일).
+        학습 시엔 탐험용 가우시안 노이즈를 더한다.
+        """
+        # (obs_dim,) → (1, obs_dim) 배치 차원 추가 후 텐서로.
+        o = torch.FloatTensor(obs).unsqueeze(0).to(self.device)
+        with torch.no_grad():  # 행동 선택엔 그래디언트 불필요
+            a = self.user_actor(o).cpu().numpy()[0]  # 배치 차원 제거해 (user_dim,)
+        if add_noise:
+            a = a + np.random.normal(0.0, self.sigma, size=a.shape)
+        # 노이즈로 범위를 벗어날 수 있으므로 최종적으로 클리핑.
+        return np.clip(a, -self.user_max_action, self.user_max_action)
+
+    def select_adv_action(self, state: np.ndarray,
+                          add_noise: bool = True) -> np.ndarray:
+        """
+        적대자 행동(왜곡 벡터 μ) 선택 — 입력은 "진짜 상태 x" (god-view).
+
+        노이즈는 정규화 스케일 σ에 축별 한계를 곱해 축마다 다르게 들어간다.
+        (반환값은 축별 박스만 만족; rate 제약은 환경이 적용하고, 버퍼에는
+         환경이 실제 적용한 값(info["mu"])을 저장한다.)
+        """
+        s = torch.FloatTensor(state).unsqueeze(0).to(self.device)
+        with torch.no_grad():
+            mu = self.adv_actor(s).cpu().numpy()[0]
+        if add_noise:
+            # 축별 노이즈: σ × 축별 한계 (z축은 자동으로 작은 노이즈).
+            mu = mu + np.random.normal(0.0, self.sigma, size=mu.shape) * self.adv_max_np
+        # np.clip은 배열 경계를 지원 → 축별 클리핑.
+        return np.clip(mu, -self.adv_max_np, self.adv_max_np)
+
+    # ------------------------------------------------------------------ #
+    # 경험 저장
+    # ------------------------------------------------------------------ #
+
+    def store(self, state: np.ndarray, obs: np.ndarray,
+              user_action: np.ndarray, adv_action: np.ndarray, cost: float,
+              next_state: np.ndarray, next_obs: np.ndarray, done: float):
+        """
+        전이 하나를 리플레이 버퍼에 저장 (학습 루프에서 매 스텝 호출).
+        adv_action에는 환경 제약 통과 후 "실제 적용된 μ"(info["mu"])를 넣을 것.
+        """
+        self.replay_buffer.add(state, obs, user_action, adv_action,
+                               cost, next_state, next_obs, done)
+
+    # ------------------------------------------------------------------ #
+    # 학습 스텝
+    # ------------------------------------------------------------------ #
+
+    def train(self) -> Dict[str, float]:
+        """
+        한 번의 그래디언트 업데이트. 버퍼가 배치 크기보다 작으면 빈 dict 반환.
+        반환: 이번 스텝의 손실값들 (로깅용).
+        """
+        # 아직 배치를 채울 만큼 경험이 모이지 않았으면 학습하지 않음.
+        if len(self.replay_buffer) < self.batch_size:
+            return {}
+
+        self._total_it += 1
+
+        # 미니배치 샘플 → 모두 텐서로 변환해 device로.
+        state, obs, u, mu, cost, next_state, next_obs, done = [
+            torch.FloatTensor(x).to(self.device)
+            for x in self.replay_buffer.sample(self.batch_size)
+        ]
+
+        # ★ 비대칭의 갈림길: 크리틱이 "어느 쪽 눈"으로 채점하는가.
+        #   (b) asymmetric=True  → 크리틱 입력 = 진짜 상태 x (privileged).
+        #       액터(õ)와 크리틱(x)의 입력이 "서로 달라서" 비대칭이라 부른다.
+        #       크리틱은 배포 시 버려지므로 특권 정보 사용이 정당하다 (Section 0).
+        #   (a) asymmetric=False → 크리틱 입력 = 피조 관측 õ.
+        #       액터와 크리틱이 "같은 흐린 눈"을 쓰므로 대칭 — Phase 1 그대로를
+        #       기만 환경에 얹은 대조군이며, 크리틱까지 속아 실패가 예상된다.
+        critic_in      = state      if self.asymmetric else obs
+        critic_in_next = next_state if self.asymmetric else next_obs
+
+        # ---- 크리틱 업데이트 ------------------------------------------ #
+        with torch.no_grad():  # 타깃 계산은 그래디언트 추적 안 함
+            # TD3 타깃 정책 스무딩: 타깃 행동에 클리핑된 노이즈를 더해
+            # Q가 특정 행동에 과적합되는 것을 방지. 적대자 쪽은 축별 한계를
+            # 곱해 "정규화 스케일 → 물리 스케일"로 변환해 적용한다.
+            noise_u = (torch.randn_like(u) * self.target_noise).clamp(
+                -self.target_noise_clip, self.target_noise_clip)
+            noise_mu = (torch.randn_like(mu) * self.target_noise).clamp(
+                -self.target_noise_clip, self.target_noise_clip) * self._adv_max_t
+
+            # ★ 비대칭 핵심 1: 타깃 "사용자" 행동은 다음 "피조 관측 õ'"으로 뽑는다.
+            #   (배포 시 정책이 õ만 보고 행동하므로, 타깃도 같은 조건이어야 일관)
+            u_tilde = (self.user_actor_target(next_obs) + noise_u).clamp(
+                -self.user_max_action, self.user_max_action)
+            # 타깃 "적대자" 행동은 다음 "진짜 상태 x'"으로 뽑는다 (god-view 유지).
+            # 축별 한계 클램프: torch.clamp의 스칼라 경계 대신
+            # maximum(minimum(...)) 조합으로 벡터 경계를 안전하게 처리.
+            mu_tilde = torch.maximum(
+                torch.minimum(self.adv_actor_target(next_state) + noise_mu,
+                              self._adv_max_t),
+                -self._adv_max_t)
+
+            # clipped double-Q: 두 타깃 Q 중 "작은 값"을 사용 → Q 과대추정 억제.
+            q1_next, q2_next = self.critic_target(critic_in_next, u_tilde, mu_tilde)
+            q_next   = torch.min(q1_next, q2_next)
+            # TD 타깃: 즉시 비용 + 할인된 미래가치. done이면 미래항을 0으로 끊음.
+            target_q = cost + (1.0 - done) * self.gamma * q_next
+
+        # 현재 크리틱의 Q값과 타깃의 MSE(평균제곱오차)로 학습.
+        # ★ 비대칭 핵심 2: 크리틱은 (버퍼에 저장된) 실제 적용 행동 u, μ를
+        #   진짜 상태(또는 대조군에선 õ) 위에서 채점한다.
+        q1, q2 = self.critic(critic_in, u, mu)
+        critic_loss = (nn.functional.mse_loss(q1, target_q)
+                       + nn.functional.mse_loss(q2, target_q))
+
+        self.critic_opt.zero_grad()  # 이전 그래디언트 초기화
+        critic_loss.backward()       # 역전파
+        self.critic_opt.step()       # 파라미터 갱신
+
+        metrics: Dict[str, float] = {"critic_loss": critic_loss.item()}
+
+        # ---- 크리틱 워밍업 (actor_delay) ------------------------------ #
+        # 처음 actor_delay 그래디언트 스텝 동안은 액터를 건드리지 않는다.
+        # 이 구간에서 크리틱은 "동결된 현재 정책"(warm-start라면 Phase 1 hover
+        # 정책)의 가치를 학습하는 순수 policy evaluation을 수행한다.
+        # 단, 크리틱 타깃 네트워크는 이 구간에도 소프트 업데이트해 줘야
+        # TD 타깃이 학습을 따라온다 (원래는 액터 갱신 블록 안에서 함께 갱신).
+        if self._total_it <= self.actor_delay:
+            if self._total_it % self.policy_freq == 0:
+                self._soft_update(self.critic, self.critic_target)
+            return metrics   # 액터/액터타깃 갱신 없이 종료
+
+        # ---- 지연된 액터 업데이트 ------------------------------------- #
+        # policy_freq 스텝마다 한 번만 액터/타깃을 갱신 (TD3의 지연 업데이트).
+        # 크리틱이 더 자주 갱신되어 안정된 뒤 정책을 움직이므로 학습이 안정화됨.
+        if self._total_it % self.policy_freq == 0:
+
+            # 액터 손실 역전파 시 크리틱 파라미터에 그래디언트가 쌓이지 않도록 동결.
+            for param in self.critic.parameters():
+                param.requires_grad_(False)
+
+            # ★ 비대칭 액터 그래디언트의 실체 (모듈 docstring의 식):
+            #   행동은 흐린 눈으로 생성 — u_pred = π_θ(õ), μ_pred = μ_φ(x)
+            #   채점은 밝은 눈으로     — Q1(critic_in, u_pred, μ_pred)
+            #   backward()가 ∇_θ π_θ(õ)·∇_u Q(x,·)를 자동으로 연쇄 계산한다.
+            u_pred  = self.user_actor(obs)     # 사용자 정책: 피조 관측 õ 입력
+            mu_pred = self.adv_actor(state)    # 적대자 정책: 진짜 상태 x 입력
+            actor_loss = self.critic.q1_only(critic_in, u_pred, mu_pred).mean()
+
+            # 두 액터 옵티마이저를 초기화한 뒤, 단 한 번의 backward로
+            # 사용자·적대자 파라미터에 대한 그래디언트를 동시에 계산한다.
+            self.user_actor_opt.zero_grad()
+            self.adv_actor_opt.zero_grad()
+            actor_loss.backward()
+
+            # 사용자: 경사 하강 (비용 최소화) → 옵티마이저가 그대로 빼는 방향으로 step.
+            self.user_actor_opt.step()
+
+            # 적대자: 경사 상승 (비용 최대화).
+            # Adam은 "빼는(descent)" 방향으로만 갱신하므로, 그래디언트 부호를
+            # 뒤집어 두면(neg_) 실제로는 더하는(ascent) 효과가 된다.
+            for param in self.adv_actor.parameters():
+                if param.grad is not None:
+                    param.grad.neg_()
+            self.adv_actor_opt.step()
+
+            # 크리틱 동결 해제 (다음 크리틱 업데이트를 위해).
+            for param in self.critic.parameters():
+                param.requires_grad_(True)
+
+            # 모든 타깃 네트워크를 소프트 업데이트 (원본 쪽으로 tau만큼 서서히 이동).
+            self._soft_update(self.user_actor,  self.user_actor_target)
+            self._soft_update(self.adv_actor,   self.adv_actor_target)
+            self._soft_update(self.critic,       self.critic_target)
+
+            metrics["actor_loss"] = actor_loss.item()
+
+        return metrics
+
+    # ------------------------------------------------------------------ #
+    # 유틸리티
+    # ------------------------------------------------------------------ #
+
+    def _soft_update(self, net: nn.Module, target: nn.Module):
+        """
+        타깃 파라미터를 원본 쪽으로 조금씩 이동:
+            target ← tau * net + (1 - tau) * target
+        tau가 작을수록(0.005) 타깃이 천천히 따라와 학습이 안정된다.
+        """
+        for p, tp in zip(net.parameters(), target.parameters()):
+            tp.data.copy_(self.tau * p.data + (1.0 - self.tau) * tp.data)
+
+    def warmstart_user(self, phase1_ckpt_path: str):
+        """
+        Phase 1 RDDPG 체크포인트의 "사용자 액터"만 가져와 초기화한다 (warm-start).
+
+        ■ 왜 필요한가 (2026-07-09 1차 학습 진단)
+            Phase 2를 from-scratch로 돌리면, 사용자는 학습 초기부터 god-view
+            적대자에게 위치 관측을 기만당한 채 hover를 배워야 한다. 관측이
+            신뢰 불가능한 상태에서 기본 비행조차 습득하지 못했고(기만 없는
+            조건에서도 100% 추락), Phase 1 정책을 zero-shot으로 평가한 것보다
+            모든 조건에서 나빴다. → "hover는 이미 아는" Phase 1 정책에서
+            출발시키고, Phase 2 학습은 기만 대응에 집중하게 한다.
+
+        ■ 왜 사용자 액터만 가져오는가
+            - 사용자 액터: Phase 1과 구조 동일(52→256→256→4, tanh). Phase 1의
+              입력은 진짜 관측이지만 Phase 2의 õ도 같은 레이아웃이므로,
+              "관측을 믿고 나는" 정책이 그대로 좋은 출발점이 된다.
+            - 크리틱: 게임 비용의 외란 항이 η²‖w‖²(force)→η²‖μ‖²(왜곡)로
+              바뀌어 가치 함수의 의미가 다르다 → 이전 이월이 오히려 해로움.
+            - 적대자: Phase 1 적대자는 force를 내던 네트워크라 μ와 무관.
+        타깃 네트워크도 같은 가중치로 맞춰, 초기 TD 타깃이 정책과 일관되게 한다.
+        """
+        ckpt = torch.load(phase1_ckpt_path, map_location=self.device)
+        if "user_actor" not in ckpt:
+            raise KeyError(
+                f"'{phase1_ckpt_path}'에 user_actor 키가 없음 — RDDPG(Phase 1) "
+                f"체크포인트가 맞는지 확인 (TD3 체크포인트는 'actor' 키 사용).")
+        self.user_actor.load_state_dict(ckpt["user_actor"])
+        # 타깃도 동일 가중치로 시작 (soft update로 서서히 갈라지는 TD3 관례 유지).
+        self.user_actor_target.load_state_dict(ckpt["user_actor"])
+        print(f"[RDDPGAsym] Warm-start: Phase 1 사용자 액터 로드 ← {phase1_ckpt_path}")
+
+    def save(self, path: str):
+        """6개 네트워크 가중치 + 학습 스텝 수 + 비대칭 여부를 체크포인트로 저장."""
+        torch.save({
+            "user_actor":        self.user_actor.state_dict(),
+            "adv_actor":         self.adv_actor.state_dict(),
+            "critic":            self.critic.state_dict(),
+            "user_actor_target": self.user_actor_target.state_dict(),
+            "adv_actor_target":  self.adv_actor_target.state_dict(),
+            "critic_target":     self.critic_target.state_dict(),
+            "total_it":          self._total_it,
+            # 평가 스크립트가 (a)/(b) 체크포인트를 구분·검증할 수 있게 기록.
+            "asymmetric":        self.asymmetric,
+        }, path)
+        print(f"[RDDPGAsym] Saved checkpoint → {path}")
+
+    def load(self, path: str):
+        """저장된 체크포인트를 불러와 모든 네트워크 상태를 복원."""
+        ckpt = torch.load(path, map_location=self.device)
+        # 체크포인트의 (a)/(b) 여부와 현재 인스턴스 설정이 다르면 크리틱 의미가
+        # 달라져 잘못된 평가로 이어지므로 즉시 에러를 낸다.
+        if "asymmetric" in ckpt and bool(ckpt["asymmetric"]) != self.asymmetric:
+            raise ValueError(
+                f"체크포인트 asymmetric={ckpt['asymmetric']} 인데 현재 인스턴스는 "
+                f"asymmetric={self.asymmetric} — 생성 시 플래그를 맞춰 주세요.")
+        self.user_actor.load_state_dict(ckpt["user_actor"])
+        self.adv_actor.load_state_dict(ckpt["adv_actor"])
+        self.critic.load_state_dict(ckpt["critic"])
+        self.user_actor_target.load_state_dict(ckpt["user_actor_target"])
+        self.adv_actor_target.load_state_dict(ckpt["adv_actor_target"])
+        self.critic_target.load_state_dict(ckpt["critic_target"])
+        self._total_it = ckpt.get("total_it", 0)
+        print(f"[RDDPGAsym] Loaded checkpoint ← {path}  (it={self._total_it})")

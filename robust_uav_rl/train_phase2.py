@@ -1,0 +1,334 @@
+"""
+Phase 2 학습 스크립트: JammingDroneEnv 위에서 비대칭 RDDPG를 학습한다.
+
+전체 흐름 (train_phase1.py와 동일한 뼈대, 관측이 x/õ 두 갈래로 흐르는 점만 다름):
+    1) 환경/에이전트/로거 생성
+    2) 워밍업: 무작위 행동으로 리플레이 버퍼를 어느 정도 채움
+    3) 에피소드 루프: 행동 선택 → 환경 진행 → 경험 저장 → 학습 → 로깅
+       - 사용자 행동은 피조 관측 õ로, 적대자 행동은 진짜 상태 x로 선택 (비대칭)
+       - 버퍼에는 (x, õ, u, μ_실제적용, c, x', õ', done) 저장
+    4) 주기적으로 평가(eval)와 체크포인트 저장
+       - 평가는 "학습 때 못 본" RandomSpoofer 무작위 기만 하에서 수행
+
+수행계획서 Section 4의 ablation을 위해 (a) 대칭 / (b) 비대칭을 한 스크립트로 학습:
+
+# (b) 비대칭 critic — Phase 2 본안 (기본값)
+python train_phase2.py
+
+# (a) 대칭 critic baseline — "실패 재현" 대조군 (논문 동기 부여용)
+python train_phase2.py --critic obs --run_name phase2_sym
+
+# GUI 표시 (느림 — 디버깅용)
+python train_phase2.py --gui
+
+# 체크포인트에서 이어서 학습
+python train_phase2.py --load logs/phase2_asym/checkpoints/rddpg_asym_ep500.pt
+"""
+
+import argparse
+import os
+import sys
+import numpy as np
+
+# 이 스크립트를 robust_uav_rl/ 폴더 안에서 직접 실행할 때도 `robust_uav_rl`
+# 패키지를 임포트할 수 있도록, 상위 폴더를 모듈 검색 경로에 추가한다.
+# (안 하면 폴더 안에서 실행 시 ModuleNotFoundError 발생)
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from robust_uav_rl.envs import JammingDroneEnv, RandomSpoofer
+from robust_uav_rl.algos import RDDPGAsym
+from robust_uav_rl.utils.logger import Logger
+
+
+# ------------------------------------------------------------------ #
+
+def make_env(target_pos, gui=False, episode_len=8.0, eta=2.0):
+    """
+    환경 생성 헬퍼. 학습용/평가용 환경을 같은 방식으로 만들기 위함.
+
+    Phase 1과 달리 학습/평가에서 μ 한계를 다르게 주지 않는다 — μ의 박스·rate
+    제약은 "물리적으로 가능한 기만"의 정의이므로 평가라고 넓힐 수 없다.
+    대신 평가의 unseen 요소는 "기만 궤적의 생성 방식"(학습된 적대자가 아닌
+    RandomSpoofer 무작위 걷기)에서 온다.
+
+    eta: 논문값 10은 μ 스케일에서 패널티가 게임 비용을 지배해 적대자를
+    억압한다(1차 학습 실패 원인 중 하나 — jamming_drone_env.py의 ETA 주석
+    참조). 기본 2.0: 최대 패널티 η²·2.09 ≈ 8.4/step로 1m 기만의 추종 손상
+    (α·1² = 10/step)과 같은 자릿수가 되게 맞춘 값.
+    """
+    return JammingDroneEnv(
+        target_pos=target_pos,
+        gui=gui,
+        episode_len_sec=episode_len,
+        eta=eta,
+    )
+
+
+def evaluate(env_eval, agent, n_episodes: int = 5, seed: int = None):
+    """
+    강건성(robustness) 평가 — Phase 1의 "무작위 외란" 프로토콜의 Phase 2 대응.
+
+    ★ 중요: 학습된 적대자 신경망을 사용하지 않는다. 대신 RandomSpoofer가
+      물리 제약(박스 + pull-off rate)을 지키는 "무작위 기만 궤적"을 만들고,
+      사용자 정책이 그 임의 기만 하에서도 진짜 목표를 추종하는지를 본다.
+      (적대자 정책은 학습 단계에서 worst-case를 만들어 주는 역할만 한다.)
+
+    사용자 행동은 노이즈 없이(add_noise=False) 결정론적으로 뽑는다.
+
+    두 조건을 모두 평가한다 (1차 학습에서 "기만이 없으면 오히려 추락"하는
+    퇴화를 학습 중에 포착하지 못했던 교훈 — μ=0 조건이 조기 경보 역할):
+        (1) 무작위 기만 조건  → eval_track_cost / eval_bias / eval_crash_rate
+        (2) 기만 없음(μ=0)    → eval_clean_cost / eval_clean_bias / eval_clean_crash
+    (2)가 나쁘면 강건성 이전에 기본 hover가 무너진 것이므로 즉시 중단 신호다.
+
+    반환 dict 지표 의미:
+        *_track_cost/_cost : 에피소드 평균 "추종 비용 c_user 합" (진짜 지표 —
+                             −η²‖μ‖² 항을 빼고 순수 추종 성능만 측정)
+        *_bias             : 에피소드 종료 시점 진짜 위치 오차 ‖e^p‖ 평균 [m]
+                             ("조용한 실패" 포착 — 기만에 끌려가 비껴 호버링하는
+                              tracking bias는 cost 평균만으로 놓칠 수 있음)
+        *_crash*           : 추락(term) 종료 비율
+    """
+    rng = np.random.RandomState(seed) if seed is not None else np.random.RandomState()
+    spoofer = RandomSpoofer(ctrl_freq=int(env_eval.CTRL_FREQ), rng=rng)
+
+    def run_condition(use_spoof: bool):
+        """한 조건(기만 유/무)으로 n_episodes 롤아웃하고 지표 3개를 반환."""
+        track_costs, biases, crashes = [], [], 0
+        for _ in range(n_episodes):
+            _, obs, _ = env_eval.reset()   # 진짜 x 스택은 평가 행동 선택엔 불필요
+            spoofer.reset()
+            tc   = 0.0
+            term = trunc = False
+            info = {}
+            while not (term or trunc):
+                # 사용자: 탐험 없이 현재 정책 그대로 — 피조 관측 õ만 입력 (배포 조건).
+                u  = agent.select_user_action(obs, add_noise=False)
+                # 적대자: 학습된 신경망 대신 물리 제약을 지키는 무작위 기만 궤적.
+                #         (μ=0 조건에선 기만 자체를 끈다.)
+                mu = spoofer.step() if use_spoof else np.zeros(3, dtype=np.float32)
+                _, obs, _, term, trunc, info = env_eval.step(u, mu)
+                tc += env_eval._last_c_user   # 추종 비용만 누적 (η²‖μ‖² 제외)
+            track_costs.append(tc)
+            # 종료 시점의 진짜 위치 오차 노름 = tracking bias.
+            biases.append(float(np.linalg.norm(info["pos_error"])))
+            if term:
+                crashes += 1
+        return (float(np.mean(track_costs)), float(np.mean(biases)),
+                crashes / n_episodes)
+
+    sp_cost, sp_bias, sp_crash = run_condition(use_spoof=True)   # (1) 무작위 기만
+    cl_cost, cl_bias, cl_crash = run_condition(use_spoof=False)  # (2) 기만 없음
+    return {
+        "eval_track_cost":  sp_cost,
+        "eval_bias":        sp_bias,
+        "eval_crash_rate":  sp_crash,
+        "eval_clean_cost":  cl_cost,
+        "eval_clean_bias":  cl_bias,
+        "eval_clean_crash": cl_crash,
+    }
+
+
+# ------------------------------------------------------------------ #
+
+def main(args):
+    # (a)/(b) 모드 결정: --critic true → 비대칭(진짜 x로 채점, 본안)
+    #                    --critic obs  → 대칭(피조 õ로 채점, 실패 재현 대조군)
+    asymmetric = (args.critic == "true")
+
+    # --- 로그/체크포인트 경로 준비 ---
+    run_dir  = os.path.join(args.log_dir, args.run_name)     # 예: logs/phase2_asym
+    ckpt_dir = os.path.join(run_dir, "checkpoints")
+    os.makedirs(ckpt_dir, exist_ok=True)
+
+    logger = Logger(run_dir)
+    target_pos = np.array([0.0, 0.0, 1.0], dtype=np.float32)  # 목표: 1m 상공 hover
+
+    # --- 학습용/평가용 환경 (μ 제약은 물리 법칙이므로 두 환경이 동일) ---
+    env      = make_env(target_pos, gui=args.gui, episode_len=args.episode_len,
+                        eta=args.eta)
+    env_eval = make_env(target_pos, gui=False,    episode_len=args.episode_len,
+                        eta=args.eta)
+
+    # --- 차원 정보 ---
+    state_dim = env.observation_space.shape[0]  # 진짜 x 스택 52 (= 13차원 × 4프레임)
+    obs_dim   = state_dim                       # 피조 õ 스택도 52 (같은 레이아웃)
+    user_dim  = 4   # 프로펠러 4개
+    adv_dim   = 3   # 위치 왜곡 3축
+
+    # 적대자 축별 한계 = 환경의 μ 물리 제약과 반드시 일치해야 한다.
+    # (액터 출력 스케일·노이즈 스케일·클리핑이 모두 이 벡터를 기준으로 동작)
+    adv_max = np.array([env._mu_max_xy, env._mu_max_xy, env._mu_max_z],
+                       dtype=np.float32)
+
+    # --- 비대칭 RDDPG 에이전트 생성 ---
+    agent = RDDPGAsym(
+        state_dim=state_dim,
+        obs_dim=obs_dim,
+        user_dim=user_dim,
+        adv_dim=adv_dim,
+        user_max_action=1.0,       # 정규화된 행동 범위
+        adv_max_action=adv_max,    # 축별 왜곡 한계 [1.0, 1.0, 0.3] m
+        asymmetric=asymmetric,     # (b) True=본안 / (a) False=대조군
+        actor_delay=args.actor_delay,  # 크리틱 워밍업 (warm-start 보호)
+    )
+
+    # 체크포인트가 지정되면 이어서 학습.
+    if args.load:
+        agent.load(args.load)
+    # Phase 1 정책 warm-start (--load와 배타적으로 쓰는 것이 자연스럽다):
+    # from-scratch로는 기만 하에서 hover 습득에 실패했으므로(1차 학습 진단),
+    # "hover는 이미 아는" Phase 1 사용자 액터에서 출발해 기만 대응에 집중시킨다.
+    elif args.warmstart:
+        agent.warmstart_user(args.warmstart)
+
+    # ---- 워밍업: 버퍼 채우기 ---------------------------------------- #
+    # 학습 초반 버퍼가 비어 있으면 배치를 못 만들므로, 먼저 경험을 쌓는다.
+    # ★ 사용자 행동의 출처가 warm-start 여부에 따라 다르다:
+    #   - warm-start 시: "현재(이식된) 정책 + 탐험 노이즈"로 수집.
+    #     균등분포 무작위 RPM은 대부분 즉시 추락 데이터라, 그걸로 크리틱을
+    #     초기화하면 hover 정책 근방의 Q를 전혀 모른 채 액터를 밀게 된다
+    #     (2차 학습 실패 원인 중 하나). 정책 근방 데이터로 채워야
+    #     actor_delay 구간의 policy evaluation이 의미를 갖는다.
+    #   - from-scratch 시: 기존대로 균등분포 무작위 (탐험 커버리지 우선).
+    # 적대자 쪽은 매 스텝 박스 안 균등분포 무작위 μ를 "요청"하고, 환경이 rate
+    # 제약을 걸어 실제로는 부드러운 궤적이 된다 (실제 적용값은 info["mu"]).
+    use_policy_warmup = bool(args.warmstart or args.load)
+    print(f"[warmup] Collecting {args.warmup_steps} steps "
+          f"({'정책+노이즈' if use_policy_warmup else '균등 무작위'}) …")
+    state, obs, _ = env.reset()
+    for _ in range(args.warmup_steps):
+        if use_policy_warmup:
+            u = agent.select_user_action(obs, add_noise=True)
+        else:
+            u = np.random.uniform(-1.0, 1.0, user_dim).astype(np.float32)
+        mu_req = np.random.uniform(-adv_max, adv_max).astype(np.float32)
+        next_state, next_obs, cost, term, trunc, info = env.step(u, mu_req)
+        # ★ 버퍼에는 요청값(mu_req)이 아닌 "실제 적용된" μ를 저장한다 —
+        #   크리틱은 환경에 실제로 가해진 행동으로 학습해야 하기 때문.
+        mu_exec = np.array(info["mu"], dtype=np.float32)
+        # 부트스트랩 마스크: 추락(term)일 때만 미래가치 차단. 시간초과(trunc)는 유지.
+        agent.store(state, obs, u, mu_exec, cost, next_state, next_obs, float(term))
+        # 에피소드가 끝나면 리셋, 아니면 상태 이어가기.
+        if term or trunc:
+            state, obs, _ = env.reset()
+        else:
+            state, obs = next_state, next_obs
+
+    # ---- 본 학습 루프 ---------------------------------------------- #
+    print(f"[train] critic={'비대칭(진짜 x)' if asymmetric else '대칭(피조 õ)'}  "
+          f"{args.max_episodes} episodes, "
+          f"eval every {args.eval_freq}, save every {args.save_freq}")
+
+    for ep in range(args.max_episodes):
+        state, obs, _ = env.reset()
+        ep_cost = 0.0    # 이 에피소드 누적 비용
+        n_steps = 0      # 이 에피소드 스텝 수
+        done    = False
+
+        # --- 한 에피소드 진행 ---
+        while not done:
+            # ★ 비대칭 행동 선택 (탐험 노이즈 포함):
+            #   사용자 → 피조 관측 õ (배포 조건), 적대자 → 진짜 상태 x (god-view).
+            u  = agent.select_user_action(obs, add_noise=True)
+            mu = agent.select_adv_action(state, add_noise=True)
+            next_state, next_obs, cost, term, trunc, info = env.step(u, mu)
+            done = term or trunc
+
+            # 실제 적용된 μ (환경의 크기·rate 제약 통과 후 값).
+            mu_exec = np.array(info["mu"], dtype=np.float32)
+
+            # 경험 저장 후 그래디언트 1스텝.
+            # 부트스트랩 마스크는 추락(term)만 사용. 시간초과(trunc)는 미래가치 유지.
+            agent.store(state, obs, u, mu_exec, cost,
+                        next_state, next_obs, float(term))
+            step_metrics = agent.train()
+
+            # 적대자 왜곡 크기 ‖μ‖ 추이 기록 (검증 기준 4: clip 경계에 붙박이면
+            # cost 부호/η 문제 신호, 0에 붙박이면 η 과대 신호. 전략적으로 변해야 정상).
+            step_metrics["mu_norm"] = float(np.linalg.norm(mu_exec))
+            logger.step(step_metrics)
+
+            ep_cost += cost
+            n_steps += 1
+            state, obs = next_state, next_obs
+
+        extra = {}   # 이 에피소드의 추가 기록(평가 지표 등)
+
+        # --- 주기적 평가 (unseen 무작위 기만 + μ=0 기본기 점검) ---
+        if (ep + 1) % args.eval_freq == 0:
+            extra = evaluate(env_eval, agent, n_episodes=args.eval_episodes)
+            print(f"  [eval]  ep={ep+1:5d}  "
+                  f"기만: cost={extra['eval_track_cost']:+.2f} "
+                  f"bias={extra['eval_bias']:.3f}m "
+                  f"crash={extra['eval_crash_rate']*100:.0f}%  │  "
+                  f"μ=0: cost={extra['eval_clean_cost']:+.2f} "
+                  f"crash={extra['eval_clean_crash']*100:.0f}%")
+
+        # --- 에피소드 지표 기록 (CSV 한 행) ---
+        row = logger.episode_end(ep, ep_cost, n_steps,
+                                 extra=extra if extra else None)
+
+        # --- 주기적 콘솔 출력 ---
+        if (ep + 1) % args.log_freq == 0:
+            cl = row.get("mean_critic_loss", float("nan"))
+            al = row.get("mean_actor_loss",  float("nan"))
+            mn = row.get("mean_mu_norm",     float("nan"))
+            print(f"[train] ep={ep+1:5d}  steps={n_steps:4d}  "
+                  f"cost={ep_cost:+8.2f}  "
+                  f"critic={cl:.4f}  actor={al:.4f}  ‖μ‖={mn:.3f}")
+
+        # --- 주기적 체크포인트 저장 ---
+        if (ep + 1) % args.save_freq == 0:
+            ckpt = os.path.join(ckpt_dir, f"rddpg_asym_ep{ep+1}.pt")
+            agent.save(ckpt)
+
+    # --- 마무리: 최종 모델 저장 및 자원 정리 ---
+    agent.save(os.path.join(ckpt_dir, "rddpg_asym_final.pt"))
+    logger.close()
+    env.close()
+    env_eval.close()
+    print("[train] Done.")
+
+
+# ------------------------------------------------------------------ #
+
+if __name__ == "__main__":
+    # 커맨드라인 인자 정의 (모든 하이퍼파라미터를 실행 시 조절 가능).
+    p = argparse.ArgumentParser()
+    p.add_argument("--critic",        default="true", choices=["true", "obs"],
+                   help="크리틱 입력: true=(b) 진짜 x(비대칭, 본안) / "
+                        "obs=(a) 피조 õ(대칭 baseline, 실패 재현 대조군)")
+    p.add_argument("--run_name",      default="phase2_asym",   # 로그 폴더 이름
+                   help="로그/체크포인트 하위 폴더 이름")
+    p.add_argument("--log_dir",       default="logs",          # 로그 루트
+                   help="로그 최상위 디렉토리")
+    p.add_argument("--max_episodes",  type=int,   default=3000,   # 총 학습 에피소드
+                   help="총 학습 에피소드 수")
+    p.add_argument("--warmup_steps",  type=int,   default=1000,   # 워밍업 스텝
+                   help="학습 전 무작위로 모을 전이 수")
+    p.add_argument("--eval_freq",     type=int,   default=100,    # 평가 주기(에피소드)
+                   help="몇 에피소드마다 평가할지")
+    p.add_argument("--eval_episodes", type=int,   default=5,      # 평가 에피소드 수
+                   help="평가 시 돌릴 에피소드 수")
+    p.add_argument("--save_freq",     type=int,   default=500,    # 체크포인트 주기
+                   help="몇 에피소드마다 체크포인트를 저장할지")
+    p.add_argument("--log_freq",      type=int,   default=10,     # 콘솔 출력 주기
+                   help="몇 에피소드마다 콘솔에 진행상황을 출력할지")
+    p.add_argument("--episode_len",   type=float, default=8.0,    # 에피소드 길이[초]
+                   help="에피소드 최대 길이(초)")
+    p.add_argument("--gui",           action="store_true",        # GUI 표시 여부
+                   help="PyBullet GUI 창 표시 (디버깅용, 느림)")
+    p.add_argument("--load",          default=None,
+                   help="이어서 학습할 체크포인트 경로")
+    p.add_argument("--eta",           type=float, default=2.0,    # H∞ 왜곡항 계수
+                   help="비용의 η (−η²‖μ‖²). 논문값 10은 μ 스케일에서 과대 — "
+                        "make_env docstring 참조. 기본 2.0")
+    p.add_argument("--warmstart",     default=None,
+                   help="Phase 1 RDDPG 체크포인트 경로 — 사용자 액터만 가져와 "
+                        "초기화 (from-scratch hover 습득 실패 대책)")
+    p.add_argument("--actor_delay",   type=int, default=20000,
+                   help="크리틱 워밍업: 처음 N 그래디언트 스텝은 크리틱만 학습 "
+                        "(무작위 초기화 크리틱이 warm-start 액터를 파괴하는 것 "
+                        "방지 — 2차 학습 진단). 기본 20000 ≈ 약 100 에피소드")
+    main(p.parse_args())

@@ -1,0 +1,227 @@
+"""
+Plain TD3 baseline (적대자 없음) — RDDPG 강건성 비교군.
+
+Phase 1 검증(수행계획서 Section 3·6)에서, 적대적 학습을 하지 않은 순수 TD3와
+RDDPG를 "학습 중 한 번도 못 본" 무작위 외란에서 비교한다. RDDPG의 평균 cost와
+분산이 TD3보다 낮아야, "적대적 학습이 실제로 강건성을 높였다"가 입증된다.
+
+RDDPG(algos/rddpg.py)와의 차이점:
+    - 적대자(adversary) 신경망이 없다. 학습 중 외력 w = 0 으로 고정.
+    - critic이 Q(s, u) 형태 (적대자 행동 w에 의존하지 않음).
+    - 나머지 TD3 요소(twin critic, 지연 업데이트 d=2, 타깃 스무딩,
+      clipped double-Q)는 RDDPG와 동일하게 유지 → 공정한 비교.
+
+비용(cost) 최소화 문제이므로, 액터는 Q를 "하강"시킨다(RDDPG의 사용자와 동일).
+"""
+
+import copy
+import numpy as np
+import torch
+import torch.nn as nn
+import torch.optim as optim
+from typing import Dict
+
+from .networks import Actor          # 액터는 RDDPG와 동일 구조 재사용
+from .replay_buffer import ReplayBuffer
+
+
+class _TwinCriticQ(nn.Module):
+    """
+    plain TD3용 쌍둥이 Q 네트워크: Q(s, u) × 2.
+
+    RDDPG의 TwinCritic과 달리 적대자 행동 w를 입력에 넣지 않는다
+    (입력 = [state, user_action]). 나머지는 동일하게 clipped double-Q용 2개 헤드.
+    """
+
+    def __init__(self, state_dim: int, action_dim: int, hidden_dim: int = 256):
+        super().__init__()
+        inp = state_dim + action_dim
+        self.q1 = nn.Sequential(
+            nn.Linear(inp, hidden_dim), nn.ReLU(),
+            nn.Linear(hidden_dim, hidden_dim), nn.ReLU(),
+            nn.Linear(hidden_dim, 1),
+        )
+        self.q2 = nn.Sequential(
+            nn.Linear(inp, hidden_dim), nn.ReLU(),
+            nn.Linear(hidden_dim, hidden_dim), nn.ReLU(),
+            nn.Linear(hidden_dim, 1),
+        )
+
+    def forward(self, state: torch.Tensor, action: torch.Tensor):
+        x = torch.cat([state, action], dim=-1)
+        return self.q1(x), self.q2(x)
+
+    def q1_only(self, state: torch.Tensor, action: torch.Tensor) -> torch.Tensor:
+        x = torch.cat([state, action], dim=-1)
+        return self.q1(x)
+
+
+class TD3:
+    """
+    표준 TD3 (비용 최소화 버전). 인터페이스는 RDDPG와 최대한 대칭으로 맞춰,
+    학습 스크립트/평가 하네스에서 동일한 방식으로 쓸 수 있게 한다.
+
+    Parameters
+    ----------
+    state_dim       : 관측 차원 (52)
+    action_dim      : 행동 차원 (4, RPM)
+    max_action      : 행동 클리핑 한계 (1.0)
+    lr_actor        : 액터 학습률 (1e-4)
+    lr_critic       : 크리틱 학습률 (1e-3)
+    gamma, tau, sigma, target_noise, target_noise_clip, policy_freq,
+    batch_size, buffer_size, hidden_dim, device : RDDPG와 동일 의미/기본값
+    """
+
+    def __init__(
+        self,
+        state_dim: int,
+        action_dim: int,
+        max_action: float = 1.0,
+        lr_actor: float  = 1e-4,
+        lr_critic: float = 1e-3,
+        gamma: float     = 0.99,
+        tau: float       = 0.005,
+        sigma: float     = 0.2,
+        target_noise: float      = 0.2,
+        target_noise_clip: float = 0.5,
+        policy_freq: int = 2,
+        batch_size: int  = 256,
+        buffer_size: int = int(1e6),
+        hidden_dim: int  = 256,
+        device: str      = "auto",
+    ):
+        if device == "auto":
+            self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        else:
+            self.device = torch.device(device)
+
+        self.max_action        = max_action
+        self.gamma             = gamma
+        self.tau               = tau
+        self.sigma             = sigma
+        self.target_noise      = target_noise
+        self.target_noise_clip = target_noise_clip
+        self.policy_freq       = policy_freq
+        self.batch_size        = batch_size
+        self._total_it         = 0
+
+        # ---- 액터 (사용자만) ----
+        self.actor        = Actor(state_dim, action_dim, max_action, hidden_dim).to(self.device)
+        self.actor_target = copy.deepcopy(self.actor)
+        self.actor_opt    = optim.Adam(self.actor.parameters(), lr=lr_actor)
+
+        # ---- 쌍둥이 크리틱 Q(s, u) ----
+        self.critic        = _TwinCriticQ(state_dim, action_dim, hidden_dim).to(self.device)
+        self.critic_target = copy.deepcopy(self.critic)
+        self.critic_opt    = optim.Adam(self.critic.parameters(), lr=lr_critic)
+
+        # 버퍼는 RDDPG와 공유 구현 재사용. 적대자 행동칸(adv_dim=3)은 더미(0)로 저장.
+        self._adv_dim = 3
+        self.replay_buffer = ReplayBuffer(state_dim, action_dim, self._adv_dim, buffer_size)
+
+        print(f"[TD3] device={self.device}  obs={state_dim}  u_dim={action_dim}")
+
+    # ------------------------------------------------------------------ #
+    # 행동 선택
+    # ------------------------------------------------------------------ #
+
+    def select_action(self, state: np.ndarray, add_noise: bool = True) -> np.ndarray:
+        s = torch.FloatTensor(state).unsqueeze(0).to(self.device)
+        with torch.no_grad():
+            a = self.actor(s).cpu().numpy()[0]
+        if add_noise:
+            a = a + np.random.normal(0.0, self.sigma, size=a.shape)
+        return np.clip(a, -self.max_action, self.max_action)
+
+    # ------------------------------------------------------------------ #
+    # 경험 저장 (적대자 칸은 더미 0)
+    # ------------------------------------------------------------------ #
+
+    def store(self, state, action, cost, next_state, done):
+        dummy_w = np.zeros(self._adv_dim, dtype=np.float32)
+        self.replay_buffer.add(state, action, dummy_w, cost, next_state, done)
+
+    # ------------------------------------------------------------------ #
+    # 학습 스텝
+    # ------------------------------------------------------------------ #
+
+    def train(self) -> Dict[str, float]:
+        if len(self.replay_buffer) < self.batch_size:
+            return {}
+
+        self._total_it += 1
+
+        # 버퍼 샘플. adv_action(w)은 TD3에선 쓰지 않으므로 _ 로 버린다.
+        state, u, _w, cost, next_state, done = [
+            torch.FloatTensor(x).to(self.device)
+            for x in self.replay_buffer.sample(self.batch_size)
+        ]
+
+        # ---- 크리틱 업데이트 ---- #
+        with torch.no_grad():
+            noise = (torch.randn_like(u) * self.target_noise).clamp(
+                -self.target_noise_clip, self.target_noise_clip)
+            u_tilde = (self.actor_target(next_state) + noise).clamp(
+                -self.max_action, self.max_action)
+
+            q1_next, q2_next = self.critic_target(next_state, u_tilde)
+            q_next   = torch.min(q1_next, q2_next)              # clipped double-Q
+            target_q = cost + (1.0 - done) * self.gamma * q_next
+
+        q1, q2 = self.critic(state, u)
+        critic_loss = (nn.functional.mse_loss(q1, target_q)
+                       + nn.functional.mse_loss(q2, target_q))
+
+        self.critic_opt.zero_grad()
+        critic_loss.backward()
+        self.critic_opt.step()
+
+        metrics: Dict[str, float] = {"critic_loss": critic_loss.item()}
+
+        # ---- 지연된 액터 업데이트 (비용 최소화 → 하강) ---- #
+        if self._total_it % self.policy_freq == 0:
+            for p in self.critic.parameters():
+                p.requires_grad_(False)
+
+            actor_loss = self.critic.q1_only(state, self.actor(state)).mean()
+
+            self.actor_opt.zero_grad()
+            actor_loss.backward()
+            self.actor_opt.step()
+
+            for p in self.critic.parameters():
+                p.requires_grad_(True)
+
+            self._soft_update(self.actor,  self.actor_target)
+            self._soft_update(self.critic, self.critic_target)
+
+            metrics["actor_loss"] = actor_loss.item()
+
+        return metrics
+
+    # ------------------------------------------------------------------ #
+    # 유틸리티
+    # ------------------------------------------------------------------ #
+
+    def _soft_update(self, net: nn.Module, target: nn.Module):
+        for p, tp in zip(net.parameters(), target.parameters()):
+            tp.data.copy_(self.tau * p.data + (1.0 - self.tau) * tp.data)
+
+    def save(self, path: str):
+        torch.save({
+            "actor":         self.actor.state_dict(),
+            "critic":        self.critic.state_dict(),
+            "actor_target":  self.actor_target.state_dict(),
+            "critic_target": self.critic_target.state_dict(),
+            "total_it":      self._total_it,
+        }, path)
+        print(f"[TD3] Saved checkpoint → {path}")
+
+    def load(self, path: str):
+        ckpt = torch.load(path, map_location=self.device)
+        self.actor.load_state_dict(ckpt["actor"])
+        self.critic.load_state_dict(ckpt["critic"])
+        self.actor_target.load_state_dict(ckpt["actor_target"])
+        self.critic_target.load_state_dict(ckpt["critic_target"])
+        self._total_it = ckpt.get("total_it", 0)
+        print(f"[TD3] Loaded checkpoint ← {path}  (it={self._total_it})")

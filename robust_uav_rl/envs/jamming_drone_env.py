@@ -1,0 +1,486 @@
+"""
+Phase 2 위치 기만(GPS spoofing) 드론 환경 — 비대칭 RDDPG 학습용.
+
+■ Phase 1과의 차이 (핵심)
+    Phase 1: 적이 드론의 "몸"을 공격 (물리적 force 외란). 관측은 진짜. → MDP.
+    Phase 2: 적이 드론의 "눈"을 공격 (위치 관측에 왜곡 벡터 μ 가산).
+             몸은 건드리지 않는다 (dynamics 불변, applyExternalForce 없음). → POMDP.
+
+■ 관측 기만 모델 (Phase2 수행계획서 Section 2)
+    진짜 상태:   x = [e^p(3), e^v(3), q(4), ω(3)]          (13차원, Phase 1과 동일)
+    피조 관측:   õ = [e^p + μ, e^v, q, ω]                  (위치오차 3칸에만 μ 가산)
+    물리적 근거: 속도(e^v)·자세(q)·각속도(ω)는 IMU(관성센서) 기반이라
+                GPS 스푸핑과 무관하게 깨끗하다. 위치(e^p)만 GPS 의존 → 스푸핑 대상.
+    둘 다 4-timestep 스태킹 → 각각 52차원.
+    (사용자 액터가 시간적 대조로 왜곡을 추론할 수 있게 õ도 스태킹.)
+
+■ 타이밍 규약 (중요 — 구현 전 반드시 이해)
+    시각 t에서: 사용자는 õ_t 를 보고 u_t 결정, 적대자는 진짜 x_t 를 보고(god-view)
+    μ_t 를 결정 → step(u_t, μ_t) → 물리 진행 → 다음 관측 õ_{t+1} = x_{t+1} + μ_t.
+    즉 μ_t 는 "다음에 사용자가 볼 관측"을 오염시킨다. Phase 1에서 force w_t가
+    다음 상태 x_{t+1}에 영향을 주던 것과 정확히 같은 인과 구조이며,
+    크리틱 Q(x_t, u_t, μ_t)의 정의와도 일치한다.
+
+■ μ의 물리 제약 (임의 벡터가 아닌 "물리적으로 그럴듯한 기만" — 핵심)
+    1) 크기 clip (축별, 최대 위치 오차):
+         수평 |μ_x|,|μ_y| ≤ MU_MAX_XY (기본 1.0 m)   ← covert 스푸핑 미탐지 한계
+                                                        ~1.79 m (arXiv:2510.10766)
+         수직 |μ_z|       ≤ MU_MAX_Z  (기본 0.3 m)   ← 위성 기하가 수직 성분을 분리
+                                                        + 드론은 기압계로 고도 확인
+    2) 변화량 clip (pull-off rate):
+         ‖μ_t − μ_{t−1}‖ ≤ PULL_RATE·Δt (기본 1.0 m/s, Δt = 1/ctrl_freq)
+         수신기 추적 루프 대역폭 한계 — 급변하면 락을 놓쳐 스푸핑 실패
+         (covert 실측 "0.1 m per 0.1 s", arXiv:2506.08445).
+    적용 순서: 크기 clip 먼저 → rate clip. 두 점(μ_{t−1}, clip된 목표) 모두
+    박스 안이면 그 사이 볼록결합도 박스 안이므로 순서상 안전하다.
+
+■ 비용 (진짜 상태로 채점 — "절대 원칙")
+    c = c_user(진짜 e^p, e^v, ρ) − η²·‖μ‖²
+    적이 눈을 속여도 채점은 절대 안 속는다. c_user의 e^p는 μ가 없는 진짜 값.
+    −η²‖μ‖² 항: 적이 크게 속일수록 스스로 손해 → H∞/TZDG 정규화 (Phase 1의
+    −η²‖w‖²에서 w(force)→μ(위치왜곡)로 교체된 것뿐, 부호·역할 동일).
+
+■ step() 반환이 Phase 1과 다르다 (비대칭 학습의 재료)
+    (진짜 x 스택, 피조 õ 스택, cost, term, trunc, info)
+    - 진짜 x  : 크리틱 학습용 (훈련 특권 — 시뮬레이터라 알 수 있음)
+    - 피조 õ  : 액터 입력용 (배포 시 드론이 실제로 보는 것)
+"""
+
+import numpy as np
+from collections import deque  # 프레임 스태킹용 고정 길이 큐
+
+from gymnasium import spaces   # 관측/행동 공간 정의(Box)
+
+# gym-pybullet-drones의 강화학습용 기반 클래스. 물리 시뮬레이션·드론 모델을 제공.
+from gym_pybullet_drones.envs.BaseRLAviary import BaseRLAviary
+from gym_pybullet_drones.utils.enums import (
+    DroneModel, Physics, ActionType, ObservationType,
+)
+
+
+class JammingDroneEnv(BaseRLAviary):
+    """
+    단일 드론 위치 기만(GPS spoofing) 2인 제로섬 게임 환경.
+
+    Phase 1의 AdversarialDroneEnv를 복사해 다음 세 가지만 수정했다
+    (Phase2 수행계획서 Section 2):
+      1. `applyExternalForce` 제거 — dynamics는 이제 불변 (몸이 아닌 눈 공격).
+      2. step() 반환 직전, 관측의 위치오차 성분에 왜곡 벡터 μ를 가산.
+      3. 진짜 상태 x와 피조 관측 õ를 "둘 다" 반환 (비대칭 버퍼 저장용).
+    """
+
+    # ------------------------------------------------------------------ #
+    # 클래스 상수
+    # (비용 가중치는 Phase 1 = RDDPG 논문 Section 5.3 그대로. 진짜 상태로 채점.)
+    # ------------------------------------------------------------------ #
+    STATE_DIM  = 13   # 한 시점의 RDDPG 상태 차원 (Phase 1과 동일)
+    NUM_FRAMES = 4    # 쌓을 프레임 수 (DQN식 프레임 스태킹)
+
+    ALPHA = 10.0    # 위치 오차 가중치 (가장 중요 → 큰 값)
+    BETA  =  1.0    # 속도 오차 가중치
+    EPS   =  1.0    # 자세(roll/pitch/yaw) 오차 가중치
+    ZETA  = 1000.0  # 추종 실패 시 부과하는 큰 페널티
+
+    # H∞ 왜곡항 계수 η (비용에서 −η²‖μ‖²로 빠짐).
+    # ★ 수행계획서가 "재확인 대상"으로 못박은 값이며, 실제로 재조정이 필요했다:
+    #   Phase 1에선 η=10이어도 힘 clip이 0.1N이라 패널티 최대 η²·0.01 = 1/step로
+    #   추종 비용(수 ~수십/step)과 균형이 맞았다. 그러나 Phase 2의 μ는 최대
+    #   ‖μ‖² ≈ 2.09 m² → 패널티 최대 209/step로 게임 비용을 지배해 버린다.
+    #   (2026-07-09 1차 학습 진단: 적대자가 μ를 0 근처로 접고, 크리틱 신호가
+    #    μ 패널티 예측에 잠식되어 사용자 hover 습득까지 실패.)
+    #   1m 기만이 유발하는 추종 손상이 α·1² = 10/step 수준이므로, 패널티가
+    #   같은 자릿수가 되려면 η² ≈ 1~5, 즉 η ≈ 1~2가 적정. 기본값은 논문값
+    #   10을 유지하되 생성자 인자로 조절한다 (train_phase2.py가 2.0을 넘김).
+    ETA = 10.0
+
+    # --- μ의 물리 제약 기본값 (수행계획서 Section 2 "물리 제약") ---
+    MU_MAX_XY = 1.0   # 수평(x,y) 위치 왜곡 한계 [m]  (실측 covert 한계 ~1.79 m 이하)
+    MU_MAX_Z  = 0.3   # 수직(z) 위치 왜곡 한계 [m]    (위성 기하·기압계 때문에 수평보다 엄격)
+    PULL_RATE = 1.0   # 왜곡 벡터 최대 변화 속도 [m/s] (수신기 추적 루프 대역폭 한계)
+
+    # ------------------------------------------------------------------ #
+
+    def __init__(
+        self,
+        target_pos=None,        # 목표 위치 [x, y, z]. 기본값 [0, 0, 1] (지면 1m 상공)
+        target_vel=None,        # 목표 속도. 기본값 [0, 0, 0] (제자리 hover)
+        drone_model: DroneModel = DroneModel.CF2X,  # Crazyflie 2.0 X형 프레임
+        initial_xyzs=None,      # 초기 위치 (None이면 부모 클래스 기본값)
+        initial_rpys=None,      # 초기 자세 roll/pitch/yaw (None이면 부모 기본값)
+        physics: Physics = Physics.PYB,  # 순수 PyBullet 물리
+        pyb_freq: int = 240,    # 물리 시뮬레이션 주파수 [Hz]
+        ctrl_freq: int = 30,    # 제어(=step) 주파수 [Hz]. rate clip의 Δt = 1/30 s.
+        gui: bool = False,      # PyBullet GUI 창 표시 여부 (디버깅용, 느림)
+        record: bool = False,   # 시뮬레이션 녹화 여부
+        episode_len_sec: float = 8.0,  # 에피소드 최대 길이 [초]
+        mu_max_xy: float = None,  # 수평 왜곡 한계. None이면 MU_MAX_XY
+        mu_max_z: float  = None,  # 수직 왜곡 한계. None이면 MU_MAX_Z
+        pull_rate: float = None,  # 왜곡 변화 속도 한계. None이면 PULL_RATE
+        eta: float       = None,  # H∞ 왜곡항 계수. None이면 ETA(=10, 논문값).
+                                  # μ 스케일에선 과대하므로 학습 시 2.0 권장 (위 주석 참조)
+        num_frames: int  = None,  # 스택 프레임 수. None이면 NUM_FRAMES
+    ):
+        # --- 목표 상태 저장 (float32로 통일) ---
+        self.target_pos = np.array(
+            [0.0, 0.0, 1.0] if target_pos is None else target_pos,
+            dtype=np.float32,
+        )
+        self.target_vel = (np.zeros(3, dtype=np.float32) if target_vel is None
+                           else np.array(target_vel, dtype=np.float32))
+
+        # --- μ 제약 파라미터 ---
+        self._mu_max_xy = self.MU_MAX_XY if mu_max_xy is None else float(mu_max_xy)
+        self._mu_max_z  = self.MU_MAX_Z  if mu_max_z  is None else float(mu_max_z)
+        self._pull_rate = self.PULL_RATE if pull_rate is None else float(pull_rate)
+        self._eta       = self.ETA       if eta       is None else float(eta)
+        # 축별 크기 한계 벡터 [xy, xy, z] — np.clip이 배열 경계를 지원하므로 벡터로 보관.
+        self._mu_max_vec = np.array(
+            [self._mu_max_xy, self._mu_max_xy, self._mu_max_z], dtype=np.float32)
+
+        # --- 왜곡/프레임 관련 내부 상태 ---
+        self._n_frames = self.NUM_FRAMES if num_frames is None else int(num_frames)
+        # 이번 스텝에 실제 적용된(제약 통과 후) 왜곡 벡터. 비용 계산·info에 사용.
+        self._mu      = np.zeros(3, dtype=np.float32)
+        # 직전 스텝의 μ — rate clip의 기준점. reset 시 0으로 초기화.
+        self._mu_prev = np.zeros(3, dtype=np.float32)
+        # 마지막 스텝 비용 성분 (평가에서 추종 비용만 따로 읽기 위함 — Phase 1과 동일).
+        self._last_c_user = 0.0
+        self._last_c_dist = 0.0
+        self._last_fail   = False
+        # 진짜 상태 프레임 큐(크리틱용)와 피조 관측 프레임 큐(액터용)를 "따로" 유지.
+        self._state_queue: deque = deque(maxlen=self._n_frames)  # 진짜 x 프레임들
+        self._obs_queue:   deque = deque(maxlen=self._n_frames)  # 피조 õ 프레임들
+
+        # --- 부모(BaseRLAviary) 초기화 ---
+        # 주의: super().__init__() 내부에서 _observationSpace()가 호출되므로,
+        #       그 시점엔 아래 self.observation_space 재정의가 아직 안 되어 있다.
+        #       (그래서 _observationSpace()는 단일프레임 13차원을 반환하도록 해 둠)
+        super().__init__(
+            drone_model=drone_model,
+            num_drones=1,                 # Phase 2도 단일 드론
+            initial_xyzs=initial_xyzs,
+            initial_rpys=initial_rpys,
+            physics=physics,
+            pyb_freq=pyb_freq,
+            ctrl_freq=ctrl_freq,
+            gui=gui,
+            record=record,
+            obs=ObservationType.KIN,      # 운동학(kinematic) 관측 사용
+            act=ActionType.RPM,           # 행동을 RPM(프로펠러 회전수)으로 해석
+        )
+
+        # 에피소드 길이를 부모 속성에 반영 (_computeTruncated에서 사용).
+        self.EPISODE_LEN_SEC = episode_len_sec
+
+        # 제어 1스텝의 실제 시간 [s]. rate clip 한 스텝 허용치 = pull_rate * dt.
+        # (ctrl_freq=30 → dt≈0.033s → 스텝당 최대 약 0.033 m 이동 가능)
+        self._ctrl_dt = 1.0 / ctrl_freq
+
+        # --- 관측 공간을 스택 차원(STATE_DIM * n_frames)으로 최종 재정의 ---
+        # 진짜 x 스택과 피조 õ 스택은 차원이 같으므로 공간 정의는 하나로 충분.
+        obs_dim = self.STATE_DIM * self._n_frames
+        self.observation_space = spaces.Box(
+            low=-np.inf, high=np.inf,
+            shape=(obs_dim,),
+            dtype=np.float32,
+        )
+
+    # ------------------------------------------------------------------ #
+    # 외부 공개 인터페이스 (학습 루프에서 직접 호출)
+    # ------------------------------------------------------------------ #
+
+    def reset(self, seed=None, options=None):
+        """
+        환경을 초기화하고 (진짜 스택, 피조 스택, info)를 반환한다.
+
+        리셋 직후엔 적이 아직 행동하지 않았으므로 μ = 0, 즉 õ_0 = x_0.
+        (두 큐가 같은 프레임으로 채워지며, 첫 step부터 갈라진다.)
+        """
+        # 부모 reset은 (obs, info)를 주지만, obs는 우리가 안 쓰므로 버린다(_ 처리).
+        _, info = super().reset(seed=seed, options=options)
+
+        # μ 상태 초기화 — rate clip 기준점도 0에서 시작.
+        self._mu      = np.zeros(3, dtype=np.float32)
+        self._mu_prev = np.zeros(3, dtype=np.float32)
+
+        # 초기 상태 13차원을 구해, 두 큐를 같은 상태 4개로 가득 채운다.
+        # (시작 시점엔 과거 프레임이 없으므로 현재 상태를 복제해 채우는 관례.)
+        s0 = self._rddpg_state()
+        for _ in range(self._n_frames):
+            self._state_queue.append(s0.copy())  # copy로 참조 공유 방지
+            self._obs_queue.append(s0.copy())    # 아직 기만 전이므로 õ = x
+
+        return self._stacked_state(), self._stacked_obs(), info
+
+    def step(self, user_action: np.ndarray, adv_action: np.ndarray):
+        """
+        제어 1스텝 진행. (사용자 프로펠러 명령 + 적대자 왜곡 벡터를 모두 받음)
+
+        Parameters
+        ----------
+        user_action : (4,) [-1, 1]로 정규화된 프로펠러 명령
+        adv_action  : (3,) 적대자가 "원하는" 위치 왜곡 벡터 μ [m].
+                      내부에서 크기 clip + rate clip을 거친 값이 실제 적용된다.
+
+        Returns
+        -------
+        state_stack : (52,) 진짜 상태 스택   → 크리틱 학습용
+        obs_stack   : (52,) 피조 관측 스택   → 액터 입력용
+        cost        : float  게임 비용 (진짜 상태로 채점, 낮을수록 사용자 유리)
+        terminated  : bool   실패로 인한 종료 여부
+        truncated   : bool   시간 초과로 인한 종료 여부
+        info        : dict   (실제 적용 μ 등 — 버퍼에는 info["mu"]를 저장할 것)
+        """
+        # --- μ 물리 제약 적용 (크기 clip → rate clip 순서) ---
+        self._mu = self._constrain_mu(np.asarray(adv_action, dtype=np.float32))
+        # 다음 스텝 rate clip의 기준점 갱신.
+        self._mu_prev = self._mu.copy()
+
+        # 부모 step은 (NUM_DRONES, 4) 형태의 행동을 기대하므로 형태를 맞춘다.
+        gym_action = user_action.reshape(1, 4)
+
+        # 부모 step 실행 → 내부에서 _preprocessAction, _physics가 서브스텝만큼 돈다.
+        # Phase 1과 달리 외력 주입이 없으므로 dynamics는 순수 프로펠러 추력만으로 진행.
+        # 반환되는 obs/reward는 우리가 직접 다시 계산하므로 버린다.
+        _, _, term, trunc, info = super().step(gym_action)
+
+        # --- 진행 후의 새 프레임을 두 큐에 각각 push ---
+        s = self._rddpg_state()          # 진짜 상태 x_{t+1}
+        o = s.copy()
+        o[0:3] += self._mu               # 피조 관측 õ_{t+1}: 위치오차 3칸에만 μ_t 가산
+        self._state_queue.append(s)      # (copy 불필요 — s는 새로 만든 배열)
+        self._obs_queue.append(o)
+
+        # 이번 스텝의 비용을 계산 (진짜 상태 + 실제 적용된 μ 기준).
+        cost = self._rddpg_cost()
+
+        return (self._stacked_state(), self._stacked_obs(),
+                cost, bool(term), bool(trunc), info)
+
+    # ------------------------------------------------------------------ #
+    # 내부 헬퍼
+    # ------------------------------------------------------------------ #
+
+    def _constrain_mu(self, mu_raw: np.ndarray) -> np.ndarray:
+        """
+        적대자가 원하는 왜곡 벡터를 물리적으로 가능한 값으로 제한한다.
+
+        1) 축별 크기 clip: 수평 ±mu_max_xy, 수직 ±mu_max_z.
+        2) rate clip: 직전 μ에서 한 스텝에 pull_rate·Δt 이상 못 움직인다.
+           (요청 방향은 유지한 채 이동 거리만 줄이는 "방향 보존" 스케일링.)
+        두 endpoint가 모두 박스 안이므로, 그 사이를 잇는 볼록결합인 결과도
+        박스 안에 있다 → 크기 clip을 다시 할 필요가 없다.
+        """
+        # 1) 축별 크기 clip (np.clip은 배열 경계를 지원).
+        mu = np.clip(mu_raw, -self._mu_max_vec, self._mu_max_vec)
+
+        # 2) rate clip: 직전 μ로부터의 변위를 한 스텝 허용치로 제한.
+        delta    = mu - self._mu_prev            # 이번 스텝 요청 변위
+        max_step = self._pull_rate * self._ctrl_dt   # 한 스텝 최대 이동 거리 [m]
+        norm     = float(np.linalg.norm(delta))
+        if norm > max_step:
+            # 방향은 유지하고 크기만 max_step으로 축소.
+            mu = self._mu_prev + delta * (max_step / norm)
+
+        return mu.astype(np.float32)
+
+    def _rddpg_state(self) -> np.ndarray:
+        """
+        현재 드론의 13차원 RDDPG "진짜" 상태 벡터를 만든다. (Phase 1과 동일)
+
+        _getDroneStateVector(0)의 20차원 레이아웃:
+            [0:3]=위치, [3:7]=쿼터니언, [7:10]=rpy, [10:13]=선속도,
+            [13:16]=각속도, [16:20]=직전 RPM
+        """
+        sv    = self._getDroneStateVector(0)   # 0번(유일한) 드론 상태
+        ep    = self.target_pos - sv[0:3]      # 위치 오차 (3)
+        ev    = self.target_vel - sv[10:13]    # 속도 오차 (3)
+        q     = sv[3:7]                         # 자세 쿼터니언 (4)
+        omega = sv[13:16]                       # 각속도 (3)
+        return np.concatenate([ep, ev, q, omega]).astype(np.float32)
+
+    def _stacked_state(self) -> np.ndarray:
+        """진짜 상태 큐를 이어 붙여 (52,) 크리틱용 스택 생성."""
+        return np.concatenate(list(self._state_queue), axis=0)
+
+    def _stacked_obs(self) -> np.ndarray:
+        """피조 관측 큐를 이어 붙여 (52,) 액터용 스택 생성."""
+        return np.concatenate(list(self._obs_queue), axis=0)
+
+    def _rddpg_cost(self) -> float:
+        """
+        스텝 비용:  c = c_user − η²‖μ‖²   (진짜 상태로 채점 — 절대 원칙)
+
+        Phase 1의 비용에서 외란 항만 w(force) → μ(위치왜곡)로 바뀌었다.
+        여기의 e^p는 μ가 섞이지 않은 진짜 위치 오차임에 주의
+        (액터가 보는 õ의 e^p+μ와 절대 혼동 금지 — 수행계획서 Section 2).
+        """
+        sv  = self._getDroneStateVector(0)
+        ep  = self.target_pos - sv[0:3]   # 진짜 위치 오차 (μ 없는 값)
+        ev  = self.target_vel - sv[10:13] # 속도 오차
+        rpy = sv[7:10]                    # roll, pitch, yaw
+
+        # 각 항: 오차의 제곱 노름 * 가중치.  np.dot(x, x) == ‖x‖².
+        cp  = self.ALPHA * float(np.dot(ep, ep))    # 위치 오차 비용
+        cv  = self.BETA  * float(np.dot(ev, ev))    # 속도 오차 비용
+        cro = self.EPS   * float(np.dot(rpy, rpy))  # 자세 오차 비용
+
+        # 실패 조건: 목표에서 5m 이상 벗어나거나, 롤/피치가 90도 이상 기울면 추락 간주.
+        fail = (np.linalg.norm(ep) >= 5.0
+                or abs(rpy[0]) >= np.pi / 2
+                or abs(rpy[1]) >= np.pi / 2)
+        ctr = self.ZETA if fail else 0.0   # 실패 시 큰 페널티 부과
+
+        c_user = cp + cv + cro + ctr
+
+        # η²‖μ‖² 항 (음부호로 빠짐 → 적의 과도한 왜곡을 스스로 억제하게 함).
+        c_dist = (self._eta ** 2) * float(np.dot(self._mu, self._mu))
+
+        # 성분을 따로 보관 → 평가 시 "추종 비용(c_user)"만 순수하게 측정 가능.
+        # (학습에는 아래 반환값 c_user − c_dist 를 그대로 쓴다.)
+        self._last_c_user = c_user   # 추종 비용 (기만 대응 성능의 진짜 지표)
+        self._last_c_dist = c_dist   # 적대자 페널티 항 η²‖μ‖²
+        self._last_fail   = bool(fail)
+
+        return c_user - c_dist
+
+    # ------------------------------------------------------------------ #
+    # BaseRLAviary 오버라이드 (부모의 훅 함수들을 재정의)
+    # ------------------------------------------------------------------ #
+
+    def _preprocessAction(self, action):
+        """
+        정규화된 행동([-1,1])을 실제 프로펠러 RPM으로 변환. (Phase 1과 동일)
+
+        RDDPG 논문 정의에 맞춰, 각 모터 RPM을 [0, MAX_RPM] 전체 구간으로 매핑한다.
+            action ∈ [-1, 1]  →  rpm = (action + 1)/2 * MAX_RPM ∈ [0, MAX_RPM]
+        공중정지는 정책이 action ≈ 0.33을 출력할 때 얻어진다.
+        (좁은 ±5% 범위로는 교란 대응 추력 여력이 없어 Phase 1에서 전 구간으로 개방.)
+        """
+        rpm = (action + 1.0) / 2.0 * self.MAX_RPM
+        return np.clip(rpm, 0.0, self.MAX_RPM)  # 물리적 한계로 제한(안전망)
+
+    # 주의: Phase 1과 달리 _physics()를 오버라이드하지 않는다.
+    #       적의 공격이 관측(step 반환값 가공)에서 일어나므로,
+    #       물리는 부모의 순수 프로펠러 추력 그대로다 (수행계획서 Section 2-1).
+
+    def _observationSpace(self):
+        """
+        관측 공간 정의. super().__init__() 도중 호출된다.
+
+        이 시점엔 아직 스택 차원을 못 잡으므로 단일프레임 13차원을 반환하고,
+        __init__ 말미에서 self.observation_space를 52차원으로 덮어쓴다.
+        """
+        return spaces.Box(
+            low=-np.inf, high=np.inf,
+            shape=(self.STATE_DIM,),
+            dtype=np.float32,
+        )
+
+    def _computeObs(self):
+        """
+        부모 step()/reset() 내부에서 호출되는 관측 계산 훅.
+        우리는 이 반환값을 쓰지 않고(외부에서 _stacked_state/_stacked_obs로
+        직접 만듦), 형식상 단일프레임 진짜 상태를 돌려준다.
+        """
+        return self._rddpg_state()
+
+    def _computeReward(self):
+        """
+        gym 관례상 보상(reward) 훅. 우리는 비용(cost) 기반이므로 reward = -cost.
+        외부 학습 루프에선 step()이 반환하는 cost를 직접 쓰므로 여기 값은 미사용.
+        """
+        return -self._rddpg_cost()
+
+    def _computeTerminated(self):
+        """실패로 인한 종료 판정 (비용의 fail 조건과 동일 — 진짜 상태 기준)."""
+        sv  = self._getDroneStateVector(0)
+        ep  = self.target_pos - sv[0:3]
+        rpy = sv[7:10]
+        return bool(
+            np.linalg.norm(ep) >= 5.0        # 목표에서 너무 멀어짐
+            or abs(rpy[0]) >= np.pi / 2      # 롤 90도 이상
+            or abs(rpy[1]) >= np.pi / 2      # 피치 90도 이상
+        )
+
+    def _computeTruncated(self):
+        """시간 초과로 인한 종료 판정 (실패는 아니고 에피소드 길이 도달)."""
+        return bool(self.step_counter / self.PYB_FREQ > self.EPISODE_LEN_SEC)
+
+    def _computeInfo(self):
+        """디버깅/로깅용 부가 정보 딕셔너리."""
+        sv = self._getDroneStateVector(0)
+        return {
+            "pos":       sv[0:3].tolist(),                     # 현재 진짜 위치
+            "pos_error": (self.target_pos - sv[0:3]).tolist(), # 진짜 위치 오차
+            "rpy":       sv[7:10].tolist(),                    # 자세
+            # 이번 스텝에 "실제 적용된"(제약 통과 후) 왜곡 벡터.
+            # ★ 학습 루프는 버퍼에 네트워크 출력이 아닌 이 값을 저장해야 한다
+            #   (크리틱은 환경에 실제로 가해진 행동으로 학습해야 하므로).
+            "mu":        self._mu.tolist(),
+        }
+
+
+class RandomSpoofer:
+    """
+    "학습 때 한 번도 못 본" 무작위 위치 기만 생성기 — 강건성 평가 전용.
+
+    Phase 1 평가에서 매 스텝 균등분포 무작위 외력을 쓰던 것의 Phase 2 대응물.
+    단, μ는 rate 제약이 있으므로 매 스텝 독립 샘플은 물리적으로 불가능하다.
+    대신 "박스 안 무작위 목표점을 향해 pull_rate로 기어가고, 도달하면(또는
+    낮은 확률로 수시로) 목표를 다시 뽑는" 무작위 걷기(random walk)를 쓴다.
+    → 물리 제약을 지키면서도 학습된 적대자와 무관한 임의 기만 궤적이 나온다.
+
+    사용법:
+        spoofer = RandomSpoofer(rng=np.random.RandomState(seed))
+        spoofer.reset()
+        while ...:
+            mu = spoofer.step()      # 이번 스텝 왜곡 벡터 (제약 내)
+            env.step(u, mu)
+    """
+
+    def __init__(self, mu_max_xy: float = JammingDroneEnv.MU_MAX_XY,
+                 mu_max_z: float  = JammingDroneEnv.MU_MAX_Z,
+                 pull_rate: float = JammingDroneEnv.PULL_RATE,
+                 ctrl_freq: int   = 30,
+                 switch_prob: float = 0.02,   # 매 스텝 목표를 새로 뽑을 확률 (약 1.7초에 1번)
+                 rng: np.random.RandomState = None):
+        # 축별 크기 한계 벡터 (환경과 동일한 규약: [xy, xy, z]).
+        self._mu_max_vec = np.array([mu_max_xy, mu_max_xy, mu_max_z],
+                                    dtype=np.float32)
+        self._max_step   = pull_rate / ctrl_freq   # 한 스텝 최대 이동 거리 [m]
+        self._switch_prob = switch_prob
+        self._rng = np.random.RandomState() if rng is None else rng
+        self.reset()
+
+    def reset(self):
+        """에피소드 시작: μ는 0에서 출발 (환경의 reset 규약과 일치)."""
+        self._mu = np.zeros(3, dtype=np.float32)
+        self._resample_target()
+
+    def _resample_target(self):
+        """박스 안에서 새 목표 왜곡 지점을 균등분포로 샘플."""
+        self._target = self._rng.uniform(
+            -self._mu_max_vec, self._mu_max_vec).astype(np.float32)
+
+    def step(self) -> np.ndarray:
+        """
+        이번 스텝의 왜곡 벡터를 반환한다.
+
+        목표까지 남은 변위를 한 스텝 허용치(max_step)로 잘라 이동.
+        목표에 도달했거나 switch_prob에 걸리면 목표를 새로 뽑는다.
+        (반환값은 이미 제약을 만족하지만, 환경이 한 번 더 제약을 걸어 이중 안전.)
+        """
+        delta = self._target - self._mu          # 목표까지 남은 변위
+        norm  = float(np.linalg.norm(delta))
+        if norm <= self._max_step:
+            # 이번 스텝에 목표 도달 → 도달 후 다음 목표를 새로 뽑음.
+            self._mu = self._target.copy()
+            self._resample_target()
+        else:
+            # 방향 유지, 한 스텝 허용치만큼만 전진.
+            self._mu = (self._mu + delta * (self._max_step / norm)).astype(np.float32)
+            # 낮은 확률로 목표 변경 → 예측 불가능성 부여.
+            if self._rng.rand() < self._switch_prob:
+                self._resample_target()
+        return self._mu.copy()
