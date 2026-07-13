@@ -68,6 +68,10 @@ class TD3:
     max_action      : 행동 클리핑 한계 (1.0)
     lr_actor        : 액터 학습률 (1e-4)
     lr_critic       : 크리틱 학습률 (1e-3)
+    actor_delay     : 학습 시작 후 이 그래디언트 스텝 수만큼 액터 갱신을 동결하고
+                      크리틱만 학습 (크리틱 워밍업). warm-start와 함께 쓸 때 필수 —
+                      무작위 초기화된 크리틱의 그래디언트가 이식된 정책을 파괴하는
+                      것을 막는다 (RDDPGAsym의 동명 파라미터와 동일 논리·구현).
     gamma, tau, sigma, target_noise, target_noise_clip, policy_freq,
     batch_size, buffer_size, hidden_dim, device : RDDPG와 동일 의미/기본값
     """
@@ -85,6 +89,7 @@ class TD3:
         target_noise: float      = 0.2,
         target_noise_clip: float = 0.5,
         policy_freq: int = 2,
+        actor_delay: int = 0,
         batch_size: int  = 256,
         buffer_size: int = int(1e6),
         hidden_dim: int  = 256,
@@ -102,6 +107,7 @@ class TD3:
         self.target_noise      = target_noise
         self.target_noise_clip = target_noise_clip
         self.policy_freq       = policy_freq
+        self.actor_delay       = int(actor_delay)
         self.batch_size        = batch_size
         self._total_it         = 0
 
@@ -178,6 +184,15 @@ class TD3:
 
         metrics: Dict[str, float] = {"critic_loss": critic_loss.item()}
 
+        # ---- 크리틱 워밍업 (actor_delay) ---- #
+        # 처음 actor_delay 그래디언트 스텝 동안 액터를 건드리지 않는다 —
+        # 동결된(warm-start된) 정책의 순수 policy evaluation 구간.
+        # 크리틱 타깃은 이 구간에도 소프트 업데이트해 TD 타깃이 따라오게 한다.
+        if self._total_it <= self.actor_delay:
+            if self._total_it % self.policy_freq == 0:
+                self._soft_update(self.critic, self.critic_target)
+            return metrics   # 액터/액터타깃 갱신 없이 종료
+
         # ---- 지연된 액터 업데이트 (비용 최소화 → 하강) ---- #
         if self._total_it % self.policy_freq == 0:
             for p in self.critic.parameters():
@@ -206,6 +221,25 @@ class TD3:
     def _soft_update(self, net: nn.Module, target: nn.Module):
         for p, tp in zip(net.parameters(), target.parameters()):
             tp.data.copy_(self.tau * p.data + (1.0 - self.tau) * tp.data)
+
+    def warmstart_actor(self, td3_ckpt_path: str):
+        """
+        기존 TD3 체크포인트의 "액터"만 가져와 초기화한다 (warm-start).
+
+        용도: Phase 2 baseline 학습(plain/DR-TD3)을 고정 목표로 학습된 Phase 1
+        TD3 정책에서 출발시킨다. 본안 (a)/(b)/(c)가 Phase 1 RDDPG에서 warm-start
+        하는 것과 대칭 — 각 방법이 자기 계보의 Phase 1 정책에서 출발해야 초기화
+        이점이 공정하다. 크리틱은 과제(무작위 목표)가 달라 이월하지 않는다.
+        타깃 액터도 같은 가중치로 맞춰 초기 TD 타깃이 정책과 일관되게 한다.
+        """
+        ckpt = torch.load(td3_ckpt_path, map_location=self.device)
+        if "actor" not in ckpt:
+            raise KeyError(
+                f"'{td3_ckpt_path}'에 actor 키가 없음 — TD3 체크포인트가 맞는지 확인 "
+                f"(RDDPG 체크포인트는 'user_actor' 키 사용).")
+        self.actor.load_state_dict(ckpt["actor"])
+        self.actor_target.load_state_dict(ckpt["actor"])
+        print(f"[TD3] Warm-start: 액터 로드 ← {td3_ckpt_path}")
 
     def save(self, path: str):
         torch.save({

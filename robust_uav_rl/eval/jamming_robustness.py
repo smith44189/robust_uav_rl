@@ -31,6 +31,7 @@ import argparse
 import os
 import sys
 import numpy as np
+import torch   # 체크포인트에서 critic_mode 자동 감지에 사용
 
 # eval/ 는 패키지보다 한 단계 더 깊으므로 dirname을 세 번 (…/robust_uav_rl/eval
 # → …/robust_uav_rl → …/Minsuk) 적용해 패키지의 부모 폴더를 경로에 추가한다.
@@ -90,32 +91,38 @@ def rollout(env, agent, n_episodes, seed=0):
             np.array(steps), completed, crashed)
 
 
-def load_agent(ckpt_path: str, asymmetric: bool, env) -> RDDPGAsym:
+def load_agent(ckpt_path: str, env):
     """
-    체크포인트에서 에이전트를 복원한다.
+    체크포인트에서 에이전트를 복원한다. critic_mode는 체크포인트에서 자동 감지
+    (신 체크포인트의 critic_mode 문자열, 구 체크포인트의 asymmetric bool 모두
+    RDDPGAsym.ckpt_critic_mode()가 해석) — 3종 혼합 비교 시 로드 실수를 막는다.
 
-    asymmetric 플래그는 체크포인트 저장값과 일치해야 하며(불일치 시
-    RDDPGAsym.load가 에러), 환경의 μ 물리 제약으로 축별 한계를 구성한다.
+    반환: (agent, critic_mode 문자열)
     """
     dim = env.observation_space.shape[0]   # 진짜 x/피조 õ 스택 공통 52
     adv_max = np.array([env._mu_max_xy, env._mu_max_xy, env._mu_max_z],
                        dtype=np.float32)
+    ckpt = torch.load(ckpt_path, map_location="cpu")
+    mode = RDDPGAsym.ckpt_critic_mode(ckpt)
     agent = RDDPGAsym(state_dim=dim, obs_dim=dim, user_dim=4, adv_dim=3,
-                      adv_max_action=adv_max, asymmetric=asymmetric)
+                      adv_max_action=adv_max, critic_mode=mode)
     agent.load(ckpt_path)
-    return agent
+    return agent, mode
 
 
 def main(args):
     target = np.array([0.0, 0.0, 1.0], dtype=np.float32)
     env = JammingDroneEnv(target_pos=target, gui=False,
-                          episode_len_sec=args.episode_len)
+                          episode_len_sec=args.episode_len,
+                          randomize_target=not args.fixed_target)
 
-    # ---- (b) 비대칭 critic 로드 (필수) ----
-    asym_agent = load_agent(args.asym, asymmetric=True, env=env)
-    # ---- (a) 대칭 critic 로드 (선택 — 대조군) ----
-    sym_agent = (load_agent(args.sym, asymmetric=False, env=env)
-                 if args.sym else None)
+    # ---- 본안 체크포인트 로드 (critic_mode 자동 감지) ----
+    asym_agent, main_mode = load_agent(args.asym, env=env)
+    # ---- 대조군 체크포인트 로드 (선택) ----
+    if args.sym:
+        sym_agent, base_mode = load_agent(args.sym, env=env)
+    else:
+        sym_agent, base_mode = None, None
 
     max_steps = int(args.episode_len * env.CTRL_FREQ)
     print(f"\n무작위 기만(RandomSpoofer, 박스 ±[{env._mu_max_xy}, "
@@ -136,45 +143,50 @@ def main(args):
                 f"완주율={comp/args.episodes*100:5.1f}% 추락률={crash/args.episodes*100:5.1f}% │ "
                 f"누적cost={tc.mean():8.1f}(참고)")
 
+    main_label = f"본안({main_mode})"
+    base_label = f"대조군({base_mode})" if base_mode else ""
+
     print("=" * 118)
-    print(line("(b) 비대칭", b_tc, b_pc, b_bias, b_steps, b_comp, b_crash))
+    print(line(main_label, b_tc, b_pc, b_bias, b_steps, b_comp, b_crash))
     if sym_agent is not None:
-        print(line("(a) 대칭",   a_tc, a_pc, a_bias, a_steps, a_comp, a_crash))
+        print(line(base_label, a_tc, a_pc, a_bias, a_steps, a_comp, a_crash))
     print("=" * 118)
 
-    # ---- 판정 (Phase 2 검증 기준 1: 비대칭이 대칭보다 추종 안정) ----
+    # ---- 판정 (Phase 2 검증 기준 1: 본안이 대조군보다 추종 안정) ----
     # 판정 축: ① 스텝당 추종 비용 (생존 시간 차이에 공정한 추종 성능),
     #          ② tracking bias (조용한 실패), ③ 추락률 (안전).
     # 누적 비용은 "일찍 추락할수록 작아지는" 역설이 있어 판정에서 제외 (참고만).
     if sym_agent is None:
-        print("\n(a) 대칭 대조군 미지정 — (b) 단독 지표만 출력했습니다. "
-              "검증 기준 1 판정에는 --sym 체크포인트가 필요합니다.")
+        print(f"\n대조군 미지정 — {main_label} 단독 지표만 출력했습니다. "
+              "판정에는 --sym 체크포인트가 필요합니다.")
         return
 
     better_step  = b_pc.mean()   < a_pc.mean()
     better_bias  = b_bias.mean() < a_bias.mean()
     better_crash = b_crash <= a_crash
-    print(f"\n[판정 — Phase 2 검증 기준 1: 비대칭 critic의 우위]")
-    print(f"  (b) 스텝당 추종cost 더 낮음: {better_step}  "
-          f"((b) {b_pc.mean():.2f} vs (a) {a_pc.mean():.2f})")
-    print(f"  (b) tracking bias 더 낮음: {better_bias}  "
-          f"((b) {b_bias.mean():.3f}m vs (a) {a_bias.mean():.3f}m)")
-    print(f"  (b) 추락률 더 낮음(동률포함): {better_crash}  "
-          f"((b) {b_crash/args.episodes*100:.1f}% vs (a) {a_crash/args.episodes*100:.1f}%)")
+    print(f"\n[판정 — {main_label} vs {base_label}]")
+    print(f"  본안 스텝당 추종cost 더 낮음: {better_step}  "
+          f"({b_pc.mean():.2f} vs {a_pc.mean():.2f})")
+    print(f"  본안 tracking bias 더 낮음: {better_bias}  "
+          f"({b_bias.mean():.3f}m vs {a_bias.mean():.3f}m)")
+    print(f"  본안 추락률 더 낮음(동률포함): {better_crash}  "
+          f"({b_crash/args.episodes*100:.1f}% vs {a_crash/args.episodes*100:.1f}%)")
     if better_step and better_bias and better_crash:
-        print("\n✅ Phase 2 검증 기준 1 통과: 비대칭 critic이 unseen 기만에서 추종 안정.")
+        print("\n✅ 통과: 본안이 unseen 기만에서 추종 안정.")
     elif better_bias and better_crash:
         print("\n△ 부분 통과: bias·추락률은 우위이나 스텝당 추종cost는 재검토 필요.")
     else:
-        print("\n⚠️  검증 미통과: 비대칭 우위가 명확하지 않음. 추가 학습/η·clip 튜닝 필요.")
+        print("\n⚠️  미통과: 본안 우위가 명확하지 않음. 추가 학습/튜닝 필요.")
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--asym", required=True,
-                   help="(b) 비대칭 critic 체크포인트 경로 (필수)")
+                   help="본안 체크포인트 경로 (critic_mode는 자동 감지)")
     p.add_argument("--sym",  default=None,
-                   help="(a) 대칭 critic 체크포인트 경로 (선택 — 대조군)")
+                   help="대조군 체크포인트 경로 (선택 — critic_mode 자동 감지)")
+    p.add_argument("--fixed_target", action="store_true",
+                   help="목표 무작위화 끄고 고정 목표로 평가 (구 모델용)")
     p.add_argument("--episodes", type=int, default=500, help="평가 에피소드 수")
     p.add_argument("--episode_len", type=float, default=8.0)
     p.add_argument("--seed", type=int, default=0)

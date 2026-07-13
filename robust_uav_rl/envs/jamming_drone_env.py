@@ -100,10 +100,19 @@ class JammingDroneEnv(BaseRLAviary):
 
     # ------------------------------------------------------------------ #
 
+    # --- 목표 무작위화 기본 범위 (randomize_target=True일 때 사용) ---
+    # 매 에피소드 목표를 이 박스에서 균등 샘플 → 고정 목표 과적합 방지 + 이동
+    # (transit) 구간 자동 포함. 최대 초기 오차 √(1.5²+1.5²+1.5²) ≈ 2.6 m로
+    # 실패 판정 반경(‖e^p‖ ≥ 5 m)보다 충분히 안쪽에서 시작하도록 잡았다.
+    TARGET_XY_RANGE = 1.5          # 목표 |x|, |y| ≤ 1.5 m
+    TARGET_Z_RANGE  = (0.5, 1.5)   # 목표 z ∈ [0.5, 1.5] m (지면 근접 회피)
+
     def __init__(
         self,
         target_pos=None,        # 목표 위치 [x, y, z]. 기본값 [0, 0, 1] (지면 1m 상공)
         target_vel=None,        # 목표 속도. 기본값 [0, 0, 0] (제자리 hover)
+        randomize_target: bool = False,  # True면 매 에피소드 목표를 무작위 샘플
+                                         # (target_pos는 첫 에피소드 전 초기값으로만 사용)
         drone_model: DroneModel = DroneModel.CF2X,  # Crazyflie 2.0 X형 프레임
         initial_xyzs=None,      # 초기 위치 (None이면 부모 클래스 기본값)
         initial_rpys=None,      # 초기 자세 roll/pitch/yaw (None이면 부모 기본값)
@@ -127,6 +136,8 @@ class JammingDroneEnv(BaseRLAviary):
         )
         self.target_vel = (np.zeros(3, dtype=np.float32) if target_vel is None
                            else np.array(target_vel, dtype=np.float32))
+        # 목표 무작위화 여부. True면 reset()마다 TARGET_*_RANGE 박스에서 새로 샘플.
+        self._randomize_target = bool(randomize_target)
 
         # --- μ 제약 파라미터 ---
         self._mu_max_xy = self.MU_MAX_XY if mu_max_xy is None else float(mu_max_xy)
@@ -198,6 +209,17 @@ class JammingDroneEnv(BaseRLAviary):
         """
         # 부모 reset은 (obs, info)를 주지만, obs는 우리가 안 쓰므로 버린다(_ 처리).
         _, info = super().reset(seed=seed, options=options)
+
+        # --- 목표 무작위화: 새 에피소드의 목표를 박스에서 균등 샘플 ---
+        # 부모 reset 이후에 샘플해야 seed 인자가 self.np_random에 반영된 뒤라
+        # 재현 가능하다. 상태가 오차 기반(e^p = target − p)이므로 정책 입장에선
+        # "목표가 바뀐다"가 아니라 "다양한 초기 오차에서 시작한다"로 나타난다.
+        if self._randomize_target:
+            self.target_pos = np.array([
+                self.np_random.uniform(-self.TARGET_XY_RANGE, self.TARGET_XY_RANGE),
+                self.np_random.uniform(-self.TARGET_XY_RANGE, self.TARGET_XY_RANGE),
+                self.np_random.uniform(*self.TARGET_Z_RANGE),
+            ], dtype=np.float32)
 
         # μ 상태 초기화 — rate clip 기준점도 0에서 시작.
         self._mu      = np.zeros(3, dtype=np.float32)
@@ -414,6 +436,7 @@ class JammingDroneEnv(BaseRLAviary):
             "pos":       sv[0:3].tolist(),                     # 현재 진짜 위치
             "pos_error": (self.target_pos - sv[0:3]).tolist(), # 진짜 위치 오차
             "rpy":       sv[7:10].tolist(),                    # 자세
+            "target":    self.target_pos.tolist(),             # 이번 에피소드 목표
             # 이번 스텝에 "실제 적용된"(제약 통과 후) 왜곡 벡터.
             # ★ 학습 루프는 버퍼에 네트워크 출력이 아닌 이 값을 저장해야 한다
             #   (크리틱은 환경에 실제로 가해진 행동으로 학습해야 하므로).

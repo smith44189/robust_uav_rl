@@ -10,19 +10,23 @@ Phase 2 학습 스크립트: JammingDroneEnv 위에서 비대칭 RDDPG를 학습
     4) 주기적으로 평가(eval)와 체크포인트 저장
        - 평가는 "학습 때 못 본" RandomSpoofer 무작위 기만 하에서 수행
 
-수행계획서 Section 4의 ablation을 위해 (a) 대칭 / (b) 비대칭을 한 스크립트로 학습:
+critic 3단 ablation((a) obs / (b) true / (c) both — rddpg_asym.py docstring 참조)을
+한 스크립트로 학습. 과제는 기본적으로 "목표 무작위화"(에피소드마다 목표 샘플):
 
-# (b) 비대칭 critic — Phase 2 본안 (기본값)
+# (c) unbiased 비대칭 critic concat(x,õ) — 본안 (기본값)
 python train_phase2.py
 
-# (a) 대칭 critic baseline — "실패 재현" 대조군 (논문 동기 부여용)
-python train_phase2.py --critic obs --run_name phase2_sym
+# (b) state-only 비대칭 — biased ablation baseline
+python train_phase2.py --critic true
 
-# GUI 표시 (느림 — 디버깅용)
-python train_phase2.py --gui
+# (a) 대칭 critic — "실패 재현" 대조군 (논문 동기 부여용)
+python train_phase2.py --critic obs
+
+# 고정 목표 (0,0,1) — 구 실험 재현용
+python train_phase2.py --fixed_target
 
 # 체크포인트에서 이어서 학습
-python train_phase2.py --load logs/phase2_asym/checkpoints/rddpg_asym_ep500.pt
+python train_phase2.py --load logs/phase2_both/checkpoints/rddpg_asym_ep500.pt
 """
 
 import argparse
@@ -42,7 +46,8 @@ from robust_uav_rl.utils.logger import Logger
 
 # ------------------------------------------------------------------ #
 
-def make_env(target_pos, gui=False, episode_len=8.0, eta=2.0):
+def make_env(target_pos, gui=False, episode_len=8.0, eta=2.0,
+             randomize_target=True):
     """
     환경 생성 헬퍼. 학습용/평가용 환경을 같은 방식으로 만들기 위함.
 
@@ -55,12 +60,16 @@ def make_env(target_pos, gui=False, episode_len=8.0, eta=2.0):
     억압한다(1차 학습 실패 원인 중 하나 — jamming_drone_env.py의 ETA 주석
     참조). 기본 2.0: 최대 패널티 η²·2.09 ≈ 8.4/step로 1m 기만의 추종 손상
     (α·1² = 10/step)과 같은 자릿수가 되게 맞춘 값.
+
+    randomize_target: 매 에피소드 목표를 박스에서 샘플 (2026-07-13 채택 —
+    고정 목표 과적합 방지 + transit 구간 포함. 평가 환경도 같은 과제 분포).
     """
     return JammingDroneEnv(
         target_pos=target_pos,
         gui=gui,
         episode_len_sec=episode_len,
         eta=eta,
+        randomize_target=randomize_target,
     )
 
 
@@ -132,23 +141,23 @@ def evaluate(env_eval, agent, n_episodes: int = 5, seed: int = None):
 # ------------------------------------------------------------------ #
 
 def main(args):
-    # (a)/(b) 모드 결정: --critic true → 비대칭(진짜 x로 채점, 본안)
-    #                    --critic obs  → 대칭(피조 õ로 채점, 실패 재현 대조군)
-    asymmetric = (args.critic == "true")
-
     # --- 로그/체크포인트 경로 준비 ---
-    run_dir  = os.path.join(args.log_dir, args.run_name)     # 예: logs/phase2_asym
+    # run_name 미지정 시 critic 모드가 폴더 이름에 드러나게 자동 생성.
+    run_name = args.run_name or f"phase2_{args.critic}"
+    run_dir  = os.path.join(args.log_dir, run_name)          # 예: logs/phase2_both
     ckpt_dir = os.path.join(run_dir, "checkpoints")
     os.makedirs(ckpt_dir, exist_ok=True)
 
     logger = Logger(run_dir)
-    target_pos = np.array([0.0, 0.0, 1.0], dtype=np.float32)  # 목표: 1m 상공 hover
+    # 초기 목표 (randomize_target=True면 reset()마다 재샘플되므로 초기값일 뿐).
+    target_pos = np.array([0.0, 0.0, 1.0], dtype=np.float32)
+    randomize  = not args.fixed_target
 
     # --- 학습용/평가용 환경 (μ 제약은 물리 법칙이므로 두 환경이 동일) ---
     env      = make_env(target_pos, gui=args.gui, episode_len=args.episode_len,
-                        eta=args.eta)
+                        eta=args.eta, randomize_target=randomize)
     env_eval = make_env(target_pos, gui=False,    episode_len=args.episode_len,
-                        eta=args.eta)
+                        eta=args.eta, randomize_target=randomize)
 
     # --- 차원 정보 ---
     state_dim = env.observation_space.shape[0]  # 진짜 x 스택 52 (= 13차원 × 4프레임)
@@ -169,7 +178,9 @@ def main(args):
         adv_dim=adv_dim,
         user_max_action=1.0,       # 정규화된 행동 범위
         adv_max_action=adv_max,    # 축별 왜곡 한계 [1.0, 1.0, 0.3] m
-        asymmetric=asymmetric,     # (b) True=본안 / (a) False=대조군
+        critic_mode=args.critic,   # (a) obs / (b) true / (c) both — 3단 ablation
+        # TD 타깃 μ̃ rate clip: 환경의 물리 제약(pull_rate×Δt)과 동일한 한계.
+        adv_rate_step=env._pull_rate * env._ctrl_dt,
         actor_delay=args.actor_delay,  # 크리틱 워밍업 (warm-start 보호)
     )
 
@@ -216,7 +227,8 @@ def main(args):
             state, obs = next_state, next_obs
 
     # ---- 본 학습 루프 ---------------------------------------------- #
-    print(f"[train] critic={'비대칭(진짜 x)' if asymmetric else '대칭(피조 õ)'}  "
+    print(f"[train] critic={args.critic}  "
+          f"목표={'무작위' if randomize else '고정'}  "
           f"{args.max_episodes} episodes, "
           f"eval every {args.eval_freq}, save every {args.save_freq}")
 
@@ -296,11 +308,15 @@ def main(args):
 if __name__ == "__main__":
     # 커맨드라인 인자 정의 (모든 하이퍼파라미터를 실행 시 조절 가능).
     p = argparse.ArgumentParser()
-    p.add_argument("--critic",        default="true", choices=["true", "obs"],
-                   help="크리틱 입력: true=(b) 진짜 x(비대칭, 본안) / "
-                        "obs=(a) 피조 õ(대칭 baseline, 실패 재현 대조군)")
-    p.add_argument("--run_name",      default="phase2_asym",   # 로그 폴더 이름
-                   help="로그/체크포인트 하위 폴더 이름")
+    p.add_argument("--critic",        default="both", choices=["obs", "true", "both"],
+                   help="크리틱 입력 (3단 ablation): obs=(a) 대칭 baseline / "
+                        "true=(b) state-only 비대칭(biased baseline) / "
+                        "both=(c) unbiased 비대칭 concat(x,õ) (본안, 기본값)")
+    p.add_argument("--run_name",      default=None,            # 로그 폴더 이름
+                   help="로그/체크포인트 하위 폴더 이름 (기본: phase2_<critic>)")
+    p.add_argument("--fixed_target",  action="store_true",
+                   help="목표 무작위화를 끄고 고정 목표 (0,0,1)로 학습 "
+                        "(구 실험 재현용 — 기본은 무작위화 켜짐)")
     p.add_argument("--log_dir",       default="logs",          # 로그 루트
                    help="로그 최상위 디렉토리")
     p.add_argument("--max_episodes",  type=int,   default=3000,   # 총 학습 에피소드

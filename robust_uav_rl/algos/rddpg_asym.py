@@ -6,35 +6,64 @@
     그런데 DPG(결정론적 정책 그래디언트) 이론은 MDP를 전제하므로 그대로 쓰면
     이론적 근거가 흔들린다. 해법:
         - 액터는 õ로 행동한다  (배포 시 드론이 실제로 보는 것 — deployable)
-        - 크리틱은 진짜 상태 x로 채점한다 (시뮬레이터 훈련 특권 — privileged)
-    크리틱은 배포 시 버려지므로 특권 정보를 써도 되고, 크리틱이 진짜 마르코프
-    상태 x 위에서 동작하므로 가치 학습은 이론 토대가 MDP로 유지된다.
-    (근거: Pinto et al. RSS 2017; Ernst group ICML 2025; Ebi et al. 2025)
+        - 크리틱은 훈련 특권 정보(진짜 상태 x)를 함께 본다 (배포 시 버려지므로 OK)
 
-■ 용어 주의: "비대칭"은 [액터 입력]과 [크리틱 입력] "사이"의 비대칭이다
-    비대칭(b) = 액터는 õ, 크리틱은 x  → 둘이 "달라서" 비대칭. 크리틱이 진짜 x.
-    대칭(a)   = 액터도 õ, 크리틱도 õ  → 둘이 "같아서" 대칭.  (Phase 1 방식 그대로
-                기만 환경에 얹은 대조군 — 크리틱까지 속은 눈으로 채점한다.)
-    ※ "비대칭인데 크리틱이 õ"가 아니다. 크리틱이 특권(진짜 x)을 갖는 쪽이 비대칭.
+■ 크리틱 입력의 정밀한 이론 (★2026-07-13 교정 — 논문 클레임과 직결★)
+    이 파일의 이전 버전은 "크리틱이 진짜 마르코프 상태 x 위에서 동작하므로
+    이론 토대가 MDP로 유지된다"고 서술했으나 이는 부정확하다. 액터가 õ 윈도우로
+    행동하는 순간, 폐루프(closed-loop)의 마르코프 상태는 x 단독이 아니라
+    (x, õ 윈도우) "쌍"이다. state-only critic Q(x,u,μ)가 biased인 실체:
+      - 기만 μ는 물리에 영향을 주지 않으므로 진짜 궤적 x에는 거짓말의 흔적이
+        없다. 같은 x 스택이라도 (적대자 탐험 노이즈 때문에) 과거 μ가 달랐다면
+        õ 스택이 다르고 → 미래 user 행동 π(õ)가 달라 → 참 Q값이 다른데
+        크리틱 입력은 동일 → aliasing(별칭 혼동)으로 편향된 타깃/그래디언트.
+      - 특히 "느린 드리프트 기만"에서 누적 기만량(x−õ 괴리)은 x 스택 어디에도 없다.
+    (x 스택, õ 스택)이 폐루프 마르코프 상태인 근거:
+      - 물리의 미래: x(최신 프레임)가 결정 (dynamics는 μ 불변).
+      - user의 미래 행동: õ 스택이 결정 (π(õ)).
+      - adversary의 미래 행동: x 스택이 결정 (adv(x)); rate clip 기준점 μ_{t-1}도
+        타이밍 규약 õ_t = x_t + μ_{t-1} 덕분에 두 스택 최신 프레임의 위치 채널
+        차이로 복원된다.
+      - 비용: 진짜 상태와 μ의 함수 — 둘 다 크리틱 입력에 있다.
+    근거 문헌:
+      - Baisero & Amato, "Unbiased Asymmetric RL under Partial Observability"
+        (AAMAS 2022, arXiv:2105.11674): state-only critic은 일반적으로 biased;
+        history-state critic이 unbiased (tower property V(h)=E_{s|h}[V(h,s)]).
+      - Lambrechts, Ernst & Mahajan, "A Theoretical Justification for Asymmetric
+        Actor-Critic Algorithms" (ICML 2025, arXiv:2501.19116): 정당화되는 비대칭
+        크리틱은 Q(s,a)가 아니라 Q(s, z, a) (z = agent state = 우리의 õ 스택) —
+        symmetric 대비 finite-time 오차 상한에서 aliasing 항이 소거된다.
+    ※ 두 이론은 linear approximator/확률적 정책 등 우리(DPG+심층망+zero-sum)와
+      가정이 다르므로, 논문에는 "정리의 직접 적용"이 아니라 "동일한 aliasing
+      구조 존재 → 해당 처방 채택"으로 서술할 것.
 
-■ Phase 1 RDDPG(rddpg.py)에서 실질적으로 바뀐 곳은 "딱 두 군데"
+■ Phase 1 RDDPG(rddpg.py)에서 실질적으로 바뀐 곳
     1. 액터 호출: π_θ(x) → π_θ(õ)   (타깃 액터도 ũ = π'_θ(õ'))
     2. 리플레이 버퍼: (x,u,w,c,x') → (x, õ, u, μ, c, x', õ') 비대칭 스키마
+    3. 크리틱 입력: critic_mode에 따라 õ / x / concat(x, õ)
     나머지(twin critic, 지연 업데이트 d=2, 타깃 스무딩, Gaussian 노이즈,
     cost 부호, soft update τ)는 Phase 1과 완전히 동일하다.
 
-■ 비대칭 액터 그래디언트 (수행계획서 Section 1 말미 — 구현 시 주의)
-        ∇_θ L = (1/|B|) Σ ∇_θ π_θ(õ) · ∇_u Q_φ(x, u, μ)|_{u=π_θ(õ)}
-    "행동 생성은 흐린 눈(õ), 채점은 밝은 눈(x)"의 분리.
-    코드에선 u_pred = user_actor(obs) 를 critic(state, u_pred, μ_pred)에 넣고
+■ 비대칭 액터 그래디언트 (구현 시 주의 — critic_mode="both" 기준)
+        ∇_θ L = (1/|B|) Σ ∇_θ π_θ(õ) · ∇_u Q_φ(x, õ, u, μ)|_{u=π_θ(õ)}
+    "행동 생성은 흐린 눈(õ)으로, 채점은 특권 정보(x)를 포함한 눈으로"의 분리.
+    코드에선 u_pred = user_actor(obs) 를 critic(critic_in, u_pred, μ_pred)에 넣고
     backward() 하면 자동미분이 위 식을 정확히 계산해 준다.
 
-■ ablation 스위치: asymmetric 플래그 (수행계획서 Section 4의 (a)/(b))
-    - asymmetric=True  → (b) 비대칭 critic: 크리틱 입력 = 진짜 x   (Phase 2 본안)
-    - asymmetric=False → (a) 대칭 baseline: 크리틱 입력 = 피조 õ.
-      "적이 천천히 속이면 스태킹 창 안에서 못 알아챈다"는 실패를 재현하는
-      대조군 — 이 실패 자체가 논문의 동기 부여 그림이 된다.
-    두 경우 모두 액터는 õ, 적대자는 god-view x를 쓴다 (적은 항상 특권적).
+■ ablation 스위치: critic_mode (3단 ablation — 수행계획서 Section 4의 확장)
+    - "obs"  → (a) 대칭 baseline: 크리틱 입력 = õ 스택 (52차원).
+      크리틱까지 속은 눈으로 채점 — "적이 천천히 속이면 못 알아챈다"는 실패
+      재현용 대조군 (논문의 동기 부여 그림).
+    - "true" → (b) state-only 비대칭: 크리틱 입력 = x 스택 (52차원).
+      Pinto et al. (2017) 계열의 통상 변형. 위 이론에 따르면 biased —
+      ablation baseline으로 유지.
+    - "both" → (c) unbiased 비대칭 (★본안★): 크리틱 입력 = concat(x, õ) (104차원).
+      Baisero & Amato의 history-state critic / Lambrechts et al.의 Q(s,z,a) 대응.
+      (õ는 x와 위치 채널 12개만 다르므로 concat(x, õ−x) 64차원도 정보상 동등하나,
+       문헌 형태와의 1:1 대응과 기만 모델 확장 견고성을 위해 전체 concat 채택.)
+    세 경우 모두 액터는 õ, 적대자는 god-view x를 쓴다 (적은 항상 특권적).
+    예상 ablation 패턴: 무작위 기만에선 (b)≈(c) 가능, 느린 드리프트에선
+    (c) > (b) > (a) — 이 갈라짐이 aliasing 이론 예측과 일치하는지가 핵심 그림.
 
 ■ 적대자 행동 공간이 축별로 다르다 (Phase 1과의 또 다른 차이)
     μ = [μx, μy, μz], 한계 [1.0, 1.0, 0.3] m (수직이 더 엄격).
@@ -63,7 +92,12 @@ class RDDPGAsym:
     adv_dim          : 적대자 행동 차원 (위치 왜곡 3축 → 3)
     user_max_action  : 사용자 행동 클리핑 한계 (기본 1.0)
     adv_max_action   : 적대자 행동 축별 한계 "벡터" (기본 [1.0, 1.0, 0.3] m)
-    asymmetric       : True=(b) 크리틱이 진짜 x 사용 / False=(a) 대칭 baseline
+    critic_mode      : 크리틱 입력 선택 (모듈 docstring의 3단 ablation 참조)
+                       "obs"=(a) õ만 / "true"=(b) x만 / "both"=(c) concat(x,õ) 본안
+    adv_rate_step    : 한 스텝 최대 μ 변화량 [m] (= 환경 pull_rate × ctrl_dt).
+                       지정하면 TD 타깃의 μ̃를 "직전 실제 적용 μ 중심 반경
+                       adv_rate_step" 안으로 추가 제한해, 물리적으로 불가능한
+                       기만에서의 Q를 타깃으로 삼는 것을 막는다. None이면 생략.
     lr_actor         : 사용자 액터 학습률       (논문: 1e-4)
     lr_adv           : 적대자 액터 학습률       (논문: 1e-4)
     lr_critic        : 크리틱 학습률            (논문: 1e-3)
@@ -102,7 +136,8 @@ class RDDPGAsym:
         adv_dim: int,
         user_max_action: float = 1.0,
         adv_max_action = (1.0, 1.0, 0.3),
-        asymmetric: bool = True,
+        critic_mode: str = "both",
+        adv_rate_step: float = None,
         lr_actor: float  = 1e-4,
         lr_adv: float    = 1e-4,
         lr_critic: float = 1e-3,
@@ -125,8 +160,12 @@ class RDDPGAsym:
             self.device = torch.device(device)
 
         # --- 하이퍼파라미터 보관 ---
+        if critic_mode not in ("obs", "true", "both"):
+            raise ValueError(f"critic_mode는 obs/true/both 중 하나여야 함: {critic_mode!r}")
         self.user_max_action   = user_max_action
-        self.asymmetric        = bool(asymmetric)
+        self.critic_mode       = critic_mode
+        # TD 타깃 μ̃ rate 제한 (None이면 비활성). float 강제 변환으로 실수 방지.
+        self.adv_rate_step     = None if adv_rate_step is None else float(adv_rate_step)
         self.gamma             = gamma
         self.tau               = tau
         self.sigma             = sigma
@@ -156,10 +195,13 @@ class RDDPGAsym:
         self.adv_actor_opt    = optim.Adam(self.adv_actor.parameters(), lr=lr_adv)
 
         # ---- 쌍둥이 크리틱 ----
-        # (b) 비대칭: Q(x, u, μ)   /   (a) 대칭 baseline: Q(õ, u, μ)
-        # 입력 차원은 지금 둘 다 52로 같지만, 의미상 어느 쪽을 먹일지는
-        # train()에서 asymmetric 플래그로 갈라진다.
-        critic_in_dim = state_dim if self.asymmetric else obs_dim
+        # 입력 차원이 critic_mode에 따라 다르다 (모듈 docstring의 3단 ablation):
+        #   "obs"  → õ 스택 52   /   "true" → x 스택 52   /   "both" → concat 104
+        critic_in_dim = {
+            "obs":  obs_dim,
+            "true": state_dim,
+            "both": state_dim + obs_dim,
+        }[self.critic_mode]
         self.critic        = TwinCritic(critic_in_dim, user_dim, adv_dim, hidden_dim).to(self.device)
         self.critic_target = copy.deepcopy(self.critic)
         self.critic_opt    = optim.Adam(self.critic.parameters(), lr=lr_critic)
@@ -168,9 +210,14 @@ class RDDPGAsym:
         self.replay_buffer = AsymmetricReplayBuffer(
             state_dim, obs_dim, user_dim, adv_dim, buffer_size)
 
+        critic_desc = {
+            "obs":  "(a) 대칭(õ만)",
+            "true": "(b) state-only 비대칭(x만)",
+            "both": "(c) unbiased 비대칭(x+õ)",
+        }[self.critic_mode]
         print(f"[RDDPGAsym] device={self.device}  "
               f"x_dim={state_dim}  o_dim={obs_dim}  u_dim={user_dim}  "
-              f"mu_dim={adv_dim}  critic={'비대칭(진짜 x)' if self.asymmetric else '대칭(피조 õ)'}")
+              f"mu_dim={adv_dim}  critic={critic_desc}(입력 {critic_in_dim}차원)")
 
     # ------------------------------------------------------------------ #
     # 행동 선택
@@ -244,15 +291,18 @@ class RDDPGAsym:
             for x in self.replay_buffer.sample(self.batch_size)
         ]
 
-        # ★ 비대칭의 갈림길: 크리틱이 "어느 쪽 눈"으로 채점하는가.
-        #   (b) asymmetric=True  → 크리틱 입력 = 진짜 상태 x (privileged).
-        #       액터(õ)와 크리틱(x)의 입력이 "서로 달라서" 비대칭이라 부른다.
-        #       크리틱은 배포 시 버려지므로 특권 정보 사용이 정당하다 (Section 0).
-        #   (a) asymmetric=False → 크리틱 입력 = 피조 관측 õ.
-        #       액터와 크리틱이 "같은 흐린 눈"을 쓰므로 대칭 — Phase 1 그대로를
-        #       기만 환경에 얹은 대조군이며, 크리틱까지 속아 실패가 예상된다.
-        critic_in      = state      if self.asymmetric else obs
-        critic_in_next = next_state if self.asymmetric else next_obs
+        # ★ 크리틱이 "어느 쪽 눈"으로 채점하는가 (모듈 docstring의 3단 ablation):
+        #   "both" → concat(x, õ): 폐루프 마르코프 상태 쌍 — unbiased (본안).
+        #   "true" → x만: state-only 비대칭. 과거 μ 이력이 õ에만 남으므로
+        #            aliasing으로 biased — ablation baseline.
+        #   "obs"  → õ만: 대칭. 크리틱까지 속은 눈 — 실패 재현 대조군.
+        if self.critic_mode == "both":
+            critic_in      = torch.cat([state, obs], dim=-1)
+            critic_in_next = torch.cat([next_state, next_obs], dim=-1)
+        elif self.critic_mode == "true":
+            critic_in, critic_in_next = state, next_state
+        else:  # "obs"
+            critic_in, critic_in_next = obs, next_obs
 
         # ---- 크리틱 업데이트 ------------------------------------------ #
         with torch.no_grad():  # 타깃 계산은 그래디언트 추적 안 함
@@ -275,6 +325,18 @@ class RDDPGAsym:
                 torch.minimum(self.adv_actor_target(next_state) + noise_mu,
                               self._adv_max_t),
                 -self._adv_max_t)
+
+            # μ̃ rate clip (선택): 다음 상태의 μ̃는 물리적으로 "이번 스텝 실제
+            # 적용된 μ에서 pull_rate·Δt 이내"만 가능하다 (환경의 rate 제약과
+            # 동일 논리). 이를 무시하면 도달 불가능한 기만에서의 Q를 타깃으로
+            # 부트스트랩하게 된다. 방향 보존 스케일링으로 반경 안에 넣는다.
+            # (박스 clip 후 rate clip: 두 endpoint가 박스 안이므로 볼록결합인
+            #  결과도 박스 안 — 환경 _constrain_mu()와 같은 순서·같은 근거.)
+            if self.adv_rate_step is not None:
+                delta = mu_tilde - mu                      # 저장된 실제 μ 기준 변위
+                norm  = delta.norm(dim=-1, keepdim=True).clamp_min(1e-8)
+                scale = (self.adv_rate_step / norm).clamp(max=1.0)
+                mu_tilde = mu + delta * scale
 
             # clipped double-Q: 두 타깃 Q 중 "작은 값"을 사용 → Q 과대추정 억제.
             q1_next, q2_next = self.critic_target(critic_in_next, u_tilde, mu_tilde)
@@ -397,8 +459,22 @@ class RDDPGAsym:
         self.user_actor_target.load_state_dict(ckpt["user_actor"])
         print(f"[RDDPGAsym] Warm-start: Phase 1 사용자 액터 로드 ← {phase1_ckpt_path}")
 
+    @staticmethod
+    def ckpt_critic_mode(ckpt: dict) -> str:
+        """
+        체크포인트 딕셔너리에서 critic_mode를 알아낸다 (평가 스크립트 공용).
+
+        - 신 체크포인트: "critic_mode" 문자열이 그대로 있음.
+        - 구 체크포인트(critic_mode 도입 전): "asymmetric" bool만 있음 —
+          True=(b) state-only "true" / False=(a) 대칭 "obs" 로 매핑 (당시 의미 그대로).
+        - 둘 다 없으면(아주 초기) 당시 기본값이던 "true"로 간주.
+        """
+        if "critic_mode" in ckpt:
+            return str(ckpt["critic_mode"])
+        return "true" if ckpt.get("asymmetric", True) else "obs"
+
     def save(self, path: str):
-        """6개 네트워크 가중치 + 학습 스텝 수 + 비대칭 여부를 체크포인트로 저장."""
+        """6개 네트워크 가중치 + 학습 스텝 수 + critic_mode를 체크포인트로 저장."""
         torch.save({
             "user_actor":        self.user_actor.state_dict(),
             "adv_actor":         self.adv_actor.state_dict(),
@@ -407,20 +483,22 @@ class RDDPGAsym:
             "adv_actor_target":  self.adv_actor_target.state_dict(),
             "critic_target":     self.critic_target.state_dict(),
             "total_it":          self._total_it,
-            # 평가 스크립트가 (a)/(b) 체크포인트를 구분·검증할 수 있게 기록.
-            "asymmetric":        self.asymmetric,
+            # 평가 스크립트가 (a)/(b)/(c) 체크포인트를 구분·검증할 수 있게 기록.
+            "critic_mode":       self.critic_mode,
         }, path)
         print(f"[RDDPGAsym] Saved checkpoint → {path}")
 
     def load(self, path: str):
         """저장된 체크포인트를 불러와 모든 네트워크 상태를 복원."""
         ckpt = torch.load(path, map_location=self.device)
-        # 체크포인트의 (a)/(b) 여부와 현재 인스턴스 설정이 다르면 크리틱 의미가
-        # 달라져 잘못된 평가로 이어지므로 즉시 에러를 낸다.
-        if "asymmetric" in ckpt and bool(ckpt["asymmetric"]) != self.asymmetric:
+        # 체크포인트의 critic_mode와 현재 인스턴스 설정이 다르면 크리틱의 입력
+        # 차원·의미가 달라 잘못된 로드/평가로 이어지므로 즉시 에러를 낸다.
+        # (구 체크포인트의 asymmetric bool은 ckpt_critic_mode()가 매핑 — 하위 호환.)
+        ckpt_mode = self.ckpt_critic_mode(ckpt)
+        if ckpt_mode != self.critic_mode:
             raise ValueError(
-                f"체크포인트 asymmetric={ckpt['asymmetric']} 인데 현재 인스턴스는 "
-                f"asymmetric={self.asymmetric} — 생성 시 플래그를 맞춰 주세요.")
+                f"체크포인트 critic_mode={ckpt_mode!r} 인데 현재 인스턴스는 "
+                f"critic_mode={self.critic_mode!r} — 생성 시 모드를 맞춰 주세요.")
         self.user_actor.load_state_dict(ckpt["user_actor"])
         self.adv_actor.load_state_dict(ckpt["adv_actor"])
         self.critic.load_state_dict(ckpt["critic"])
