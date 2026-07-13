@@ -1,0 +1,203 @@
+"""
+Best-Response(BR) 공격자 학습 스크립트 — worst-case 강건성 평가의 공격 생성 단계.
+
+■ 프로토콜 (Phase2_평가설계_근거.md Section 1.4)
+    1. 평가 대상(피해자, victim) 정책을 "동결"한다 — 배포된 결정론적 정책 그대로.
+    2. 그 정책만 공격하도록 적대자를 "처음부터" 학습시킨다 (= best response 근사).
+       공동 학습된 자기 적대자를 쓰면 co-adaptation 편향으로 낙관적 평가가 된다
+       (Gleave+ ICLR'20; Vinitsky+ '20). 반드시 새로 학습.
+    3. 비교할 모든 피해자 정책에 "같은 BR 예산"을 줘야 공정하다.
+    4. 학습된 BR은 진짜 sup의 근사(공격이 덜 강할 수 있음) — 복수 seed로 학습해
+       최강 공격 결과를 보고하는 것이 관행 (--seed로 반복 실행).
+
+■ 공격자의 목적함수 (--objective)
+    - "track" (기본): 순수 추종 손상 c_user 를 최대화. 실제 위협 모델 —
+      진짜 적은 η² 페널티를 "지불"하지 않는다. 적의 유일한 제약은 물리
+      (박스 + pull-off rate)이고 이는 환경이 강제한다.
+    - "game": 학습 때와 같은 게임 비용 c_user − η²‖μ‖² 를 최대화.
+      H∞ 게임 정의 그대로의 exploitability를 재고 싶을 때 사용.
+
+■ 구현
+    RDDPGAsym(freeze_user=True) 재사용: user_actor에 피해자 가중치를 로드해 두고
+    크리틱+적대자만 학습한다. 피해자 행동은 항상 노이즈 없이(add_noise=False)
+    — 우리가 공격하는 것은 "배포된 결정론적 정책"이므로.
+    크리틱은 critic_mode="both"(x+õ) — 공격자에게 가장 유리한(강한) 정보 조건.
+
+사용 예 (피해자마다 1회):
+    python train_best_response.py \
+        --victim logs/phase2_both/checkpoints/rddpg_asym_final.pt \
+        --run_name br_both
+"""
+
+import argparse
+import os
+import sys
+import numpy as np
+
+# robust_uav_rl 패키지를 임포트할 수 있도록 상위 폴더를 모듈 검색 경로에 추가.
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from robust_uav_rl.envs import JammingDroneEnv
+from robust_uav_rl.algos import RDDPGAsym
+from robust_uav_rl.utils.logger import Logger
+from robust_uav_rl.train_phase2 import make_env
+
+
+def evaluate_attack(env_eval, agent, n_episodes: int = 5):
+    """
+    현재 BR 공격자의 "공격 성능" 평가 — 피해자·공격자 모두 결정론적 롤아웃.
+
+    반환: (피해자의 스텝당 추종비용, 피해자 tracking bias, 피해자 추락률)
+    공격자 입장에선 셋 다 "높을수록" 공격 성공.
+    """
+    step_costs, biases, crashes = [], [], 0
+    for _ in range(n_episodes):
+        state, obs, _ = env_eval.reset()
+        tc, n = 0.0, 0
+        term = trunc = False
+        info = {}
+        while not (term or trunc):
+            u  = agent.select_user_action(obs, add_noise=False)   # 동결된 피해자
+            mu = agent.select_adv_action(state, add_noise=False)  # 학습 중인 공격자
+            state, obs, _, term, trunc, info = env_eval.step(u, mu)
+            tc += env_eval._last_c_user
+            n  += 1
+        step_costs.append(tc / n)
+        biases.append(float(np.linalg.norm(info["pos_error"])))
+        if term:
+            crashes += 1
+    return (float(np.mean(step_costs)), float(np.mean(biases)),
+            crashes / n_episodes)
+
+
+def main(args):
+    run_name = args.run_name or ("br_" + os.path.basename(
+        os.path.dirname(os.path.dirname(args.victim))))
+    run_dir  = os.path.join(args.log_dir, run_name)
+    ckpt_dir = os.path.join(run_dir, "checkpoints")
+    os.makedirs(ckpt_dir, exist_ok=True)
+
+    logger = Logger(run_dir)
+    np.random.seed(args.seed)   # 복수 seed BR 학습의 재현성
+
+    target_pos = np.array([0.0, 0.0, 1.0], dtype=np.float32)
+    randomize  = not args.fixed_target
+    env      = make_env(target_pos, gui=False, episode_len=args.episode_len,
+                        eta=args.eta, randomize_target=randomize)
+    env_eval = make_env(target_pos, gui=False, episode_len=args.episode_len,
+                        eta=args.eta, randomize_target=randomize)
+
+    dim = env.observation_space.shape[0]
+    adv_max = np.array([env._mu_max_xy, env._mu_max_xy, env._mu_max_z],
+                       dtype=np.float32)
+
+    # --- BR 공격자 에이전트: 피해자 동결 + 적대자/크리틱만 학습 ---
+    agent = RDDPGAsym(
+        state_dim=dim, obs_dim=dim, user_dim=4, adv_dim=3,
+        adv_max_action=adv_max,
+        critic_mode="both",          # 공격자에게 가장 강한 정보 조건 (x+õ)
+        freeze_user=True,            # ★ 피해자 정책 절대 불변
+        adv_rate_step=env._pull_rate * env._ctrl_dt,
+        actor_delay=args.actor_delay,   # 크리틱이 피해자 가치를 먼저 파악
+    )
+    agent.load_victim_user(args.victim)
+
+    # ---- 워밍업: 피해자는 결정론, 공격자는 무작위 요청 ---------------- #
+    print(f"[warmup] Collecting {args.warmup_steps} steps …")
+    state, obs, _ = env.reset()
+    for _ in range(args.warmup_steps):
+        u      = agent.select_user_action(obs, add_noise=False)
+        mu_req = np.random.uniform(-adv_max, adv_max).astype(np.float32)
+        ns, no, cost, term, trunc, info = env.step(u, mu_req)
+        mu_exec = np.array(info["mu"], dtype=np.float32)
+        # ★ objective=track이면 게임 항 없이 순수 추종 손상을 크리틱에 학습시킨다.
+        c = env._last_c_user if args.objective == "track" else cost
+        agent.store(state, obs, u, mu_exec, c, ns, no, float(term))
+        if term or trunc:
+            state, obs, _ = env.reset()
+        else:
+            state, obs = ns, no
+
+    # ---- 본 학습 루프 ------------------------------------------------ #
+    print(f"[train] BR 공격자  victim={args.victim}  objective={args.objective}  "
+          f"{args.max_episodes} episodes")
+
+    for ep in range(args.max_episodes):
+        state, obs, _ = env.reset()
+        ep_cost = 0.0
+        n_steps = 0
+        done    = False
+
+        while not done:
+            # 피해자: 항상 결정론 (배포 조건). 공격자: 탐험 노이즈 포함.
+            u  = agent.select_user_action(obs, add_noise=False)
+            mu = agent.select_adv_action(state, add_noise=True)
+            ns, no, cost, term, trunc, info = env.step(u, mu)
+            done = term or trunc
+
+            mu_exec = np.array(info["mu"], dtype=np.float32)
+            c = env._last_c_user if args.objective == "track" else cost
+            agent.store(state, obs, u, mu_exec, c, ns, no, float(term))
+            step_metrics = agent.train()
+            step_metrics["mu_norm"] = float(np.linalg.norm(mu_exec))
+            logger.step(step_metrics)
+
+            ep_cost += c
+            n_steps += 1
+            state, obs = ns, no
+
+        extra = {}
+        if (ep + 1) % args.eval_freq == 0:
+            sc, bias, crash = evaluate_attack(env_eval, agent,
+                                              n_episodes=args.eval_episodes)
+            extra = {"atk_step_cost": sc, "atk_bias": bias, "atk_crash": crash}
+            print(f"  [eval]  ep={ep+1:5d}  공격 성능: 피해자 스텝당cost={sc:.2f}  "
+                  f"bias={bias:.3f}m  추락={crash*100:.0f}%")
+
+        row = logger.episode_end(ep, ep_cost, n_steps,
+                                 extra=extra if extra else None)
+
+        if (ep + 1) % args.log_freq == 0:
+            mn = row.get("mean_mu_norm", float("nan"))
+            print(f"[train] ep={ep+1:5d}  steps={n_steps:4d}  "
+                  f"cost={ep_cost:+8.2f}  ‖μ‖={mn:.3f}")
+
+        if (ep + 1) % args.save_freq == 0:
+            agent.save(os.path.join(ckpt_dir, f"br_ep{ep+1}.pt"))
+
+    agent.save(os.path.join(ckpt_dir, "br_final.pt"))
+    logger.close()
+    env.close()
+    env_eval.close()
+    print("[train] Done.")
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser()
+    p.add_argument("--victim",        required=True,
+                   help="공격할 피해자 정책 체크포인트 "
+                        "(RDDPGAsym 'user_actor' 또는 TD3 'actor' 자동 감지)")
+    p.add_argument("--objective",     default="track", choices=["track", "game"],
+                   help="공격자 목적: track=순수 추종 손상 c_user 최대화(실제 위협, "
+                        "기본) / game=게임 비용 c_user−η²‖μ‖² 최대화(H∞ 정의)")
+    p.add_argument("--run_name",      default=None,
+                   help="로그 폴더 이름 (기본: br_<victim 폴더명>)")
+    p.add_argument("--log_dir",       default="logs")
+    # BR은 적대자(+크리틱)만 학습하므로 본 학습(3000)보다 짧은 예산으로 수렴.
+    # ★ 공정성: 비교하는 모든 피해자에 같은 값 사용.
+    p.add_argument("--max_episodes",  type=int,   default=1500)
+    p.add_argument("--warmup_steps",  type=int,   default=1000)
+    p.add_argument("--eval_freq",     type=int,   default=100)
+    p.add_argument("--eval_episodes", type=int,   default=5)
+    p.add_argument("--save_freq",     type=int,   default=500)
+    p.add_argument("--log_freq",      type=int,   default=10)
+    p.add_argument("--episode_len",   type=float, default=8.0)
+    p.add_argument("--eta",           type=float, default=2.0,
+                   help="objective=game일 때의 η (track이면 미사용)")
+    p.add_argument("--fixed_target",  action="store_true")
+    p.add_argument("--actor_delay",   type=int,   default=5000,
+                   help="크리틱 워밍업: 공격자를 움직이기 전에 크리틱이 동결된 "
+                        "피해자의 가치를 먼저 학습하는 스텝 수")
+    p.add_argument("--seed",          type=int,   default=0,
+                   help="BR 학습 seed — 복수 seed로 돌려 최강 공격을 보고할 것")
+    main(p.parse_args())

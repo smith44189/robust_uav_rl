@@ -507,3 +507,45 @@ class RandomSpoofer:
             if self._rng.rand() < self._switch_prob:
                 self._resample_target()
         return self._mu.copy()
+
+
+class SlowDriftSpoofer:
+    """
+    "느린 드리프트" 기만 생성기 — state-only critic의 aliasing이 가장 커지는 공격.
+
+    RandomSpoofer(무작위 걷기)는 목표가 자주 바뀌어 기만이 누적되지 않는다.
+    반면 이 spoofer는 에피소드 시작에 무작위 방향 하나를 잡고, 수신기 추적 루프
+    한계(pull_rate)보다 훨씬 느린 속도(drift_rate)로 박스 경계까지 "기어간다".
+    → 진짜 상태 x와 피조 관측 õ의 괴리가 단조 누적되는데, 이 누적량은 x 스택
+    어디에도 없다 (rddpg_asym.py의 크리틱 입력 이론 참조). 따라서
+      (a) 대칭 / (b) state-only 비대칭 / (c) unbiased 비대칭
+    의 이론적 차이가 실험적으로 가장 크게 갈릴 것으로 예상되는 조건이며,
+    실측 covert 스푸핑("0.1 m per 0.1 s" 이하로 몰래 끌기)과도 부합한다.
+
+    인터페이스는 RandomSpoofer와 동일 (reset/step).
+    """
+
+    def __init__(self, mu_max_xy: float = JammingDroneEnv.MU_MAX_XY,
+                 mu_max_z: float   = JammingDroneEnv.MU_MAX_Z,
+                 drift_rate: float = 0.1,    # 드리프트 속도 [m/s] — pull_rate(1.0)의 1/10
+                 ctrl_freq: int    = 30,
+                 rng: np.random.RandomState = None):
+        # 축별 크기 한계 벡터 (환경과 동일한 규약: [xy, xy, z]).
+        self._mu_max_vec = np.array([mu_max_xy, mu_max_xy, mu_max_z],
+                                    dtype=np.float32)
+        self._step_len = drift_rate / ctrl_freq   # 한 스텝 이동 거리 [m]
+        self._rng = np.random.RandomState() if rng is None else rng
+        self.reset()
+
+    def reset(self):
+        """에피소드 시작: μ는 0에서 출발, 이번 에피소드의 드리프트 방향을 샘플."""
+        self._mu = np.zeros(3, dtype=np.float32)
+        # 3차원 표준정규를 정규화 → 구면 위 균등 방향.
+        d = self._rng.normal(size=3)
+        self._dir = (d / (np.linalg.norm(d) + 1e-12)).astype(np.float32)
+
+    def step(self) -> np.ndarray:
+        """한 스텝 전진. 박스 경계에 닿은 축은 그 값에서 포화(더 못 감)."""
+        self._mu = np.clip(self._mu + self._dir * self._step_len,
+                           -self._mu_max_vec, self._mu_max_vec).astype(np.float32)
+        return self._mu.copy()

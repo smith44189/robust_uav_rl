@@ -39,7 +39,7 @@ import numpy as np
 # (안 하면 폴더 안에서 실행 시 ModuleNotFoundError 발생)
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from robust_uav_rl.envs import JammingDroneEnv, RandomSpoofer
+from robust_uav_rl.envs import JammingDroneEnv, RandomSpoofer, SlowDriftSpoofer
 from robust_uav_rl.algos import RDDPGAsym
 from robust_uav_rl.utils.logger import Logger
 
@@ -84,11 +84,14 @@ def evaluate(env_eval, agent, n_episodes: int = 5, seed: int = None):
 
     사용자 행동은 노이즈 없이(add_noise=False) 결정론적으로 뽑는다.
 
-    두 조건을 모두 평가한다 (1차 학습에서 "기만이 없으면 오히려 추락"하는
-    퇴화를 학습 중에 포착하지 못했던 교훈 — μ=0 조건이 조기 경보 역할):
+    세 조건을 모두 평가한다:
         (1) 무작위 기만 조건  → eval_track_cost / eval_bias / eval_crash_rate
         (2) 기만 없음(μ=0)    → eval_clean_cost / eval_clean_bias / eval_clean_crash
-    (2)가 나쁘면 강건성 이전에 기본 hover가 무너진 것이므로 즉시 중단 신호다.
+            (1차 학습에서 "기만이 없으면 오히려 추락"하는 퇴화를 학습 중에
+             포착하지 못했던 교훈 — 기본기 퇴화의 조기 경보)
+        (3) 느린 드리프트     → eval_drift_cost / eval_drift_bias / eval_drift_crash
+            (state-only critic의 aliasing이 최대화되는 조건 — critic_mode
+             ablation의 이론적 분리 지점을 학습 중에도 추적)
 
     반환 dict 지표 의미:
         *_track_cost/_cost : 에피소드 평균 "추종 비용 c_user 합" (진짜 지표 —
@@ -99,23 +102,30 @@ def evaluate(env_eval, agent, n_episodes: int = 5, seed: int = None):
         *_crash*           : 추락(term) 종료 비율
     """
     rng = np.random.RandomState(seed) if seed is not None else np.random.RandomState()
-    spoofer = RandomSpoofer(ctrl_freq=int(env_eval.CTRL_FREQ), rng=rng)
+    ctrl_freq = int(env_eval.CTRL_FREQ)
+    spoofers = {
+        "random": RandomSpoofer(ctrl_freq=ctrl_freq, rng=rng),
+        "drift":  SlowDriftSpoofer(ctrl_freq=ctrl_freq, rng=rng),
+        "clean":  None,   # 기만 없음 (μ=0)
+    }
 
-    def run_condition(use_spoof: bool):
-        """한 조건(기만 유/무)으로 n_episodes 롤아웃하고 지표 3개를 반환."""
+    def run_condition(kind: str):
+        """한 조건(random/drift/clean)으로 n_episodes 롤아웃하고 지표 3개를 반환."""
+        spoofer = spoofers[kind]
         track_costs, biases, crashes = [], [], 0
         for _ in range(n_episodes):
             _, obs, _ = env_eval.reset()   # 진짜 x 스택은 평가 행동 선택엔 불필요
-            spoofer.reset()
+            if spoofer is not None:
+                spoofer.reset()
             tc   = 0.0
             term = trunc = False
             info = {}
             while not (term or trunc):
                 # 사용자: 탐험 없이 현재 정책 그대로 — 피조 관측 õ만 입력 (배포 조건).
                 u  = agent.select_user_action(obs, add_noise=False)
-                # 적대자: 학습된 신경망 대신 물리 제약을 지키는 무작위 기만 궤적.
-                #         (μ=0 조건에선 기만 자체를 끈다.)
-                mu = spoofer.step() if use_spoof else np.zeros(3, dtype=np.float32)
+                # 적대자: 학습된 신경망 대신 물리 제약을 지키는 기만 생성기.
+                mu = (spoofer.step() if spoofer is not None
+                      else np.zeros(3, dtype=np.float32))
                 _, obs, _, term, trunc, info = env_eval.step(u, mu)
                 tc += env_eval._last_c_user   # 추종 비용만 누적 (η²‖μ‖² 제외)
             track_costs.append(tc)
@@ -126,8 +136,9 @@ def evaluate(env_eval, agent, n_episodes: int = 5, seed: int = None):
         return (float(np.mean(track_costs)), float(np.mean(biases)),
                 crashes / n_episodes)
 
-    sp_cost, sp_bias, sp_crash = run_condition(use_spoof=True)   # (1) 무작위 기만
-    cl_cost, cl_bias, cl_crash = run_condition(use_spoof=False)  # (2) 기만 없음
+    sp_cost, sp_bias, sp_crash = run_condition("random")  # (1) 무작위 기만
+    cl_cost, cl_bias, cl_crash = run_condition("clean")   # (2) 기만 없음
+    dr_cost, dr_bias, dr_crash = run_condition("drift")   # (3) 느린 드리프트
     return {
         "eval_track_cost":  sp_cost,
         "eval_bias":        sp_bias,
@@ -135,6 +146,9 @@ def evaluate(env_eval, agent, n_episodes: int = 5, seed: int = None):
         "eval_clean_cost":  cl_cost,
         "eval_clean_bias":  cl_bias,
         "eval_clean_crash": cl_crash,
+        "eval_drift_cost":  dr_cost,
+        "eval_drift_bias":  dr_bias,
+        "eval_drift_crash": dr_crash,
     }
 
 
@@ -275,7 +289,9 @@ def main(args):
                   f"bias={extra['eval_bias']:.3f}m "
                   f"crash={extra['eval_crash_rate']*100:.0f}%  │  "
                   f"μ=0: cost={extra['eval_clean_cost']:+.2f} "
-                  f"crash={extra['eval_clean_crash']*100:.0f}%")
+                  f"crash={extra['eval_clean_crash']*100:.0f}%  │  "
+                  f"드리프트: bias={extra['eval_drift_bias']:.3f}m "
+                  f"crash={extra['eval_drift_crash']*100:.0f}%")
 
         # --- 에피소드 지표 기록 (CSV 한 행) ---
         row = logger.episode_end(ep, ep_cost, n_steps,

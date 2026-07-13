@@ -8,13 +8,16 @@ envs 패키지: 강화학습 환경(Environment) 모듈 모음.
   가산하는 GPS 스푸핑 환경. step()이 (진짜 x, 피조 õ) 스택을 둘 다 반환.
 - RandomSpoofer : Phase 2 평가용. 물리 제약을 지키는 "학습 때 못 본"
   무작위 기만 궤적 생성기 (Phase 1의 무작위 외력 평가에 대응).
+- SlowDriftSpoofer : Phase 2 평가용. 한 방향으로 천천히 기어가는 드리프트
+  기만 — state-only critic의 aliasing이 최대화되는 조건 ((b)/(c) 분리 실험).
 
 `from robust_uav_rl.envs import JammingDroneEnv` 처럼 패키지 최상단에서
 바로 클래스를 불러올 수 있도록 여기서 재노출(re-export)한다.
 """
 
 from .adversarial_drone_env import AdversarialDroneEnv
-from .jamming_drone_env import JammingDroneEnv, RandomSpoofer
+from .jamming_drone_env import JammingDroneEnv, RandomSpoofer, SlowDriftSpoofer
 
 # __all__ : `from envs import *` 사용 시 노출할 공개 심볼 목록.
-__all__ = ["AdversarialDroneEnv", "JammingDroneEnv", "RandomSpoofer"]
+__all__ = ["AdversarialDroneEnv", "JammingDroneEnv", "RandomSpoofer",
+           "SlowDriftSpoofer"]

@@ -94,6 +94,12 @@ class RDDPGAsym:
     adv_max_action   : 적대자 행동 축별 한계 "벡터" (기본 [1.0, 1.0, 0.3] m)
     critic_mode      : 크리틱 입력 선택 (모듈 docstring의 3단 ablation 참조)
                        "obs"=(a) õ만 / "true"=(b) x만 / "both"=(c) concat(x,õ) 본안
+    freeze_user      : True면 사용자 액터를 절대 갱신하지 않는다 — best-response
+                       공격자 학습 전용 (Phase2_평가설계_근거.md Section 1.4:
+                       평가 대상 정책을 "동결"하고 그 정책만 공격하도록 적대자를
+                       새로 학습 = worst-case의 exploitability 근사).
+                       user_actor에는 외부에서 피해자(victim) 정책 가중치를
+                       로드해 두고, 크리틱과 적대자만 학습한다.
     adv_rate_step    : 한 스텝 최대 μ 변화량 [m] (= 환경 pull_rate × ctrl_dt).
                        지정하면 TD 타깃의 μ̃를 "직전 실제 적용 μ 중심 반경
                        adv_rate_step" 안으로 추가 제한해, 물리적으로 불가능한
@@ -137,6 +143,7 @@ class RDDPGAsym:
         user_max_action: float = 1.0,
         adv_max_action = (1.0, 1.0, 0.3),
         critic_mode: str = "both",
+        freeze_user: bool = False,
         adv_rate_step: float = None,
         lr_actor: float  = 1e-4,
         lr_adv: float    = 1e-4,
@@ -164,6 +171,7 @@ class RDDPGAsym:
             raise ValueError(f"critic_mode는 obs/true/both 중 하나여야 함: {critic_mode!r}")
         self.user_max_action   = user_max_action
         self.critic_mode       = critic_mode
+        self.freeze_user       = bool(freeze_user)
         # TD 타깃 μ̃ rate 제한 (None이면 비활성). float 강제 변환으로 실수 방지.
         self.adv_rate_step     = None if adv_rate_step is None else float(adv_rate_step)
         self.gamma             = gamma
@@ -379,20 +387,29 @@ class RDDPGAsym:
 
             # ★ 비대칭 액터 그래디언트의 실체 (모듈 docstring의 식):
             #   행동은 흐린 눈으로 생성 — u_pred = π_θ(õ), μ_pred = μ_φ(x)
-            #   채점은 밝은 눈으로     — Q1(critic_in, u_pred, μ_pred)
-            #   backward()가 ∇_θ π_θ(õ)·∇_u Q(x,·)를 자동으로 연쇄 계산한다.
-            u_pred  = self.user_actor(obs)     # 사용자 정책: 피조 관측 õ 입력
+            #   채점은 특권 눈으로     — Q1(critic_in, u_pred, μ_pred)
+            #   backward()가 ∇_θ π_θ(õ)·∇_u Q(·)를 자동으로 연쇄 계산한다.
+            # freeze_user(BR 공격자 학습)면 사용자 행동은 그래디언트 없이 계산
+            # — 동결된 피해자 정책은 상수 취급, 적대자만 상승(ascent)한다.
+            if self.freeze_user:
+                with torch.no_grad():
+                    u_pred = self.user_actor(obs)
+            else:
+                u_pred = self.user_actor(obs)  # 사용자 정책: 피조 관측 õ 입력
             mu_pred = self.adv_actor(state)    # 적대자 정책: 진짜 상태 x 입력
             actor_loss = self.critic.q1_only(critic_in, u_pred, mu_pred).mean()
 
-            # 두 액터 옵티마이저를 초기화한 뒤, 단 한 번의 backward로
-            # 사용자·적대자 파라미터에 대한 그래디언트를 동시에 계산한다.
-            self.user_actor_opt.zero_grad()
+            # 액터 옵티마이저를 초기화한 뒤, 단 한 번의 backward로
+            # (동결이 아닌) 액터 파라미터들의 그래디언트를 동시에 계산한다.
+            if not self.freeze_user:
+                self.user_actor_opt.zero_grad()
             self.adv_actor_opt.zero_grad()
             actor_loss.backward()
 
             # 사용자: 경사 하강 (비용 최소화) → 옵티마이저가 그대로 빼는 방향으로 step.
-            self.user_actor_opt.step()
+            # (freeze_user면 피해자 정책은 절대 건드리지 않는다.)
+            if not self.freeze_user:
+                self.user_actor_opt.step()
 
             # 적대자: 경사 상승 (비용 최대화).
             # Adam은 "빼는(descent)" 방향으로만 갱신하므로, 그래디언트 부호를
@@ -406,8 +423,10 @@ class RDDPGAsym:
             for param in self.critic.parameters():
                 param.requires_grad_(True)
 
-            # 모든 타깃 네트워크를 소프트 업데이트 (원본 쪽으로 tau만큼 서서히 이동).
-            self._soft_update(self.user_actor,  self.user_actor_target)
+            # 타깃 네트워크 소프트 업데이트 (원본 쪽으로 tau만큼 서서히 이동).
+            # freeze_user면 user 타깃도 고정 (원본과 동일 가중치로 로드돼 있음).
+            if not self.freeze_user:
+                self._soft_update(self.user_actor, self.user_actor_target)
             self._soft_update(self.adv_actor,   self.adv_actor_target)
             self._soft_update(self.critic,       self.critic_target)
 
@@ -472,6 +491,28 @@ class RDDPGAsym:
         if "critic_mode" in ckpt:
             return str(ckpt["critic_mode"])
         return "true" if ckpt.get("asymmetric", True) else "obs"
+
+    def load_victim_user(self, ckpt_path: str):
+        """
+        BR 공격자 학습용: 피해자(victim) 정책을 user_actor에 로드한다.
+
+        warmstart_user()와 달리 체크포인트 종류를 자동 감지한다 —
+        RDDPGAsym 계열은 "user_actor" 키, TD3 계열은 "actor" 키.
+        (두 계열 모두 동일한 Actor(52→256→256→4, tanh) 구조라 상호 로드 가능.)
+        freeze_user=True와 함께 사용: 이 정책은 학습 내내 절대 갱신되지 않고,
+        적대자가 이 "배포된 결정론적 정책"의 약점만 파고들도록 한다.
+        """
+        ckpt = torch.load(ckpt_path, map_location=self.device)
+        if "user_actor" in ckpt:
+            weights = ckpt["user_actor"]     # RDDPGAsym/RDDPG 계열
+        elif "actor" in ckpt:
+            weights = ckpt["actor"]          # TD3 계열
+        else:
+            raise KeyError(f"'{ckpt_path}'에서 정책 가중치 키를 찾지 못함 "
+                           f"(user_actor/actor 모두 없음)")
+        self.user_actor.load_state_dict(weights)
+        self.user_actor_target.load_state_dict(weights)
+        print(f"[RDDPGAsym] 피해자 정책 로드(동결 대상) ← {ckpt_path}")
 
     def save(self, path: str):
         """6개 네트워크 가중치 + 학습 스텝 수 + critic_mode를 체크포인트로 저장."""
