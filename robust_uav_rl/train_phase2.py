@@ -196,6 +196,7 @@ def main(args):
         # TD 타깃 μ̃ rate clip: 환경의 물리 제약(pull_rate×Δt)과 동일한 한계.
         adv_rate_step=env._pull_rate * env._ctrl_dt,
         actor_delay=args.actor_delay,  # 크리틱 워밍업 (warm-start 보호)
+        lr_adv=args.lr_adv,        # 적대자 감속(two-timescale) — 아래 인자 설명 참조
     )
 
     # 체크포인트가 지정되면 이어서 학습.
@@ -363,4 +364,10 @@ if __name__ == "__main__":
                    help="크리틱 워밍업: 처음 N 그래디언트 스텝은 크리틱만 학습 "
                         "(무작위 초기화 크리틱이 warm-start 액터를 파괴하는 것 "
                         "방지 — 2차 학습 진단). 기본 20000 ≈ 약 100 에피소드")
+    p.add_argument("--lr_adv",        type=float, default=1e-4,
+                   help="적대자 액터 학습률. 무작위 목표 과제에서 zero-sum 순환이 "
+                        "수렴하지 않을 때(2026-07-13 파일럿 진단) 사용자보다 "
+                        "느리게(예: 2.5e-5) 두는 two-timescale 감속이 안정화 수단 "
+                        "— 적대자가 천천히 강해져 사용자가 따라갈 시간을 확보. "
+                        "★ ablation 공정성: (a)/(b)/(c)에 반드시 같은 값 사용")
     main(p.parse_args())
