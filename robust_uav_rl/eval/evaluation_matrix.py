@@ -94,17 +94,24 @@ def load_br_attacker(ckpt_path: str, env):
 # 롤아웃
 # ------------------------------------------------------------------ #
 
-def rollout_cell(env, act_fn, attack_kind, n_episodes, seed, br_fn=None):
+def rollout_cell(env, act_fn, attack_kind, n_episodes, seed, br_fn=None,
+                 drift_rate=0.1):
     """
     매트릭스 한 칸: (정책, 공격) 조합으로 n_episodes 롤아웃.
 
     attack_kind: "clean" | "random" | "drift" | "br"
+    drift_rate: SlowDriftSpoofer의 드리프트 속도[m/s]. 기본 0.1은 매우 약한
+      공격(평균 ‖μ‖≈0.375, 사실상 clean과 유사)이라 aliasing 저격이 약하다.
+      RandomSpoofer와 세기를 맞추려면 1.0(평균 ‖μ‖≈0.56) 사용 — 이때 drift와
+      random의 차이는 "방향 고정 단조 누적 vs 무작위 방향"만 남아 시간 구조
+      효과를 분리할 수 있다.
     반환 dict: step_cost / bias / crash (평균), step_cost_std
     """
     rng = np.random.RandomState(seed)
     ctrl_freq = int(env.CTRL_FREQ)
     spoofer = {"random": RandomSpoofer(ctrl_freq=ctrl_freq, rng=rng),
-               "drift":  SlowDriftSpoofer(ctrl_freq=ctrl_freq, rng=rng),
+               "drift":  SlowDriftSpoofer(ctrl_freq=ctrl_freq, rng=rng,
+                                          drift_rate=drift_rate),
                }.get(attack_kind)
 
     step_costs, biases, crashes = [], [], 0
@@ -173,7 +180,7 @@ def main(args):
         for atk in attacks + (["br"] if name in brs else []):
             br_fn = load_br_attacker(brs[name], env) if atk == "br" else None
             cell = rollout_cell(env, act_fn, atk, args.episodes, args.seed,
-                                br_fn=br_fn)
+                                br_fn=br_fn, drift_rate=args.drift_rate)
             results[name][atk] = cell
             print(f"  {atk:>6}: 스텝당cost={cell['step_cost']:7.2f}"
                   f"±{cell['step_cost_std']:6.2f}  bias={cell['bias']:5.3f}m  "
@@ -216,6 +223,9 @@ if __name__ == "__main__":
     p.add_argument("--episodes",    type=int,   default=200)
     p.add_argument("--episode_len", type=float, default=8.0)
     p.add_argument("--seed",        type=int,   default=0)
+    p.add_argument("--drift_rate",  type=float, default=0.1,
+                   help="SlowDriftSpoofer 드리프트 속도[m/s]. 0.1(약함, 기본)/"
+                        "1.0(random과 세기 동일)로 세기 통제 후 시간구조 효과 분리")
     p.add_argument("--fixed_target", action="store_true")
     p.add_argument("--out", default="eval_results/phase2_matrix.csv",
                    help="결과 CSV 경로")
