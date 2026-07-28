@@ -1,0 +1,49 @@
+26.7.28. 이동환 교수님 2nd 미팅 준비
+
+1. Asymmetric actor-critic 활용
+
+2. 부분관측하에서 state-only critic이 biased인 이유
+: 같은 state라고 하더라도, 과거 어떤 observation을 통해 도출되었는지에 따라서 다른 결과를 야기할 수 있다.
+
+3. μ의 물리 제약을 통해 Spoofing을 실질적(그럴듯하게)으로 적용
+: 축별 크기(수평 1m, 수직 0.3m 이하), 변화율(1m/s 이하)
+
+4. 목표 무작위화 적용: 각 에피소드마다 균등 분포로
+* 파라미터는 실패 반경 5m 기준 50%인 2.6m 정도로 최대 이격된 최초 실행 지점 설정
+
+5. η(eta) 값 10에서 2로
+
+6. 학습 안정화 적용
+(0) Warm-start: 기만 없는 조건에서도 추락. hover 자체 습득 불가. Phase1의 hovering 학습을 그대로 가지고 와서 시작한다.
+(1) 워밍업: 1000 스텝 동안은 버퍼 채우기만 하고, actor/critic 둘다 학습 X (actor: warm-start 값, critic: 랜덤 초기값)
+* 이때!! 워밍업 수집: 무작위 RPM은 대부분 즉시 추락하는 데이터만 쌓음. -> Warm start 시에는 현재 이식된 정책 + 탐험 노이즈로 수집 (critic이 hover 정책 근방부터 학습)
+(2) actor-delay: 0~20000 스텝 동안 actor 고정(warm-start값), critic만 학습
+hover를 잘하지만 ep100 안에 파괴됨. 액터는 잘 훈련됐지만 크리틱이 무작위 초기화 상태 -> 처음 20,000 스텝은 크리틱만 학습(크리틱이 이식된 hover 정책의 가치를 먼저 파악 후 액터를 움직이게 함)
+(3) 정상 학습: critic/actor 둘다 학습
+
+- learning parameter: adv의 lr parameter를 user의 1/4로. 적대자가 사용자의 적응 속도보다 빨리 강해지는 것을 식별.
+- 탐험노이즈: 탐험노이즈의 경우에도 μ의 물리제약을 고려하여, 축별 행동한계 비율만큼만
+
+7. Phase2 평가 방법: 3개 policy, 3개 attack
+
+8. Random Spoofer VS SlowDriftSpoofer
+
+
+
+4가지 공격과 5가지 정책의 평가 관련하여 정리하고, 의문점을 해결하고 넘어가자.
+
+1. BR에서 c가 압도적으로 우월해
+-> 예상한대로 critic이 state 뿐만 아니라 observation까지 학습해서 aliasing 없이 진짜 강건해졌어
+2. clean(공격없음), random(random 또는 drift)에서는 plain TD3가 adversarial 학습한 a,b,c 보다 스텝장 추종비용이 더 낮아.
+-> adversarial 학습은 강건성과 평시 성능의 trade-off 이기 때문에, 적이 없을때나, 무작위 적의 경우에는 오히려 a,b,c 모델이 너무 보수적이라서 비용이 더 나올 수 있었던 것 같아.
+3. clean에서 c의 성능이 b보다도 나쁘다
+-> c가 b보다 critic 정보가 더 많지만, 그 때문에 b보다 평시에 더 보수적이라고 볼 수 있다.
+4. drift에서 c가 b보다 나쁘다.
+-> 이것은 사실 잘 이해가 안돼. drift(SlowDriftSpoofer)는 b보다 c가 더 우수하다는 것을 저격하기 위해 만든 공격자인데, 오히려 반대의 결과가 나왔어.
+-> tracking bias와 추락률을 보면, drift 하에서 b와 c가 사실 거의 똑같은 결과를 보여주고 있어.
+
+
+***
+- BR에서 robustness는 c가 확실히 좋았는데, robustness를 얻기 위해 평시에 안좋은 성능을 유지해야 할까? 이 trade-off를 어떻게 보완할 수 있을까?
+- 앞으로 MMDDPG와 log-barrier critic으로 이어나가면 되는 것인가?
+- 어떤 저널을 타겟으로 해야 하는가?
