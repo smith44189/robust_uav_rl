@@ -141,6 +141,24 @@ class RDDPGAsym:
     lb_eps           : relaxed log-barrier의 선형 확장 임계값. z ≤ lb_eps 구간에서
                        −ln(z) 대신 C¹ 연속인 1차 확장을 써서 NaN을 원천 차단하고,
                        실행불가능 영역에서도 강한 복귀 그래디언트를 준다.
+    lb_no_target     : log-barrier 제약의 Q'을 타깃망 대신 온라인망으로 계산.
+                       ★기본 False (타깃망 사용) — True는 실험적으로 더 나쁘다★
+                       시도 배경과 결과 (2026-08-03):
+                         타깃망을 쓰면 z = c + γQ'_target − Q 에서 Q'이 상수이므로,
+                         "모든 Q를 D만큼 평행이동"하면 z가 −D만큼 변한다. 평형(z=η)에서
+                         이 방향의 곡률이 ≈0 → 목적함수가 평평 → Adam이 평평한 방향으로
+                         큰 걸음을 내며 표류 → Q가 −38M까지 발산했다.
+                         (실측 근거: critic_loss ≈ −Q 로 정확히 따라가며 단조 증가,
+                          동시에 −ln(z)≈0 즉 z≈η 평형에 있는데도 값이 계속 흘렀다.)
+                       온라인망으로 바꿔 곡률을 만들어 보려 했으나 ★더 빨리 발산★했다
+                       (Q → +27.9M, 위쪽으로). 이유: 온라인망이면 손실이 Q'을 키우는
+                       것도 보상한다(z = c + γQ' − Q 이므로 Q'↑ 도 z↑). 그런데 LP
+                       목적항 −Q 는 현재 샘플에만 걸려서, 어느 상태든
+                         · 현재 샘플로서: −1  (Q를 올리는 힘)
+                         · 다음 샘플로서: −γη/z  (역시 Q를 올리는 힘)
+                       둘 다 위로만 밀어 균형이 사라진다. 타깃망을 쓰면 두 번째 항이
+                       없어져 per-sample 평형 z = η_lb 가 성립한다.
+                       ※ 다음 상태의 행동(ũ, μ̃)은 어느 경우든 타깃 액터에서 뽑는다.
     freeze_user      : True면 사용자 액터를 절대 갱신하지 않는다 — best-response
                        공격자 학습 전용 (Phase2_평가설계_근거.md Section 1.4:
                        평가 대상 정책을 "동결"하고 그 정책만 공격하도록 적대자를
@@ -195,6 +213,7 @@ class RDDPGAsym:
         eta_lb: float = 1.0,
         lb_side: str = "upper",
         lb_eps: float = 1e-2,
+        lb_no_target: bool = False,
         freeze_user: bool = False,
         adv_rate_step: float = None,
         lr_actor: float  = 1e-4,
@@ -234,6 +253,7 @@ class RDDPGAsym:
         self.eta_lb            = float(eta_lb)
         self.lb_side           = lb_side
         self.lb_eps            = float(lb_eps)
+        self.lb_no_target      = bool(lb_no_target)
         self.freeze_user       = bool(freeze_user)
         # TD 타깃 μ̃ rate 제한 (None이면 비활성). float 강제 변환으로 실수 방지.
         self.adv_rate_step     = None if adv_rate_step is None else float(adv_rate_step)
@@ -441,10 +461,22 @@ class RDDPGAsym:
             #   lower: L = mean[ −Q + η·(−ln( target − Q )) ],  z = target − Q > 0
             # target_q 는 이미 c + γ(1−d)Q' 이므로 그대로 제약의 기준값이 된다.
             sgn = 1.0 if self.lb_side == "upper" else -1.0
+            if self.lb_no_target:
+                # ★제약의 Q'을 온라인망으로 다시 계산 (lb_no_target 설명 참조)★
+                # 다음 상태의 행동은 위에서 타깃 액터로 뽑은 것을 재사용하고,
+                # Q만 온라인 critic으로 평가한다. detach하지 않아 Q와 Q'이 함께
+                # 움직이며, 이것이 균일 이동 방향의 곡률을 만들어 발산을 막는다.
+                q1n_on, q2n_on = self.critic(critic_in_next, u_tilde, mu_tilde)
+                qn_on = (q1n_on if self.twin_reduce == "none" else
+                         (torch.min(q1n_on, q2n_on) if self.twin_reduce == "min"
+                          else torch.max(q1n_on, q2n_on)))
+                constraint_rhs = cost + (1.0 - done) * self.gamma * qn_on
+            else:
+                constraint_rhs = target_q
             critic_loss = 0.0
             viol = []
             for q in heads:
-                z = sgn * (q - target_q)          # 실행가능 조건: z > 0
+                z = sgn * (q - constraint_rhs)    # 실행가능 조건: z > 0
                 critic_loss = critic_loss + (sgn * q + self.eta_lb
                                              * self._relaxed_neg_log(z)).mean()
                 viol.append((z <= 0).float().mean())
