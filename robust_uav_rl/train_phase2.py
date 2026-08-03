@@ -197,7 +197,8 @@ def main(args):
         twin_reduce=args.twin_reduce,  # min(기본) / max / none(단일 critic)
         critic_loss=args.critic_loss,  # mse(기본) / logbarrier
         eta_lb=args.eta_lb,
-        lb_side=args.lb_side,
+        lb_nu=args.lb_nu,
+        critic_init_bias=args.critic_init_bias,
         lb_eps=args.lb_eps,
         # TD 타깃 μ̃ rate clip: 환경의 물리 제약(pull_rate×Δt)과 동일한 한계.
         adv_rate_step=env._pull_rate * env._ctrl_dt,
@@ -381,15 +382,18 @@ if __name__ == "__main__":
     p.add_argument("--critic_loss",   default="mse", choices=["mse", "logbarrier"],
                    help="critic 손실. mse=기존 Bellman MSE / "
                         "logbarrier=LP 정식화의 로그 배리어 (Phase 3)")
-    p.add_argument("--eta_lb",        type=float, default=1.0,
-                   help="log-barrier 가중치 η_lb. 예상 편향 ≈ ±η_lb × 유효지평(≈90)")
-    p.add_argument("--lb_eps",        type=float, default=1e-2,
+    p.add_argument("--eta_lb",        type=float, default=0.015,
+                   help="log-barrier 가중치 η (논문 DDPG 설정 0.015). 스텝당 편향 = +η")
+    p.add_argument("--lb_eps",        type=float, default=1e-6,
                    help="relaxed log-barrier의 선형 확장 임계값 ε. 실행불가능(z≤0) "
                         "영역의 복귀 기울기가 1/ε 이므로, 작을수록 강하게 밀어내지만 "
                         "소수의 위반 샘플이 전체 그래디언트를 지배할 수 있다")
-    p.add_argument("--lb_side",       default="upper", choices=["upper", "lower"],
-                   help="log-barrier 편향 방향. upper=논문 형태(Q=backup+η_lb) / "
-                        "lower=뒤집은 형태(Q=backup−η_lb)")
+    p.add_argument("--lb_nu",         type=float, default=100.0,
+                   help="log-barrier 실행불가능 영역의 선형 기울기 ν (논문 설정 100)")
+    p.add_argument("--critic_init_bias", type=float, default=None,
+                   help="critic 출력 bias κ — 시작 시 Q≡κ 상수로 두어 log-barrier의 "
+                        "strictly feasible 초기해를 만든다 (논문 Algorithm 2). "
+                        "비용 설정에선 κ > ζ 필요. logbarrier 사용 시 반드시 지정")
     p.add_argument("--lr_adv",        type=float, default=1e-4,
                    help="적대자 액터 학습률. 무작위 목표 과제에서 zero-sum 순환이 "
                         "수렴하지 않을 때(2026-07-13 파일럿 진단) 사용자보다 "

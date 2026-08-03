@@ -61,7 +61,19 @@ class TwinCritic(nn.Module):
     """
 
     def __init__(self, state_dim: int, user_dim: int, adv_dim: int,
-                 hidden_dim: int = 256):
+                 hidden_dim: int = 256, init_bias: float = None):
+        """
+        init_bias : 출력층 bias를 이 값(κ)으로 초기화하고 출력층 가중치를 0으로 둔다
+                    → 학습 시작 시 Q ≡ κ (상수 함수).
+                    log-barrier LP에 필요한 "strictly feasible 초기해"를 만드는 장치로,
+                    논문(Lee, Yang & Park 2026) Algorithm 1·2가 명시하는 초기화다:
+                    "a candidate strictly feasible solution takes the form κ·1 with
+                     large κ … one may set all weights to zero while retaining only
+                     a constant bias term."
+                    비용 설정에서 필요한 크기는 제약 Q > c + γQ' 로부터
+                    κ(1−γ) > c  →  κ > c_max/(1−γ) (추락 전이는 부트스트랩이 없어
+                    κ > ζ 만 있으면 된다). None이면 표준 초기화(Q≈0).
+        """
         super().__init__()
         # 입력 차원 = 상태 + 사용자행동 + 적대자행동 (Q는 두 행동 모두에 의존).
         inp = state_dim + user_dim + adv_dim
@@ -78,6 +90,14 @@ class TwinCritic(nn.Module):
             nn.Linear(hidden_dim, hidden_dim), nn.ReLU(),
             nn.Linear(hidden_dim, 1),
         )
+
+        # log-barrier용 strictly feasible 초기화: 출력층 가중치를 0으로, bias를 κ로.
+        # → 입력과 무관하게 Q ≡ κ 인 상수 함수에서 출발한다 (논문 Algorithm 1·2).
+        if init_bias is not None:
+            for head in (self.q1, self.q2):
+                last = head[-1]                      # 마지막 Linear (출력층)
+                nn.init.zeros_(last.weight)
+                nn.init.constant_(last.bias, float(init_bias))
 
     def forward(self, state: torch.Tensor,
                 user_action: torch.Tensor,

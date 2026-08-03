@@ -103,7 +103,7 @@ def main(args):
 
     target = np.array([0.0, 0.0, 1.0], dtype=np.float32)
     env = JammingDroneEnv(target_pos=target, gui=False,
-                          episode_len_sec=args.episode_len,
+                          episode_len_sec=args.episode_len, zeta=args.zeta,
                           randomize_target=not args.fixed_target)
 
     rows = []
@@ -143,6 +143,8 @@ if __name__ == "__main__":
     p.add_argument("--episode_len", type=float, default=8.0)
     p.add_argument("--seed",        type=int,   default=7,
                    help="스윕용 seed — 최종 평가와 다른 값을 쓸 것")
+    p.add_argument("--zeta",        type=float, default=None,
+                   help="추락 페널티 ζ (미지정=환경 기본 10000). ★Phase 2 모델은 1000★")
     p.add_argument("--rank", default="crash", choices=["crash", "cost"])
     p.add_argument("--fixed_target", action="store_true")
     main(p.parse_args())
