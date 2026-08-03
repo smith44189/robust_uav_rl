@@ -198,6 +198,7 @@ def main(args):
         critic_loss=args.critic_loss,  # mse(기본) / logbarrier
         eta_lb=args.eta_lb,
         lb_side=args.lb_side,
+        lb_eps=args.lb_eps,
         # TD 타깃 μ̃ rate clip: 환경의 물리 제약(pull_rate×Δt)과 동일한 한계.
         adv_rate_step=env._pull_rate * env._ctrl_dt,
         actor_delay=args.actor_delay,  # 크리틱 워밍업 (warm-start 보호)
@@ -382,6 +383,10 @@ if __name__ == "__main__":
                         "logbarrier=LP 정식화의 로그 배리어 (Phase 3)")
     p.add_argument("--eta_lb",        type=float, default=1.0,
                    help="log-barrier 가중치 η_lb. 예상 편향 ≈ ±η_lb × 유효지평(≈90)")
+    p.add_argument("--lb_eps",        type=float, default=1e-2,
+                   help="relaxed log-barrier의 선형 확장 임계값 ε. 실행불가능(z≤0) "
+                        "영역의 복귀 기울기가 1/ε 이므로, 작을수록 강하게 밀어내지만 "
+                        "소수의 위반 샘플이 전체 그래디언트를 지배할 수 있다")
     p.add_argument("--lb_side",       default="upper", choices=["upper", "lower"],
                    help="log-barrier 편향 방향. upper=논문 형태(Q=backup+η_lb) / "
                         "lower=뒤집은 형태(Q=backup−η_lb)")
