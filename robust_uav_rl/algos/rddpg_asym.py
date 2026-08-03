@@ -94,6 +94,23 @@ class RDDPGAsym:
     adv_max_action   : 적대자 행동 축별 한계 "벡터" (기본 [1.0, 1.0, 0.3] m)
     critic_mode      : 크리틱 입력 선택 (모듈 docstring의 3단 ablation 참조)
                        "obs"=(a) õ만 / "true"=(b) x만 / "both"=(c) concat(x,õ) 본안
+    twin_reduce      : TD 타깃에서 쌍둥이 크리틱을 합치는 방법. "min"(기존 기본) 또는
+                       "max". ★비용 최소화에서는 max가 논리적으로 맞다★ —
+                       "최적화기가 끌리는 방향의 오차만 증폭된다"는 비대칭 때문:
+                         · 사용자(최소화자)는 Q가 낮은 곳에 끌린다. min이 만드는 낮은
+                           Q는 자기강화되어 비용을 과소추정(낙관)하게 만든다.
+                         · max가 만드는 높은 Q는 사용자가 회피하므로 증폭되지 않는다.
+                       TD3가 보상 최대화에서 min을 쓰는 논리의 부호 반전판이다.
+                       실측(2026-08-03, eval/value_bias.py): min을 쓴 (c) 모델은
+                       전 조건에서 비용을 −428~−753 (상대 −100~−240%) 과소추정했고,
+                       그 크기가 "쌍둥이 간격/2 × 유효지평"과 일치했다.
+                       ★기본값 "max"★ — 올바른 쪽을 기본으로 둔다. Phase 2 실험은
+                       "min"으로 수행됐으므로 그 재현이 필요할 때만 명시적으로 지정.
+                       (twin_reduce는 학습 중 TD 타깃에만 쓰이므로 기존 체크포인트의
+                        평가 결과에는 아무 영향이 없다.)
+                       ※ best-response 공격자 학습(train_best_response.py)은 예외 —
+                         학습 주체가 적대자(최대화자)라 그쪽은 "min"이 보수적이므로
+                         명시적으로 "min"을 넘긴다.
     freeze_user      : True면 사용자 액터를 절대 갱신하지 않는다 — best-response
                        공격자 학습 전용 (Phase2_평가설계_근거.md Section 1.4:
                        평가 대상 정책을 "동결"하고 그 정책만 공격하도록 적대자를
@@ -143,6 +160,7 @@ class RDDPGAsym:
         user_max_action: float = 1.0,
         adv_max_action = (1.0, 1.0, 0.3),
         critic_mode: str = "both",
+        twin_reduce: str = "max",
         freeze_user: bool = False,
         adv_rate_step: float = None,
         lr_actor: float  = 1e-4,
@@ -169,8 +187,11 @@ class RDDPGAsym:
         # --- 하이퍼파라미터 보관 ---
         if critic_mode not in ("obs", "true", "both"):
             raise ValueError(f"critic_mode는 obs/true/both 중 하나여야 함: {critic_mode!r}")
+        if twin_reduce not in ("min", "max"):
+            raise ValueError(f"twin_reduce는 min/max 중 하나여야 함: {twin_reduce!r}")
         self.user_max_action   = user_max_action
         self.critic_mode       = critic_mode
+        self.twin_reduce       = twin_reduce
         self.freeze_user       = bool(freeze_user)
         # TD 타깃 μ̃ rate 제한 (None이면 비활성). float 강제 변환으로 실수 방지.
         self.adv_rate_step     = None if adv_rate_step is None else float(adv_rate_step)
@@ -225,7 +246,8 @@ class RDDPGAsym:
         }[self.critic_mode]
         print(f"[RDDPGAsym] device={self.device}  "
               f"x_dim={state_dim}  o_dim={obs_dim}  u_dim={user_dim}  "
-              f"mu_dim={adv_dim}  critic={critic_desc}(입력 {critic_in_dim}차원)")
+              f"mu_dim={adv_dim}  critic={critic_desc}(입력 {critic_in_dim}차원)  "
+              f"twin={self.twin_reduce}")
 
     # ------------------------------------------------------------------ #
     # 행동 선택
@@ -346,9 +368,14 @@ class RDDPGAsym:
                 scale = (self.adv_rate_step / norm).clamp(max=1.0)
                 mu_tilde = mu + delta * scale
 
-            # clipped double-Q: 두 타깃 Q 중 "작은 값"을 사용 → Q 과대추정 억제.
+            # clipped double-Q: 두 타깃 Q 중 하나를 골라 낙관 편향을 억제한다.
+            # ★ 비용 최소화에서는 방향이 보상 최대화와 반대다 (twin_reduce 참조):
+            #   min → 낮은 Q 생성. 사용자(최소화자)가 낮은 Q에 끌리므로 자기강화
+            #         루프가 생겨 비용을 과소추정(낙관)하게 된다.
+            #   max → 높은 Q 생성. 사용자가 회피하므로 증폭되지 않는다 (보수적).
             q1_next, q2_next = self.critic_target(critic_in_next, u_tilde, mu_tilde)
-            q_next   = torch.min(q1_next, q2_next)
+            q_next = (torch.min(q1_next, q2_next) if self.twin_reduce == "min"
+                      else torch.max(q1_next, q2_next))
             # TD 타깃: 즉시 비용 + 할인된 미래가치. done이면 미래항을 0으로 끊음.
             target_q = cost + (1.0 - done) * self.gamma * q_next
 
@@ -526,6 +553,8 @@ class RDDPGAsym:
             "total_it":          self._total_it,
             # 평가 스크립트가 (a)/(b)/(c) 체크포인트를 구분·검증할 수 있게 기록.
             "critic_mode":       self.critic_mode,
+            # 어떤 쌍둥이 축약으로 학습했는지 출처 기록 (평가엔 영향 없지만 추적용).
+            "twin_reduce":       self.twin_reduce,
         }, path)
         print(f"[RDDPGAsym] Saved checkpoint → {path}")
 

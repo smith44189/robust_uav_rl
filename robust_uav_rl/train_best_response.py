@@ -96,6 +96,10 @@ def main(args):
         state_dim=dim, obs_dim=dim, user_dim=4, adv_dim=3,
         adv_max_action=adv_max,
         critic_mode="both",          # 공격자에게 가장 강한 정보 조건 (x+õ)
+        # ★ 여기서 학습하는 주체는 적대자(최대화자)다. 최적화기가 끌리는 방향의
+        #   오차만 증폭되므로, 높은 Q에 끌리는 적대자에게는 min이 보수적 선택이다.
+        #   (본 학습에서 사용자(최소화자)에게 max가 보수적인 것의 정확한 반대.)
+        twin_reduce="min",
         freeze_user=True,            # ★ 피해자 정책 절대 불변
         adv_rate_step=env._pull_rate * env._ctrl_dt,
         actor_delay=args.actor_delay,   # 크리틱이 피해자 가치를 먼저 파악

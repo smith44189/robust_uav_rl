@@ -193,6 +193,7 @@ def main(args):
         user_max_action=1.0,       # 정규화된 행동 범위
         adv_max_action=adv_max,    # 축별 왜곡 한계 [1.0, 1.0, 0.3] m
         critic_mode=args.critic,   # (a) obs / (b) true / (c) both — 3단 ablation
+        twin_reduce=args.twin_reduce,  # 비용 최소화에선 max가 보수적 (기본 max)
         # TD 타깃 μ̃ rate clip: 환경의 물리 제약(pull_rate×Δt)과 동일한 한계.
         adv_rate_step=env._pull_rate * env._ctrl_dt,
         actor_delay=args.actor_delay,  # 크리틱 워밍업 (warm-start 보호)
@@ -364,6 +365,11 @@ if __name__ == "__main__":
                    help="크리틱 워밍업: 처음 N 그래디언트 스텝은 크리틱만 학습 "
                         "(무작위 초기화 크리틱이 warm-start 액터를 파괴하는 것 "
                         "방지 — 2차 학습 진단). 기본 20000 ≈ 약 100 에피소드")
+    p.add_argument("--twin_reduce",   default="max", choices=["min", "max"],
+                   help="TD 타깃의 쌍둥이 크리틱 축약. 비용 최소화에서는 max가 보수적 "
+                        "(낮은 Q는 사용자가 끌려 자기강화되지만 높은 Q는 회피되므로 "
+                        "증폭되지 않음). Phase 2 실험은 min으로 수행됨 — 그 재현이 "
+                        "필요할 때만 min 지정. 기본 max")
     p.add_argument("--lr_adv",        type=float, default=1e-4,
                    help="적대자 액터 학습률. 무작위 목표 과제에서 zero-sum 순환이 "
                         "수렴하지 않을 때(2026-07-13 파일럿 진단) 사용자보다 "
