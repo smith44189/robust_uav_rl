@@ -199,7 +199,6 @@ def main(args):
         eta_lb=args.eta_lb,
         lb_side=args.lb_side,
         lb_eps=args.lb_eps,
-        lb_no_target=not args.lb_use_target,
         # TD 타깃 μ̃ rate clip: 환경의 물리 제약(pull_rate×Δt)과 동일한 한계.
         adv_rate_step=env._pull_rate * env._ctrl_dt,
         actor_delay=args.actor_delay,  # 크리틱 워밍업 (warm-start 보호)
@@ -388,10 +387,6 @@ if __name__ == "__main__":
                    help="relaxed log-barrier의 선형 확장 임계값 ε. 실행불가능(z≤0) "
                         "영역의 복귀 기울기가 1/ε 이므로, 작을수록 강하게 밀어내지만 "
                         "소수의 위반 샘플이 전체 그래디언트를 지배할 수 있다")
-    p.add_argument("--lb_use_target", action="store_true",
-                   help="log-barrier 제약의 Q'을 타깃망으로 계산(구 동작). 기본은 "
-                        "온라인망 — 타깃망을 쓰면 균일이동 방향이 평평해져 Q가 발산한다 "
-                        "(2026-08-03 실측: Q → −38M)")
     p.add_argument("--lb_side",       default="upper", choices=["upper", "lower"],
                    help="log-barrier 편향 방향. upper=논문 형태(Q=backup+η_lb) / "
                         "lower=뒤집은 형태(Q=backup−η_lb)")
