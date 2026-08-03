@@ -47,7 +47,7 @@ from robust_uav_rl.utils.logger import Logger
 # ------------------------------------------------------------------ #
 
 def make_env(target_pos, gui=False, episode_len=8.0, eta=2.0,
-             randomize_target=True):
+             randomize_target=True, zeta=None):
     """
     환경 생성 헬퍼. 학습용/평가용 환경을 같은 방식으로 만들기 위함.
 
@@ -69,6 +69,7 @@ def make_env(target_pos, gui=False, episode_len=8.0, eta=2.0,
         gui=gui,
         episode_len_sec=episode_len,
         eta=eta,
+        zeta=zeta,   # None이면 환경 기본값(ZETA)
         randomize_target=randomize_target,
     )
 
@@ -169,9 +170,9 @@ def main(args):
 
     # --- 학습용/평가용 환경 (μ 제약은 물리 법칙이므로 두 환경이 동일) ---
     env      = make_env(target_pos, gui=args.gui, episode_len=args.episode_len,
-                        eta=args.eta, randomize_target=randomize)
+                        eta=args.eta, zeta=args.zeta, randomize_target=randomize)
     env_eval = make_env(target_pos, gui=False,    episode_len=args.episode_len,
-                        eta=args.eta, randomize_target=randomize)
+                        eta=args.eta, zeta=args.zeta, randomize_target=randomize)
 
     # --- 차원 정보 ---
     state_dim = env.observation_space.shape[0]  # 진짜 x 스택 52 (= 13차원 × 4프레임)
@@ -193,7 +194,10 @@ def main(args):
         user_max_action=1.0,       # 정규화된 행동 범위
         adv_max_action=adv_max,    # 축별 왜곡 한계 [1.0, 1.0, 0.3] m
         critic_mode=args.critic,   # (a) obs / (b) true / (c) both — 3단 ablation
-        twin_reduce=args.twin_reduce,  # 비용 최소화에선 max가 보수적 (기본 max)
+        twin_reduce=args.twin_reduce,  # min(기본) / max / none(단일 critic)
+        critic_loss=args.critic_loss,  # mse(기본) / logbarrier
+        eta_lb=args.eta_lb,
+        lb_side=args.lb_side,
         # TD 타깃 μ̃ rate clip: 환경의 물리 제약(pull_rate×Δt)과 동일한 한계.
         adv_rate_step=env._pull_rate * env._ctrl_dt,
         actor_delay=args.actor_delay,  # 크리틱 워밍업 (warm-start 보호)
@@ -365,11 +369,22 @@ if __name__ == "__main__":
                    help="크리틱 워밍업: 처음 N 그래디언트 스텝은 크리틱만 학습 "
                         "(무작위 초기화 크리틱이 warm-start 액터를 파괴하는 것 "
                         "방지 — 2차 학습 진단). 기본 20000 ≈ 약 100 에피소드")
-    p.add_argument("--twin_reduce",   default="max", choices=["min", "max"],
-                   help="TD 타깃의 쌍둥이 크리틱 축약. 비용 최소화에서는 max가 보수적 "
-                        "(낮은 Q는 사용자가 끌려 자기강화되지만 높은 Q는 회피되므로 "
-                        "증폭되지 않음). Phase 2 실험은 min으로 수행됨 — 그 재현이 "
-                        "필요할 때만 min 지정. 기본 max")
+    p.add_argument("--twin_reduce",   default="min", choices=["min", "max", "none"],
+                   help="TD 타깃의 쌍둥이 축약. min=기본(Phase 2와 동일) / "
+                        "max=이 과제에선 파국적(ζ 초과 시 자살 유인, 2026-08-03 실증) / "
+                        "none=단일 critic(Q1만)")
+    p.add_argument("--zeta",          type=float, default=None,
+                   help="추락 페널티 ζ. 미지정이면 환경 기본값(10000). "
+                        "ζ가 작으면 '지금 추락'이 더 싸지는 자살 임계값이 생긴다 — "
+                        "Phase 2는 1000으로 학습했으므로 그 재현 시에만 1000 지정")
+    p.add_argument("--critic_loss",   default="mse", choices=["mse", "logbarrier"],
+                   help="critic 손실. mse=기존 Bellman MSE / "
+                        "logbarrier=LP 정식화의 로그 배리어 (Phase 3)")
+    p.add_argument("--eta_lb",        type=float, default=1.0,
+                   help="log-barrier 가중치 η_lb. 예상 편향 ≈ ±η_lb × 유효지평(≈90)")
+    p.add_argument("--lb_side",       default="upper", choices=["upper", "lower"],
+                   help="log-barrier 편향 방향. upper=논문 형태(Q=backup+η_lb) / "
+                        "lower=뒤집은 형태(Q=backup−η_lb)")
     p.add_argument("--lr_adv",        type=float, default=1e-4,
                    help="적대자 액터 학습률. 무작위 목표 과제에서 zero-sum 순환이 "
                         "수렴하지 않을 때(2026-07-13 파일럿 진단) 사용자보다 "

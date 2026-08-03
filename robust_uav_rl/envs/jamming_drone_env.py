@@ -79,7 +79,18 @@ class JammingDroneEnv(BaseRLAviary):
     ALPHA = 10.0    # 위치 오차 가중치 (가장 중요 → 큰 값)
     BETA  =  1.0    # 속도 오차 가중치
     EPS   =  1.0    # 자세(roll/pitch/yaw) 오차 가중치
-    ZETA  = 1000.0  # 추종 실패 시 부과하는 큰 페널티
+    # 추종 실패(추락) 시 부과하는 페널티.
+    # ★ζ는 "자살 임계값"을 결정한다 (2026-08-03 진단)★
+    #   추락 = ζ를 한 번 내고 에피소드 종료(비용 누적 중단)
+    #   생존 = 남은 비용 G_t (≈ 스텝당 비용 × 유효지평 91)
+    #   따라서 G_t > ζ 인 상태에서는 "지금 추락"이 실제로 더 싸고, 정확한 critic일수록
+    #   이를 정확히 학습해 actor가 즉시 추락을 택한다.
+    #   실측: 목표 무작위화 과제에서 warm-start 정책의 t=0 남은 비용은 평균 824,
+    #   최대 1370 — ζ=1000이면 에피소드의 23%가 시작부터 함정에 들어간다.
+    #   (ζ=1000은 RDDPG 논문의 고정 호버링 과제에 맞춰진 값이고, 목표 무작위화로
+    #    초기 오차가 커지면서 보정이 깨졌다.)
+    #   ζ=10000 → 임계 스텝비용 110 (warm-start 평균 6.3의 17배) 로 여유 확보.
+    ZETA = 10000.0
 
     # H∞ 왜곡항 계수 η (비용에서 −η²‖μ‖²로 빠짐).
     # ★ 수행계획서가 "재확인 대상"으로 못박은 값이며, 실제로 재조정이 필요했다:
@@ -127,6 +138,9 @@ class JammingDroneEnv(BaseRLAviary):
         pull_rate: float = None,  # 왜곡 변화 속도 한계. None이면 PULL_RATE
         eta: float       = None,  # H∞ 왜곡항 계수. None이면 ETA(=10, 논문값).
                                   # μ 스케일에선 과대하므로 학습 시 2.0 권장 (위 주석 참조)
+        zeta: float      = None,  # 추락 페널티. None이면 ZETA(=10000). ★Phase 2 모델을
+                                  # 평가할 때는 그때 학습에 쓴 1000을 명시할 것★
+                                  # (ζ가 다르면 비용 함수가 달라 수치가 비교 불가)
         num_frames: int  = None,  # 스택 프레임 수. None이면 NUM_FRAMES
     ):
         # --- 목표 상태 저장 (float32로 통일) ---
@@ -144,6 +158,7 @@ class JammingDroneEnv(BaseRLAviary):
         self._mu_max_z  = self.MU_MAX_Z  if mu_max_z  is None else float(mu_max_z)
         self._pull_rate = self.PULL_RATE if pull_rate is None else float(pull_rate)
         self._eta       = self.ETA       if eta       is None else float(eta)
+        self._zeta      = self.ZETA      if zeta      is None else float(zeta)
         # 축별 크기 한계 벡터 [xy, xy, z] — np.clip이 배열 경계를 지원하므로 벡터로 보관.
         self._mu_max_vec = np.array(
             [self._mu_max_xy, self._mu_max_xy, self._mu_max_z], dtype=np.float32)
@@ -351,7 +366,7 @@ class JammingDroneEnv(BaseRLAviary):
         fail = (np.linalg.norm(ep) >= 5.0
                 or abs(rpy[0]) >= np.pi / 2
                 or abs(rpy[1]) >= np.pi / 2)
-        ctr = self.ZETA if fail else 0.0   # 실패 시 큰 페널티 부과
+        ctr = self._zeta if fail else 0.0   # 실패 시 큰 페널티 부과
 
         c_user = cp + cv + cro + ctr
 

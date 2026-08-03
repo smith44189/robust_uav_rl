@@ -223,7 +223,7 @@ def main(args):
     target = np.array([0.0, 0.0, 1.0], dtype=np.float32)
     env = JammingDroneEnv(target_pos=target, gui=False,
                           episode_len_sec=args.episode_len,
-                          eta=args.eta,
+                          eta=args.eta, zeta=args.zeta,
                           randomize_target=not args.fixed_target)
 
     agent = load_agent(args.policy, env)
@@ -312,6 +312,8 @@ if __name__ == "__main__":
     p.add_argument("--episode_len", type=float, default=8.0)
     p.add_argument("--eta",         type=float, default=2.0,
                    help="환경의 η — 학습 때와 같아야 게임 비용이 일치한다")
+    p.add_argument("--zeta",        type=float, default=None,
+                   help="추락 페널티 ζ (미지정=환경 기본 10000). ★Phase 2 모델은 1000★")
     p.add_argument("--drift_rate",  type=float, default=1.0)
     p.add_argument("--seed",        type=int,   default=0)
     p.add_argument("--fixed_target", action="store_true")

@@ -167,7 +167,7 @@ def main(args):
 
     target = np.array([0.0, 0.0, 1.0], dtype=np.float32)
     env = JammingDroneEnv(target_pos=target, gui=False,
-                          episode_len_sec=args.episode_len,
+                          episode_len_sec=args.episode_len, zeta=args.zeta,
                           randomize_target=not args.fixed_target)
 
     attacks = ["clean", "random", "drift"]  # br은 지정된 정책만
@@ -223,6 +223,8 @@ if __name__ == "__main__":
     p.add_argument("--episodes",    type=int,   default=200)
     p.add_argument("--episode_len", type=float, default=8.0)
     p.add_argument("--seed",        type=int,   default=0)
+    p.add_argument("--zeta",        type=float, default=None,
+                   help="추락 페널티 ζ (미지정=환경 기본 10000). ★Phase 2 모델은 1000★")
     p.add_argument("--drift_rate",  type=float, default=0.1,
                    help="SlowDriftSpoofer 드리프트 속도[m/s]. 0.1(약함, 기본)/"
                         "1.0(random과 세기 동일)로 세기 통제 후 시간구조 효과 분리")

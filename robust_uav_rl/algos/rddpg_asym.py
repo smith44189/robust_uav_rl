@@ -71,6 +71,7 @@
 """
 
 import copy         # 타깃 네트워크를 원본의 깊은 복사로 생성
+import math         # relaxed log-barrier의 선형 확장 상수 계산
 import numpy as np
 import torch
 import torch.nn as nn
@@ -101,16 +102,45 @@ class RDDPGAsym:
                            Q는 자기강화되어 비용을 과소추정(낙관)하게 만든다.
                          · max가 만드는 높은 Q는 사용자가 회피하므로 증폭되지 않는다.
                        TD3가 보상 최대화에서 min을 쓰는 논리의 부호 반전판이다.
-                       실측(2026-08-03, eval/value_bias.py): min을 쓴 (c) 모델은
-                       전 조건에서 비용을 −428~−753 (상대 −100~−240%) 과소추정했고,
-                       그 크기가 "쌍둥이 간격/2 × 유효지평"과 일치했다.
-                       ★기본값 "max"★ — 올바른 쪽을 기본으로 둔다. Phase 2 실험은
-                       "min"으로 수행됐으므로 그 재현이 필요할 때만 명시적으로 지정.
-                       (twin_reduce는 학습 중 TD 타깃에만 쓰이므로 기존 체크포인트의
-                        평가 결과에는 아무 영향이 없다.)
-                       ※ best-response 공격자 학습(train_best_response.py)은 예외 —
-                         학습 주체가 적대자(최대화자)라 그쪽은 "min"이 보수적이므로
-                         명시적으로 "min"을 넘긴다.
+                       "none"이면 쌍둥이를 쓰지 않고 Q1만 학습·사용 (단일 critic).
+
+                       ★실험 결과 (2026-08-03): max는 이 과제에서 파국적★
+                         · min이 체계적 과소추정을 만드는 건 사실 (편향 −428~−753,
+                           크기가 "쌍둥이 간격/2 × 유효지평"과 일치) → 메커니즘 확인.
+                         · 그러나 max로 재학습하니 ep~1000에서 붕괴 (에피소드 19→3.7
+                           스텝, 추락률 100%). 평균 Q가 395→1043으로 상승하다
+                           ζ=1000(추락 페널티)을 넘는 순간 무너졌다.
+                       원인: 추락은 ζ 한 번 내고 에피소드가 끝나(누적 중단) 버리는데,
+                       위로 향한 드리프트는 "오래 살수록 비싸 보이게" 만든다. Q(생존)이
+                       ζ를 넘으면 actor가 즉시 추락을 택한다(자살 유인). min은 반대로
+                       생존을 싸 보이게 해 우연히 생존 보너스로 작동했다.
+                       → 문제는 드리프트의 방향이 아니라 드리프트 자체(크기)다.
+                       min은 편향돼 있으나 이 과제에선 양성이므로 ★기본값 "min"★.
+                       근본 해법은 critic_loss="logbarrier" (아래).
+                       ※ BR 공격자 학습(train_best_response.py)도 "min" — 그쪽은 학습
+                         주체가 적대자(최대화자)라 원래 min이 보수적.
+    critic_loss      : "mse"(기존 Bellman MSE) 또는 "logbarrier".
+                       log-barrier는 MDP의 LP 정식화를 barrier로 무제약화한 것
+                       (Lee, Yang & Park, KAIST 2026, arXiv:2509.19800).
+                       ★비용 설정에서의 형태 (R=−c 치환 없이 직접)★
+                         LP:  min_Q Σρ Q   s.t.  Q ≥ c + γQ'   (backup을 지배하는 최소 Q)
+                         손실: L = mean[ Q + η_lb·( −ln( Q − (c + γQ') ) ) ]
+                         실행가능 조건 z := Q − (c + γQ') > 0
+                         정지점: 1 − η_lb/z = 0 → z = η_lb → Q = (c+γQ') + η_lb
+                       즉 ★스텝당 편향이 정확히 η_lb★이고 지평만큼 누적된다.
+                       쌍둥이 간격(실측 6~10, 통제 불가)과 달리 η_lb로 통제되는
+                       값이라는 게 핵심 — 논문의 "오차 ∝ η" 상한과 일치한다.
+    eta_lb           : barrier 가중치 η_lb. 예상 편향 ≈ +η_lb × 유효지평(≈90).
+                       작을수록 편향↓이나 Q가 제약 경계에 붙어 실행불가능(z≤0) 위험↑.
+    lb_side          : 편향 방향. "upper"(기본, 위 논문 형태: Q = backup + η_lb) /
+                       "lower"(뒤집은 형태: Q ≥ 대신 Q ≤ 제약, Q = backup − η_lb).
+                       정책 평가(우리 critic은 타깃 정책의 행동을 쓰므로 max/min 연산이
+                       없다)에서는 두 형태 모두 같은 고정점을 가지므로 유효하다. 다만
+                       위 max 실험이 보여주듯 "위로 향한 드리프트"가 위험한 방향이라,
+                       η_lb를 크게 쓰다 붕괴하면 "lower"로 뒤집는다.
+    lb_eps           : relaxed log-barrier의 선형 확장 임계값. z ≤ lb_eps 구간에서
+                       −ln(z) 대신 C¹ 연속인 1차 확장을 써서 NaN을 원천 차단하고,
+                       실행불가능 영역에서도 강한 복귀 그래디언트를 준다.
     freeze_user      : True면 사용자 액터를 절대 갱신하지 않는다 — best-response
                        공격자 학습 전용 (Phase2_평가설계_근거.md Section 1.4:
                        평가 대상 정책을 "동결"하고 그 정책만 공격하도록 적대자를
@@ -160,7 +190,11 @@ class RDDPGAsym:
         user_max_action: float = 1.0,
         adv_max_action = (1.0, 1.0, 0.3),
         critic_mode: str = "both",
-        twin_reduce: str = "max",
+        twin_reduce: str = "min",
+        critic_loss: str = "mse",
+        eta_lb: float = 1.0,
+        lb_side: str = "upper",
+        lb_eps: float = 1e-2,
         freeze_user: bool = False,
         adv_rate_step: float = None,
         lr_actor: float  = 1e-4,
@@ -187,11 +221,19 @@ class RDDPGAsym:
         # --- 하이퍼파라미터 보관 ---
         if critic_mode not in ("obs", "true", "both"):
             raise ValueError(f"critic_mode는 obs/true/both 중 하나여야 함: {critic_mode!r}")
-        if twin_reduce not in ("min", "max"):
-            raise ValueError(f"twin_reduce는 min/max 중 하나여야 함: {twin_reduce!r}")
+        if twin_reduce not in ("min", "max", "none"):
+            raise ValueError(f"twin_reduce는 min/max/none 중 하나여야 함: {twin_reduce!r}")
+        if critic_loss not in ("mse", "logbarrier"):
+            raise ValueError(f"critic_loss는 mse/logbarrier 중 하나여야 함: {critic_loss!r}")
+        if lb_side not in ("upper", "lower"):
+            raise ValueError(f"lb_side는 upper/lower 중 하나여야 함: {lb_side!r}")
         self.user_max_action   = user_max_action
         self.critic_mode       = critic_mode
         self.twin_reduce       = twin_reduce
+        self.critic_loss       = critic_loss
+        self.eta_lb            = float(eta_lb)
+        self.lb_side           = lb_side
+        self.lb_eps            = float(lb_eps)
         self.freeze_user       = bool(freeze_user)
         # TD 타깃 μ̃ rate 제한 (None이면 비활성). float 강제 변환으로 실수 방지.
         self.adv_rate_step     = None if adv_rate_step is None else float(adv_rate_step)
@@ -247,7 +289,9 @@ class RDDPGAsym:
         print(f"[RDDPGAsym] device={self.device}  "
               f"x_dim={state_dim}  o_dim={obs_dim}  u_dim={user_dim}  "
               f"mu_dim={adv_dim}  critic={critic_desc}(입력 {critic_in_dim}차원)  "
-              f"twin={self.twin_reduce}")
+              f"twin={self.twin_reduce}  loss={self.critic_loss}"
+              + (f"(η_lb={self.eta_lb}, {self.lb_side})"
+                 if self.critic_loss == "logbarrier" else ""))
 
     # ------------------------------------------------------------------ #
     # 행동 선택
@@ -374,23 +418,47 @@ class RDDPGAsym:
             #         루프가 생겨 비용을 과소추정(낙관)하게 된다.
             #   max → 높은 Q 생성. 사용자가 회피하므로 증폭되지 않는다 (보수적).
             q1_next, q2_next = self.critic_target(critic_in_next, u_tilde, mu_tilde)
-            q_next = (torch.min(q1_next, q2_next) if self.twin_reduce == "min"
-                      else torch.max(q1_next, q2_next))
+            if self.twin_reduce == "min":
+                q_next = torch.min(q1_next, q2_next)
+            elif self.twin_reduce == "max":
+                q_next = torch.max(q1_next, q2_next)
+            else:                      # "none" — 단일 critic (Q1만 사용)
+                q_next = q1_next
             # TD 타깃: 즉시 비용 + 할인된 미래가치. done이면 미래항을 0으로 끊음.
             target_q = cost + (1.0 - done) * self.gamma * q_next
 
-        # 현재 크리틱의 Q값과 타깃의 MSE(평균제곱오차)로 학습.
         # ★ 비대칭 핵심 2: 크리틱은 (버퍼에 저장된) 실제 적용 행동 u, μ를
         #   진짜 상태(또는 대조군에선 õ) 위에서 채점한다.
         q1, q2 = self.critic(critic_in, u, mu)
-        critic_loss = (nn.functional.mse_loss(q1, target_q)
-                       + nn.functional.mse_loss(q2, target_q))
+        # twin_reduce="none"이면 Q2는 쓰지도 학습하지도 않는다 (단일 critic).
+        heads = [q1] if self.twin_reduce == "none" else [q1, q2]
+
+        if self.critic_loss == "mse":
+            critic_loss = sum(nn.functional.mse_loss(q, target_q) for q in heads)
+        else:
+            # ---- log-barrier LP 손실 (클래스 docstring의 critic_loss 참조) ----
+            #   upper: L = mean[  Q + η·(−ln( Q − target )) ],  z = Q − target > 0
+            #   lower: L = mean[ −Q + η·(−ln( target − Q )) ],  z = target − Q > 0
+            # target_q 는 이미 c + γ(1−d)Q' 이므로 그대로 제약의 기준값이 된다.
+            sgn = 1.0 if self.lb_side == "upper" else -1.0
+            critic_loss = 0.0
+            viol = []
+            for q in heads:
+                z = sgn * (q - target_q)          # 실행가능 조건: z > 0
+                critic_loss = critic_loss + (sgn * q + self.eta_lb
+                                             * self._relaxed_neg_log(z)).mean()
+                viol.append((z <= 0).float().mean())
+            # 실행불가능(z≤0) 비율 — log-barrier 건강 지표 (로깅용)
+            metrics_viol = float(torch.stack(viol).mean())
 
         self.critic_opt.zero_grad()  # 이전 그래디언트 초기화
         critic_loss.backward()       # 역전파
         self.critic_opt.step()       # 파라미터 갱신
 
         metrics: Dict[str, float] = {"critic_loss": critic_loss.item()}
+        if self.critic_loss == "logbarrier":
+            # 실행불가능 비율이 계속 0보다 크면 η_lb를 키우거나 lb_side를 뒤집을 것.
+            metrics["lb_violation"] = metrics_viol
 
         # ---- 크리틱 워밍업 (actor_delay) ------------------------------ #
         # 처음 actor_delay 그래디언트 스텝 동안은 액터를 건드리지 않는다.
@@ -464,6 +532,25 @@ class RDDPGAsym:
     # ------------------------------------------------------------------ #
     # 유틸리티
     # ------------------------------------------------------------------ #
+
+    def _relaxed_neg_log(self, z: torch.Tensor) -> torch.Tensor:
+        """
+        완화된 로그 배리어  φ(z) ≈ −ln(z),  z > 0 이 실행가능 영역.
+
+        순수 −ln(z)는 z ≤ 0에서 NaN이 나므로, 임계값 ε 아래에서는 접선(1차)으로
+        갈아탄다. ε에서 값과 기울기가 모두 이어지는 C¹ 확장이라 최적화가 매끄럽고,
+        실행불가능 영역(z<0)에서도 −z/ε 만큼 강한 복귀 압력이 남는다.
+
+            z >  ε : −ln(z)
+            z ≤ ε : −ln(ε) + (ε − z)/ε
+        (torch.where는 양쪽 가지를 모두 계산하므로, 로그 인자를 clamp해 두지 않으면
+         선택되지 않는 가지에서 NaN이 생겨 그래디언트를 오염시킨다.)
+        """
+        eps = self.lb_eps
+        safe = z.clamp(min=eps)                       # 로그 인자 보호
+        return torch.where(z > eps,
+                           -torch.log(safe),
+                           -math.log(eps) + (eps - z) / eps)
 
     def _soft_update(self, net: nn.Module, target: nn.Module):
         """
@@ -553,8 +640,11 @@ class RDDPGAsym:
             "total_it":          self._total_it,
             # 평가 스크립트가 (a)/(b)/(c) 체크포인트를 구분·검증할 수 있게 기록.
             "critic_mode":       self.critic_mode,
-            # 어떤 쌍둥이 축약으로 학습했는지 출처 기록 (평가엔 영향 없지만 추적용).
+            # 학습 설정 출처 기록 (평가엔 영향 없지만 추적·재현용).
             "twin_reduce":       self.twin_reduce,
+            "critic_loss":       self.critic_loss,
+            "eta_lb":            self.eta_lb,
+            "lb_side":           self.lb_side,
         }, path)
         print(f"[RDDPGAsym] Saved checkpoint → {path}")
 
