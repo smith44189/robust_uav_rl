@@ -65,8 +65,11 @@ def load_agent(ckpt_path: str, env, freeze_user: bool = False):
                        dtype=np.float32)
     ckpt = torch.load(ckpt_path, map_location="cpu")
     mode = RDDPGAsym.ckpt_critic_mode(ckpt)
+    # 학습에 쓰인 쌍둥이 축약도 복원 — "none"이면 Q2는 학습되지 않았으므로
+    # min(Q1,Q2)를 보고하면 학습 안 된 네트워크를 섞는 오해가 된다.
+    twin = str(ckpt.get("twin_reduce", "min"))
     agent = RDDPGAsym(state_dim=dim, obs_dim=dim, user_dim=4, adv_dim=3,
-                      adv_max_action=adv_max, critic_mode=mode,
+                      adv_max_action=adv_max, critic_mode=mode, twin_reduce=twin,
                       freeze_user=freeze_user, device="cpu")
     agent.load(ckpt_path)
     return agent
@@ -110,6 +113,7 @@ def measure(env, agent, attack_kind: str, n_episodes: int, seed: int,
         "drift":  SlowDriftSpoofer(ctrl_freq=cf, rng=rng, drift_rate=drift_rate),
     }.get(attack_kind)
     gamma = agent.gamma
+    reduce_kind = agent.twin_reduce
 
     def pick_mu(state):
         """공격 조건별 왜곡 벡터 생성 (evaluation_matrix.py와 동일 규약)."""
@@ -159,7 +163,9 @@ def measure(env, agent, attack_kind: str, n_episodes: int, seed: int,
             with torch.no_grad():
                 ci = critic_input(agent, T1(state), T1(obs))
                 q1_T, q2_T = agent.critic(ci, T1(u_T), T1(mu_T))
-                tail = float(torch.min(q1_T, q2_T))
+                tail = float(q1_T if reduce_kind == 'none' else
+                             (torch.min(q1_T, q2_T) if reduce_kind == 'min'
+                              else torch.max(q1_T, q2_T)))
 
         # --- 실제값 G_t: 뒤에서부터 한 줄 재귀 ---
         G = np.zeros(Tlen, dtype=np.float64)
@@ -178,7 +184,8 @@ def measure(env, agent, attack_kind: str, n_episodes: int, seed: int,
             q1, q2 = agent.critic(ci, T2(U), T2(M))
         q1 = q1.squeeze(-1).numpy().astype(np.float64)
         q2 = q2.squeeze(-1).numpy().astype(np.float64)
-        qm = np.minimum(q1, q2)
+        qm = (q1 if reduce_kind == 'none' else
+              (np.minimum(q1, q2) if reduce_kind == 'min' else np.maximum(q1, q2)))
         q1_all.append(q1); q2_all.append(q2); g_all.append(G)
 
         # --- 진단 ①: 1스텝 TD 오차 δ_t = Q_t − (c_t + γ·Q_{t+1}) ---
@@ -194,7 +201,9 @@ def measure(env, agent, attack_kind: str, n_episodes: int, seed: int,
     G  = np.concatenate(g_all)
     Tm = float(np.mean(horizons))
     return {
-        "q1": q1, "q2": q2, "qmin": np.minimum(q1, q2), "G": G,
+        "q1": q1, "q2": q2, "G": G,
+        "qmin": (q1 if reduce_kind == "none" else
+                 (np.minimum(q1, q2) if reduce_kind == "min" else np.maximum(q1, q2))),
         "td_err": float(np.mean(np.concatenate(td_all))),      # 평균 1스텝 TD 오차
         "spread": float(np.mean(np.concatenate(spread_all))),  # 평균 쌍둥이 간격/2
         "eff_horizon": float((1 - gamma ** Tm) / (1 - gamma)), # 유효 지평 Σγ^k
@@ -244,9 +253,15 @@ def main(args):
         print(f"── {cond}  (쌍 {r['n_pairs']:,}개 · 추락률 {r['crash_rate']*100:.0f}% · "
               f"부트스트랩 꼬리 비중 {r['tail_frac']*100:.1f}%)")
         print(f"   {'대상':<12}{'편향':>10}{'상대':>9}{'MAE':>10}{'상관':>8}")
-        for label, key in [("Q1", "q1"), ("Q2", "q2"), ("min(Q1,Q2)", "qmin")]:
+        if agent.twin_reduce == "none":
+            targets = [("Q1 (단일critic)", "q1")]      # Q2는 미학습 → 보고 제외
+        else:
+            targets = [("Q1", "q1"), ("Q2", "q2"),
+                       (f"{agent.twin_reduce}(Q1,Q2)", "qmin")]
+        for label, key in targets:
             s = stats(r[key], r["G"])
-            mark = "  ← 학습에 사용" if key == "qmin" else ""
+            mark = ("  ← 학습에 사용"
+                    if (key == "qmin" or agent.twin_reduce == "none") else "")
             print(f"   {label:<12}{s['bias']:>+10.1f}{s['bias_pct']:>8.1f}%"
                   f"{s['mae']:>10.1f}{s['corr']:>8.3f}{mark}")
             rows.append({"attack": cond, "target": label, **s,
@@ -258,7 +273,8 @@ def main(args):
         print(f"   [진단] 1스텝 TD 오차={r['td_err']:+.2f} · 유효지평={r['eff_horizon']:.0f}"
               f" → 누적 예상 {r['td_err'] * r['eff_horizon']:+.0f}"
               f"  (실측 편향 {stats(r['qmin'], r['G'])['bias']:+.0f})")
-        print(f"   [진단] 쌍둥이 간격/2 = {r['spread']:.2f}"
+        if agent.twin_reduce != "none":
+            print(f"   [진단] 쌍둥이 간격/2 = {r['spread']:.2f}"
               f" → min이 매 백업마다 이만큼 하향;"
               f" 지평 누적 시 {-r['spread'] * r['eff_horizon']:+.0f}\n")
 
