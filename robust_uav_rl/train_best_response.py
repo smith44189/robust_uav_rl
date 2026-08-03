@@ -83,9 +83,9 @@ def main(args):
     target_pos = np.array([0.0, 0.0, 1.0], dtype=np.float32)
     randomize  = not args.fixed_target
     env      = make_env(target_pos, gui=False, episode_len=args.episode_len,
-                        eta=args.eta, randomize_target=randomize)
+                        eta=args.eta, zeta=args.zeta, randomize_target=randomize)
     env_eval = make_env(target_pos, gui=False, episode_len=args.episode_len,
-                        eta=args.eta, randomize_target=randomize)
+                        eta=args.eta, zeta=args.zeta, randomize_target=randomize)
 
     dim = env.observation_space.shape[0]
     adv_max = np.array([env._mu_max_xy, env._mu_max_xy, env._mu_max_z],
@@ -199,6 +199,13 @@ if __name__ == "__main__":
     p.add_argument("--eta",           type=float, default=2.0,
                    help="objective=game일 때의 η (track이면 미사용)")
     p.add_argument("--fixed_target",  action="store_true")
+    # ★ 피해자가 학습된 ζ와 반드시 일치시켜야 한다. ζ는 "추락이 생존보다 싼가"를
+    #   결정하는 임계값이므로(Phase3_결과정리.md §2), 값이 다르면 공격자가 보는
+    #   비용 지형 자체가 달라져 BR이 엉뚱한 목표를 최적화한다.
+    #   Phase 2 모델(ζ=1000 학습) 평가 시엔 --zeta 1000 을 명시할 것.
+    p.add_argument("--zeta",          type=float, default=None,
+                   help="추락 페널티 ζ (기본 None=환경 기본값 10000). "
+                        "피해자가 학습된 값과 동일하게 줘야 함")
     p.add_argument("--actor_delay",   type=int,   default=5000,
                    help="크리틱 워밍업: 공격자를 움직이기 전에 크리틱이 동결된 "
                         "피해자의 가치를 먼저 학습하는 스텝 수")

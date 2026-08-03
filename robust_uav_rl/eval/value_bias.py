@@ -308,7 +308,9 @@ def main(args):
             ax.set_title(cond, fontsize=11)
             ax.set_xlabel("actual  G");
             if ax is axes[0]:
-                ax.set_ylabel("predicted  min(Q1,Q2)")
+                # 실제 학습에 쓰인 축약을 라벨에 반영 (단일 critic이면 Q1).
+                ax.set_ylabel("predicted  " + ("Q1" if agent.twin_reduce == "none"
+                                               else f"{agent.twin_reduce}(Q1,Q2)"))
             for s in ["top", "right"]:
                 ax.spines[s].set_visible(False)
         # 제목은 영문으로 — matplotlib 기본 폰트에 한글 글리프가 없어 깨진다.
