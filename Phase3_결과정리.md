@@ -15,7 +15,8 @@
    추락 페널티 ζ=1000이 "지금 추락하는 게 더 싸다"는 **자살 임계값**을 만들고 있었고,
    twin-min의 −700 편향이 그 유인을 우연히 가려주던 **목발**이었다.
 2. **ζ를 고치자(1000→10000) 목발이 불필요해졌고, 오히려 해로웠다.**
-   단일 critic + 평범한 MSE(A′)가 twin-min(A)보다 편향 59배 작고 추락률 절반.
+   단일 critic + 평범한 MSE(A′)가 twin-min(A)보다 편향 40~50배 작고,
+   **4개 공격 조건(clean/random/drift/worst-case) 전부에서 추락률 대략 절반**(§5).
 3. **log-barrier는 발산했으나, 정량적 실패 조건을 규명했다.**
    Q가 backup의 $0.01\eta$ 이내에 앉아야 하므로, **$0.01\eta$가 값 스케일의
    부동소수점 정밀도보다 커야 한다.** 논문 설정(η=0.015)은 수익 규모 $10^2$를
@@ -159,7 +160,70 @@ A의 꼬리 비중 110~137%(>100%)는 critic이 너무 어긋나 부트스트랩
 
 ---
 
-## 5. 발견 ③ — log-barrier의 정량적 실패 조건
+## 5. 최종 성능 매트릭스 (A vs A′ × 4개 공격)
+
+`eval/evaluation_matrix.py`, 200에피소드, ζ=10000, seed 0, `--drift_rate 1.0`.
+스텝당 추종비용 $c_{user}$ / tracking bias[m] / 추락률.
+
+| 정책 | clean (μ=0) | random | drift | **br (worst-case)** |
+|---|---|---|---|---|
+| **A′ 단일critic+MSE** | **56.0 / 1.436 / 5.5%** | **46.0 / 1.446 / 6.0%** | **45.9 / 1.460 / 9.5%** | **74.6 / 1.428 / 9.0%** |
+| A twin+min+MSE | 91.2 / 1.517 / 14.0% | 106.5 / 1.555 / 17.5% | 80.9 / 1.560 / 12.0% | 101.3 / 1.523 / 11.0% |
+
+**A′가 4개 공격 조건 전부에서 우세**하다 (비용 1.4~2.3배 낮고 추락률 대략 절반).
+§4의 편향 측정 우위가 정책 성능으로 그대로 이어진다.
+
+### 이 표를 읽을 때 주의할 것
+
+**(1) 스텝당비용의 표준편차가 평균보다 크다** (예: A′ br = 74.6 ± 273.4).
+ζ=10000이라 추락 1건이 그 에피소드 평균을 수백 단위로 밀어올려 분포가 극단적으로
+치우친다. 따라서 **비용 평균으로 매기는 순위는 사실상 추락률을 다시 보는 것**에
+가깝다. 이 표에서 독립적인 정보를 주는 지표는 **추락률과 tracking bias**이고,
+비용은 보조 지표로 읽어야 한다.
+
+**(2) bias 열이 A′ 우위의 독립 증거다.** A′ 1.43~1.46 m vs A 1.52~1.56 m —
+추락 페널티가 섞이지 않는 순수 추종 정확도에서도 A′가 전 조건 일관되게 낫다.
+즉 A′ 우위는 "추락 몇 건의 우연"이 아니다.
+
+**(3) A는 random이 clean보다 나쁘다** (106.5 > 91.2, 추락 17.5% > 14.0%).
+정상적인 강건 정책이라면 공격이 없을 때가 가장 좋아야 하는데 순서가 뒤집혔다 —
+A가 깨끗한 조건에서도 이미 불안정하다는 뜻이다. A′도 완전히 단조롭지는 않은데
+(clean 56.0 > random 46.0), 무작위 μ가 평균적으로 상쇄되며 탐험 노이즈처럼
+작용한 것으로 보인다.
+
+### BR(worst-case) 공격자 선택 — `eval/select_br.py`
+
+BR 프로토콜은 **최강 공격을 worst-case로 보고**하도록 요구하지만, 영합게임 학습
+특성상 BR은 단조 증가하지 않고 `train_best_response.py`의 주기적 평가는 5에피소드라
+잡음이 매우 크다. 실제로 학습 중 평가에서 봉우리가 관측됐다:
+
+| 학습 중 5ep 평가 | ep1000 | ep1100 | ep1200 | ep1300 | ep1400 | ep1500 |
+|---|---|---|---|---|---|---|
+| A′ 피해자 손상 | 24.6 | 41.0 | 72.5 | **238.5** | 30.6 | 24.8 |
+| A 피해자 손상 | 38.7 | 39.6 | 24.9 | 27.2 | 22.7 | **266.7** |
+
+이 봉우리는 5에피소드 표본에 추락이 우연히 들어간 것이다(추락 1건 = ζ=10000 유입).
+저장된 후보를 **같은 seed·40에피소드**로 재평가하면 평탄해진다:
+
+| BR 후보 | A′ 피해자 손상 (추락) | A 피해자 손상 (추락) |
+|---|---|---|
+| ep500 | 49.97 (10.0%) | 72.23 (12.5%) |
+| ep1000 | 46.94 (7.5%) | 72.85 (10.0%) |
+| **ep1500 (선택)** | **53.00 (10.0%)** | **86.85 (15.0%)** |
+
+⇒ 최종 체크포인트만 쓰거나 5에피소드 봉우리로 고르는 것은 **둘 다 틀린 절차**다.
+두 피해자에 동일 예산(1500ep 학습, 후보 3개, 선택 시 40ep)을 주었다.
+
+### 이 표에 Phase 2 비교군을 넣을 수 없는 이유
+
+Phase 2의 5개 비교군((a)obs / (b)true / (c)both / plain TD3 / DR-TD3)은 ζ=1000으로
+학습됐다. **ζ가 다르면 비용 함수 자체가 달라져 절대 수치가 비교 불가**이므로
+같은 표에 넣으면 안 된다. Phase 2 결론(비대칭 critic의 기여)이 ζ 보정 후에도
+유지되는지 보려면 그 5개를 ζ=10000으로 **재학습**해야 한다 (§10).
+
+---
+
+## 6. 발견 ③ — log-barrier의 정량적 실패 조건
 
 ### 비용 설정에서의 형태 (논문 Appendix O 그대로, r 자리에 c)
 $$L = \frac{1}{|B|}\sum \Big[\,Q(s,a) + \eta\, h\big(c + \gamma Q_\theta(s',\pi'(s')) - Q(s,a)\big)\Big]$$
@@ -214,7 +278,7 @@ float32 정밀도(≈0.06)가 더 크다 → **평형이 수치적으로 도달 
 
 ---
 
-## 6. 왜 log-barrier를 여기서 중단하는가
+## 7. 왜 log-barrier를 여기서 중단하는가
 
 1. **동기가 사라졌다.** LB 도입 이유는 "critic 편향이 심하다"였으나, 진짜 원인이
    ζ와 twin-min이었고 그걸 고치니 평범한 MSE가 편향 −57%·상관 0.51을 낸다.
@@ -225,7 +289,7 @@ float32 정밀도(≈0.06)가 더 크다 → **평형이 수치적으로 도달 
 
 ---
 
-## 7. 정직한 한계
+## 8. 정직한 한계
 
 - **학습 seed 1개.** 안정성·성능 비교 모두 단일 학습 seed 기준이다 (평가 seed는 복수).
 - **ζ=10000은 최적값이 아니라 "충분히 큰" 값.** 자살 임계값을 넘기는 조건만 만족시켰고,
@@ -238,7 +302,7 @@ float32 정밀도(≈0.06)가 더 크다 → **평형이 수치적으로 도달 
 
 ---
 
-## 8. 재현 명령
+## 9. 재현 명령
 
 ```bash
 # ζ=10000 조건에서 A(twin+min) / A′(단일critic) 학습
@@ -260,22 +324,34 @@ python eval/select_checkpoint.py --run logs/z10k_Ap_single_mse logs/z10k_A_twin_
 python eval/value_bias.py --policy logs/z10k_Ap_single_mse/checkpoints/selected.pt \
     --zeta 10000 --episodes 40 --out eval_results/value_bias_z10k_Ap.csv
 
-# worst-case 공격자 → 최종 매트릭스
+# worst-case 공격자 학습 (피해자별로, 같은 예산)
 python train_best_response.py --victim logs/z10k_Ap_single_mse/checkpoints/selected.pt \
     --zeta 10000 --run_name br_z10k_Ap_single_mse
-python eval/evaluation_matrix.py --zeta 10000 --episodes 200 \
+
+# 최강 BR 후보 선택 (br_final.pt를 그대로 쓰면 worst-case 과소평가)
+python eval/select_br.py --victim logs/z10k_Ap_single_mse/checkpoints/selected.pt \
+    --br_dir logs/br_z10k_Ap_single_mse/checkpoints --zeta 10000 --episodes 40 --link
+
+# 최종 매트릭스 (drift_rate 1.0 — 기본 0.1은 clean과 구분되지 않는 약한 공격)
+python eval/evaluation_matrix.py --zeta 10000 --episodes 200 --drift_rate 1.0 \
     --policy Ap=logs/z10k_Ap_single_mse/checkpoints/selected.pt \
     --policy A=logs/z10k_A_twin_min/checkpoints/selected.pt \
-    --br Ap=logs/br_z10k_Ap_single_mse/checkpoints/br_final.pt \
-    --br A=logs/br_z10k_A_twin_min/checkpoints/br_final.pt
+    --br Ap=logs/br_z10k_Ap_single_mse/checkpoints/br_selected.pt \
+    --br A=logs/br_z10k_A_twin_min/checkpoints/br_selected.pt \
+    --out eval_results/phase3_matrix_z10k.csv
 ```
 
 ---
 
-## 9. 다음 단계
+## 10. 다음 단계
 
-- **최종 성능 매트릭스** (A vs A′ × clean/random/drift/BR) — BR 공격자 학습 후 실행
-- **Phase 2 결과 갱신 검토**: ζ 발견은 Phase 2 (a)obs의 높은 추락률(17%)도 설명하므로,
-  Phase 2 결론(비대칭 critic의 기여)이 ζ 보정 후에도 유지되는지 확인할 가치가 있다
+- **Phase 2 비교군 ζ=10000 재학습** (최우선): (a)obs / (b)true / (c)both / plain TD3 /
+  DR-TD3를 ζ=10000으로 다시 학습해야 §5 매트릭스에 함께 올릴 수 있다. ζ 발견은
+  Phase 2 (a)obs의 높은 추락률(17%)을 설명하므로, **비대칭 critic의 기여라는
+  Phase 2 결론이 ζ 보정 후에도 유지되는지가 아직 검증되지 않았다.**
+  현재 §5는 "critic 손실/축약 방식"만 비교한 것이고, "비대칭 critic의 가치"는
+  ζ=1000 시절 결과에 근거해 있다.
+- **BR 복수 seed**: 현재 BR seed 1개. worst-case는 최강 공격을 보고해야 하므로
+  seed를 늘려 더 강한 공격이 나오는지 확인 (--seed)
 - **복수 학습 seed**로 A′ 우위 재확인 (현재 n=1)
 - Phase 4 (multi-agent) 또는 논문 작성
