@@ -63,9 +63,9 @@ def main(args):
 
     # --- 환경 (본안과 동일 과제 — make_env 재사용) ---
     env      = make_env(target_pos, gui=args.gui, episode_len=args.episode_len,
-                        randomize_target=randomize)
+                        randomize_target=randomize, zeta=args.zeta)
     env_eval = make_env(target_pos, gui=False,    episode_len=args.episode_len,
-                        randomize_target=randomize)
+                        randomize_target=randomize, zeta=args.zeta)
 
     obs_dim  = env.observation_space.shape[0]   # 피조 관측 스택 52
     user_dim = 4
@@ -200,6 +200,11 @@ if __name__ == "__main__":
     p.add_argument("--fixed_target",  action="store_true",
                    help="목표 무작위화 끄기 (구 실험 재현용)")
     p.add_argument("--load",          default=None, help="이어서 학습할 체크포인트")
+    # ★ 본안((a)/(b)/(c))과 반드시 같은 값을 써야 한다. ζ는 "추락이 생존보다 싼가"를
+    #   결정하는 임계값이므로(Phase3_결과정리.md §3) 비용 함수 자체를 바꾼다.
+    #   ζ가 다른 모델은 같은 표에 올려 비교할 수 없다.
+    p.add_argument("--zeta",          type=float, default=None,
+                   help="추락 페널티 ζ (기본 None=환경 기본값 10000)")
     p.add_argument("--warmstart",     default=None,
                    help="Phase 1 TD3 체크포인트 — 액터만 이식해 초기화")
     p.add_argument("--actor_delay",   type=int, default=20000,
