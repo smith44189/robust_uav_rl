@@ -115,8 +115,13 @@ def rollout_cell(env, act_fn, attack_kind, n_episodes, seed, br_fn=None,
                }.get(attack_kind)
 
     step_costs, biases, crashes = [], [], 0
-    for _ in range(n_episodes):
-        state, obs, _ = env.reset()
+    for ep_i in range(n_episodes):
+        # ★ 에피소드마다 결정론적 seed → 모든 정책·모든 공격이 "같은 과제 시퀀스"
+        #   (같은 목표 위치 순서)를 겪는 짝지은 비교(paired comparison)가 된다.
+        #   seed를 주지 않으면 env.np_random이 생성 시점 OS 엔트로피에서 출발해
+        #   계속 흘러가므로, 환경을 공유하는 정책들이 서로 다른 과제를 풀게 되고
+        #   비교에 불필요한 분산이 섞인다(재현도 불가능).
+        state, obs, _ = env.reset(seed=seed * 100_000 + ep_i)
         if spoofer is not None:
             spoofer.reset()
         tc, n = 0.0, 0

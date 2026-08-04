@@ -69,8 +69,11 @@ def sweep_one(env, act_fn, n_episodes, seed):
                    "drift":  SlowDriftSpoofer(ctrl_freq=ctrl_freq, rng=rng),
                    }.get(kind)
         step_costs, crashes = [], 0
-        for _ in range(n_episodes):
-            _, obs, _ = env.reset()
+        for ep_i in range(n_episodes):
+            # ★ 모든 후보 체크포인트가 같은 과제 시퀀스를 겪도록 결정론적 seed.
+            #   (seed 없이 reset하면 후보마다 다른 목표를 풀게 되어, 선택이
+            #    실력이 아니라 어떤 목표를 뽑았는지에 좌우된다.)
+            _, obs, _ = env.reset(seed=seed * 100_000 + ep_i)
             if spoofer is not None:
                 spoofer.reset()
             tc, n = 0.0, 0

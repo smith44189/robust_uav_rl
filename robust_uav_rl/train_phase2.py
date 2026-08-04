@@ -33,6 +33,7 @@ import argparse
 import os
 import sys
 import numpy as np
+import torch
 
 # 이 스크립트를 robust_uav_rl/ 폴더 안에서 직접 실행할 때도 `robust_uav_rl`
 # 패키지를 임포트할 수 있도록, 상위 폴더를 모듈 검색 경로에 추가한다.
@@ -164,6 +165,16 @@ def main(args):
     os.makedirs(ckpt_dir, exist_ok=True)
 
     logger = Logger(run_dir)
+
+    # --- 시드 고정 (재현성 + 복수 seed 실험) --------------------------- #
+    # 난수 소비처가 셋이므로 모두 고정해야 한다:
+    #   numpy — 워밍업 무작위 행동, 탐험 노이즈, 리플레이 버퍼 샘플링
+    #   torch — 신경망 가중치 초기화, 타깃 정책 스무딩 노이즈
+    #   env   — 목표 무작위화 (gymnasium np_random; reset(seed=)로 주입)
+    # 셋 중 하나라도 빠지면 "같은 seed = 같은 학습"이 성립하지 않는다.
+    np.random.seed(args.seed)
+    torch.manual_seed(args.seed)
+
     # 초기 목표 (randomize_target=True면 reset()마다 재샘플되므로 초기값일 뿐).
     target_pos = np.array([0.0, 0.0, 1.0], dtype=np.float32)
     randomize  = not args.fixed_target
@@ -173,6 +184,13 @@ def main(args):
                         eta=args.eta, zeta=args.zeta, randomize_target=randomize)
     env_eval = make_env(target_pos, gui=False,    episode_len=args.episode_len,
                         eta=args.eta, zeta=args.zeta, randomize_target=randomize)
+
+    # 환경 RNG(목표 무작위화) 시드 주입 — 한 번만 주면 이후 reset()들이 그 스트림을
+    # 결정론적으로 이어간다. env_eval은 오프셋을 줘서 학습 과제와 평가 과제가
+    # 같은 목표 순서를 밟지 않게 한다(평가가 학습 과제를 그대로 재방문하면
+    # 일반화가 아니라 암기를 재는 셈이 된다).
+    env.reset(seed=args.seed)
+    env_eval.reset(seed=args.seed + 10_000)
 
     # --- 차원 정보 ---
     state_dim = env.observation_space.shape[0]  # 진짜 x 스택 52 (= 13차원 × 4프레임)
@@ -394,6 +412,9 @@ if __name__ == "__main__":
                    help="critic 출력 bias κ — 시작 시 Q≡κ 상수로 두어 log-barrier의 "
                         "strictly feasible 초기해를 만든다 (논문 Algorithm 2). "
                         "비용 설정에선 κ > ζ 필요. logbarrier 사용 시 반드시 지정")
+    p.add_argument("--seed",          type=int,   default=0,
+                   help="학습 시드 (numpy/torch/환경 목표무작위화 모두 고정). "
+                        "복수 seed 실험 시 이 값만 바꿔 재현 가능하게 반복할 것")
     p.add_argument("--lr_adv",        type=float, default=1e-4,
                    help="적대자 액터 학습률. 무작위 목표 과제에서 zero-sum 순환이 "
                         "수렴하지 않을 때(2026-07-13 파일럿 진단) 사용자보다 "

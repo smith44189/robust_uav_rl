@@ -33,6 +33,7 @@ import argparse
 import os
 import sys
 import numpy as np
+import torch
 
 # robust_uav_rl 패키지를 임포트할 수 있도록 상위 폴더를 모듈 검색 경로에 추가.
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -78,7 +79,9 @@ def main(args):
     os.makedirs(ckpt_dir, exist_ok=True)
 
     logger = Logger(run_dir)
-    np.random.seed(args.seed)   # 복수 seed BR 학습의 재현성
+    # 복수 seed BR 학습의 재현성 — numpy/torch/환경 셋 다 고정해야 성립한다.
+    np.random.seed(args.seed)
+    torch.manual_seed(args.seed)
 
     target_pos = np.array([0.0, 0.0, 1.0], dtype=np.float32)
     randomize  = not args.fixed_target
@@ -86,6 +89,10 @@ def main(args):
                         eta=args.eta, zeta=args.zeta, randomize_target=randomize)
     env_eval = make_env(target_pos, gui=False, episode_len=args.episode_len,
                         eta=args.eta, zeta=args.zeta, randomize_target=randomize)
+
+    # 환경 RNG(목표 무작위화) 시드 주입 — 본안 학습 스크립트와 동일 규약.
+    env.reset(seed=args.seed)
+    env_eval.reset(seed=args.seed + 10_000)
 
     dim = env.observation_space.shape[0]
     adv_max = np.array([env._mu_max_xy, env._mu_max_xy, env._mu_max_z],

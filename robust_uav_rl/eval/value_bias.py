@@ -130,8 +130,9 @@ def measure(env, agent, attack_kind: str, n_episodes: int, seed: int,
     td_all, spread_all, horizons = [], [], []   # 진단용 (TD 오차 / 쌍둥이 간격 / 지평)
     tail_fracs, crashes = [], 0
 
-    for _ in range(n_episodes):
-        state, obs, _ = env.reset()
+    for ep_i in range(n_episodes):
+        # ★ 조건(clean/random/drift/learned)끼리 같은 과제 시퀀스를 겪도록 고정.
+        state, obs, _ = env.reset(seed=seed * 100_000 + ep_i)
         if spoofer is not None:
             spoofer.reset()
 
