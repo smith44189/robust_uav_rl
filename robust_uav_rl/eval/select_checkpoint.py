@@ -25,6 +25,7 @@
 import argparse
 import glob
 import os
+import shutil
 import sys
 import numpy as np
 import torch
@@ -92,9 +93,13 @@ def sweep_one(env, act_fn, n_episodes, seed):
 
 def main(args):
     # --run 에 준 각 디렉토리의 checkpoints/*.pt 를 모두 수집.
+    # ★ selected*.pt 는 제외한다 — 이전 실행이 남긴 "선택 결과"의 복사본이므로
+    #   후보에 넣으면 (i) 같은 가중치를 두 번 채점하고, (ii) 그것이 최선으로
+    #   뽑히면 자기 자신에게 덮어쓰기를 시도해 SameFileError로 죽는다.
     ckpts = []
     for run in args.run:
-        found = sorted(glob.glob(os.path.join(run, "checkpoints", "*.pt")))
+        found = sorted(p for p in glob.glob(os.path.join(run, "checkpoints", "*.pt"))
+                       if not os.path.basename(p).startswith("selected"))
         if not found:
             print(f"[warn] {run}/checkpoints 에 체크포인트 없음")
         ckpts += found
@@ -119,16 +124,33 @@ def main(args):
               f"drift {d['drift']['crash']*100:.0f}%)")
     env.close()
 
-    # ---- 순위 결정 ----
-    if args.rank == "crash":
-        rows.sort(key=lambda r: (r[1], r[2]))   # 추락률 → cost
-    else:
-        rows.sort(key=lambda r: (r[2], r[1]))   # cost → 추락률
+    # ---- 순위 기준 ----
+    # crash: 추락률 우선(동점이면 cost) / cost: 그 반대.
+    key = ((lambda r: (r[1], r[2])) if args.rank == "crash"
+           else (lambda r: (r[2], r[1])))
 
-    best = rows[0]
+    # ---- run(=모델)별로 각자의 최선을 고른다 ----
+    # ★ 여러 run을 한 번에 스윕해도 선택은 반드시 run 단위여야 한다.
+    #   각 run은 최종 비교표의 서로 다른 행(다른 방법)이므로, 전체에서 하나만
+    #   고르면 나머지 방법은 대표 정책이 없어 표를 채울 수 없다.
     print("\n" + "=" * 90)
-    print(f"★ 최선 체크포인트: {best[0]}")
-    print(f"  crash평균={best[1]*100:.1f}%  스텝당cost평균={best[2]:.2f}")
+    print("★ 모델별 최선 체크포인트")
+    print("=" * 90)
+    for run in args.run:
+        run_rows = [r for r in rows
+                    if os.path.abspath(r[0]).startswith(os.path.abspath(run) + os.sep)]
+        if not run_rows:
+            continue
+        best = min(run_rows, key=key)
+        print(f"  {os.path.basename(run.rstrip(os.sep)):<22} → "
+              f"{os.path.basename(best[0]):<24} "
+              f"crash평균={best[1]*100:5.1f}%  cost평균={best[2]:7.2f}")
+        if args.link:
+            # 고정 이름 selected.pt 로 복사 → 이후 단계(BR 학습·매트릭스) 명령 단순화.
+            # 심볼릭 링크 대신 복사: 체크포인트가 지워져도 선택이 남도록.
+            dst = os.path.join(run, "checkpoints", "selected.pt")
+            shutil.copyfile(best[0], dst)
+            print(f"  {'':22}   저장: {os.path.relpath(dst)}")
     print("=" * 90)
     print("주의: 이 선택에 쓴 seed와 다른 seed로 최종 평가(evaluation_matrix)를 "
           "돌려야 선택 편향이 없다.")
@@ -146,5 +168,7 @@ if __name__ == "__main__":
     p.add_argument("--zeta",        type=float, default=None,
                    help="추락 페널티 ζ (미지정=환경 기본 10000). ★Phase 2 모델은 1000★")
     p.add_argument("--rank", default="crash", choices=["crash", "cost"])
+    p.add_argument("--link", action="store_true",
+                   help="run별 최선을 checkpoints/selected.pt 로 저장")
     p.add_argument("--fixed_target", action="store_true")
     main(p.parse_args())
