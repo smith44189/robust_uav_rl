@@ -105,7 +105,30 @@ def rollout_cell(env, act_fn, attack_kind, n_episodes, seed, br_fn=None,
       RandomSpoofer와 세기를 맞추려면 1.0(평균 ‖μ‖≈0.56) 사용 — 이때 drift와
       random의 차이는 "방향 고정 단조 누적 vs 무작위 방향"만 남아 시간 구조
       효과를 분리할 수 있다.
-    반환 dict: step_cost / bias / crash (평균), step_cost_std
+    ■ 비용 지표를 왜 네 가지로 분해하는가
+        비용은 학습의 목적함수이므로 평가에서 빼면 안 된다. 그런데 ζ=10000이
+        정상 추종 비용(≈1~250)의 40~10000배라, 추락 1건이 에피소드 평균을
+        지배해 표준편차가 평균보다 커진다(=평균만으로는 순위를 못 읽는다).
+        heavy tail을 서로 다른 방식으로 다루는 네 지표를 함께 낸다:
+
+        step_cost         : ζ 포함 스텝당비용의 "평균". 목적함수 그 자체지만
+                            극단값에 취약 — 사실상 추락률을 다시 반영한다.
+        step_cost_median  : 같은 값의 "중앙값". 극단값에 강하지만, 추락률이
+                            50% 미만이면 추락 에피소드를 아예 보지 못한다
+                            → 반드시 crash와 함께 읽을 것. 단독 사용 금지.
+        track_cost        : ζ를 뺀 순수 추종 비용(전체 에피소드).
+                            heavy tail은 사라지지만 "에피소드 길이 편향"이 남는다
+                            — 추락 에피소드는 5스텝(전부 오차 큰 초반)만 평균하고
+                            생존 에피소드는 240스텝을 평균하는데 둘이 같은
+                            가중치를 받는다. 즉 추락률 정보가 다시 섞여 든다.
+        track_cost_surv   : ζ를 뺀 추종 비용을 "완주한 에피소드에서만" 평균.
+                            길이 편향이 없어 "성공했을 때의 추종 품질"로 읽힌다.
+                            남는 문제는 선택 효과(어려운 에피소드에서 추락한
+                            정책은 쉬운 것만 남아 유리) — 평가가 짝지어져 있으므로
+                            survived 마스크를 정책 간 교집합으로 좁혀 해결한다
+                            (main()이 per-episode CSV를 남긴다).
+
+    반환 dict: 위 네 비용 + bias / crash + per-episode 배열(공통부분집합 분석용)
     """
     rng = np.random.RandomState(seed)
     ctrl_freq = int(env.CTRL_FREQ)
@@ -115,6 +138,7 @@ def rollout_cell(env, act_fn, attack_kind, n_episodes, seed, br_fn=None,
                }.get(attack_kind)
 
     step_costs, biases, crashes = [], [], 0
+    track_costs, survived, lengths = [], [], []
     for ep_i in range(n_episodes):
         # ★ 에피소드마다 결정론적 seed → 모든 정책·모든 공격이 "같은 과제 시퀀스"
         #   (같은 목표 위치 순서)를 겪는 짝지은 비교(paired comparison)가 된다.
@@ -124,7 +148,7 @@ def rollout_cell(env, act_fn, attack_kind, n_episodes, seed, br_fn=None,
         state, obs, _ = env.reset(seed=seed * 100_000 + ep_i)
         if spoofer is not None:
             spoofer.reset()
-        tc, n = 0.0, 0
+        tc, tk, n = 0.0, 0.0, 0
         term = trunc = False
         info = {}
         while not (term or trunc):
@@ -136,17 +160,33 @@ def rollout_cell(env, act_fn, attack_kind, n_episodes, seed, br_fn=None,
             else:
                 mu = spoofer.step()
             state, obs, _, term, trunc, info = env.step(u, mu)
-            tc += env._last_c_user
+            tc += env._last_c_user    # ζ 포함 (목적함수)
+            tk += env._last_c_track   # ζ 제외 (순수 추종)
             n  += 1
         step_costs.append(tc / n)
+        track_costs.append(tk / n)
+        lengths.append(n)
+        survived.append(not term)     # term=추락, trunc=완주
         biases.append(float(np.linalg.norm(info["pos_error"])))
         if term:
             crashes += 1
+
+    surv = np.array(survived, dtype=bool)
+    tk_arr = np.array(track_costs)
     return {
-        "step_cost":     float(np.mean(step_costs)),
-        "step_cost_std": float(np.std(step_costs)),
-        "bias":          float(np.mean(biases)),
-        "crash":         crashes / n_episodes,
+        "step_cost":        float(np.mean(step_costs)),
+        "step_cost_std":    float(np.std(step_costs)),
+        "step_cost_median": float(np.median(step_costs)),
+        "track_cost":       float(np.mean(tk_arr)),
+        # 전부 추락하면 생존 표본이 없다 → nan (0으로 두면 "완벽"으로 오독됨).
+        "track_cost_surv":  float(np.mean(tk_arr[surv])) if surv.any() else float("nan"),
+        "n_survived":       int(surv.sum()),
+        "bias":             float(np.mean(biases)),
+        "crash":            crashes / n_episodes,
+        # 공통 생존 부분집합 분석용 per-episode 원자료 (main()이 CSV로 저장).
+        "_per_ep": {"step_cost": step_costs, "track_cost": track_costs,
+                    "survived": [int(s) for s in survived], "length": lengths,
+                    "bias": biases},
     }
 
 
@@ -187,36 +227,74 @@ def main(args):
             cell = rollout_cell(env, act_fn, atk, args.episodes, args.seed,
                                 br_fn=br_fn, drift_rate=args.drift_rate)
             results[name][atk] = cell
-            print(f"  {atk:>6}: 스텝당cost={cell['step_cost']:7.2f}"
-                  f"±{cell['step_cost_std']:6.2f}  bias={cell['bias']:5.3f}m  "
-                  f"crash={cell['crash']*100:5.1f}%")
+            print(f"  {atk:>6}: crash={cell['crash']*100:5.1f}%  "
+                  f"추종cost(생존)={cell['track_cost_surv']:7.2f}  "
+                  f"추종cost(전체)={cell['track_cost']:7.2f}  │  "
+                  f"목적함수 평균={cell['step_cost']:8.2f}"
+                  f"±{cell['step_cost_std']:7.2f} 중앙값={cell['step_cost_median']:7.2f}  "
+                  f"bias={cell['bias']:5.3f}m")
     env.close()
 
-    # ---- 요약 표 출력 ----
-    print("\n" + "=" * 100)
-    print(f"{'정책':<8}" + "".join(f"│ {a:^27}" for a in attacks + ["br"]))
-    print(f"{'':<8}" + "│ 스텝당cost / bias / crash%  " * (len(attacks) + 1))
-    print("-" * 100)
-    for name in policies:
-        row = f"{name:<8}"
-        for atk in attacks + ["br"]:
-            c = results[name].get(atk)
-            row += ("│ " + (f"{c['step_cost']:7.2f} / {c['bias']:5.3f} / "
-                            f"{c['crash']*100:5.1f} " if c else " " * 27))
-        print(row)
-    print("=" * 100)
+    # ---- 요약 표 출력 (지표별로 한 장씩) ----
+    # 한 표에 다 넣으면 읽을 수 없으므로, 서로 다른 질문에 답하는 지표를 분리한다.
+    views = [
+        ("추락률 %  (안전성: 얼마나 자주 실패하는가)",
+         lambda c: f"{c['crash']*100:6.1f}"),
+        ("추종비용 (생존 에피소드만 — 성공했을 때의 추종 품질)",
+         lambda c: f"{c['track_cost_surv']:6.2f}"),
+        ("추종비용 (전체 — ζ 제외, 길이 편향 있음)",
+         lambda c: f"{c['track_cost']:6.2f}"),
+        ("목적함수 중앙값 (ζ 포함, 극단값에 강함 — 반드시 추락률과 함께 볼 것)",
+         lambda c: f"{c['step_cost_median']:6.2f}"),
+        ("목적함수 평균 (ζ 포함 — 추락 1건이 지배하므로 참고용)",
+         lambda c: f"{c['step_cost']:6.1f}"),
+        ("tracking bias [m]",
+         lambda c: f"{c['bias']:6.3f}"),
+    ]
+    allatk = attacks + ["br"]
+    for title, fmt in views:
+        print(f"\n■ {title}")
+        print(f"  {'정책':<14}" + "".join(f"{a:>10}" for a in allatk))
+        print("  " + "-" * (14 + 10 * len(allatk)))
+        for name in policies:
+            row = f"  {name:<14}"
+            for atk in allatk:
+                c = results[name].get(atk)
+                row += f"{fmt(c):>10}" if c else " " * 10
+            print(row)
 
     # ---- CSV 저장 (논문 표/그림 재료) ----
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
     with open(args.out, "w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["policy", "attack", "step_cost", "step_cost_std",
-                    "bias", "crash", "episodes", "seed"])
+        w.writerow(["policy", "attack", "crash", "track_cost_surv", "track_cost",
+                    "step_cost_median", "step_cost", "step_cost_std",
+                    "n_survived", "bias", "episodes", "seed"])
         for name in policies:
             for atk, c in results[name].items():
-                w.writerow([name, atk, c["step_cost"], c["step_cost_std"],
-                            c["bias"], c["crash"], args.episodes, args.seed])
+                w.writerow([name, atk, c["crash"], c["track_cost_surv"],
+                            c["track_cost"], c["step_cost_median"], c["step_cost"],
+                            c["step_cost_std"], c["n_survived"], c["bias"],
+                            args.episodes, args.seed])
     print(f"[matrix] CSV 저장 → {args.out}")
+
+    # ---- per-episode 원자료 저장 ----
+    # 짝지은 평가이므로 episode 인덱스가 정책 간에 같은 과제를 가리킨다.
+    # → "모든 정책이 공통으로 생존한 에피소드"에서만 추종비용을 비교하면
+    #   생존 조건부 지표의 선택 효과(어려운 과제에서 추락한 정책이 쉬운 것만
+    #   남아 유리해지는 문제)를 제거할 수 있다.
+    ep_out = os.path.splitext(args.out)[0] + "_per_episode.csv"
+    with open(ep_out, "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["policy", "attack", "episode", "step_cost", "track_cost",
+                    "survived", "length", "bias"])
+        for name in policies:
+            for atk, c in results[name].items():
+                pe = c["_per_ep"]
+                for i in range(len(pe["step_cost"])):
+                    w.writerow([name, atk, i, pe["step_cost"][i], pe["track_cost"][i],
+                                pe["survived"][i], pe["length"][i], pe["bias"][i]])
+    print(f"[matrix] per-episode CSV 저장 → {ep_out}")
 
 
 if __name__ == "__main__":

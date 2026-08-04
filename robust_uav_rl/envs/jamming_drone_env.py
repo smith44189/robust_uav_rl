@@ -170,9 +170,10 @@ class JammingDroneEnv(BaseRLAviary):
         # 직전 스텝의 μ — rate clip의 기준점. reset 시 0으로 초기화.
         self._mu_prev = np.zeros(3, dtype=np.float32)
         # 마지막 스텝 비용 성분 (평가에서 추종 비용만 따로 읽기 위함 — Phase 1과 동일).
-        self._last_c_user = 0.0
-        self._last_c_dist = 0.0
-        self._last_fail   = False
+        self._last_c_user  = 0.0
+        self._last_c_track = 0.0   # ζ를 뺀 순수 추종 비용 (평가 지표 분해용)
+        self._last_c_dist  = 0.0
+        self._last_fail    = False
         # 진짜 상태 프레임 큐(크리틱용)와 피조 관측 프레임 큐(액터용)를 "따로" 유지.
         self._state_queue: deque = deque(maxlen=self._n_frames)  # 진짜 x 프레임들
         self._obs_queue:   deque = deque(maxlen=self._n_frames)  # 피조 õ 프레임들
@@ -375,9 +376,10 @@ class JammingDroneEnv(BaseRLAviary):
 
         # 성분을 따로 보관 → 평가 시 "추종 비용(c_user)"만 순수하게 측정 가능.
         # (학습에는 아래 반환값 c_user − c_dist 를 그대로 쓴다.)
-        self._last_c_user = c_user   # 추종 비용 (기만 대응 성능의 진짜 지표)
-        self._last_c_dist = c_dist   # 적대자 페널티 항 η²‖μ‖²
-        self._last_fail   = bool(fail)
+        self._last_c_user  = c_user          # 추종 비용 + 추락 페널티
+        self._last_c_track = cp + cv + cro   # ★ζ 제외한 순수 추종 비용
+        self._last_c_dist  = c_dist          # 적대자 페널티 항 η²‖μ‖²
+        self._last_fail    = bool(fail)
 
         return c_user - c_dist
 
