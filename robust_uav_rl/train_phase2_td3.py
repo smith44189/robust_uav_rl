@@ -98,6 +98,7 @@ def main(args):
         action_dim=user_dim,
         max_action=1.0,
         actor_delay=args.actor_delay,   # 크리틱 워밍업 (warm-start 보호)
+        twin_reduce=args.twin_reduce,
     )
 
     if args.load:
@@ -217,6 +218,9 @@ if __name__ == "__main__":
                    help="추락 페널티 ζ (기본 None=환경 기본값 10000)")
     p.add_argument("--warmstart",     default=None,
                    help="Phase 1 TD3 체크포인트 — 액터만 이식해 초기화")
+    p.add_argument("--twin_reduce",   default="min", choices=["min", "none"],
+                   help="min=표준 TD3(clipped double-Q) / none=단일 Q. "
+                        "본안이 단일 Q이므로 축약을 맞춘 대조군이 필요할 때 none 사용")
     p.add_argument("--seed",          type=int, default=0,
                    help="학습 시드 (numpy/torch/환경 목표무작위화 모두 고정)")
     p.add_argument("--actor_delay",   type=int, default=20000,

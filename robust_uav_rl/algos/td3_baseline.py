@@ -94,7 +94,19 @@ class TD3:
         buffer_size: int = int(1e6),
         hidden_dim: int  = 256,
         device: str      = "auto",
+        twin_reduce: str = "min",
     ):
+        """
+        twin_reduce : 타깃 계산에서 두 Q를 합치는 방식.
+            "min"  — 표준 TD3의 clipped double-Q (기본값, 논문 그대로).
+            "none" — Q1만 사용하는 단일 critic. 본안((a)/(b)/(c))이 단일 Q를 쓰므로,
+                     축약 방식을 맞춰 "적대적 학습 유무"만 남기고 비교할 때 사용한다.
+                     Phase3_결과정리.md §4에서 ζ=10000일 때 twin-min이 Q를 아래로
+                     표류시켜 해롭다는 것이 확인됐으므로, baseline이 그 결함을 지고
+                     비교당하지 않았는지 확인하는 대조군이 필요하다.
+        """
+        assert twin_reduce in ("min", "none")
+        self.twin_reduce = twin_reduce
         if device == "auto":
             self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
         else:
@@ -171,12 +183,16 @@ class TD3:
                 -self.max_action, self.max_action)
 
             q1_next, q2_next = self.critic_target(next_state, u_tilde)
-            q_next   = torch.min(q1_next, q2_next)              # clipped double-Q
+            # "min"=표준 TD3의 clipped double-Q / "none"=단일 critic(Q1만).
+            q_next = (torch.min(q1_next, q2_next) if self.twin_reduce == "min"
+                      else q1_next)
             target_q = cost + (1.0 - done) * self.gamma * q_next
 
         q1, q2 = self.critic(state, u)
+        # twin_reduce="none"이면 Q2는 쓰지도 학습하지도 않는다 (단일 critic).
         critic_loss = (nn.functional.mse_loss(q1, target_q)
-                       + nn.functional.mse_loss(q2, target_q))
+                       + (nn.functional.mse_loss(q2, target_q)
+                          if self.twin_reduce == "min" else 0.0))
 
         self.critic_opt.zero_grad()
         critic_loss.backward()
