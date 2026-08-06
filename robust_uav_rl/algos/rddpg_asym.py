@@ -197,6 +197,7 @@ class RDDPGAsym:
         adv_max_action = (1.0, 1.0, 0.3),
         critic_mode: str = "both",
         twin_reduce: str = "min",
+        actor_update: str = "simultaneous",
         critic_loss: str = "mse",
         eta_lb: float = 0.015,
         lb_nu: float = 100.0,
@@ -235,6 +236,17 @@ class RDDPGAsym:
         self.user_max_action   = user_max_action
         self.critic_mode       = critic_mode
         self.twin_reduce       = twin_reduce
+        # ★ 액터 갱신 방식 — 논문의 이론과 알고리즘이 서로 다르다.
+        #   "simultaneous": 논문 Algorithm 1 line 15 그대로.
+        #       θ ← θ − α∇_θ L(θ,φ),  φ ← φ + β∇_φ L(θ,φ)  ← 같은 (θ,φ)에서 계산
+        #   "alternating" : 논문 Section 4의 primal-dual 이론 그대로.
+        #       θ_{k+1} = θ_k − α∇_θ J(θ_k, φ_k)
+        #       φ_{k+1} = φ_k + β∇_φ J(θ_{k+1}, φ_k)        ← 갱신된 θ 사용
+        #   동시 GDA는 안장점 문제에서 순환·발산이 알려져 있다 (J=xy, α=0.1에서
+        #   ‖(x,y)‖가 2000스텝에 1.41→29640; 교대는 1.37~1.41 유계). 실측상 RDDPG
+        #   세 변형 모두 학습 후반 clean 추락률이 0~60%를 오가므로 그 검증용 인자.
+        assert actor_update in ("simultaneous", "alternating")
+        self.actor_update      = actor_update
         self.critic_loss       = critic_loss
         self.eta_lb            = float(eta_lb)
         self.lb_nu             = float(lb_nu)
@@ -504,33 +516,49 @@ class RDDPGAsym:
             #   backward()가 ∇_θ π_θ(õ)·∇_u Q(·)를 자동으로 연쇄 계산한다.
             # freeze_user(BR 공격자 학습)면 사용자 행동은 그래디언트 없이 계산
             # — 동결된 피해자 정책은 상수 취급, 적대자만 상승(ascent)한다.
-            if self.freeze_user:
-                with torch.no_grad():
-                    u_pred = self.user_actor(obs)
+            if self.actor_update == "simultaneous" or self.freeze_user:
+                # --- 동시 갱신 (논문 Algorithm 1 line 15) ---
+                # 한 번의 backward로 두 액터 그래디언트를 같은 (θ,φ)에서 계산.
+                if self.freeze_user:
+                    with torch.no_grad():
+                        u_pred = self.user_actor(obs)
+                else:
+                    u_pred = self.user_actor(obs)   # 사용자: 피조 관측 õ
+                mu_pred = self.adv_actor(state)     # 적대자: 진짜 상태 x
+                actor_loss = self.critic.q1_only(critic_in, u_pred, mu_pred).mean()
+
+                if not self.freeze_user:
+                    self.user_actor_opt.zero_grad()
+                self.adv_actor_opt.zero_grad()
+                actor_loss.backward()
+                if not self.freeze_user:
+                    self.user_actor_opt.step()
+                # 적대자는 경사 상승 — Adam은 빼는 방향뿐이므로 부호를 뒤집는다.
+                for param in self.adv_actor.parameters():
+                    if param.grad is not None:
+                        param.grad.neg_()
+                self.adv_actor_opt.step()
             else:
-                u_pred = self.user_actor(obs)  # 사용자 정책: 피조 관측 õ 입력
-            mu_pred = self.adv_actor(state)    # 적대자 정책: 진짜 상태 x 입력
-            actor_loss = self.critic.q1_only(critic_in, u_pred, mu_pred).mean()
-
-            # 액터 옵티마이저를 초기화한 뒤, 단 한 번의 backward로
-            # (동결이 아닌) 액터 파라미터들의 그래디언트를 동시에 계산한다.
-            if not self.freeze_user:
+                # --- 교대 갱신 (논문 Section 4 primal-dual 이론) ---
+                # (1) 적대자를 상수로 두고 사용자를 먼저 갱신 → θ_{k+1}
+                with torch.no_grad():
+                    mu_fixed = self.adv_actor(state)
+                u_pred = self.user_actor(obs)
+                loss_u = self.critic.q1_only(critic_in, u_pred, mu_fixed).mean()
                 self.user_actor_opt.zero_grad()
-            self.adv_actor_opt.zero_grad()
-            actor_loss.backward()
-
-            # 사용자: 경사 하강 (비용 최소화) → 옵티마이저가 그대로 빼는 방향으로 step.
-            # (freeze_user면 피해자 정책은 절대 건드리지 않는다.)
-            if not self.freeze_user:
+                loss_u.backward()
                 self.user_actor_opt.step()
 
-            # 적대자: 경사 상승 (비용 최대화).
-            # Adam은 "빼는(descent)" 방향으로만 갱신하므로, 그래디언트 부호를
-            # 뒤집어 두면(neg_) 실제로는 더하는(ascent) 효과가 된다.
-            for param in self.adv_actor.parameters():
-                if param.grad is not None:
-                    param.grad.neg_()
-            self.adv_actor_opt.step()
+                # (2) ★갱신된 사용자 θ_{k+1}★ 에 대해 적대자를 갱신.
+                #     동시 갱신과 갈리는 유일한 지점이다.
+                with torch.no_grad():
+                    u_new = self.user_actor(obs)
+                mu_pred = self.adv_actor(state)
+                loss_a = self.critic.q1_only(critic_in, u_new, mu_pred).mean()
+                self.adv_actor_opt.zero_grad()
+                (-loss_a).backward()      # 상승 = 부호 반전 후 하강
+                self.adv_actor_opt.step()
+                actor_loss = loss_u       # 로깅용
 
             # 크리틱 동결 해제 (다음 크리틱 업데이트를 위해).
             for param in self.critic.parameters():

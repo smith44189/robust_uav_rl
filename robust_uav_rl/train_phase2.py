@@ -216,7 +216,8 @@ def main(args):
         user_max_action=1.0,       # 정규화된 행동 범위
         adv_max_action=adv_max,    # 축별 왜곡 한계 [1.0, 1.0, 0.3] m
         critic_mode=args.critic,   # (a) obs / (b) true / (c) both — 3단 ablation
-        twin_reduce=args.twin_reduce,  # min(기본) / max / none(단일 critic)
+        twin_reduce=args.twin_reduce,
+        actor_update=args.actor_update,  # min(기본) / max / none(단일 critic)
         critic_loss=args.critic_loss,  # mse(기본) / logbarrier
         eta_lb=args.eta_lb,
         lb_nu=args.lb_nu,
@@ -419,6 +420,11 @@ if __name__ == "__main__":
     # ★μ 변화율 한계 [m/s]. 기본 1.0은 드론의 탐지 하한(실측 0.105 m/s)의 약 10배라
     #   실제 스푸퍼라면 EKF innovation test에 걸린다(Phase2_재검증 부록 B).
     #   낮추면 적대자가 약해지는 동시에 위협 모델이 현실화된다.
+    # ★논문 Algorithm 1은 동시(simultaneous), Section 4 이론은 교대(alternating)로
+    #   서로 다르다. 동시 GDA는 안장점 문제에서 순환·발산이 알려져 있다.
+    p.add_argument("--actor_update",  default="simultaneous",
+                   choices=["simultaneous", "alternating"],
+                   help="액터 갱신: simultaneous=논문 알고리즘 / alternating=논문 이론")
     p.add_argument("--pull_rate",     type=float, default=None,
                    help="μ 변화율 한계 [m/s] (기본 None=환경 기본값 1.0)")
     p.add_argument("--seed",          type=int,   default=0,
