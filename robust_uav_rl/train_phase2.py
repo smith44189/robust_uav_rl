@@ -47,7 +47,7 @@ from robust_uav_rl.utils.logger import Logger
 
 # ------------------------------------------------------------------ #
 
-def make_env(target_pos, gui=False, episode_len=8.0, eta=2.0,
+def make_env(target_pos, gui=False, episode_len=8.0, eta=10.0,
              randomize_target=True, zeta=None, pull_rate=None):
     """
     환경 생성 헬퍼. 학습용/평가용 환경을 같은 방식으로 만들기 위함.
@@ -57,10 +57,13 @@ def make_env(target_pos, gui=False, episode_len=8.0, eta=2.0,
     대신 평가의 unseen 요소는 "기만 궤적의 생성 방식"(학습된 적대자가 아닌
     RandomSpoofer 무작위 걷기)에서 온다.
 
-    eta: 논문값 10은 μ 스케일에서 패널티가 게임 비용을 지배해 적대자를
-    억압한다(1차 학습 실패 원인 중 하나 — jamming_drone_env.py의 ETA 주석
-    참조). 기본 2.0: 최대 패널티 η²·2.09 ≈ 8.4/step로 1m 기만의 추종 손상
-    (α·1² = 10/step)과 같은 자릿수가 되게 맞춘 값.
+    eta: 논문 Table A.3의 값 10을 그대로 쓴다 (2026-08-06 복원).
+    한때 2.0으로 낮췄으나(패널티가 게임 비용을 지배해 적대자를 억압한다는 판단),
+    그 근거가 된 한계분석이 과도구간에 오염된 측정이었음이 드러나 철회했다.
+    ★더 근본적으로, 손상은 μ의 *크기*가 아니라 *움직임*에서 온다 — 실측상
+    크기 0.5의 진동(추락 33.3%)이 크기 1.0의 고정(20.0%)보다 해롭다. 따라서
+    η²‖μ‖²(크기만 벌하는 항)는 규제하려는 대상을 규제하지 못하며, η는 적대자
+    강도를 조절하는 올바른 손잡이가 아니다. 그 역할은 pull_rate가 맡는다.
 
     randomize_target: 매 에피소드 목표를 박스에서 샘플 (2026-07-13 채택 —
     고정 목표 과적합 방지 + transit 구간 포함. 평가 환경도 같은 과제 분포).
@@ -384,9 +387,8 @@ if __name__ == "__main__":
                    help="PyBullet GUI 창 표시 (디버깅용, 느림)")
     p.add_argument("--load",          default=None,
                    help="이어서 학습할 체크포인트 경로")
-    p.add_argument("--eta",           type=float, default=2.0,    # H∞ 왜곡항 계수
-                   help="비용의 η (−η²‖μ‖²). 논문값 10은 μ 스케일에서 과대 — "
-                        "make_env docstring 참조. 기본 2.0")
+    p.add_argument("--eta",           type=float, default=10.0,   # H∞ 왜곡항 계수
+                   help="비용의 η (−η²‖μ‖²). 논문 Table A.3 값 10 (기본)")
     p.add_argument("--warmstart",     default=None,
                    help="Phase 1 RDDPG 체크포인트 경로 — 사용자 액터만 가져와 "
                         "초기화 (from-scratch hover 습득 실패 대책)")

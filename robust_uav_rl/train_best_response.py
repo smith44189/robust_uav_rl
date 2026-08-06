@@ -203,8 +203,8 @@ if __name__ == "__main__":
     p.add_argument("--save_freq",     type=int,   default=500)
     p.add_argument("--log_freq",      type=int,   default=10)
     p.add_argument("--episode_len",   type=float, default=8.0)
-    p.add_argument("--eta",           type=float, default=2.0,
-                   help="objective=game일 때의 η (track이면 미사용)")
+    p.add_argument("--eta",           type=float, default=10.0,
+                   help="objective=game일 때의 η (track이면 미사용). 논문 Table A.3 값 10")
     p.add_argument("--fixed_target",  action="store_true")
     # ★ 피해자가 학습된 ζ와 반드시 일치시켜야 한다. ζ는 "추락이 생존보다 싼가"를
     #   결정하는 임계값이므로(Phase3_결과정리.md §2), 값이 다르면 공격자가 보는

@@ -329,8 +329,10 @@ if __name__ == "__main__":
     p.add_argument("--br", default=None, help="worst-case 조건용 BR 공격자 (선택)")
     p.add_argument("--episodes",    type=int,   default=50)
     p.add_argument("--episode_len", type=float, default=8.0)
-    p.add_argument("--eta",         type=float, default=2.0,
-                   help="환경의 η — 학습 때와 같아야 게임 비용이 일치한다")
+    p.add_argument("--eta",         type=float, default=10.0,
+                   help="환경의 η — ★학습 때와 같아야 게임 비용이 일치한다. "
+                        "논문 Table A.3 값 10이 기본. η=2로 학습한 구 모델을 "
+                        "측정할 때는 --eta 2 를 명시할 것")
     p.add_argument("--zeta",        type=float, default=None,
                    help="추락 페널티 ζ (미지정=환경 기본 10000). ★Phase 2 모델은 1000★")
     p.add_argument("--drift_rate",  type=float, default=1.0)
