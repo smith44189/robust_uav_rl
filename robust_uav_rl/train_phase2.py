@@ -48,7 +48,7 @@ from robust_uav_rl.utils.logger import Logger
 # ------------------------------------------------------------------ #
 
 def make_env(target_pos, gui=False, episode_len=8.0, eta=2.0,
-             randomize_target=True, zeta=None):
+             randomize_target=True, zeta=None, pull_rate=None):
     """
     환경 생성 헬퍼. 학습용/평가용 환경을 같은 방식으로 만들기 위함.
 
@@ -72,6 +72,8 @@ def make_env(target_pos, gui=False, episode_len=8.0, eta=2.0,
         eta=eta,
         zeta=zeta,   # None이면 환경 기본값(ZETA)
         randomize_target=randomize_target,
+        # ★적대자 약화/현실화 손잡이 — 탐지 하한 0.105 m/s 대비 배수를 정한다.
+        pull_rate=pull_rate,
     )
 
 
@@ -181,9 +183,11 @@ def main(args):
 
     # --- 학습용/평가용 환경 (μ 제약은 물리 법칙이므로 두 환경이 동일) ---
     env      = make_env(target_pos, gui=args.gui, episode_len=args.episode_len,
-                        eta=args.eta, zeta=args.zeta, randomize_target=randomize)
+                        eta=args.eta, zeta=args.zeta, randomize_target=randomize,
+                        pull_rate=args.pull_rate)
     env_eval = make_env(target_pos, gui=False,    episode_len=args.episode_len,
-                        eta=args.eta, zeta=args.zeta, randomize_target=randomize)
+                        eta=args.eta, zeta=args.zeta, randomize_target=randomize,
+                        pull_rate=args.pull_rate)
 
     # 환경 RNG(목표 무작위화) 시드 주입 — 한 번만 주면 이후 reset()들이 그 스트림을
     # 결정론적으로 이어간다. env_eval은 오프셋을 줘서 학습 과제와 평가 과제가
@@ -412,6 +416,11 @@ if __name__ == "__main__":
                    help="critic 출력 bias κ — 시작 시 Q≡κ 상수로 두어 log-barrier의 "
                         "strictly feasible 초기해를 만든다 (논문 Algorithm 2). "
                         "비용 설정에선 κ > ζ 필요. logbarrier 사용 시 반드시 지정")
+    # ★μ 변화율 한계 [m/s]. 기본 1.0은 드론의 탐지 하한(실측 0.105 m/s)의 약 10배라
+    #   실제 스푸퍼라면 EKF innovation test에 걸린다(Phase2_재검증 부록 B).
+    #   낮추면 적대자가 약해지는 동시에 위협 모델이 현실화된다.
+    p.add_argument("--pull_rate",     type=float, default=None,
+                   help="μ 변화율 한계 [m/s] (기본 None=환경 기본값 1.0)")
     p.add_argument("--seed",          type=int,   default=0,
                    help="학습 시드 (numpy/torch/환경 목표무작위화 모두 고정). "
                         "복수 seed 실험 시 이 값만 바꿔 재현 가능하게 반복할 것")
