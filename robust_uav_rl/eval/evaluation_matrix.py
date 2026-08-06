@@ -132,9 +132,18 @@ def rollout_cell(env, act_fn, attack_kind, n_episodes, seed, br_fn=None,
     """
     rng = np.random.RandomState(seed)
     ctrl_freq = int(env.CTRL_FREQ)
-    spoofer = {"random": RandomSpoofer(ctrl_freq=ctrl_freq, rng=rng),
-               "drift":  SlowDriftSpoofer(ctrl_freq=ctrl_freq, rng=rng,
-                                          drift_rate=drift_rate),
+    # ★ drift를 두 세기로 나눠 평가한다 (은밀성-손상 trade-off를 드러내기 위해).
+    #   실측(2026-08-06): 드론은 관측 스택만으로 μ의 이동속도를 추정할 수 있고
+    #   (Δ(피조 위치오차)/Δt − 속도오차; 선형 프로브 R²=0.89) 그 추정 오차 하한이
+    #   약 0.105 m/s다. 따라서
+    #     drift_covert (0.1 m/s) : 탐지 하한 수준 — 실제 스푸퍼가 쓸 은밀한 공격
+    #     drift        (1.0 m/s) : 하한의 10배 — 손상은 크지만 실제로는 탐지될 공격
+    #   학습된 BR 적대자는 스텝의 35%에서 1.0 m/s를 포화시키므로 후자 쪽에 가깝다.
+    spoofer = {"random":       RandomSpoofer(ctrl_freq=ctrl_freq, rng=rng),
+               "drift_covert": SlowDriftSpoofer(ctrl_freq=ctrl_freq, rng=rng,
+                                                drift_rate=0.1),
+               "drift":        SlowDriftSpoofer(ctrl_freq=ctrl_freq, rng=rng,
+                                                drift_rate=drift_rate),
                }.get(attack_kind)
 
     step_costs, biases, crashes = [], [], 0
@@ -215,7 +224,7 @@ def main(args):
                           episode_len_sec=args.episode_len, zeta=args.zeta,
                           randomize_target=not args.fixed_target)
 
-    attacks = ["clean", "random", "drift"]  # br은 지정된 정책만
+    attacks = ["clean", "random", "drift_covert", "drift"]  # br은 지정된 정책만
     results = {}   # results[정책][공격] = 지표 dict
 
     for name, path in policies.items():
