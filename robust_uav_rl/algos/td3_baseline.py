@@ -98,14 +98,20 @@ class TD3:
     ):
         """
         twin_reduce : 타깃 계산에서 두 Q를 합치는 방식.
-            "min"  — 표준 TD3의 clipped double-Q (기본값, 논문 그대로).
+            "max"  — ★비용 최소화에서 논리적으로 맞는 축약★. TD3가 보상 최대화에서
+                     min을 쓰는 이유는 "최적화기가 끌리는 방향의 오차만 증폭된다"는
+                     비대칭이다. 최대화자는 과대추정에 끌리므로 min이 보수적이다.
+                     우리 액터는 비용을 최소화하므로 과소추정에 끌린다 → 보수적
+                     선택은 max다. 비용 정식화에 min을 쓰면 TD3의 설계 의도가
+                     뒤집혀 낙관 편향이 자기강화된다.
+            "min"  — 표준 TD3의 clipped double-Q (보상 최대화 기준 원본).
             "none" — Q1만 사용하는 단일 critic. 본안((a)/(b)/(c))이 단일 Q를 쓰므로,
                      축약 방식을 맞춰 "적대적 학습 유무"만 남기고 비교할 때 사용한다.
                      Phase3_결과정리.md §4에서 ζ=10000일 때 twin-min이 Q를 아래로
                      표류시켜 해롭다는 것이 확인됐으므로, baseline이 그 결함을 지고
                      비교당하지 않았는지 확인하는 대조군이 필요하다.
         """
-        assert twin_reduce in ("min", "none")
+        assert twin_reduce in ("min", "max", "none")
         self.twin_reduce = twin_reduce
         if device == "auto":
             self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -184,8 +190,12 @@ class TD3:
 
             q1_next, q2_next = self.critic_target(next_state, u_tilde)
             # "min"=표준 TD3의 clipped double-Q / "none"=단일 critic(Q1만).
-            q_next = (torch.min(q1_next, q2_next) if self.twin_reduce == "min"
-                      else q1_next)
+            if self.twin_reduce == "min":
+                q_next = torch.min(q1_next, q2_next)
+            elif self.twin_reduce == "max":
+                q_next = torch.max(q1_next, q2_next)   # 비용 최소화의 보수적 선택
+            else:
+                q_next = q1_next
             target_q = cost + (1.0 - done) * self.gamma * q_next
 
         q1, q2 = self.critic(state, u)

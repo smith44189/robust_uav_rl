@@ -86,7 +86,7 @@ class RDDPGAsym:
     Parameters
     ----------
     state_dim        : 진짜 상태 스택 차원 (크리틱 입력, 13×4 = 52)
-    obs_dim          : 피조 관측 스택 차원 (액터 입력, 13×4 = 52)
+    obs_dim          : 관측 스택 차원 (액터 입력, 13×4 = 52)
                        (지금은 같지만 개념적으로 다른 공간이므로 분리해 받는다)
     user_dim         : 사용자 행동 차원 (RPM 4개 → 4)
     adv_dim          : 적대자 행동 차원 (위치 왜곡 3축 → 3)
@@ -198,6 +198,9 @@ class RDDPGAsym:
         critic_mode: str = "both",
         twin_reduce: str = "min",
         actor_update: str = "simultaneous",
+        adv_action_mode: str = "position",
+        dt: float = None,          # 적분 간격 [s] (velocity 모드)
+        mu_box = None,             # μ의 축별 박스 한계 (velocity 모드)
         critic_loss: str = "mse",
         eta_lb: float = 0.015,
         lb_nu: float = 100.0,
@@ -247,6 +250,17 @@ class RDDPGAsym:
         #   세 변형 모두 학습 후반 clean 추락률이 0~60%를 오가므로 그 검증용 인자.
         assert actor_update in ("simultaneous", "alternating")
         self.actor_update      = actor_update
+        # ★적대자 행동의 의미 — 환경의 adv_action_mode와 반드시 일치시킬 것.
+        #   "position": 행동 = μ. 기존 동작.
+        #   "velocity": 행동 = μ̇ [m/s]. rate 제약이 행동 공간에 흡수되어
+        #     ① 탐험 노이즈가 행동 범위 기준으로 정상 스케일되고
+        #     ② 백색 노이즈의 적분이 시간 상관을 만들며(OU 불필요)
+        #     ③ 환경의 매 스텝 클리핑이 사라져 정책 출력이 보존된다.
+        #   이 모드에서는 적대자 액터와 크리틱이 μ를 추가 입력으로 받는다
+        #   (액터: 자기 상태를 알아야 μ̇를 낼 수 있다 / 크리틱: 비용이 μ에 의존).
+        assert adv_action_mode in ("position", "velocity")
+        self.adv_action_mode = adv_action_mode
+        self._vel_mode = (adv_action_mode == "velocity")
         self.critic_loss       = critic_loss
         self.eta_lb            = float(eta_lb)
         self.lb_nu             = float(lb_nu)
@@ -269,8 +283,15 @@ class RDDPGAsym:
         assert self.adv_max_np.shape == (adv_dim,), \
             "adv_max_action은 adv_dim 길이의 축별 한계 벡터여야 한다"
         self._adv_max_t = torch.as_tensor(self.adv_max_np).to(self.device)
+        # velocity 모드용 상수: Δt(적분 간격)와 μ의 축별 박스 한계.
+        #   adv_max_np는 velocity 모드에서 "μ̇의 한계(rate)"를 뜻하므로,
+        #   μ의 박스 한계는 따로 받아야 한다 (mu_box_action).
+        self._dt_t      = torch.as_tensor(
+            float(dt) if dt is not None else 1.0 / 30.0).to(self.device)
+        _box = self.adv_max_np if mu_box is None else np.asarray(mu_box, dtype=np.float32)
+        self._adv_box_t = torch.as_tensor(_box).to(self.device)
 
-        # ---- 사용자 액터 (최소화자) — 입력은 "피조 관측 õ" ----
+        # ---- 사용자 액터 (최소화자) — 입력은 "관측 õ" ----
         # 원본 네트워크, 타깃 네트워크(deepcopy), 옵티마이저를 각각 준비.
         self.user_actor        = Actor(obs_dim, user_dim, user_max_action, hidden_dim).to(self.device)
         self.user_actor_target = copy.deepcopy(self.user_actor)
@@ -278,7 +299,9 @@ class RDDPGAsym:
 
         # ---- 적대자 액터 (최대화자) — 입력은 "진짜 상태 x" (god-view) ----
         # Actor의 max_action에 축별 한계 벡터를 그대로 넘긴다 (networks.py가 지원).
-        self.adv_actor        = Actor(state_dim, adv_dim, self.adv_max_np, hidden_dim).to(self.device)
+        # velocity 모드면 적대자 입력에 현재 μ를 덧붙인다 (자기 상태를 알아야 함).
+        adv_in_dim = state_dim + (adv_dim if self._vel_mode else 0)
+        self.adv_actor        = Actor(adv_in_dim, adv_dim, self.adv_max_np, hidden_dim).to(self.device)
         self.adv_actor_target = copy.deepcopy(self.adv_actor)
         self.adv_actor_opt    = optim.Adam(self.adv_actor.parameters(), lr=lr_adv)
 
@@ -290,7 +313,9 @@ class RDDPGAsym:
             "true": state_dim,
             "both": state_dim + obs_dim,
         }[self.critic_mode]
-        self.critic        = TwinCritic(critic_in_dim, user_dim, adv_dim, hidden_dim,
+        # velocity 모드면 크리틱 행동 입력이 [μ̇, μ] 두 벌 (옵션 A — μ 정보 보존).
+        critic_adv_dim = adv_dim * (2 if self._vel_mode else 1)
+        self.critic        = TwinCritic(critic_in_dim, user_dim, critic_adv_dim, hidden_dim,
                                        init_bias=critic_init_bias).to(self.device)
         self.critic_target = copy.deepcopy(self.critic)
         self.critic_opt    = optim.Adam(self.critic.parameters(), lr=lr_critic)
@@ -318,7 +343,7 @@ class RDDPGAsym:
     def select_user_action(self, obs: np.ndarray,
                            add_noise: bool = True) -> np.ndarray:
         """
-        사용자 행동 선택 — 입력은 반드시 "피조 관측 õ" (배포 조건과 동일).
+        사용자 행동 선택 — 입력은 반드시 "관측 õ" (배포 조건과 동일).
         학습 시엔 탐험용 가우시안 노이즈를 더한다.
         """
         # (obs_dim,) → (1, obs_dim) 배치 차원 추가 후 텐서로.
@@ -331,7 +356,8 @@ class RDDPGAsym:
         return np.clip(a, -self.user_max_action, self.user_max_action)
 
     def select_adv_action(self, state: np.ndarray,
-                          add_noise: bool = True) -> np.ndarray:
+                          add_noise: bool = True,
+                          mu: np.ndarray = None) -> np.ndarray:
         """
         적대자 행동(왜곡 벡터 μ) 선택 — 입력은 "진짜 상태 x" (god-view).
 
@@ -339,7 +365,14 @@ class RDDPGAsym:
         (반환값은 축별 박스만 만족; rate 제약은 환경이 적용하고, 버퍼에는
          환경이 실제 적용한 값(info["mu"])을 저장한다.)
         """
-        s = torch.FloatTensor(state).unsqueeze(0).to(self.device)
+        # velocity 모드: 적대자 입력 = [진짜 상태 x, 현재 μ]. μ 없이 호출하면 0으로 둔다
+        # (에피소드 시작 시점처럼 μ=0인 경우와 동일하게 취급).
+        inp = np.asarray(state, dtype=np.float32)
+        if self._vel_mode:
+            m = np.zeros(self.adv_max_np.shape, dtype=np.float32) if mu is None \
+                else np.asarray(mu, dtype=np.float32)
+            inp = np.concatenate([inp, m])
+        s = torch.FloatTensor(inp).unsqueeze(0).to(self.device)
         with torch.no_grad():
             mu = self.adv_actor(s).cpu().numpy()[0]
         if add_noise:
@@ -354,17 +387,40 @@ class RDDPGAsym:
 
     def store(self, state: np.ndarray, obs: np.ndarray,
               user_action: np.ndarray, adv_action: np.ndarray, cost: float,
-              next_state: np.ndarray, next_obs: np.ndarray, done: float):
+              next_state: np.ndarray, next_obs: np.ndarray, done: float,
+              adv_mu_prev: np.ndarray = None):
         """
         전이 하나를 리플레이 버퍼에 저장 (학습 루프에서 매 스텝 호출).
-        adv_action에는 환경 제약 통과 후 "실제 적용된 μ"(info["mu"])를 넣을 것.
+
+        position 모드: adv_action = 실제 적용된 μ (info["mu"])
+        velocity 모드: adv_action = 실제 적용된 μ̇ (info["mu_dot"]),
+                       adv_mu_prev = 행동 직전의 μ (info["mu_prev"])
+        둘 다 "환경 제약을 통과한 실제 값"이어야 한다 — 크리틱은 실제로 가해진
+        행동으로 학습해야 하기 때문.
         """
         self.replay_buffer.add(state, obs, user_action, adv_action,
-                               cost, next_state, next_obs, done)
+                               cost, next_state, next_obs, done,
+                               adv_mu_prev=adv_mu_prev)
 
     # ------------------------------------------------------------------ #
     # 학습 스텝
     # ------------------------------------------------------------------ #
+
+    def _critic_adv(self, adv_out, mu_prev):
+        """
+        크리틱의 행동 입력을 만든다.
+          position 모드: μ 그대로
+          velocity 모드: [μ̇, clip(μ_prev + μ̇·Δt)]  — 옵션 A
+            비용이 μ에 의존하므로 μ̇만 주면 크리틱이 비용을 예측할 수 없다.
+            μ̇로부터 μ를 계산해 함께 넣으면 논문의 Q(x,u,w)와 같은 정보 조건이 된다.
+            (그래디언트가 μ 경로로도 흐르므로 적대자가 "어디로 갈지"를 학습한다.)
+        """
+        if not self._vel_mode:
+            return adv_out
+        mu_next = torch.maximum(
+            torch.minimum(mu_prev + adv_out * self._dt_t, self._adv_box_t),
+            -self._adv_box_t)
+        return torch.cat([adv_out, mu_next], dim=-1)
 
     def train(self) -> Dict[str, float]:
         """
@@ -378,10 +434,26 @@ class RDDPGAsym:
         self._total_it += 1
 
         # 미니배치 샘플 → 모두 텐서로 변환해 device로.
-        state, obs, u, mu, cost, next_state, next_obs, done = [
+        state, obs, u, mu, cost, next_state, next_obs, done, mu_prev = [
             torch.FloatTensor(x).to(self.device)
             for x in self.replay_buffer.sample(self.batch_size)
         ]
+        # ── velocity 모드의 기호 정리 ────────────────────────────────────
+        #   mu       = 실제 적용된 μ̇ (행동)
+        #   mu_prev  = 행동 직전의 μ (환경 상태)
+        #   mu_now   = 이번 스텝에 실제 적용된 μ = clip(mu_prev + μ̇·Δt)
+        #              → 비용이 이것에 의존하므로 크리틱에 함께 넣는다(옵션 A).
+        #   적대자 액터 입력 = [x, mu_prev] / 다음 스텝 입력 = [x', mu_now]
+        if self._vel_mode:
+            mu_now = torch.maximum(torch.minimum(mu_prev + mu * self._dt_t,
+                                                 self._adv_box_t), -self._adv_box_t)
+            adv_in      = torch.cat([state, mu_prev], dim=-1)
+            adv_in_next = torch.cat([next_state, mu_now], dim=-1)
+            critic_adv  = torch.cat([mu, mu_now], dim=-1)
+        else:
+            mu_now = mu
+            adv_in, adv_in_next = state, next_state
+            critic_adv = mu
 
         # ★ 크리틱이 "어느 쪽 눈"으로 채점하는가 (모듈 docstring의 3단 ablation):
         #   "both" → concat(x, õ): 폐루프 마르코프 상태 쌍 — unbiased (본안).
@@ -403,10 +475,11 @@ class RDDPGAsym:
             # 곱해 "정규화 스케일 → 물리 스케일"로 변환해 적용한다.
             noise_u = (torch.randn_like(u) * self.target_noise).clamp(
                 -self.target_noise_clip, self.target_noise_clip)
+            # 노이즈는 "행동 범위"에 비례 — velocity 모드면 rate 한계 기준이 된다.
             noise_mu = (torch.randn_like(mu) * self.target_noise).clamp(
                 -self.target_noise_clip, self.target_noise_clip) * self._adv_max_t
 
-            # ★ 비대칭 핵심 1: 타깃 "사용자" 행동은 다음 "피조 관측 õ'"으로 뽑는다.
+            # ★ 비대칭 핵심 1: 타깃 "사용자" 행동은 다음 "관측 õ'"으로 뽑는다.
             #   (배포 시 정책이 õ만 보고 행동하므로, 타깃도 같은 조건이어야 일관)
             u_tilde = (self.user_actor_target(next_obs) + noise_u).clamp(
                 -self.user_max_action, self.user_max_action)
@@ -414,28 +487,35 @@ class RDDPGAsym:
             # 축별 한계 클램프: torch.clamp의 스칼라 경계 대신
             # maximum(minimum(...)) 조합으로 벡터 경계를 안전하게 처리.
             mu_tilde = torch.maximum(
-                torch.minimum(self.adv_actor_target(next_state) + noise_mu,
+                torch.minimum(self.adv_actor_target(adv_in_next) + noise_mu,
                               self._adv_max_t),
                 -self._adv_max_t)
 
-            # μ̃ rate clip (선택): 다음 상태의 μ̃는 물리적으로 "이번 스텝 실제
-            # 적용된 μ에서 pull_rate·Δt 이내"만 가능하다 (환경의 rate 제약과
-            # 동일 논리). 이를 무시하면 도달 불가능한 기만에서의 Q를 타깃으로
-            # 부트스트랩하게 된다. 방향 보존 스케일링으로 반경 안에 넣는다.
-            # (박스 clip 후 rate clip: 두 endpoint가 박스 안이므로 볼록결합인
-            #  결과도 박스 안 — 환경 _constrain_mu()와 같은 순서·같은 근거.)
-            if self.adv_rate_step is not None:
-                delta = mu_tilde - mu                      # 저장된 실제 μ 기준 변위
-                norm  = delta.norm(dim=-1, keepdim=True).clamp_min(1e-8)
-                scale = (self.adv_rate_step / norm).clamp(max=1.0)
-                mu_tilde = mu + delta * scale
+            if self._vel_mode:
+                # velocity 모드에서는 rate 제약이 행동 공간의 정의라 μ̃가 항상
+                # 실행 가능하다 → 아래 rate clip 보정 장치가 불필요해진다.
+                # 대신 타깃 크리틱에 넣을 "다음 μ"를 μ̃로부터 일관되게 계산한다.
+                mu_next = torch.maximum(
+                    torch.minimum(mu_now + mu_tilde * self._dt_t, self._adv_box_t),
+                    -self._adv_box_t)
+                critic_adv_next = torch.cat([mu_tilde, mu_next], dim=-1)
+            else:
+                # μ̃ rate clip: 다음 상태의 μ̃는 물리적으로 "이번 스텝 실제 적용된
+                # μ에서 pull_rate·Δt 이내"만 가능하다. 무시하면 도달 불가능한
+                # 기만에서의 Q를 부트스트랩하게 된다.
+                if self.adv_rate_step is not None:
+                    delta = mu_tilde - mu
+                    norm  = delta.norm(dim=-1, keepdim=True).clamp_min(1e-8)
+                    scale = (self.adv_rate_step / norm).clamp(max=1.0)
+                    mu_tilde = mu + delta * scale
+                critic_adv_next = mu_tilde
 
             # clipped double-Q: 두 타깃 Q 중 하나를 골라 낙관 편향을 억제한다.
             # ★ 비용 최소화에서는 방향이 보상 최대화와 반대다 (twin_reduce 참조):
             #   min → 낮은 Q 생성. 사용자(최소화자)가 낮은 Q에 끌리므로 자기강화
             #         루프가 생겨 비용을 과소추정(낙관)하게 된다.
             #   max → 높은 Q 생성. 사용자가 회피하므로 증폭되지 않는다 (보수적).
-            q1_next, q2_next = self.critic_target(critic_in_next, u_tilde, mu_tilde)
+            q1_next, q2_next = self.critic_target(critic_in_next, u_tilde, critic_adv_next)
             if self.twin_reduce == "min":
                 q_next = torch.min(q1_next, q2_next)
             elif self.twin_reduce == "max":
@@ -447,7 +527,7 @@ class RDDPGAsym:
 
         # ★ 비대칭 핵심 2: 크리틱은 (버퍼에 저장된) 실제 적용 행동 u, μ를
         #   진짜 상태(또는 대조군에선 õ) 위에서 채점한다.
-        q1, q2 = self.critic(critic_in, u, mu)
+        q1, q2 = self.critic(critic_in, u, critic_adv)
         # twin_reduce="none"이면 Q2는 쓰지도 학습하지도 않는다 (단일 critic).
         heads = [q1] if self.twin_reduce == "none" else [q1, q2]
 
@@ -523,9 +603,10 @@ class RDDPGAsym:
                     with torch.no_grad():
                         u_pred = self.user_actor(obs)
                 else:
-                    u_pred = self.user_actor(obs)   # 사용자: 피조 관측 õ
-                mu_pred = self.adv_actor(state)     # 적대자: 진짜 상태 x
-                actor_loss = self.critic.q1_only(critic_in, u_pred, mu_pred).mean()
+                    u_pred = self.user_actor(obs)   # 사용자: 관측 õ
+                mu_pred = self.adv_actor(adv_in)    # 적대자: [x] 또는 [x, μ]
+                actor_loss = self.critic.q1_only(
+                    critic_in, u_pred, self._critic_adv(mu_pred, mu_prev)).mean()
 
                 if not self.freeze_user:
                     self.user_actor_opt.zero_grad()
@@ -542,9 +623,10 @@ class RDDPGAsym:
                 # --- 교대 갱신 (논문 Section 4 primal-dual 이론) ---
                 # (1) 적대자를 상수로 두고 사용자를 먼저 갱신 → θ_{k+1}
                 with torch.no_grad():
-                    mu_fixed = self.adv_actor(state)
+                    mu_fixed = self.adv_actor(adv_in)
                 u_pred = self.user_actor(obs)
-                loss_u = self.critic.q1_only(critic_in, u_pred, mu_fixed).mean()
+                loss_u = self.critic.q1_only(
+                    critic_in, u_pred, self._critic_adv(mu_fixed, mu_prev)).mean()
                 self.user_actor_opt.zero_grad()
                 loss_u.backward()
                 self.user_actor_opt.step()
@@ -553,8 +635,9 @@ class RDDPGAsym:
                 #     동시 갱신과 갈리는 유일한 지점이다.
                 with torch.no_grad():
                     u_new = self.user_actor(obs)
-                mu_pred = self.adv_actor(state)
-                loss_a = self.critic.q1_only(critic_in, u_new, mu_pred).mean()
+                mu_pred = self.adv_actor(adv_in)
+                loss_a = self.critic.q1_only(
+                    critic_in, u_new, self._critic_adv(mu_pred, mu_prev)).mean()
                 self.adv_actor_opt.zero_grad()
                 (-loss_a).backward()      # 상승 = 부호 반전 후 하강
                 self.adv_actor_opt.step()
@@ -657,6 +740,23 @@ class RDDPGAsym:
             return str(ckpt["critic_mode"])
         return "true" if ckpt.get("asymmetric", True) else "obs"
 
+    @staticmethod
+    def ckpt_adv_action_mode(ckpt: dict) -> str:
+        """
+        체크포인트에서 adv_action_mode를 알아낸다 (평가 스크립트 공용).
+
+        - 신 체크포인트: "adv_action_mode" 문자열이 그대로 있음.
+        - 구 체크포인트: 필드가 없으므로 적대자 액터의 입력 차원으로 추론한다.
+          velocity 모드는 입력이 [x, μ]라 state_dim + adv_dim,
+          position 모드는 x 하나뿐이라 state_dim이다.
+        """
+        if "adv_action_mode" in ckpt:
+            return str(ckpt["adv_action_mode"])
+        w         = ckpt["adv_actor"]["net.0.weight"]            # (hidden, adv_in)
+        adv_dim   = ckpt["adv_actor"]["net.4.weight"].shape[0]   # 출력 차원
+        state_dim = ckpt["user_actor"]["net.0.weight"].shape[1]  # õ 차원 = x 차원
+        return "velocity" if w.shape[1] == state_dim + adv_dim else "position"
+
     def load_victim_user(self, ckpt_path: str):
         """
         BR 공격자 학습용: 피해자(victim) 정책을 user_actor에 로드한다.
@@ -691,6 +791,8 @@ class RDDPGAsym:
             "total_it":          self._total_it,
             # 평가 스크립트가 (a)/(b)/(c) 체크포인트를 구분·검증할 수 있게 기록.
             "critic_mode":       self.critic_mode,
+            # 적대자 행동의 의미 — 로드 시 네트워크 차원이 달라지므로 필수.
+            "adv_action_mode":   self.adv_action_mode,
             # 학습 설정 출처 기록 (평가엔 영향 없지만 추적·재현용).
             "twin_reduce":       self.twin_reduce,
             "critic_loss":       self.critic_loss,

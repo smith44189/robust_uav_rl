@@ -8,7 +8,7 @@ Phase 2 위치 기만(GPS spoofing) 드론 환경 — 비대칭 RDDPG 학습용.
 
 ■ 관측 기만 모델 (Phase2 수행계획서 Section 2)
     진짜 상태:   x = [e^p(3), e^v(3), q(4), ω(3)]          (13차원, Phase 1과 동일)
-    피조 관측:   õ = [e^p + μ, e^v, q, ω]                  (위치오차 3칸에만 μ 가산)
+    관측:   õ = [e^p + μ, e^v, q, ω]                  (위치오차 3칸에만 μ 가산)
     물리적 근거: 속도(e^v)·자세(q)·각속도(ω)는 IMU(관성센서) 기반이라
                 GPS 스푸핑과 무관하게 깨끗하다. 위치(e^p)만 GPS 의존 → 스푸핑 대상.
     둘 다 4-timestep 스태킹 → 각각 52차원.
@@ -41,9 +41,9 @@ Phase 2 위치 기만(GPS spoofing) 드론 환경 — 비대칭 RDDPG 학습용.
     −η²‖w‖²에서 w(force)→μ(위치왜곡)로 교체된 것뿐, 부호·역할 동일).
 
 ■ step() 반환이 Phase 1과 다르다 (비대칭 학습의 재료)
-    (진짜 x 스택, 피조 õ 스택, cost, term, trunc, info)
+    (진짜 x 스택, 관측 õ 스택, cost, term, trunc, info)
     - 진짜 x  : 크리틱 학습용 (훈련 특권 — 시뮬레이터라 알 수 있음)
-    - 피조 õ  : 액터 입력용 (배포 시 드론이 실제로 보는 것)
+    - 관측 õ  : 액터 입력용 (배포 시 드론이 실제로 보는 것)
 """
 
 import numpy as np
@@ -66,7 +66,7 @@ class JammingDroneEnv(BaseRLAviary):
     (Phase2 수행계획서 Section 2):
       1. `applyExternalForce` 제거 — dynamics는 이제 불변 (몸이 아닌 눈 공격).
       2. step() 반환 직전, 관측의 위치오차 성분에 왜곡 벡터 μ를 가산.
-      3. 진짜 상태 x와 피조 관측 õ를 "둘 다" 반환 (비대칭 버퍼 저장용).
+      3. 진짜 상태 x와 관측 õ를 "둘 다" 반환 (비대칭 버퍼 저장용).
     """
 
     # ------------------------------------------------------------------ #
@@ -129,6 +129,7 @@ class JammingDroneEnv(BaseRLAviary):
         initial_rpys=None,      # 초기 자세 roll/pitch/yaw (None이면 부모 기본값)
         physics: Physics = Physics.PYB,  # 순수 PyBullet 물리
         pyb_freq: int = 240,    # 물리 시뮬레이션 주파수 [Hz]
+        adv_action_mode: str = "position",  # "position"=μ / "velocity"=μ̇
         ctrl_freq: int = 30,    # 제어(=step) 주파수 [Hz]. rate clip의 Δt = 1/30 s.
         gui: bool = False,      # PyBullet GUI 창 표시 여부 (디버깅용, 느림)
         record: bool = False,   # 시뮬레이션 녹화 여부
@@ -138,6 +139,47 @@ class JammingDroneEnv(BaseRLAviary):
         pull_rate: float = None,  # 왜곡 변화 속도 한계. None이면 PULL_RATE
         eta: float       = None,  # H∞ 왜곡항 계수. None이면 ETA(=10, 논문값).
                                   # μ 스케일에선 과대하므로 학습 시 2.0 권장 (위 주석 참조)
+        # ★적대자 배리어 (2026-08-19 추가, 기본 OFF — 0이면 기존 동작과 완전 동일)
+        #   비용에 + η_b·log(1 − ‖μ‖²/R²) 를 더한다 (R = mu_barrier_radius × 박스대각).
+        #   적대자는 비용 최대화자이므로 이 항(≤0, 경계에서 −∞)을 피해 안으로 들어온다.
+        #
+        #   ■ 왜 필요한가 — 경계해가 세 병리를 연쇄시킨다 (실측)
+        #     현재 비용은 c_user − η²‖μ‖² 이고, naive 피해자 상대로는
+        #       J(m) = (α − η²)m²  ← m에 대해 단조. 내부해가 원리적으로 없다.
+        #     따라서 적대자 최적은 박스(η²<α) 아니면 0(η²>α)뿐이고,
+        #     (i)  η가 연속 조절자가 아니라 임계 스위치로 퇴화한다
+        #          (실측: TD3 상대로 η=0.5~3.0 전 구간에서 최적이 1.446 고정)
+        #     (ii) μ가 clip 경계에 앉으면 ∂clip(μ_prev+μ̇Δt)/∂μ̇ = 0 —
+        #          적대자 정책 그래디언트가 **정확히 소멸**한다 (수치 확인)
+        #     (iii) 그 고원 위에서 액터 로짓이 신호 없이 표류해 tanh가 포화하고,
+        #          실효 학습률(=lr×(1−tanh²))이 사용자의 1/13까지 떨어진다
+        #          (실측 500k~1M: 적대자 0.028 vs 사용자 0.36)
+        #     결과: 학습된 적대자의 J가 5점 격자 최선에 12~36% 미달 (eval/adv_J.py)
+        #
+        #   ■ 배리어가 고치는 것
+        #     내부해가 생긴다:  m* = √(R² − η_b/(α − η²))
+        #     → μ가 clip 경계에 앉지 않으므로 ∂μ_next/∂μ̇ = Δt 가 항상 살아 있고,
+        #       정상상태 유지가 "최대 속도로 밀기"에서 "μ̇≈0"으로 바뀌어
+        #       tanh의 중심(선형 영역)에서 작동한다.
+        #     하드 박스는 도달하지 않는 안전망으로 강등된다 (제거하지 않는다 —
+        #     탐험 노이즈가 경계를 넘으면 log의 인자가 음수가 되어 NaN이 된다).
+        #
+        #   ■ R > 박스대각 이어야 한다
+        #     R = 박스대각이면 μ가 실제로 도달 가능한 지점에서 log(0) = −∞다.
+        #     기본 1.2배로 두어 도달 가능 최대점에서 log(0.306) = −1.18 (유한).
+        #
+        #   ■ H∞ 이차항은 그대로 둔다
+        #     −η²‖μ‖²를 배리어로 *대체*하면 L2 노름이 사라져 H∞ 해석을 잃는다.
+        #     두 항을 함께 두면 역할이 분리된다:
+        #       η   = 감쇠 수준 (이론적 의미 유지)
+        #       η_b = 적대자가 경계에서 떨어져 작동할 거리
+        #     하드 박스는 배리어를 무한히 날카롭게 한 극한이므로 이는 일반화다.
+        #
+        #   ★평가 지표는 영향받지 않는다★ — 배리어는 _last_c_bar에 따로 담고
+        #   _last_c_user(= cp+cv+cro+ctr)에는 넣지 않는다. η와 같은 규약이므로
+        #   기존 매트릭스·스윕 수치와 그대로 비교 가능하다.
+        mu_barrier: float        = 0.0,   # η_b. 0이면 배리어 없음 (기본)
+        mu_barrier_radius: float = 1.2,   # R = 이 값 × 박스 대각
         zeta: float      = None,  # 추락 페널티. None이면 ZETA(=10000). ★Phase 2 모델을
                                   # 평가할 때는 그때 학습에 쓴 1000을 명시할 것★
                                   # (ζ가 다르면 비용 함수가 달라 수치가 비교 불가)
@@ -163,6 +205,27 @@ class JammingDroneEnv(BaseRLAviary):
         self._mu_max_vec = np.array(
             [self._mu_max_xy, self._mu_max_xy, self._mu_max_z], dtype=np.float32)
 
+        # --- 적대자 배리어 (기본 OFF) ---
+        self._mu_barrier = float(mu_barrier)
+        box_diag = float(np.linalg.norm(self._mu_max_vec))
+        # R² 를 미리 계산해 보관 (매 스텝 제곱근을 피한다).
+        self._mu_bar_r2 = (float(mu_barrier_radius) * box_diag) ** 2
+        if self._mu_barrier > 0.0:
+            # 도달 가능 최대점(박스 대각)에서 배리어가 유한한지 확인 — R > 박스대각 필수.
+            assert self._mu_bar_r2 > box_diag ** 2 + 1e-9, (
+                f"배리어 반경 R({np.sqrt(self._mu_bar_r2):.3f})이 박스 대각"
+                f"({box_diag:.3f}) 이하다 → μ가 도달 가능한 지점에서 log(0)=−∞")
+            # naive 피해자 기준 예측 최적 ‖μ‖ (검증용 로그).
+            #   J(m) = (α−η²)m² + η_b·log(1 − m²/R²)  →  m* = √(R² − η_b/(α−η²))
+            eff = self.ALPHA - self._eta ** 2
+            m2 = self._mu_bar_r2 - (self._mu_barrier / eff if eff > 0 else float("inf"))
+            pred = np.sqrt(m2) if m2 > 0 else 0.0
+            print(f"[env] μ 배리어 η_b={self._mu_barrier:g}, "
+                  f"R={np.sqrt(self._mu_bar_r2):.3f} (박스대각 {box_diag:.3f}) → "
+                  f"naive 피해자 기준 예측 최적 ‖μ‖ = {min(pred, box_diag):.3f}"
+                  + ("  ★예측이 박스를 넘음 → 배리어가 사실상 무효★"
+                     if pred >= box_diag else ""))
+
         # --- 왜곡/프레임 관련 내부 상태 ---
         self._n_frames = self.NUM_FRAMES if num_frames is None else int(num_frames)
         # 이번 스텝에 실제 적용된(제약 통과 후) 왜곡 벡터. 비용 계산·info에 사용.
@@ -173,10 +236,11 @@ class JammingDroneEnv(BaseRLAviary):
         self._last_c_user  = 0.0
         self._last_c_track = 0.0   # ζ를 뺀 순수 추종 비용 (평가 지표 분해용)
         self._last_c_dist  = 0.0
+        self._last_c_bar   = 0.0   # 적대자 배리어 항 (배리어 OFF면 항상 0)
         self._last_fail    = False
-        # 진짜 상태 프레임 큐(크리틱용)와 피조 관측 프레임 큐(액터용)를 "따로" 유지.
+        # 진짜 상태 프레임 큐(크리틱용)와 관측 프레임 큐(액터용)를 "따로" 유지.
         self._state_queue: deque = deque(maxlen=self._n_frames)  # 진짜 x 프레임들
-        self._obs_queue:   deque = deque(maxlen=self._n_frames)  # 피조 õ 프레임들
+        self._obs_queue:   deque = deque(maxlen=self._n_frames)  # 관측 õ 프레임들
 
         # --- 부모(BaseRLAviary) 초기화 ---
         # 주의: super().__init__() 내부에서 _observationSpace()가 호출되므로,
@@ -203,8 +267,21 @@ class JammingDroneEnv(BaseRLAviary):
         # (ctrl_freq=30 → dt≈0.033s → 스텝당 최대 약 0.033 m 이동 가능)
         self._ctrl_dt = 1.0 / ctrl_freq
 
+        # ★적대자 행동의 의미 (2026-08-12 추가)
+        #   "position": adv_action = μ 자체. 환경이 박스·rate clip을 걸어 잘라낸다.
+        #               → 기존 동작. 저장된 모델·스푸퍼가 그대로 작동한다.
+        #   "velocity": adv_action = μ̇ [m/s]. 환경이 rate clip 후 적분한다.
+        #               → rate 제약이 행동 공간의 정의로 흡수되므로 매 스텝
+        #                 잘라낼 일이 없다. 탐험 노이즈가 행동 범위 기준으로
+        #                 정상 스케일되고, 백색 노이즈의 적분이 시간 상관을
+        #                 만들어 OU 노이즈를 따로 쓸 필요가 없다.
+        #   두 모드는 수학적으로 동치다 — μ̇=(μ_desired−μ_prev)/Δt 로 변환하면
+        #   position 모드의 rate clip과 같은 결과가 나온다(mu_dot_from_target 참조).
+        assert adv_action_mode in ("position", "velocity")
+        self.adv_action_mode = adv_action_mode
+
         # --- 관측 공간을 스택 차원(STATE_DIM * n_frames)으로 최종 재정의 ---
-        # 진짜 x 스택과 피조 õ 스택은 차원이 같으므로 공간 정의는 하나로 충분.
+        # 진짜 x 스택과 관측 õ 스택은 차원이 같으므로 공간 정의는 하나로 충분.
         obs_dim = self.STATE_DIM * self._n_frames
         self.observation_space = spaces.Box(
             low=-np.inf, high=np.inf,
@@ -218,7 +295,7 @@ class JammingDroneEnv(BaseRLAviary):
 
     def reset(self, seed=None, options=None):
         """
-        환경을 초기화하고 (진짜 스택, 피조 스택, info)를 반환한다.
+        환경을 초기화하고 (진짜 스택, 관측 스택, info)를 반환한다.
 
         리셋 직후엔 적이 아직 행동하지 않았으므로 μ = 0, 즉 õ_0 = x_0.
         (두 큐가 같은 프레임으로 채워지며, 첫 step부터 갈라진다.)
@@ -263,16 +340,21 @@ class JammingDroneEnv(BaseRLAviary):
         Returns
         -------
         state_stack : (52,) 진짜 상태 스택   → 크리틱 학습용
-        obs_stack   : (52,) 피조 관측 스택   → 액터 입력용
+        obs_stack   : (52,) 관측 스택   → 액터 입력용
         cost        : float  게임 비용 (진짜 상태로 채점, 낮을수록 사용자 유리)
         terminated  : bool   실패로 인한 종료 여부
         truncated   : bool   시간 초과로 인한 종료 여부
         info        : dict   (실제 적용 μ 등 — 버퍼에는 info["mu"]를 저장할 것)
         """
-        # --- μ 물리 제약 적용 (크기 clip → rate clip 순서) ---
-        self._mu = self._constrain_mu(np.asarray(adv_action, dtype=np.float32))
-        # 다음 스텝 rate clip의 기준점 갱신.
-        self._mu_prev = self._mu.copy()
+        # --- μ 갱신 (행동의 의미는 adv_action_mode가 결정) ---
+        # ★순서 주의: _mu_prev를 먼저 "직전 μ"로 갱신한 뒤 제약을 적용한다.
+        #   _constrain_mu()는 self._mu_prev를, _integrate_mu()는 self._mu를 기준점으로
+        #   쓰는데, 이 시점에서는 둘 다 "직전 μ"를 가리켜야 한다.
+        self._mu_prev = self._mu.copy()      # 적대자가 행동을 고를 때의 μ
+        if self.adv_action_mode == "velocity":
+            self._mu = self._integrate_mu(np.asarray(adv_action, dtype=np.float32))
+        else:
+            self._mu = self._constrain_mu(np.asarray(adv_action, dtype=np.float32))
 
         # 부모 step은 (NUM_DRONES, 4) 형태의 행동을 기대하므로 형태를 맞춘다.
         gym_action = user_action.reshape(1, 4)
@@ -285,7 +367,7 @@ class JammingDroneEnv(BaseRLAviary):
         # --- 진행 후의 새 프레임을 두 큐에 각각 push ---
         s = self._rddpg_state()          # 진짜 상태 x_{t+1}
         o = s.copy()
-        o[0:3] += self._mu               # 피조 관측 õ_{t+1}: 위치오차 3칸에만 μ_t 가산
+        o[0:3] += self._mu               # 관측 õ_{t+1}: 위치오차 3칸에만 μ_t 가산
         self._state_queue.append(s)      # (copy 불필요 — s는 새로 만든 배열)
         self._obs_queue.append(o)
 
@@ -322,6 +404,36 @@ class JammingDroneEnv(BaseRLAviary):
 
         return mu.astype(np.float32)
 
+    def _integrate_mu(self, mu_dot_raw: np.ndarray) -> np.ndarray:
+        """
+        adv_action_mode="velocity" 용 — 요청된 μ̇를 rate 한계 안으로 넣고 적분한다.
+
+        1) rate 한계: ‖μ̇‖ ≤ pull_rate (방향 보존 스케일링)
+        2) 적분 후 박스 clip: μ ← clip(μ + μ̇·Δt, ±상자)
+
+        position 모드와 달리 매 스텝 "요청과 실행이 어긋나는" 일이 거의 없다 —
+        액터 출력이 이미 [−pull_rate, pull_rate] 범위이므로 1)은 대각선 방향
+        요청에서만 걸리고, 2)는 경계에 닿았을 때만 걸린다.
+        """
+        md = np.asarray(mu_dot_raw, dtype=np.float32)
+        n  = float(np.linalg.norm(md))
+        if n > self._pull_rate:
+            md = md * (self._pull_rate / n)
+        mu = np.clip(self._mu + md * self._ctrl_dt,
+                     -self._mu_max_vec, self._mu_max_vec)
+        return mu.astype(np.float32)
+
+    def mu_dot_from_target(self, mu_desired: np.ndarray) -> np.ndarray:
+        """
+        "μ를 여기로 옮기고 싶다"를 velocity 모드용 μ̇로 변환.
+
+        스크립트 스푸퍼(RandomSpoofer/SlowDriftSpoofer)는 μ 위치를 내놓으므로,
+        velocity 모드 환경에서 쓰려면 이 변환이 필요하다. rate clip은 환경이
+        적용하므로 여기서는 나누기만 한다 — 결과는 position 모드와 동치다.
+        """
+        return ((np.asarray(mu_desired, dtype=np.float32) - self._mu)
+                / self._ctrl_dt).astype(np.float32)
+
     def _rddpg_state(self) -> np.ndarray:
         """
         현재 드론의 13차원 RDDPG "진짜" 상태 벡터를 만든다. (Phase 1과 동일)
@@ -342,7 +454,7 @@ class JammingDroneEnv(BaseRLAviary):
         return np.concatenate(list(self._state_queue), axis=0)
 
     def _stacked_obs(self) -> np.ndarray:
-        """피조 관측 큐를 이어 붙여 (52,) 액터용 스택 생성."""
+        """관측 큐를 이어 붙여 (52,) 액터용 스택 생성."""
         return np.concatenate(list(self._obs_queue), axis=0)
 
     def _rddpg_cost(self) -> float:
@@ -372,16 +484,28 @@ class JammingDroneEnv(BaseRLAviary):
         c_user = cp + cv + cro + ctr
 
         # η²‖μ‖² 항 (음부호로 빠짐 → 적의 과도한 왜곡을 스스로 억제하게 함).
-        c_dist = (self._eta ** 2) * float(np.dot(self._mu, self._mu))
+        mu2    = float(np.dot(self._mu, self._mu))
+        c_dist = (self._eta ** 2) * mu2
+
+        # 배리어 항 (기본 OFF). 비용에 그대로 **더한다** — 값이 ≤0이고 경계에서
+        # −∞이므로 최대화자인 적대자가 경계를 피해 안쪽으로 들어온다.
+        # R > 박스대각이 보장되어 있으므로 로그 인자는 항상 양수다(생성자에서 assert).
+        if self._mu_barrier > 0.0:
+            c_bar = self._mu_barrier * float(np.log1p(-mu2 / self._mu_bar_r2))
+        else:
+            c_bar = 0.0
 
         # 성분을 따로 보관 → 평가 시 "추종 비용(c_user)"만 순수하게 측정 가능.
-        # (학습에는 아래 반환값 c_user − c_dist 를 그대로 쓴다.)
+        # ★c_bar는 c_user에 넣지 않는다★ — η와 같은 규약. 그래서 기존 평가 지표
+        #   (evaluation_matrix의 ep_cost·track_cost 등)가 배리어와 무관하게 유지되고
+        #   배리어 유무 실험을 같은 자로 비교할 수 있다.
         self._last_c_user  = c_user          # 추종 비용 + 추락 페널티
         self._last_c_track = cp + cv + cro   # ★ζ 제외한 순수 추종 비용
         self._last_c_dist  = c_dist          # 적대자 페널티 항 η²‖μ‖²
+        self._last_c_bar   = c_bar           # 적대자 배리어 항 η_b·log(1−‖μ‖²/R²)
         self._last_fail    = bool(fail)
 
-        return c_user - c_dist
+        return c_user - c_dist + c_bar
 
     # ------------------------------------------------------------------ #
     # BaseRLAviary 오버라이드 (부모의 훅 함수들을 재정의)
@@ -454,6 +578,10 @@ class JammingDroneEnv(BaseRLAviary):
             "pos_error": (self.target_pos - sv[0:3]).tolist(), # 진짜 위치 오차
             "rpy":       sv[7:10].tolist(),                    # 자세
             "target":    self.target_pos.tolist(),             # 이번 에피소드 목표
+            # 적대자가 행동을 고를 때의 μ (velocity 모드에서 적대자 입력·크리틱용).
+            "mu_prev": self._mu_prev.tolist(),
+            # 실제 적용된 μ̇ [m/s] — 박스에 걸리면 요청보다 작다. 버퍼에 저장할 값.
+            "mu_dot": ((self._mu - self._mu_prev) / self._ctrl_dt).tolist(),
             # 이번 스텝에 "실제 적용된"(제약 통과 후) 왜곡 벡터.
             # ★ 학습 루프는 버퍼에 네트워크 출력이 아닌 이 값을 저장해야 한다
             #   (크리틱은 환경에 실제로 가해진 행동으로 학습해야 하므로).
@@ -533,7 +661,7 @@ class SlowDriftSpoofer:
     RandomSpoofer(무작위 걷기)는 목표가 자주 바뀌어 기만이 누적되지 않는다.
     반면 이 spoofer는 에피소드 시작에 무작위 방향 하나를 잡고, 수신기 추적 루프
     한계(pull_rate)보다 훨씬 느린 속도(drift_rate)로 박스 경계까지 "기어간다".
-    → 진짜 상태 x와 피조 관측 õ의 괴리가 단조 누적되는데, 이 누적량은 x 스택
+    → 진짜 상태 x와 관측 õ의 괴리가 단조 누적되는데, 이 누적량은 x 스택
     어디에도 없다 (rddpg_asym.py의 크리틱 입력 이론 참조). 따라서
       (a) 대칭 / (b) state-only 비대칭 / (c) unbiased 비대칭
     의 이론적 차이가 실험적으로 가장 크게 갈릴 것으로 예상되는 조건이며,
@@ -585,3 +713,68 @@ class SlowDriftSpoofer:
         self._mu = np.clip(self._mu + self._dir * self._step_len,
                            -self._mu_max_vec, self._mu_max_vec).astype(np.float32)
         return self._mu.copy()
+
+
+class CornerSpoofer:
+    """
+    "박스 모서리 주차" 기만 생성기 — 방향 비대칭을 드러내는 가장 단순한 공격.
+
+    ■ 왜 만들었는가 (2026-08-13)
+        20초 조건에서 학습된 BR이 drift보다 훨씬 큰 손상을 냈다(피해자
+        RDDPG_true 기준 추종cost 37.77 vs 22.06). 원인을 분해해 보니
+        속도도, 진동도 아니었다:
+          · "모서리 직행 + 벽에서 진동" 재현  → 23.6~24.3  (진동은 오히려 해로움)
+          · "모서리에 정적으로 주차"만        → 최대 40.23  (BR을 넘어섬)
+        BR의 우위는 전부 **어느 모서리를 고르느냐**에서 나왔다.
+
+    ■ 정책은 등방적이지 않다 (실측, 60에피소드)
+        모서리        RDDPG_true   plainTD3
+        (+1,−1,+1)      40.23       12.41
+        (−1,+1,+1)       9.94       28.71
+        최강/최약 비      4.0x        2.4x
+        두 정책의 취약 방향이 정반대다. 비용 함수 c = α‖e^p‖² + … 는 방향에
+        무관하지만 **학습된 정책은 그렇지 않다** — SlowDriftSpoofer 주석의
+        "방향 무관하므로 방향성 공격은 같은 실험" 논리는 비용에 대해서는 맞고
+        정책에 대해서는 틀렸다.
+
+    ■ 왜 이런 구멍이 생기나 — 적대자 과적합
+        v20_true의 학습 중 적대자는 30에피소드 중 29번 (−1,−1,+1) 한 모서리만
+        갔다. 정책은 그 방향에 단련되고(20.57, 8개 중 강한 쪽) 한 번도 공격받지
+        않은 (+1,−1) 방향은 무방비로 남았다(40.23). BR은 그 구멍을 찾아낸 것뿐이다.
+
+    ■ 쓰는 법
+        8개 모서리를 전수 조사해 **최악을 보고**한다(evaluation_matrix의
+        worst_corner). drift처럼 방향을 무작위화하면 8개를 평균해버려 최악을
+        4배까지 과소평가한다. 학습 없이 BR과 같거나 더 나쁜 결과를 얻으므로
+        BR(600K 스텝·45분)의 값싼 대체재이기도 하다.
+
+    ■ 램프업
+        μ=0에서 시작해 매 스텝 모서리를 요청하면 환경의 pull-off rate가 깎아
+        약 1.45초(=박스 대각 1.446 m ÷ 1.0 m/s)에 걸쳐 직선으로 올라간다.
+        BR 실측 도달 시각 1.77±0.69초와 부합한다.
+
+    인터페이스는 RandomSpoofer/SlowDriftSpoofer와 동일 (reset/step).
+    """
+
+    # 8개 모서리의 부호 조합 — worst_corner 스윕이 이 순서로 돈다.
+    SIGNS = [(sx, sy, sz) for sx in (1, -1) for sy in (1, -1) for sz in (1, -1)]
+
+    def __init__(self, sign=None,
+                 mu_max_xy: float = JammingDroneEnv.MU_MAX_XY,
+                 mu_max_z: float  = JammingDroneEnv.MU_MAX_Z,
+                 rng: np.random.RandomState = None):
+        """sign=None이면 에피소드마다 무작위 모서리 (방향을 모르는 공격자)."""
+        self._mu_max_vec = np.array([mu_max_xy, mu_max_xy, mu_max_z],
+                                    dtype=np.float32)
+        self._fixed = None if sign is None else np.asarray(sign, dtype=np.float32)
+        self._rng   = np.random.RandomState() if rng is None else rng
+        self.reset()
+
+    def reset(self):
+        s = (self._fixed if self._fixed is not None
+             else self._rng.choice([-1.0, 1.0], size=3).astype(np.float32))
+        self._target = (s * self._mu_max_vec).astype(np.float32)
+
+    def step(self) -> np.ndarray:
+        """항상 모서리를 요청한다 — 실제 이동은 환경의 rate clip이 결정한다."""
+        return self._target.copy()

@@ -5,7 +5,7 @@ Phase 2 학습 스크립트: JammingDroneEnv 위에서 비대칭 RDDPG를 학습
     1) 환경/에이전트/로거 생성
     2) 워밍업: 무작위 행동으로 리플레이 버퍼를 어느 정도 채움
     3) 에피소드 루프: 행동 선택 → 환경 진행 → 경험 저장 → 학습 → 로깅
-       - 사용자 행동은 피조 관측 õ로, 적대자 행동은 진짜 상태 x로 선택 (비대칭)
+       - 사용자 행동은 관측 õ로, 적대자 행동은 진짜 상태 x로 선택 (비대칭)
        - 버퍼에는 (x, õ, u, μ_실제적용, c, x', õ', done) 저장
     4) 주기적으로 평가(eval)와 체크포인트 저장
        - 평가는 "학습 때 못 본" RandomSpoofer 무작위 기만 하에서 수행
@@ -40,7 +40,7 @@ import torch
 # (안 하면 폴더 안에서 실행 시 ModuleNotFoundError 발생)
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from robust_uav_rl.envs import JammingDroneEnv, RandomSpoofer, SlowDriftSpoofer
+from robust_uav_rl.envs import JammingDroneEnv, CornerSpoofer, RandomSpoofer, SlowDriftSpoofer
 from robust_uav_rl.algos import RDDPGAsym
 from robust_uav_rl.utils.logger import Logger
 
@@ -48,7 +48,9 @@ from robust_uav_rl.utils.logger import Logger
 # ------------------------------------------------------------------ #
 
 def make_env(target_pos, gui=False, episode_len=8.0, eta=10.0,
-             randomize_target=True, zeta=None, pull_rate=None):
+             randomize_target=True, zeta=None, pull_rate=None,
+             mu_max_xy=None, mu_max_z=None, adv_action_mode="position",
+             mu_barrier=0.0, mu_barrier_radius=1.2):
     """
     환경 생성 헬퍼. 학습용/평가용 환경을 같은 방식으로 만들기 위함.
 
@@ -77,6 +79,17 @@ def make_env(target_pos, gui=False, episode_len=8.0, eta=10.0,
         randomize_target=randomize_target,
         # ★적대자 약화/현실화 손잡이 — 탐지 하한 0.105 m/s 대비 배수를 정한다.
         pull_rate=pull_rate,
+        # ★기만 크기 상자. 드론은 target+μ 에 정착하므로 ‖μ‖가 곧 정상상태
+        #   위치 오차다. 기본 [±1.0,±1.0,±0.3](노름 1.446)은 실패 반경 5m의 29%로
+        #   외란이 과도하다는 판단(2026-08-06). None이면 환경 기본값.
+        mu_max_xy=mu_max_xy,
+        mu_max_z=mu_max_z,
+        adv_action_mode=adv_action_mode,
+        # ★적대자 배리어 (기본 0 = OFF, 기존 동작과 완전 동일).
+        #   경계해가 만드는 세 병리(η 스위치화 / clip 야코비안 0 / tanh 포화)를
+        #   최적해를 내부로 옮겨 해소한다. 환경 docstring 참조.
+        mu_barrier=mu_barrier,
+        mu_barrier_radius=mu_barrier_radius,
     )
 
 
@@ -128,11 +141,16 @@ def evaluate(env_eval, agent, n_episodes: int = 5, seed: int = None):
             term = trunc = False
             info = {}
             while not (term or trunc):
-                # 사용자: 탐험 없이 현재 정책 그대로 — 피조 관측 õ만 입력 (배포 조건).
+                # 사용자: 탐험 없이 현재 정책 그대로 — 관측 õ만 입력 (배포 조건).
                 u  = agent.select_user_action(obs, add_noise=False)
                 # 적대자: 학습된 신경망 대신 물리 제약을 지키는 기만 생성기.
                 mu = (spoofer.step() if spoofer is not None
                       else np.zeros(3, dtype=np.float32))
+                # ★스크립트 스푸퍼는 "μ를 여기로 옮기고 싶다"(위치)를 내놓는다.
+                #   velocity 모드 환경은 행동을 μ̇로 해석하므로 변환이 필요하다.
+                #   변환식은 position 모드의 rate clip과 수학적으로 동치다.
+                if env_eval.adv_action_mode == "velocity":
+                    mu = env_eval.mu_dot_from_target(mu)
                 _, obs, _, term, trunc, info = env_eval.step(u, mu)
                 tc += env_eval._last_c_user   # 추종 비용만 누적 (η²‖μ‖² 제외)
             track_costs.append(tc)
@@ -187,10 +205,18 @@ def main(args):
     # --- 학습용/평가용 환경 (μ 제약은 물리 법칙이므로 두 환경이 동일) ---
     env      = make_env(target_pos, gui=args.gui, episode_len=args.episode_len,
                         eta=args.eta, zeta=args.zeta, randomize_target=randomize,
-                        pull_rate=args.pull_rate)
+                        pull_rate=args.pull_rate,
+                        mu_max_xy=args.mu_max_xy, mu_max_z=args.mu_max_z,
+                        adv_action_mode=args.adv_action_mode,
+                        mu_barrier=args.mu_barrier,
+                        mu_barrier_radius=args.mu_barrier_radius)
     env_eval = make_env(target_pos, gui=False,    episode_len=args.episode_len,
                         eta=args.eta, zeta=args.zeta, randomize_target=randomize,
-                        pull_rate=args.pull_rate)
+                        pull_rate=args.pull_rate,
+                        mu_max_xy=args.mu_max_xy, mu_max_z=args.mu_max_z,
+                        adv_action_mode=args.adv_action_mode,
+                        mu_barrier=args.mu_barrier,
+                        mu_barrier_radius=args.mu_barrier_radius)
 
     # 환경 RNG(목표 무작위화) 시드 주입 — 한 번만 주면 이후 reset()들이 그 스트림을
     # 결정론적으로 이어간다. env_eval은 오프셋을 줘서 학습 과제와 평가 과제가
@@ -201,13 +227,21 @@ def main(args):
 
     # --- 차원 정보 ---
     state_dim = env.observation_space.shape[0]  # 진짜 x 스택 52 (= 13차원 × 4프레임)
-    obs_dim   = state_dim                       # 피조 õ 스택도 52 (같은 레이아웃)
+    obs_dim   = state_dim                       # 관측 õ 스택도 52 (같은 레이아웃)
     user_dim  = 4   # 프로펠러 4개
     adv_dim   = 3   # 위치 왜곡 3축
 
     # 적대자 축별 한계 = 환경의 μ 물리 제약과 반드시 일치해야 한다.
     # (액터 출력 스케일·노이즈 스케일·클리핑이 모두 이 벡터를 기준으로 동작)
-    adv_max = np.array([env._mu_max_xy, env._mu_max_xy, env._mu_max_z],
+    mu_box  = np.array([env._mu_max_xy, env._mu_max_xy, env._mu_max_z],
+                       dtype=np.float32)
+    # ★velocity 모드에서 "행동 한계"는 μ의 박스가 아니라 μ̇의 rate 한계다.
+    #   이래야 탐험 노이즈 σ=0.2가 행동 범위의 20%로 정상 스케일된다
+    #   (position 모드에서는 0.2×1.0=0.2 m 인데 한 스텝 허용이 0.033 m라 6배였다).
+    if args.adv_action_mode == "velocity":
+        adv_max = np.full(3, env._pull_rate, dtype=np.float32)
+    else:
+        adv_max = np.array([env._mu_max_xy, env._mu_max_xy, env._mu_max_z],
                        dtype=np.float32)
 
     # --- 비대칭 RDDPG 에이전트 생성 ---
@@ -227,7 +261,11 @@ def main(args):
         critic_init_bias=args.critic_init_bias,
         lb_eps=args.lb_eps,
         # TD 타깃 μ̃ rate clip: 환경의 물리 제약(pull_rate×Δt)과 동일한 한계.
-        adv_rate_step=env._pull_rate * env._ctrl_dt,
+        adv_rate_step=(None if args.adv_action_mode == "velocity"
+                       else env._pull_rate * env._ctrl_dt),
+        adv_action_mode=args.adv_action_mode,
+        dt=env._ctrl_dt,
+        mu_box=mu_box,
         actor_delay=args.actor_delay,  # 크리틱 워밍업 (warm-start 보호)
         lr_adv=args.lr_adv,        # 적대자 감속(two-timescale) — 아래 인자 설명 참조
     )
@@ -263,11 +301,14 @@ def main(args):
             u = np.random.uniform(-1.0, 1.0, user_dim).astype(np.float32)
         mu_req = np.random.uniform(-adv_max, adv_max).astype(np.float32)
         next_state, next_obs, cost, term, trunc, info = env.step(u, mu_req)
+        adv_a = np.array(info["mu_dot" if args.adv_action_mode == "velocity" else "mu"],
+                         dtype=np.float32)
+        mu_pv = np.array(info["mu_prev"], dtype=np.float32)
         # ★ 버퍼에는 요청값(mu_req)이 아닌 "실제 적용된" μ를 저장한다 —
         #   크리틱은 환경에 실제로 가해진 행동으로 학습해야 하기 때문.
-        mu_exec = np.array(info["mu"], dtype=np.float32)
         # 부트스트랩 마스크: 추락(term)일 때만 미래가치 차단. 시간초과(trunc)는 유지.
-        agent.store(state, obs, u, mu_exec, cost, next_state, next_obs, float(term))
+        agent.store(state, obs, u, adv_a, cost, next_state, next_obs, float(term),
+                    adv_mu_prev=mu_pv)
         # 에피소드가 끝나면 리셋, 아니면 상태 이어가기.
         if term or trunc:
             state, obs, _ = env.reset()
@@ -280,28 +321,71 @@ def main(args):
           f"{args.max_episodes} episodes, "
           f"eval every {args.eval_freq}, save every {args.save_freq}")
 
-    for ep in range(args.max_episodes):
+    # ★예산은 "에피소드 수"가 아니라 "그래디언트 스텝"으로 정하는 편이 안전하다.
+    #   학습이 붕괴하면 에피소드가 7~8스텝으로 짧아지는데, 예산이 에피소드 수로
+    #   묶여 있으면 회복 전에 소진된다 (2026-08-12 실측: 20초 런이 회복 필요선
+    #   205K 스텝의 40%인 72~86K만 밟고 종료). max_steps를 주면 붕괴해도 회복
+    #   기회가 보장되고, max_episodes는 무한루프 방지용 상한으로만 작동한다.
+    next_save = args.save_freq
+    ep = -1
+    while True:
+        ep += 1
+        if args.max_steps is not None:
+            if agent._total_it >= args.max_steps:
+                print(f'[train] 목표 스텝 {args.max_steps:,} 도달 (ep={ep}) — 종료')
+                break
+            if ep >= args.max_episodes:
+                print(f'[train] 에피소드 상한 {args.max_episodes} 도달 (스텝 {agent._total_it:,}) — 종료')
+                break
+        elif ep >= args.max_episodes:
+            break
+
         state, obs, _ = env.reset()
         ep_cost = 0.0    # 이 에피소드 누적 비용
         n_steps = 0      # 이 에피소드 스텝 수
         done    = False
 
+        # ★domain randomization: 확률 p로 이 에피소드 전체를 "무작위 박스 모서리
+        #   스크립트 공격"으로 대체한다 (--dr_corner_prob).
+        #   동기: 학습된 적대자는 에피소드마다 한 방향만 파고들어(실측: 30에피소드 중
+        #   29번 같은 모서리) 나머지 방향이 무방비로 남는다. 8모서리 전수 조사에서
+        #   최악/최선 비가 RDDPG 3.6배 vs TD3 1.4배였다.
+        #   ★시작점만 흔드는 것으로는 부족하다 — 적대자가 1.7초면 자기 선호 방향으로
+        #   되돌아가므로 20초 에피소드의 8%만 노출된다. 에피소드 전체를 바꿔야 한다.
+        dr_ep = (args.dr_corner_prob > 0.0
+                 and np.random.rand() < args.dr_corner_prob)
+        if dr_ep:
+            dr_spoofer = CornerSpoofer(mu_max_xy=env._mu_max_xy,
+                                       mu_max_z=env._mu_max_z)
+            dr_spoofer.reset()
+
         # --- 한 에피소드 진행 ---
         while not done:
             # ★ 비대칭 행동 선택 (탐험 노이즈 포함):
-            #   사용자 → 피조 관측 õ (배포 조건), 적대자 → 진짜 상태 x (god-view).
+            #   사용자 → 관측 õ (배포 조건), 적대자 → 진짜 상태 x (god-view).
             u  = agent.select_user_action(obs, add_noise=True)
-            mu = agent.select_adv_action(state, add_noise=True)
+            if dr_ep:
+                # 스크립트 스푸퍼는 "목표 μ"를 내므로 velocity 모드에서는 μ̇로 변환.
+                # 버퍼에는 아래에서 info["mu_dot"](실제 실행값)을 저장하므로
+                # 적대자 크리틱은 이 궤적도 올바르게 학습한다.
+                tgt = dr_spoofer.step()
+                mu  = (env.mu_dot_from_target(tgt)
+                       if args.adv_action_mode == "velocity" else tgt)
+            else:
+                mu = agent.select_adv_action(state, add_noise=True,
+                                             mu=env._mu.copy())
             next_state, next_obs, cost, term, trunc, info = env.step(u, mu)
             done = term or trunc
 
-            # 실제 적용된 μ (환경의 크기·rate 제약 통과 후 값).
-            mu_exec = np.array(info["mu"], dtype=np.float32)
+            # 실제 적용된 행동 (환경 제약 통과 후) — 모드에 따라 μ 또는 μ̇.
+            mu_exec = np.array(info["mu_dot" if args.adv_action_mode == "velocity"
+                                    else "mu"], dtype=np.float32)
+            mu_pv   = np.array(info["mu_prev"], dtype=np.float32)
 
             # 경험 저장 후 그래디언트 1스텝.
             # 부트스트랩 마스크는 추락(term)만 사용. 시간초과(trunc)는 미래가치 유지.
             agent.store(state, obs, u, mu_exec, cost,
-                        next_state, next_obs, float(term))
+                        next_state, next_obs, float(term), adv_mu_prev=mu_pv)
             step_metrics = agent.train()
 
             # 적대자 왜곡 크기 ‖μ‖ 추이 기록 (검증 기준 4: clip 경계에 붙박이면
@@ -341,9 +425,14 @@ def main(args):
                   f"critic={cl:.4f}  actor={al:.4f}  ‖μ‖={mn:.3f}")
 
         # --- 주기적 체크포인트 저장 ---
-        if (ep + 1) % args.save_freq == 0:
-            ckpt = os.path.join(ckpt_dir, f"rddpg_asym_ep{ep+1}.pt")
-            agent.save(ckpt)
+        # ★스텝 기준. 에피소드 기준으로 저장하면 붕괴가 길었던 런일수록 후보가
+        #   많아져(실측 47 vs 17 vs 5) 모델 선택에서 유리해진다 — 후보가 많을수록
+        #   우연히 좋아 보이는 하나를 뽑을 확률이 오른다. 같은 스텝 예산을 준
+        #   런들이 같은 개수의 후보를 갖도록 스텝으로 센다.
+        while agent._total_it >= next_save:
+            agent.save(os.path.join(ckpt_dir,
+                                    f"rddpg_asym_s{next_save//1000}k.pt"))
+            next_save += args.save_freq
 
     # --- 마무리: 최종 모델 저장 및 자원 정리 ---
     agent.save(os.path.join(ckpt_dir, "rddpg_asym_final.pt"))
@@ -371,13 +460,20 @@ if __name__ == "__main__":
                    help="로그 최상위 디렉토리")
     p.add_argument("--max_episodes",  type=int,   default=3000,   # 총 학습 에피소드
                    help="총 학습 에피소드 수")
+    # 그래디언트 스텝 기준 예산 (지정 시 max_episodes는 안전 상한으로만 작동).
+    p.add_argument("--max_steps",     type=int,   default=None,
+                   help="총 그래디언트 스텝 목표. 지정하면 이 값에 도달할 때까지 "
+                        "학습하며 max_episodes는 상한으로만 쓰인다")
+    p.add_argument("--dr_corner_prob", type=float, default=0.0,
+                   help="확률 p로 에피소드 전체를 무작위 박스 모서리 스크립트 공격으로 "
+                        "대체 (domain randomization). 0=사용 안 함")
     p.add_argument("--warmup_steps",  type=int,   default=1000,   # 워밍업 스텝
                    help="학습 전 무작위로 모을 전이 수")
     p.add_argument("--eval_freq",     type=int,   default=100,    # 평가 주기(에피소드)
                    help="몇 에피소드마다 평가할지")
     p.add_argument("--eval_episodes", type=int,   default=5,      # 평가 에피소드 수
                    help="평가 시 돌릴 에피소드 수")
-    p.add_argument("--save_freq",     type=int,   default=500,    # 체크포인트 주기
+    p.add_argument("--save_freq",     type=int,   default=50_000, # 체크포인트 주기[스텝]
                    help="몇 에피소드마다 체크포인트를 저장할지")
     p.add_argument("--log_freq",      type=int,   default=10,     # 콘솔 출력 주기
                    help="몇 에피소드마다 콘솔에 진행상황을 출력할지")
@@ -387,6 +483,12 @@ if __name__ == "__main__":
                    help="PyBullet GUI 창 표시 (디버깅용, 느림)")
     p.add_argument("--load",          default=None,
                    help="이어서 학습할 체크포인트 경로")
+    p.add_argument("--mu_barrier",        type=float, default=0.0,
+                   help="적대자 배리어 η_b. 비용에 +η_b·log(1−‖μ‖²/R²) 추가. "
+                        "0이면 OFF(기존 동작과 완전 동일). 내부해 m*=√(R²−η_b/(α−η²))")
+    p.add_argument("--mu_barrier_radius", type=float, default=1.2,
+                   help="배리어 반경 R = 이 값 × 박스 대각. ★1.0보다 커야 한다★ "
+                        "(같으면 도달 가능 지점에서 log(0)=−∞)")
     p.add_argument("--eta",           type=float, default=10.0,   # H∞ 왜곡항 계수
                    help="비용의 η (−η²‖μ‖²). 논문 Table A.3 값 10 (기본)")
     p.add_argument("--warmstart",     default=None,
@@ -427,6 +529,16 @@ if __name__ == "__main__":
     p.add_argument("--actor_update",  default="simultaneous",
                    choices=["simultaneous", "alternating"],
                    help="액터 갱신: simultaneous=논문 알고리즘 / alternating=논문 이론")
+    # ★기만 크기 상자 — ‖μ‖가 곧 드론의 정상상태 위치 오차가 된다.
+    p.add_argument("--adv_action_mode", default="position",
+                   choices=["position", "velocity"],
+                   help="적대자 행동의 의미: position=μ / velocity=μ̇ [m/s]. "
+                        "velocity면 rate 제약이 행동 공간에 흡수돼 탐험 노이즈가 "
+                        "정상 스케일되고 시간 상관이 자동으로 생긴다")
+    p.add_argument("--mu_max_xy",     type=float, default=None,
+                   help="수평 기만 한계 [m] (기본 None=환경값 1.0)")
+    p.add_argument("--mu_max_z",      type=float, default=None,
+                   help="수직 기만 한계 [m] (기본 None=환경값 0.3)")
     p.add_argument("--pull_rate",     type=float, default=None,
                    help="μ 변화율 한계 [m/s] (기본 None=환경 기본값 1.0)")
     p.add_argument("--seed",          type=int,   default=0,

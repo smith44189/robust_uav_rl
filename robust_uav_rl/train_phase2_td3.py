@@ -43,7 +43,8 @@ import torch
 # robust_uav_rl 패키지를 임포트할 수 있도록 상위 폴더를 모듈 검색 경로에 추가.
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from robust_uav_rl.envs import JammingDroneEnv, RandomSpoofer
+from robust_uav_rl.envs import (JammingDroneEnv, RandomSpoofer,
+                                CornerSpoofer)
 from robust_uav_rl.algos import TD3
 from robust_uav_rl.utils.logger import Logger
 
@@ -69,15 +70,17 @@ def main(args):
 
     # --- 환경 (본안과 동일 과제 — make_env 재사용) ---
     env      = make_env(target_pos, gui=args.gui, episode_len=args.episode_len,
-                        randomize_target=randomize, zeta=args.zeta)
+                        randomize_target=randomize, zeta=args.zeta,
+                        mu_max_xy=args.mu_max_xy, mu_max_z=args.mu_max_z)
     env_eval = make_env(target_pos, gui=False,    episode_len=args.episode_len,
-                        randomize_target=randomize, zeta=args.zeta)
+                        randomize_target=randomize, zeta=args.zeta,
+                        mu_max_xy=args.mu_max_xy, mu_max_z=args.mu_max_z)
 
     # 환경 RNG(목표 무작위화) 시드 주입 — 본안 train_phase2.py와 동일 규약.
     env.reset(seed=args.seed)
     env_eval.reset(seed=args.seed + 10_000)
 
-    obs_dim  = env.observation_space.shape[0]   # 피조 관측 스택 52
+    obs_dim  = env.observation_space.shape[0]   # 관측 스택 52
     user_dim = 4
 
     # --- 학습 중 기만 소스 ---
@@ -94,12 +97,22 @@ def main(args):
 
     # --- TD3 에이전트 (본안의 TD3 백본과 동일 하이퍼파라미터) ---
     agent = TD3(
-        state_dim=obs_dim,          # baseline은 피조 관측 õ만 보고 학습·행동
+        state_dim=obs_dim,          # baseline은 관측 õ만 보고 학습·행동
         action_dim=user_dim,
         max_action=1.0,
         actor_delay=args.actor_delay,   # 크리틱 워밍업 (warm-start 보호)
         twin_reduce=args.twin_reduce,
     )
+
+    # ★호버 bias 초기화 (--actor_init_bias). 최종 Linear의 bias만 건드리고
+    #   가중치는 그대로 둔다 — 시작 출력이 호버 근처가 되면서 상태 의존성은 보존된다.
+    if args.actor_init_bias is not None:
+        b = float(np.arctanh(np.clip(args.actor_init_bias, -0.999, 0.999)))
+        with torch.no_grad():
+            agent.actor.net[4].bias.fill_(b)
+            agent.actor_target.net[4].bias.fill_(b)
+        print(f"[init] 액터 최종층 bias = atanh({args.actor_init_bias}) = {b:.4f} "
+              f"→ 초기 출력 ≈ {args.actor_init_bias} (호버)")
 
     if args.load:
         agent.load(args.load)
@@ -135,17 +148,46 @@ def main(args):
           f"목표={'무작위' if randomize else '고정'}  "
           f"{args.max_episodes} episodes")
 
-    for ep in range(args.max_episodes):
+    # ★예산은 "에피소드 수"가 아니라 "그래디언트 스텝"으로 정하는 편이 안전하다.
+    #   학습이 붕괴하면 에피소드가 7~8스텝으로 짧아지는데, 예산이 에피소드 수로
+    #   묶여 있으면 회복 전에 소진된다 (2026-08-12 실측: 20초 런이 회복 필요선
+    #   205K 스텝의 40%인 72~86K만 밟고 종료). max_steps를 주면 붕괴해도 회복
+    #   기회가 보장되고, max_episodes는 무한루프 방지용 상한으로만 작동한다.
+    next_save = args.save_freq
+    ep = -1
+    while True:
+        ep += 1
+        if args.max_steps is not None:
+            if agent._total_it >= args.max_steps:
+                print(f'[train] 목표 스텝 {args.max_steps:,} 도달 (ep={ep}) — 종료')
+                break
+            if ep >= args.max_episodes:
+                print(f'[train] 에피소드 상한 {args.max_episodes} 도달 (스텝 {agent._total_it:,}) — 종료')
+                break
+        elif ep >= args.max_episodes:
+            break
+
         _, obs, _ = env.reset()
         if spoofer is not None:
             spoofer.reset()
+        # ★domain randomization 대조군 — RDDPG의 --dr_corner_prob와 동일 규약.
+        #   확률 p로 이 에피소드 전체를 무작위 박스 모서리 스크립트 공격으로 대체한다.
+        #   적대적 학습 없이 DR만으로 같은 효과가 나는지 가르는 것이 목적이다.
+        dr_ep = (args.dr_corner_prob > 0.0
+                 and np.random.rand() < args.dr_corner_prob)
+        dr_spoofer = None
+        if dr_ep:
+            dr_spoofer = CornerSpoofer(mu_max_xy=env._mu_max_xy,
+                                       mu_max_z=env._mu_max_z)
+            dr_spoofer.reset()
         ep_cost = 0.0
         n_steps = 0
         done    = False
 
         while not done:
             u = agent.select_action(obs, add_noise=True)
-            _, next_obs, _, term, trunc, info = env.step(u, next_mu())
+            mu_now = dr_spoofer.step() if dr_ep else next_mu()
+            _, next_obs, _, term, trunc, info = env.step(u, mu_now)
             done = term or trunc
 
             cost = env._last_c_user   # 추종 비용만 (게임 항 제외)
@@ -182,8 +224,14 @@ def main(args):
             print(f"[train] ep={ep+1:5d}  steps={n_steps:4d}  "
                   f"cost={ep_cost:+8.2f}  critic={cl:.4f}")
 
-        if (ep + 1) % args.save_freq == 0:
-            agent.save(os.path.join(ckpt_dir, f"td3_ep{ep+1}.pt"))
+        # --- 주기적 체크포인트 저장 ---
+        # ★스텝 기준. 에피소드 기준으로 저장하면 붕괴가 길었던 런일수록 후보가
+        #   많아져(실측 47 vs 17 vs 5) 모델 선택에서 유리해진다 — 후보가 많을수록
+        #   우연히 좋아 보이는 하나를 뽑을 확률이 오른다. 같은 스텝 예산을 준
+        #   런들이 같은 개수의 후보를 갖도록 스텝으로 센다.
+        while agent._total_it >= next_save:
+            agent.save(os.path.join(ckpt_dir, f"td3_s{next_save//1000}k.pt"))
+            next_save += args.save_freq
 
     agent.save(os.path.join(ckpt_dir, "td3_final.pt"))
     logger.close()
@@ -201,10 +249,15 @@ if __name__ == "__main__":
                    help="로그 폴더 이름 (기본: phase2_td3_<spoof>)")
     p.add_argument("--log_dir",       default="logs")
     p.add_argument("--max_episodes",  type=int,   default=3000)
+    # 그래디언트 스텝 기준 예산 (지정 시 max_episodes는 안전 상한으로만 작동).
+    p.add_argument("--max_steps",     type=int,   default=None,
+                   help="총 그래디언트 스텝 목표. 지정하면 이 값에 도달할 때까지 "
+                        "학습하며 max_episodes는 상한으로만 쓰인다")
     p.add_argument("--warmup_steps",  type=int,   default=1000)
     p.add_argument("--eval_freq",     type=int,   default=100)
     p.add_argument("--eval_episodes", type=int,   default=5)
-    p.add_argument("--save_freq",     type=int,   default=500)
+    p.add_argument("--save_freq",     type=int,   default=50_000,
+                   help="체크포인트 저장 주기 [그래디언트 스텝]")
     p.add_argument("--log_freq",      type=int,   default=10)
     p.add_argument("--episode_len",   type=float, default=8.0)
     p.add_argument("--gui",           action="store_true")
@@ -218,7 +271,24 @@ if __name__ == "__main__":
                    help="추락 페널티 ζ (기본 None=환경 기본값 10000)")
     p.add_argument("--warmstart",     default=None,
                    help="Phase 1 TD3 체크포인트 — 액터만 이식해 초기화")
-    p.add_argument("--twin_reduce",   default="min", choices=["min", "none"],
+    p.add_argument("--mu_max_xy",     type=float, default=None,
+                   help="수평 기만 한계 [m] (본안과 반드시 일치시킬 것)")
+    p.add_argument("--mu_max_z",      type=float, default=None,
+                   help="수직 기만 한계 [m] (본안과 반드시 일치시킬 것)")
+    # ★액터 출력 bias를 호버 추력으로 초기화하는 옵션.
+    #   백지 학습에서 단일 Q baseline이 3 seed 모두 이륙을 못 배웠다(고도비 0.02~0.46).
+    #   무작위 초기화 액터는 출력이 0 근처 → rpm = (0+1)/2·MAX_RPM = 0.5·MAX_RPM 인데
+    #   호버에 필요한 값은 HOVER_RPM/MAX_RPM = 1/√2.25 = 0.667·MAX_RPM 이다.
+    #   즉 시작부터 추력이 부족해 지면에 붙고, 거기서 국소최적에 갇힌다는 가설.
+    #   action = 0.3333 이 정확히 호버이므로 최종층 bias를 atanh(0.3333)=0.3466 으로 둔다.
+    p.add_argument("--dr_corner_prob", type=float, default=0.0,
+                   help="확률 p로 에피소드 전체를 무작위 박스 모서리 스크립트 "
+                        "공격으로 대체 (RDDPG의 동명 옵션과 동일 규약). "
+                        "적대적 학습 없이 DR만의 효과를 재는 대조군")
+    p.add_argument("--actor_init_bias", type=float, default=None,
+                   help="액터 최종층 bias를 atanh(이 값)으로 초기화. "
+                        "0.3333이 호버 추력 (기본 None=표준 초기화)")
+    p.add_argument("--twin_reduce",   default="max", choices=["min", "max", "none"],
                    help="min=표준 TD3(clipped double-Q) / none=단일 Q. "
                         "본안이 단일 Q이므로 축약을 맞춘 대조군이 필요할 때 none 사용")
     p.add_argument("--seed",          type=int, default=0,

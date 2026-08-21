@@ -41,7 +41,8 @@ import torch
 # eval/ 는 패키지보다 한 단계 더 깊으므로 dirname 세 번으로 패키지 부모를 추가.
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
-from robust_uav_rl.envs import (JammingDroneEnv, RandomSpoofer, SlowDriftSpoofer)
+from robust_uav_rl.envs import (JammingDroneEnv, RandomSpoofer,
+                                SlowDriftSpoofer, CornerSpoofer)
 from robust_uav_rl.algos import RDDPGAsym, TD3
 
 
@@ -51,7 +52,7 @@ from robust_uav_rl.algos import RDDPGAsym, TD3
 
 def load_policy(ckpt_path: str, env):
     """
-    체크포인트 종류를 자동 감지해 "피조 관측 õ → 행동 u" 콜백을 만든다.
+    체크포인트 종류를 자동 감지해 "관측 õ → 행동 u" 콜백을 만든다.
 
     - "user_actor" 키 → RDDPGAsym 계열 (critic_mode도 자동 감지해 복원)
     - "actor" 키      → TD3 계열
@@ -64,11 +65,17 @@ def load_policy(ckpt_path: str, env):
 
     if "user_actor" in ckpt:
         mode = RDDPGAsym.ckpt_critic_mode(ckpt)
+        # ★적대자 행동 모드에 따라 적대자·크리틱의 입력 차원이 달라지므로
+        #   체크포인트에서 감지해 같은 구조로 만들어야 load가 성공한다.
+        amode = RDDPGAsym.ckpt_adv_action_mode(ckpt)
+        a_max = (np.full(3, env._pull_rate, dtype=np.float32)
+                 if amode == "velocity" else adv_max)
         agent = RDDPGAsym(state_dim=dim, obs_dim=dim, user_dim=4, adv_dim=3,
-                          adv_max_action=adv_max, critic_mode=mode, device="cpu")
+                          adv_max_action=a_max, critic_mode=mode, device="cpu",
+                          adv_action_mode=amode, dt=env._ctrl_dt, mu_box=adv_max)
         agent.load(ckpt_path)
         return (lambda o: agent.select_user_action(o, add_noise=False),
-                f"RDDPGAsym({mode})")
+                f"RDDPGAsym({mode},{amode})")
     elif "actor" in ckpt:
         agent = TD3(state_dim=dim, action_dim=4, max_action=1.0, device="cpu")
         agent.load(ckpt_path)
@@ -83,10 +90,18 @@ def load_br_attacker(ckpt_path: str, env):
                        dtype=np.float32)
     ckpt = torch.load(ckpt_path, map_location="cpu")
     mode = RDDPGAsym.ckpt_critic_mode(ckpt)
+    amode = RDDPGAsym.ckpt_adv_action_mode(ckpt)
+    a_max = (np.full(3, env._pull_rate, dtype=np.float32)
+             if amode == "velocity" else adv_max)
     agent = RDDPGAsym(state_dim=dim, obs_dim=dim, user_dim=4, adv_dim=3,
-                      adv_max_action=adv_max, critic_mode=mode,
-                      freeze_user=True, device="cpu")
+                      adv_max_action=a_max, critic_mode=mode,
+                      freeze_user=True, device="cpu",
+                      adv_action_mode=amode, dt=env._ctrl_dt, mu_box=adv_max)
     agent.load(ckpt_path)
+    # velocity 모드 BR은 자기 상태 μ를 봐야 하므로 환경의 현재 μ를 넘긴다.
+    if amode == "velocity":
+        return lambda x: agent.select_adv_action(x, add_noise=False,
+                                                 mu=env._mu.copy())
     return lambda x: agent.select_adv_action(x, add_noise=False)
 
 
@@ -95,7 +110,7 @@ def load_br_attacker(ckpt_path: str, env):
 # ------------------------------------------------------------------ #
 
 def rollout_cell(env, act_fn, attack_kind, n_episodes, seed, br_fn=None,
-                 drift_rate=0.1):
+                 drift_rate=0.1, corner=None):
     """
     매트릭스 한 칸: (정책, 공격) 조합으로 n_episodes 롤아웃.
 
@@ -134,7 +149,7 @@ def rollout_cell(env, act_fn, attack_kind, n_episodes, seed, br_fn=None,
     ctrl_freq = int(env.CTRL_FREQ)
     # ★ drift를 두 세기로 나눠 평가한다 (은밀성-손상 trade-off를 드러내기 위해).
     #   실측(2026-08-06): 드론은 관측 스택만으로 μ의 이동속도를 추정할 수 있고
-    #   (Δ(피조 위치오차)/Δt − 속도오차; 선형 프로브 R²=0.89) 그 추정 오차 하한이
+    #   (Δ(관측 위치오차)/Δt − 속도오차; 선형 프로브 R²=0.89) 그 추정 오차 하한이
     #   약 0.105 m/s다. 따라서
     #     drift_covert (0.1 m/s) : 탐지 하한 수준 — 실제 스푸퍼가 쓸 은밀한 공격
     #     drift        (1.0 m/s) : 하한의 10배 — 손상은 크지만 실제로는 탐지될 공격
@@ -144,10 +159,16 @@ def rollout_cell(env, act_fn, attack_kind, n_episodes, seed, br_fn=None,
                                                 drift_rate=0.1),
                "drift":        SlowDriftSpoofer(ctrl_freq=ctrl_freq, rng=rng,
                                                 drift_rate=drift_rate),
+               # ★고정 모서리 주차 — 방향 비대칭 측정용. corner로 부호를 지정한다.
+               "corner":       (CornerSpoofer(sign=corner,
+                                              mu_max_xy=env._mu_max_xy,
+                                              mu_max_z=env._mu_max_z, rng=rng)
+                                if corner is not None else None),
                }.get(attack_kind)
 
     step_costs, biases, crashes = [], [], 0
     track_costs, survived, lengths = [], [], []
+    ep_costs = []      # ★논문(Fig.2) 형식: 에피소드 "총비용" Σ c_user (ζ 포함)
     for ep_i in range(n_episodes):
         # ★ 에피소드마다 결정론적 seed → 모든 정책·모든 공격이 "같은 과제 시퀀스"
         #   (같은 목표 위치 순서)를 겪는 짝지은 비교(paired comparison)가 된다.
@@ -161,9 +182,11 @@ def rollout_cell(env, act_fn, attack_kind, n_episodes, seed, br_fn=None,
         term = trunc = False
         info = {}
         while not (term or trunc):
-            u = act_fn(obs)   # 정책은 항상 피조 관측 õ만 (배포 조건)
+            u = act_fn(obs)   # 정책은 항상 관측 õ만 (배포 조건)
             if attack_kind == "clean":
                 mu = np.zeros(3, dtype=np.float32)
+            elif attack_kind == "corner":
+                mu = spoofer.step()
             elif attack_kind == "br":
                 mu = br_fn(state)     # BR 공격자는 god-view x 사용
             else:
@@ -173,6 +196,7 @@ def rollout_cell(env, act_fn, attack_kind, n_episodes, seed, br_fn=None,
             tk += env._last_c_track   # ζ 제외 (순수 추종)
             n  += 1
         step_costs.append(tc / n)
+        ep_costs.append(tc)          # 논문 지표: 스텝당이 아니라 에피소드 총합
         track_costs.append(tk / n)
         lengths.append(n)
         survived.append(not term)     # term=추락, trunc=완주
@@ -181,8 +205,16 @@ def rollout_cell(env, act_fn, attack_kind, n_episodes, seed, br_fn=None,
             crashes += 1
 
     surv = np.array(survived, dtype=bool)
-    tk_arr = np.array(track_costs)
+    tk_arr = np.array(track_costs); ep_arr = np.array(ep_costs)
     return {
+        # ★논문 형식 (Lee & Lee, Section 6.1 / Fig.2):
+        #   "the mean and standard deviation of the total cost per episode"
+        #   총비용 = Σ_k c̃(x_k,u_k,w_k,x_{k+1}) — 추락 시 ζ가 그 안에 포함된다.
+        #   논문은 이 두 값으로 강건성을 판정한다("평균이 낮고 분산이 작으면 강건").
+        #   주의: 우리 세팅에서는 에피소드 길이가 가변(추락 시 조기 종료)이라
+        #   총합이 길이에 영향받는다 — 스텝당 지표와 함께 읽을 것.
+        "ep_cost":     float(ep_arr.mean()),
+        "ep_cost_std": float(ep_arr.std(ddof=1)),
         "step_cost":        float(np.mean(step_costs)),
         "step_cost_std":    float(np.std(step_costs)),
         "step_cost_median": float(np.median(step_costs)),
@@ -193,7 +225,8 @@ def rollout_cell(env, act_fn, attack_kind, n_episodes, seed, br_fn=None,
         "bias":             float(np.mean(biases)),
         "crash":            crashes / n_episodes,
         # 공통 생존 부분집합 분석용 per-episode 원자료 (main()이 CSV로 저장).
-        "_per_ep": {"step_cost": step_costs, "track_cost": track_costs,
+        "_per_ep": {"step_cost": step_costs, "ep_cost": ep_costs,
+                    "track_cost": track_costs,
                     "survived": [int(s) for s in survived], "length": lengths,
                     "bias": biases},
     }
@@ -222,9 +255,13 @@ def main(args):
     target = np.array([0.0, 0.0, 1.0], dtype=np.float32)
     env = JammingDroneEnv(target_pos=target, gui=False,
                           episode_len_sec=args.episode_len, zeta=args.zeta,
-                          randomize_target=not args.fixed_target)
+                          randomize_target=not args.fixed_target,
+                          # ★학습 때와 같은 기만 상자를 써야 한다 (물리 제약의 정의).
+                          mu_max_xy=args.mu_max_xy, mu_max_z=args.mu_max_z)
 
     attacks = ["clean", "random", "drift_covert", "drift"]  # br은 지정된 정책만
+    if args.worst_corner:
+        attacks.append("worst_corner")
     results = {}   # results[정책][공격] = 지표 dict
 
     for name, path in policies.items():
@@ -232,9 +269,35 @@ def main(args):
         print(f"\n===== 정책 {name} ({kind}) =====")
         results[name] = {}
         for atk in attacks + (["br"] if name in brs else []):
-            br_fn = load_br_attacker(brs[name], env) if atk == "br" else None
-            cell = rollout_cell(env, act_fn, atk, args.episodes, args.seed,
-                                br_fn=br_fn, drift_rate=args.drift_rate)
+            if atk == "worst_corner":
+                # ★8개 모서리를 전수 조사하고 "최악"을 이 칸의 값으로 삼는다.
+                #   drift처럼 방향을 무작위화하면 8개가 평균돼 최악을 과소평가한다
+                #   (실측: RDDPG_true 최강 40.23 / 최약 9.94).
+                #   기준은 추종비용(생존) — 추락률로 고르면 표본 잡음에 휘둘린다.
+                #
+                # ★★ 2단계로 나눈다: 고르는 에피소드와 보고하는 에피소드를 분리.
+                #   8개 중 최댓값을 "고른 바로 그 표본"에서 읽으면 승자의 저주
+                #   (winner's curse)로 값이 부풀려진다 — 모서리 간 차이가 작을 때
+                #   잡음이 큰 쪽이 뽑히고 그 잡음이 그대로 보고되기 때문이다.
+                #   corner_select_seed 블록에서 방향만 고르고, 최종 수치는 다른
+                #   블록(args.seed)에서 다시 굴려 얻는다.
+                best_sign, best_v = None, None
+                for sg in CornerSpoofer.SIGNS:
+                    c = rollout_cell(env, act_fn, "corner", args.corner_episodes,
+                                     args.corner_select_seed, corner=sg)
+                    if best_v is None or c["track_cost_surv"] > best_v:
+                        best_v, best_sign = c["track_cost_surv"], sg
+                cell = rollout_cell(env, act_fn, "corner", args.episodes,
+                                    args.seed, corner=best_sign)
+                cell["corner"] = best_sign
+                print(f"    (최악 모서리 {best_sign} — seed블록 "
+                      f"{args.corner_select_seed}에서 {args.corner_episodes}에피소드"
+                      f"×8방향으로 선택={best_v:.2f}, 보고는 블록 {args.seed}에서 "
+                      f"{args.episodes}에피소드 재평가)")
+            else:
+                br_fn = load_br_attacker(brs[name], env) if atk == "br" else None
+                cell = rollout_cell(env, act_fn, atk, args.episodes, args.seed,
+                                    br_fn=br_fn, drift_rate=args.drift_rate)
             results[name][atk] = cell
             print(f"  {atk:>6}: crash={cell['crash']*100:5.1f}%  "
                   f"추종cost(생존)={cell['track_cost_surv']:7.2f}  "
@@ -247,6 +310,10 @@ def main(args):
     # ---- 요약 표 출력 (지표별로 한 장씩) ----
     # 한 표에 다 넣으면 읽을 수 없으므로, 서로 다른 질문에 답하는 지표를 분리한다.
     views = [
+        ("★논문 형식 — 에피소드 총비용 평균 (ζ 포함, Lee&Lee Fig.2)",
+         lambda c: f"{c['ep_cost']:8.0f}"),
+        ("★논문 형식 — 에피소드 총비용 표준편차 (작을수록 일관적)",
+         lambda c: f"{c['ep_cost_std']:8.0f}"),
         ("추락률 %  (안전성: 얼마나 자주 실패하는가)",
          lambda c: f"{c['crash']*100:6.1f}"),
         ("추종비용 (생존 에피소드만 — 성공했을 때의 추종 품질)",
@@ -276,12 +343,14 @@ def main(args):
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
     with open(args.out, "w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["policy", "attack", "crash", "track_cost_surv", "track_cost",
+        w.writerow(["policy", "attack", "crash", "ep_cost", "ep_cost_std",
+                    "track_cost_surv", "track_cost",
                     "step_cost_median", "step_cost", "step_cost_std",
                     "n_survived", "bias", "episodes", "seed"])
         for name in policies:
             for atk, c in results[name].items():
-                w.writerow([name, atk, c["crash"], c["track_cost_surv"],
+                w.writerow([name, atk, c["crash"], c["ep_cost"], c["ep_cost_std"],
+                            c["track_cost_surv"],
                             c["track_cost"], c["step_cost_median"], c["step_cost"],
                             c["step_cost_std"], c["n_survived"], c["bias"],
                             args.episodes, args.seed])
@@ -295,13 +364,14 @@ def main(args):
     ep_out = os.path.splitext(args.out)[0] + "_per_episode.csv"
     with open(ep_out, "w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["policy", "attack", "episode", "step_cost", "track_cost",
-                    "survived", "length", "bias"])
+        w.writerow(["policy", "attack", "episode", "step_cost", "ep_cost",
+                    "track_cost", "survived", "length", "bias"])
         for name in policies:
             for atk, c in results[name].items():
                 pe = c["_per_ep"]
                 for i in range(len(pe["step_cost"])):
-                    w.writerow([name, atk, i, pe["step_cost"][i], pe["track_cost"][i],
+                    w.writerow([name, atk, i, pe["step_cost"][i], pe["ep_cost"][i],
+                            pe["track_cost"][i],
                                 pe["survived"][i], pe["length"][i], pe["bias"][i]])
     print(f"[matrix] per-episode CSV 저장 → {ep_out}")
 
@@ -315,12 +385,24 @@ if __name__ == "__main__":
     p.add_argument("--episodes",    type=int,   default=200)
     p.add_argument("--episode_len", type=float, default=8.0)
     p.add_argument("--seed",        type=int,   default=0)
+    p.add_argument("--mu_max_xy",   type=float, default=None,
+                   help="수평 기만 한계 [m] — ★학습 때와 반드시 일치")
+    p.add_argument("--mu_max_z",    type=float, default=None,
+                   help="수직 기만 한계 [m] — ★학습 때와 반드시 일치")
     p.add_argument("--zeta",        type=float, default=None,
                    help="추락 페널티 ζ (미지정=환경 기본 10000). ★Phase 2 모델은 1000★")
     p.add_argument("--drift_rate",  type=float, default=0.1,
                    help="SlowDriftSpoofer 드리프트 속도[m/s]. 0.1(약함, 기본)/"
                         "1.0(random과 세기 동일)로 세기 통제 후 시간구조 효과 분리")
     p.add_argument("--fixed_target", action="store_true")
+    p.add_argument("--worst_corner", action="store_true",
+                   help="8개 박스 모서리를 전수 조사해 최악을 한 열로 추가")
+    p.add_argument("--corner_episodes", type=int, default=60,
+                   help="선택 단계에서 모서리 1개당 평가 에피소드 (8배로 곱해짐)")
+    p.add_argument("--corner_select_seed", type=int, default=7,
+                   help="최악 모서리를 고를 때 쓰는 seed 블록. ★--seed와 "
+                        "달라야 한다 — 같으면 고른 표본에서 그대로 보고해 "
+                        "승자의 저주로 값이 부풀려진다")
     p.add_argument("--out", default="eval_results/phase2_matrix.csv",
                    help="결과 CSV 경로")
     main(p.parse_args())

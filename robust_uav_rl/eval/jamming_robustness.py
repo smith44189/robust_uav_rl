@@ -71,7 +71,7 @@ def rollout(env, agent, n_episodes, seed=0):
         tc, n, term, trunc = 0.0, 0, False, False
         info = {}
         while not (term or trunc):
-            # 사용자: 피조 관측 õ만 보고 결정론적 행동 (배포 조건과 동일).
+            # 사용자: 관측 õ만 보고 결정론적 행동 (배포 조건과 동일).
             u  = agent.select_user_action(obs, add_noise=False)
             # 적대자 대신 물리 제약을 지키는 무작위 기만.
             mu = spoofer.step()
@@ -99,7 +99,7 @@ def load_agent(ckpt_path: str, env):
 
     반환: (agent, critic_mode 문자열)
     """
-    dim = env.observation_space.shape[0]   # 진짜 x/피조 õ 스택 공통 52
+    dim = env.observation_space.shape[0]   # 진짜 x/관측 õ 스택 공통 52
     adv_max = np.array([env._mu_max_xy, env._mu_max_xy, env._mu_max_z],
                        dtype=np.float32)
     ckpt = torch.load(ckpt_path, map_location="cpu")

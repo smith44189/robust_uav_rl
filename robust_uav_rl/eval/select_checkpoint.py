@@ -33,7 +33,8 @@ import torch
 # eval/ 는 패키지보다 한 단계 더 깊으므로 dirname 세 번으로 패키지 부모를 추가.
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
-from robust_uav_rl.envs import (JammingDroneEnv, RandomSpoofer, SlowDriftSpoofer)
+from robust_uav_rl.envs import (JammingDroneEnv, RandomSpoofer,
+                                SlowDriftSpoofer, CornerSpoofer)
 from robust_uav_rl.algos import RDDPGAsym, TD3
 
 
@@ -44,9 +45,13 @@ def load_user_policy(ckpt_path: str, env):
                        dtype=np.float32)
     ckpt = torch.load(ckpt_path, map_location="cpu")
     if "user_actor" in ckpt:
-        mode = RDDPGAsym.ckpt_critic_mode(ckpt)
+        mode  = RDDPGAsym.ckpt_critic_mode(ckpt)
+        amode = RDDPGAsym.ckpt_adv_action_mode(ckpt)   # 차원이 달라지므로 필수
+        a_max = (np.full(3, env._pull_rate, dtype=np.float32)
+                 if amode == "velocity" else adv_max)
         agent = RDDPGAsym(state_dim=dim, obs_dim=dim, user_dim=4, adv_dim=3,
-                          adv_max_action=adv_max, critic_mode=mode, device="cpu")
+                          adv_max_action=a_max, critic_mode=mode, device="cpu",
+                          adv_action_mode=amode, dt=env._ctrl_dt, mu_box=adv_max)
         agent.load(ckpt_path)
         return lambda o: agent.select_user_action(o, add_noise=False)
     elif "actor" in ckpt:
@@ -64,11 +69,22 @@ def sweep_one(env, act_fn, n_episodes, seed):
     rng = np.random.RandomState(seed)
     ctrl_freq = int(env.CTRL_FREQ)
     detail = {}
-    for kind in ("random", "clean", "drift"):
+    # ★"corner" 추가 (2026-08-19). 기존 3조건은 어느 것도 "빠르고 방향이 유지되는"
+    #   공격이 아니어서, μ 거부 능력이 순위에 반영되지 않았다:
+    #     clean  : μ=0 — 공격 자체가 없음
+    #     random : 무작위 걷기, 정상상태 ‖μ‖≈0.57 (박스 최대의 39%) — 누적 안 됨
+    #     drift  : drift_rate 기본값 0.1 m/s — μ̇가 탐지 하한(0.105) 수준
+    #   실측: 같은 8런에서 거부 능력이 있는 체크포인트를 3/8만 골랐고,
+    #   실제로는 7/8이 그런 체크포인트를 갖고 있었다.
+    #   corner는 에피소드마다 무작위 모서리를 골라 최대 속도로 밀고 유지한다 —
+    #   방향은 무작위화해 특정 방향을 편애하지 않으면서, 지속성과 속도는 확보한다.
+    for kind in ("random", "clean", "drift", "corner"):
         spoofer = {"random": RandomSpoofer(ctrl_freq=ctrl_freq, rng=rng),
                    "drift":  SlowDriftSpoofer(ctrl_freq=ctrl_freq, rng=rng),
+                   "corner": CornerSpoofer(mu_max_xy=env._mu_max_xy,
+                                           mu_max_z=env._mu_max_z, rng=rng),
                    }.get(kind)
-        step_costs, crashes = [], 0
+        step_costs, crashes, alts, tgt_alts = [], 0, [], []
         for ep_i in range(n_episodes):
             # ★ 모든 후보 체크포인트가 같은 과제 시퀀스를 겪도록 결정론적 seed.
             #   (seed 없이 reset하면 후보마다 다른 목표를 풀게 되어, 선택이
@@ -84,14 +100,20 @@ def sweep_one(env, act_fn, n_episodes, seed):
                       else np.zeros(3, dtype=np.float32))
                 _, obs, _, term, trunc, _ = env.step(u, mu)
                 tc += env._last_c_user
+                # ★고도 기록 — "이륙했는가" 판정용 (아래 필터 참조).
+                alts.append(float(env._getDroneStateVector(0)[2]))
                 n  += 1
+            tgt_alts.append(float(env.target_pos[2]))
             step_costs.append(tc / n)
             crashes += int(term)
         detail[kind] = {"step_cost": float(np.mean(step_costs)),
-                        "crash": crashes / n_episodes}
+                        "crash": crashes / n_episodes,
+                        "alt_ratio": (float(np.mean(alts) / np.mean(tgt_alts))
+                                      if alts else 0.0)}
     mean_crash = float(np.mean([detail[k]["crash"] for k in detail]))
     mean_cost  = float(np.mean([detail[k]["step_cost"] for k in detail]))
-    return mean_crash, mean_cost, detail
+    mean_alt   = float(np.mean([detail[k]["alt_ratio"] for k in detail]))
+    return mean_crash, mean_cost, mean_alt, detail
 
 
 def main(args):
@@ -105,32 +127,54 @@ def main(args):
                        if not os.path.basename(p).startswith("selected"))
         if not found:
             print(f"[warn] {run}/checkpoints 에 체크포인트 없음")
-        ckpts += found
+        # ★stride: 후보를 건너뛰어 시간을 줄인다. 거부 능력의 순환 주기가
+        #   200~400k 스텝이므로 100k 간격(stride 2)이면 위상을 놓치지 않는다.
+        ckpts += found[::args.stride]
     if not ckpts:
         raise SystemExit("평가할 체크포인트가 없습니다")
 
     target = np.array([0.0, 0.0, 1.0], dtype=np.float32)
     env = JammingDroneEnv(target_pos=target, gui=False,
                           episode_len_sec=args.episode_len, zeta=args.zeta,
-                          randomize_target=not args.fixed_target)
+                          randomize_target=not args.fixed_target,
+                          # ★학습 때와 같은 기만 상자를 써야 한다 (물리 제약의 정의).
+                          mu_max_xy=args.mu_max_xy, mu_max_z=args.mu_max_z)
 
     rows = []
     print(f"[sweep] {len(ckpts)}개 체크포인트 × 3조건 × {args.episodes}에피소드\n")
     for path in ckpts:
         act_fn = load_user_policy(path, env)
-        mean_crash, mean_cost, d = sweep_one(env, act_fn, args.episodes, args.seed)
-        rows.append((path, mean_crash, mean_cost, d))
+        mean_crash, mean_cost, mean_alt, d = sweep_one(env, act_fn, args.episodes,
+                                                       args.seed)
+        rows.append((path, mean_crash, mean_cost, d, mean_alt))
+        flag = "" if mean_alt >= args.min_alt_ratio else "  ★미이륙"
         print(f"  {os.path.relpath(path):<60} crash평균={mean_crash*100:5.1f}%  "
-              f"cost평균={mean_cost:7.2f}  "
+              f"cost평균={mean_cost:7.2f}  고도비={mean_alt:4.2f}{flag}  "
               f"(random {d['random']['crash']*100:.0f}%/"
               f"clean {d['clean']['crash']*100:.0f}%/"
-              f"drift {d['drift']['crash']*100:.0f}%)")
+              f"drift {d['drift']['crash']*100:.0f}%/"
+              f"corner {d['corner']['crash']*100:.0f}%)  "
+              f"corner비용={d['corner']['step_cost']:.1f}")
     env.close()
 
     # ---- 순위 기준 ----
     # crash: 추락률 우선(동점이면 cost) / cost: 그 반대.
     key = ((lambda r: (r[1], r[2])) if args.rank == "crash"
            else (lambda r: (r[2], r[1])))
+
+    # ---- ★이륙 필터 ----
+    #   추락률 기준 선택은 "안 뜨는 정책"을 최선으로 고른다 — 지면에 앉아 있으면
+    #   ‖e^p‖ < 5 m 이고 롤/피치도 0이라 추락이 영구히 0%다. 실제로 두 번 당했다
+    #   (v20_true_s2, w_td3 모두 추락 0%인 미이륙 체크포인트가 뽑혔다).
+    #   평균 고도가 목표 고도의 min_alt_ratio 배 미만이면 후보에서 뺀다.
+    flying = [r for r in rows if r[4] >= args.min_alt_ratio]
+    dropped = len(rows) - len(flying)
+    if dropped:
+        print(f"\n[filter] 미이륙 후보 {dropped}개 제외 "
+              f"(고도비 < {args.min_alt_ratio})")
+    if not flying:
+        raise SystemExit("모든 후보가 미이륙 — 학습이 실패했습니다")
+    rows = flying
 
     # ---- run(=모델)별로 각자의 최선을 고른다 ----
     # ★ 여러 run을 한 번에 스윕해도 선택은 반드시 run 단위여야 한다.
@@ -168,8 +212,17 @@ if __name__ == "__main__":
     p.add_argument("--episode_len", type=float, default=8.0)
     p.add_argument("--seed",        type=int,   default=7,
                    help="스윕용 seed — 최종 평가와 다른 값을 쓸 것")
+    p.add_argument("--mu_max_xy",   type=float, default=None,
+                   help="수평 기만 한계 [m] — ★학습 때와 일치")
+    p.add_argument("--mu_max_z",    type=float, default=None,
+                   help="수직 기만 한계 [m] — ★학습 때와 일치")
     p.add_argument("--zeta",        type=float, default=None,
                    help="추락 페널티 ζ (미지정=환경 기본 10000). ★Phase 2 모델은 1000★")
+    p.add_argument("--min_alt_ratio", type=float, default=0.5,
+                   help="평균 고도 ÷ 목표 고도의 하한. 이보다 낮은 후보는 "
+                        "'이륙 실패'로 보고 선택에서 제외한다")
+    p.add_argument("--stride", type=int, default=1,
+                   help="체크포인트 후보 건너뛰기 (1=전부, 2=격간)")
     p.add_argument("--rank", default="crash", choices=["crash", "cost"])
     p.add_argument("--link", action="store_true",
                    help="run별 최선을 checkpoints/selected.pt 로 저장")

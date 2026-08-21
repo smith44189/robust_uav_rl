@@ -47,12 +47,20 @@ from robust_uav_rl.eval.evaluation_matrix import (load_policy, load_br_attacker,
 
 def br_candidates(br_dir: str):
     """
-    br_dir 안의 BR 체크포인트를 에피소드 순으로 정렬해 반환.
+    br_dir 안의 BR 체크포인트를 학습 진행 순으로 정렬해 반환.
 
-    br_final.pt는 마지막 br_epN.pt와 내용이 같으므로(train_best_response.py가
+    두 가지 저장 규약을 모두 인식한다:
+      br_s<N>k.pt  — 스텝 기준 (현행). 에피소드 기준이면 붕괴가 길었던 런일수록
+                     후보가 많아져 모델 선택이 불공평해지므로 이쪽으로 전환했다.
+      br_ep<N>.pt  — 에피소드 기준 (구버전 로그 호환용).
+    br_final.pt는 마지막 체크포인트와 내용이 같으므로(train_best_response.py가
     루프 종료 직후 둘 다 저장) 중복 평가를 피하려 제외한다.
     """
     out = []
+    for p in glob.glob(os.path.join(br_dir, "br_s*k.pt")):
+        m = re.search(r"br_s(\d+)k\.pt$", os.path.basename(p))
+        if m:
+            out.append((int(m.group(1)) * 1000, p))
     for p in glob.glob(os.path.join(br_dir, "br_ep*.pt")):
         m = re.search(r"br_ep(\d+)\.pt$", os.path.basename(p))
         if m:
@@ -68,7 +76,9 @@ def main(args):
     target = np.array([0.0, 0.0, 1.0], dtype=np.float32)
     env = JammingDroneEnv(target_pos=target, gui=False,
                           episode_len_sec=args.episode_len, zeta=args.zeta,
-                          randomize_target=not args.fixed_target)
+                          randomize_target=not args.fixed_target,
+                          # ★피해자·공격자가 학습된 상자와 일치해야 한다.
+                          mu_max_xy=args.mu_max_xy, mu_max_z=args.mu_max_z)
 
     act_fn, kind = load_policy(args.victim, env)
     cands = br_candidates(args.br_dir)
@@ -85,7 +95,8 @@ def main(args):
         # 모든 후보에 같은 seed → 동일한 목표/초기조건 시퀀스에서 공격력만 비교.
         c = rollout_cell(env, act_fn, "br", args.episodes, args.seed, br_fn=br_fn)
         rows.append((ep, path, c))
-        tag = "final" if ep < 0 else f"ep{ep}"
+        tag = "final" if ep < 0 else (f"{ep//1000}k스텝" if ep >= 1000
+                                      else f"ep{ep}")
         print(f"  BR {tag:>8}: 피해자 스텝당cost={c['step_cost']:8.2f}"
               f"±{c['step_cost_std']:7.2f}  bias={c['bias']:5.3f}m  "
               f"crash={c['crash']*100:5.1f}%")
@@ -126,6 +137,10 @@ if __name__ == "__main__":
                    help="후보당 평가 에피소드 (학습 중 5에피소드 평가는 잡음이 큼)")
     p.add_argument("--episode_len", type=float, default=8.0)
     p.add_argument("--seed",        type=int,   default=0)
+    p.add_argument("--mu_max_xy",   type=float, default=None,
+                   help="수평 기만 한계 [m] — ★학습 때와 일치")
+    p.add_argument("--mu_max_z",    type=float, default=None,
+                   help="수직 기만 한계 [m] — ★학습 때와 일치")
     p.add_argument("--zeta",        type=float, default=None,
                    help="★피해자가 학습된 ζ와 반드시 일치")
     p.add_argument("--fixed_target", action="store_true")

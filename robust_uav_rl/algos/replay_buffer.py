@@ -8,7 +8,7 @@ RDDPG용 균일 샘플링(uniform) 경험 리플레이 버퍼.
 
 2) AsymmetricReplayBuffer (Phase 2, privileged POMDP용)
    전이: (state, obs, user_action, adv_action, cost, next_state, next_obs, done)
-   진짜 상태 x(크리틱용)와 피조 관측 õ(액터용)를 "둘 다" 저장한다
+   진짜 상태 x(크리틱용)와 관측 õ(액터용)를 "둘 다" 저장한다
    (Phase2 수행계획서 Section 3의 비대칭 스키마).
 
 공통 설계:
@@ -73,9 +73,9 @@ class AsymmetricReplayBuffer:
     """
     Phase 2 비대칭(asymmetric) 리플레이 버퍼.
 
-    ReplayBuffer와의 차이: 진짜 상태 x 옆에 피조 관측 õ 칸을 추가로 둔다.
+    ReplayBuffer와의 차이: 진짜 상태 x 옆에 관측 õ 칸을 추가로 둔다.
         x, x'  : 진짜 상태 (privileged)  → 크리틱 입력·크리틱 타깃용
-        õ, õ'  : 피조 관측 (deployable)  → 액터 입력·타깃 액터(ũ=π'(õ')) 용
+        õ, õ'  : 관측 (deployable)  → 액터 입력·타깃 액터(ũ=π'(õ')) 용
     같은 시점의 x와 õ는 반드시 쌍으로 저장되어야 한다
     (크리틱이 "액터가 그때 õ를 보고 낸 행동"을 진짜 x 위에서 채점하는 구조이므로).
 
@@ -91,19 +91,29 @@ class AsymmetricReplayBuffer:
 
         # 각 항목을 고정 크기 배열로 미리 할당 (float32로 메모리 절약).
         self.state       = np.zeros((max_size, state_dim), dtype=np.float32)  # 진짜 x
-        self.obs         = np.zeros((max_size, obs_dim),   dtype=np.float32)  # 피조 õ
+        self.obs         = np.zeros((max_size, obs_dim),   dtype=np.float32)  # 관측 õ
         self.next_state  = np.zeros((max_size, state_dim), dtype=np.float32)  # 진짜 x'
-        self.next_obs    = np.zeros((max_size, obs_dim),   dtype=np.float32)  # 피조 õ'
+        self.next_obs    = np.zeros((max_size, obs_dim),   dtype=np.float32)  # 관측 õ'
         self.user_action = np.zeros((max_size, user_dim),  dtype=np.float32)
-        self.adv_action  = np.zeros((max_size, adv_dim),   dtype=np.float32)  # 실제 적용 μ
+        self.adv_action  = np.zeros((max_size, adv_dim),   dtype=np.float32)  # 실제 적용 μ (또는 μ̇)
+        # ★적대자가 행동을 고를 때의 μ (velocity 모드용). 두 곳에 쓰인다:
+        #   ① 적대자 액터 입력 — μ̇를 내려면 자기가 지금 어디 있는지 알아야 한다
+        #      (rate/박스 제약이 μ에 의존하므로, μ를 상태에 넣어야 마르코프성 회복)
+        #   ② 크리틱 입력 — 비용은 μ에 의존하는데 행동이 μ̇면 μ를 따로 줘야 한다
+        #      (옵션 A: 논문 Q(x,u,w)의 w에 해당하는 정보를 보존)
+        #   position 모드에서는 쓰이지 않는다.
+        self.adv_mu_prev = np.zeros((max_size, adv_dim),   dtype=np.float32)
         self.cost        = np.zeros((max_size, 1),          dtype=np.float32)
         # done: 에피소드 종료 플래그. 타깃 계산 시 (1-done)로 미래가치를 끊는 데 사용.
         self.done        = np.zeros((max_size, 1),          dtype=np.float32)
 
     def add(self, state: np.ndarray, obs: np.ndarray,
             user_action: np.ndarray, adv_action: np.ndarray, cost: float,
-            next_state: np.ndarray, next_obs: np.ndarray, done: float):
+            next_state: np.ndarray, next_obs: np.ndarray, done: float,
+            adv_mu_prev: np.ndarray = None):
         """전이 하나를 현재 ptr 위치에 저장. (x와 õ 쌍 정렬이 생명)"""
+        if adv_mu_prev is not None:
+            self.adv_mu_prev[self.ptr] = adv_mu_prev
         self.state[self.ptr]       = state
         self.obs[self.ptr]         = obs
         self.next_state[self.ptr]  = next_state
@@ -131,6 +141,7 @@ class AsymmetricReplayBuffer:
             self.next_state[idx],
             self.next_obs[idx],
             self.done[idx],
+            self.adv_mu_prev[idx],
         )
 
     def __len__(self) -> int:
