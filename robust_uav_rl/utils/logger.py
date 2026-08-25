@@ -9,9 +9,23 @@ Phase 3에서는 여기에 실행가능성(feasibility) 지표 등을 확장해 
     학습 초기에는 버퍼가 다 안 차서 손실 컬럼이 없다가 나중에 생기고,
     평가(eval_cost) 컬럼도 특정 에피소드에서만 나타난다. 파이썬 csv.DictWriter는
     첫 기록 시점에 컬럼(fieldnames)을 고정해 버려, 나중에 새 컬럼이 생기면 에러가 난다.
-    그래서 이 로거는 모든 행(row)을 메모리에 모아 두고, 컬럼이 늘어날 때마다
-    파일 전체를 다시 쓰는(rewrite) 방식으로 이 문제를 피한다.
-    (에피소드 단위 기록이라 파일이 크지 않아 이 방식으로도 충분히 빠르다.)
+    그래서 모든 행(row)을 메모리에 들고 있다가, **컬럼 구성이 실제로 바뀔 때만**
+    파일 전체를 다시 쓴다. 평상시에는 append 로 한 줄만 덧붙인다.
+
+■ ★2026-08-25 성능 수정 — 매 에피소드 전체 재기록은 O(n²)였다★
+    이전 구현은 에피소드마다 open(path, "w") 로 파일 전체를 다시 썼다. 주석에는
+    "파일이 크지 않아 충분히 빠르다"고 적혀 있었으나, 그 전제는 에피소드가
+    길 때만 성립한다. 적대자가 강해 즉시 추락하는 조건에서는 에피소드가 3~7
+    스텝으로 짧아져 개수가 폭증하고(실측 4만 개, CSV 3 MB), 스텝 몇 개마다
+    3 MB 를 통째로 재기록하게 된다.
+
+    실측(η=0 실험, 5런): 처리량이 초기 대비 22~33% 로 떨어졌고, 남은 시간
+    추정이 8시간에서 44시간으로 늘었다. 에피소드가 쌓일수록 더 나빠지는
+    이차 열화다.
+
+    수정 후에는 컬럼이 늘어나는 순간(전체 학습에서 서너 번)에만 재기록한다.
+    부수 효과로, 학습 중에 train_log.csv 를 읽어도 재기록 도중의 잘린 파일을
+    보는 일이 없어진다 (eval/train_curves.py 가 안전해진다).
 """
 
 import csv
@@ -31,18 +45,36 @@ class Logger:
         self._episode_metrics: Dict[str, List[float]] = defaultdict(list)
         self._start_time = time.time()               # 경과 시간 계산 기준점
         self._closed = False                         # close() 멱등 처리 플래그
+        # append 로 열어 둔 핸들과 그 writer. 컬럼 구성이 바뀌면 새로 만든다.
+        self._fh = None
+        self._writer = None
 
-    def _flush_csv(self):
+    def _open_append(self):
+        """현재 컬럼 구성으로 append 핸들을 연다."""
+        self._fh = open(self.log_path, "a", newline="")
+        self._writer = csv.DictWriter(self._fh, fieldnames=self._fields)
+
+    def _rewrite_all(self):
         """
         모아 둔 모든 행으로 CSV 파일 전체를 다시 쓴다.
-        시간이 지나며 새 컬럼(eval_cost, 손실 등)이 생겨도 안전하게 반영된다.
+
+        ★컬럼 구성이 바뀐 순간에만 호출한다★ (새 손실 컬럼·평가 컬럼이 처음
+        등장할 때 — 전체 학습에서 서너 번). 매 에피소드 호출하면 O(n²)가 된다.
         각 행에 없는 컬럼은 빈 문자열("")로 채운다.
         """
+        if self._fh is not None:
+            self._fh.close()
+            self._fh = self._writer = None
         with open(self.log_path, "w", newline="") as f:
             writer = csv.DictWriter(f, fieldnames=self._fields)
             writer.writeheader()
             for r in self._rows:
                 writer.writerow({k: r.get(k, "") for k in self._fields})
+        self._open_append()
+
+    def _flush_csv(self):
+        """하위 호환용 별칭 — 전체 재기록."""
+        self._rewrite_all()
 
     # ------------------------------------------------------------------ #
 
@@ -80,13 +112,20 @@ class Logger:
         if extra:
             row.update(extra)
 
-        # 지금까지 본 적 없는 새 컬럼이 있으면 전체 컬럼 목록에 추가.
+        # 지금까지 본 적 없는 새 컬럼이 있는가?
         new_fields = [k for k in row if k not in self._fields]
-        if new_fields:
-            self._fields.extend(new_fields)
+        self._rows.append(row)          # 행 저장 (재기록 때 필요)
 
-        self._rows.append(row)          # 행 저장
-        self._flush_csv()               # 파일에 즉시 반영 (중간에 죽어도 기록 보존)
+        if new_fields or self._writer is None:
+            # 컬럼 구성이 바뀌었다 → 헤더부터 다시 써야 한다. 드물게만 일어난다.
+            self._fields.extend(new_fields)
+            self._rewrite_all()
+        else:
+            # 평상시 경로 — 한 줄만 덧붙인다. flush 로 즉시 디스크에 반영해
+            # 중간에 죽어도 기록이 남게 한다(기존 동작 유지).
+            self._writer.writerow({k: row.get(k, "") for k in self._fields})
+            self._fh.flush()
+
         self._episode_metrics.clear()   # 다음 에피소드를 위해 스텝 버퍼 비움
 
         return row  # 콘솔 출력 등에 재사용할 수 있게 방금 쓴 행을 돌려줌
@@ -95,8 +134,14 @@ class Logger:
         """마지막으로 한 번 더 파일을 정리해 씀 (남은 행 보장). 중복 호출 안전."""
         if self._closed:
             return
-        if self._rows:
-            self._flush_csv()
+        if self._fh is not None:
+            self._fh.flush()
+            self._fh.close()
+            self._fh = self._writer = None
+        elif self._rows:
+            self._rewrite_all()
+            self._fh.close()
+            self._fh = self._writer = None
         self._closed = True
 
     def __del__(self):
