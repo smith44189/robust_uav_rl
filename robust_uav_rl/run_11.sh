@@ -4,7 +4,9 @@
 #   (f_td3_s3 = 거부율 궤적·μ스윕의 대조군, dr_td3_s3 = §15의 DR 대조군,
 #    f_rddpg_s3 = §15·μ스윕의 DR-없음 대조군).
 # 2단계(나머지 seed 10개)는 이 결과를 보고 결정한다.
-cd /home/user/Minsuk/robust_uav_rl
+# 스크립트 자신이 있는 폴더(=robust_uav_rl 패키지 폴더)로 이동한다.
+# Ubuntu 절대경로를 박아두면 다른 PC에서 못 돈다 (Windows 이전 시 실제로 깨졌다).
+cd "$(cd "$(dirname "$0")" && pwd)"
 export OMP_NUM_THREADS=6
 log(){ echo "[m11] $1 $(date +'%m-%d %H:%M')"; }
 P=""

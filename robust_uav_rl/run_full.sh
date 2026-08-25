@@ -6,7 +6,9 @@
 #   q025_* : [±0.25, ±0.25, ±0.075]  최대 ‖μ‖ 0.362
 # ★모든 단계에서 상자를 피해자 학습 때와 일치시켜야 한다 — 공격자에게만 넓은
 #   상자를 주면 worst-case가 과대평가되고, 좁게 주면 과소평가된다.
-cd /home/user/Minsuk/robust_uav_rl
+# 스크립트 자신이 있는 폴더(=robust_uav_rl 패키지 폴더)로 이동한다.
+# Ubuntu 절대경로를 박아두면 다른 PC에서 못 돈다 (Windows 이전 시 실제로 깨졌다).
+cd "$(cd "$(dirname "$0")" && pwd)"
 export OMP_NUM_THREADS=4
 log(){ echo "[full] $1 $(date +'%m-%d %H:%M')"; }
 

@@ -11,7 +11,9 @@
 #   worst_corner 추종비용: RDDPG 29.40 vs TD3 22.43 (1.31배 열세)
 # ■ 겨냥하지 않는 것
 #   clean 5.1배 열세 — DR은 오히려 더 보수적으로 만들어 악화 가능
-cd /home/user/Minsuk/robust_uav_rl
+# 스크립트 자신이 있는 폴더(=robust_uav_rl 패키지 폴더)로 이동한다.
+# Ubuntu 절대경로를 박아두면 다른 PC에서 못 돈다 (Windows 이전 시 실제로 깨졌다).
+cd "$(cd "$(dirname "$0")" && pwd)"
 export OMP_NUM_THREADS=4
 log(){ echo "[dr] $1 $(date +'%m-%d %H:%M')"; }
 RC="--critic true --adv_action_mode velocity --eta 2 --zeta 1000 --twin_reduce none \
@@ -62,7 +64,7 @@ log "매트릭스 완료"
 # 방향 비대칭 — DR이 비대칭을 실제로 줄였는지가 이 실험의 1차 판정 기준.
 python -u - > corner_dr.out 2>&1 <<'PY'
 import numpy as np, sys, itertools
-sys.path.insert(0,'/home/user/Minsuk')
+import os as _os; sys.path.insert(0, _os.path.abspath('..'))   # 저장소 루트 (cwd = 패키지 폴더)
 from robust_uav_rl.envs import JammingDroneEnv
 from robust_uav_rl.eval.evaluation_matrix import load_policy
 env=JammingDroneEnv(target_pos=np.array([0,0,1.],dtype=np.float32),gui=False,

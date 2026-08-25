@@ -1,6 +1,8 @@
 #!/bin/bash
 # p_true(RDDPG-b) / p_td3(plain TD3) 학습 완료 → 스윕 → BR → 500ep 논문형식 평가
-cd /home/user/Minsuk/robust_uav_rl
+# 스크립트 자신이 있는 폴더(=robust_uav_rl 패키지 폴더)로 이동한다.
+# Ubuntu 절대경로를 박아두면 다른 PC에서 못 돈다 (Windows 이전 시 실제로 깨졌다).
+cd "$(cd "$(dirname "$0")" && pwd)"
 export OMP_NUM_THREADS=6
 BOX="--mu_max_xy 0.5 --mu_max_z 0.15"
 

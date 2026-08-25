@@ -10,7 +10,9 @@
 # ■ ζ 탐침 (2런): ζ = c_fail/(1−γ) = 1000 × 100 = 100,000, 60만 스텝
 #   흡수 상태의 올바른 종단 가치. 이론적으로 자살 유인을 원천 제거하지만
 #   지면 국소최적을 10배 깊게 만들 것으로 예측된다 — 60만에 이륙하는지로 판정.
-cd /home/user/Minsuk/robust_uav_rl
+# 스크립트 자신이 있는 폴더(=robust_uav_rl 패키지 폴더)로 이동한다.
+# Ubuntu 절대경로를 박아두면 다른 PC에서 못 돈다 (Windows 이전 시 실제로 깨졌다).
+cd "$(cd "$(dirname "$0")" && pwd)"
 export OMP_NUM_THREADS=3
 log(){ echo "[fin] $1 $(date +'%m-%d %H:%M')"; }
 RC="--critic true --adv_action_mode velocity --eta 2 --twin_reduce none \
@@ -34,7 +36,7 @@ wait
 log "학습 완료 — 이륙 판정"
 python -u - > f_takeoff.out 2>&1 <<'PY'
 import numpy as np, sys, glob, re, os
-sys.path.insert(0,'/home/user/Minsuk')
+import os as _os; sys.path.insert(0, _os.path.abspath('..'))   # 저장소 루트 (cwd = 패키지 폴더)
 from robust_uav_rl.envs import JammingDroneEnv
 from robust_uav_rl.eval.evaluation_matrix import load_policy
 RUNS=[("RDDPG ζ=1k s1","f_rddpg_s1",1000.),("RDDPG ζ=1k s2","f_rddpg_s2",1000.),

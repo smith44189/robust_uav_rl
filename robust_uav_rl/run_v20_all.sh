@@ -2,7 +2,9 @@
 # v20_both2 스윕 → 3정책 500ep 매트릭스 (BR 없음).
 # v20_true/v20_td3는 앞서 동일 프로토콜(seed 7, 50ep, 20초)로 이미 선택됨 —
 # 결정론적이므로 다시 돌릴 필요 없이 그 selected.pt를 그대로 쓴다.
-cd /home/user/Minsuk/robust_uav_rl
+# 스크립트 자신이 있는 폴더(=robust_uav_rl 패키지 폴더)로 이동한다.
+# Ubuntu 절대경로를 박아두면 다른 PC에서 못 돈다 (Windows 이전 시 실제로 깨졌다).
+cd "$(cd "$(dirname "$0")" && pwd)"
 export OMP_NUM_THREADS=6
 log(){ echo "[all] $1 $(date +'%m-%d %H:%M')"; }
 

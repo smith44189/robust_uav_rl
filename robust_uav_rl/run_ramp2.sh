@@ -6,7 +6,9 @@
 #             비용 곡선이 U자인지 확인. 추락이 총비용에 반영되므로 bias만 볼 때
 #             놓치는 "거부는 잘하지만 자주 떨어진다"가 드러난다.
 #   개선점 3: 거부율 = 1 − bias/‖μ‖ 와 그 상한(1 − bias₀/‖μ‖)을 함께 출력.
-cd /home/user/Minsuk/robust_uav_rl
+# 스크립트 자신이 있는 폴더(=robust_uav_rl 패키지 폴더)로 이동한다.
+# Ubuntu 절대경로를 박아두면 다른 PC에서 못 돈다 (Windows 이전 시 실제로 깨졌다).
+cd "$(cd "$(dirname "$0")" && pwd)"
 export OMP_NUM_THREADS=3
 log(){ echo "[ramp2] $1 $(date +'%m-%d %H:%M')"; }
 P="--policy RDDPG_DR_s3=logs/dr_rddpg_s3/checkpoints/selected.pt \

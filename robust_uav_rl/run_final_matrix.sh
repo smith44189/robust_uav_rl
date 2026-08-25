@@ -3,7 +3,9 @@
 # 정책 축: (a)obs / (b)true / (c)both / DR-TD3 / plain TD3 × seed 1~5
 #         + 축약 대조군 DR-TD3(단일Q) / plain TD3(단일Q) × seed 1~3
 # 공격 축: clean / random / drift_covert(0.1) / drift(1.0) / worst-case(BR)
-cd /home/user/Minsuk/robust_uav_rl
+# 스크립트 자신이 있는 폴더(=robust_uav_rl 패키지 폴더)로 이동한다.
+# Ubuntu 절대경로를 박아두면 다른 PC에서 못 돈다 (Windows 이전 시 실제로 깨졌다).
+cd "$(cd "$(dirname "$0")" && pwd)"
 export OMP_NUM_THREADS=4
 
 # 1) 파이프라인 완료 대기 (최강 BR 선택까지)

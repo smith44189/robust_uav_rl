@@ -1,7 +1,9 @@
 #!/bin/bash
 # RDDPG+DR seed 4~8 — s3의 성공이 우연인지 재현 가능한지 성공률로 판정.
 # TD3+DR은 추가하지 않는다 (s1~s3에서 DR이 TD3에 아무 효과가 없음을 확인).
-cd /home/user/Minsuk/robust_uav_rl
+# 스크립트 자신이 있는 폴더(=robust_uav_rl 패키지 폴더)로 이동한다.
+# Ubuntu 절대경로를 박아두면 다른 PC에서 못 돈다 (Windows 이전 시 실제로 깨졌다).
+cd "$(cd "$(dirname "$0")" && pwd)"
 export OMP_NUM_THREADS=4
 log(){ echo "[dr2] $1 $(date +'%m-%d %H:%M')"; }
 RC="--critic true --adv_action_mode velocity --eta 2 --zeta 1000 --twin_reduce none \

@@ -16,7 +16,9 @@
 #   RDDPG의 초당 6~10회 자전이 (a) warmstart로 Phase 1에서 물려받은 것인지
 #   (b) Phase 2가 스스로 만드는 것인지. yaw 페널티는 일부러 그대로 둔다 —
 #   지금 고치면 두 원인이 섞여 구분이 안 된다.
-cd /home/user/Minsuk/robust_uav_rl
+# 스크립트 자신이 있는 폴더(=robust_uav_rl 패키지 폴더)로 이동한다.
+# Ubuntu 절대경로를 박아두면 다른 PC에서 못 돈다 (Windows 이전 시 실제로 깨졌다).
+cd "$(cd "$(dirname "$0")" && pwd)"
 export OMP_NUM_THREADS=3
 log(){ echo "[scratch] $1 $(date +'%m-%d %H:%M')"; }
 

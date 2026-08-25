@@ -5,7 +5,9 @@
 #   "추락 0.0%"로 고른 체크포인트가 500에피소드에서 4.4~8.0%였다 —
 #   추락률이 ~5%일 때 60에피소드 무추락은 우연히도 4.6% 확률로 일어나고,
 #   거기에 후보 여럿 중 최소를 고르는 선택이 겹쳐 낙관 편향이 커진다.
-cd /home/user/Minsuk/robust_uav_rl
+# 스크립트 자신이 있는 폴더(=robust_uav_rl 패키지 폴더)로 이동한다.
+# Ubuntu 절대경로를 박아두면 다른 PC에서 못 돈다 (Windows 이전 시 실제로 깨졌다).
+cd "$(cd "$(dirname "$0")" && pwd)"
 export OMP_NUM_THREADS=3
 log(){ echo "[v20] $1 $(date +'%m-%d %H:%M')"; }
 

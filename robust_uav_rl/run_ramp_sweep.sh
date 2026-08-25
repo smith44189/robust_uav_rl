@@ -5,7 +5,9 @@
 #   (2) 공격자의 최적 램프 속도는 얼마인가 (느리면 은밀하지만 손상도 작다)
 # 그리고 세 seed를 함께 재서 "성공/실패가 이 기제 학습으로 갈리는가"를 본다.
 #   s3 성공 / s1 추종비용 좋지만 추락 41.6% / s2 실패
-cd /home/user/Minsuk/robust_uav_rl
+# 스크립트 자신이 있는 폴더(=robust_uav_rl 패키지 폴더)로 이동한다.
+# Ubuntu 절대경로를 박아두면 다른 PC에서 못 돈다 (Windows 이전 시 실제로 깨졌다).
+cd "$(cd "$(dirname "$0")" && pwd)"
 export OMP_NUM_THREADS=3
 log(){ echo "[ramp] $1 $(date +'%m-%d %H:%M')"; }
 P="--policy RDDPG_DR_s3=logs/dr_rddpg_s3/checkpoints/selected.pt \

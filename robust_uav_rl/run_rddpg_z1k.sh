@@ -3,7 +3,9 @@
 # 유일한 차이는 알고리즘(적대자 유무)이므로 결과를 직접 비교할 수 있다.
 #   A런 결과: 이륙 100k, 최종 추종비용 1.10
 # seed 2도 같이 돌린다 — ζ=10000에서 RDDPG seed 2가 취약했으므로(C런) 견고성 확인.
-cd /home/user/Minsuk/robust_uav_rl
+# 스크립트 자신이 있는 폴더(=robust_uav_rl 패키지 폴더)로 이동한다.
+# Ubuntu 절대경로를 박아두면 다른 PC에서 못 돈다 (Windows 이전 시 실제로 깨졌다).
+cd "$(cd "$(dirname "$0")" && pwd)"
 export OMP_NUM_THREADS=8
 log(){ echo "[z1k] $1 $(date +'%m-%d %H:%M')"; }
 log "RDDPG ζ=1000 학습 시작 (seed 1,2 × 60만 스텝)"
@@ -18,7 +20,7 @@ wait
 log "학습 완료 — 이륙 판정"
 python -u - > z1k_takeoff.out 2>&1 <<'PY'
 import numpy as np, sys, glob, re, os
-sys.path.insert(0,'/home/user/Minsuk')
+import os as _os; sys.path.insert(0, _os.path.abspath('..'))   # 저장소 루트 (cwd = 패키지 폴더)
 from robust_uav_rl.envs import JammingDroneEnv
 from robust_uav_rl.eval.evaluation_matrix import load_policy
 env=JammingDroneEnv(target_pos=np.array([0,0,1.],dtype=np.float32),gui=False,

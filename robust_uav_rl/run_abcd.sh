@@ -4,7 +4,9 @@
 #   B  액터 bias=호버     무작위 초기화의 추력 부족이 국소최적을 만들었는가
 #   C  RDDPG seed 2       단일 Q RDDPG의 성공이 seed 견고한가
 #   D  twin=max           축약 가설 (우선순위 낮음)
-cd /home/user/Minsuk/robust_uav_rl
+# 스크립트 자신이 있는 폴더(=robust_uav_rl 패키지 폴더)로 이동한다.
+# Ubuntu 절대경로를 박아두면 다른 PC에서 못 돈다 (Windows 이전 시 실제로 깨졌다).
+cd "$(cd "$(dirname "$0")" && pwd)"
 export OMP_NUM_THREADS=5
 log(){ echo "[abcd] $1 $(date +'%m-%d %H:%M')"; }
 COM="--episode_len 20 --max_steps 600000 --max_episodes 300000 --save_freq 50000 \
@@ -26,7 +28,7 @@ wait
 log "학습 완료 — 이륙 판정"
 python -u - > ab_takeoff.out 2>&1 <<'PY'
 import numpy as np, sys, glob, re, os
-sys.path.insert(0,'/home/user/Minsuk')
+sys.path.insert(0, os.path.abspath('..'))   # 저장소 루트 (robust_uav_rl 패키지의 부모)
 from robust_uav_rl.envs import JammingDroneEnv
 from robust_uav_rl.eval.evaluation_matrix import load_policy
 RUNS=[("A ζ=1000","ab_A_zeta1k",1000.0),("B 호버bias","ab_B_hoverbias",10000.0),

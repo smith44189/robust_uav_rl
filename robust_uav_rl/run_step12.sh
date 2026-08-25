@@ -10,7 +10,9 @@
 #   가설(외부 지적): "방어가 η를 의미 있게 만들었다"면 초기에는 bias가 선형이고
 #   (=naive) η는 스위치였을 것. sub-linear가 되는 시점 = H∞가 작동하기 시작한 시점.
 #   s3(성공)·s2(오학습) 두 런을 4개 시점에서 본다.
-cd /home/user/Minsuk/robust_uav_rl
+# 스크립트 자신이 있는 폴더(=robust_uav_rl 패키지 폴더)로 이동한다.
+# Ubuntu 절대경로를 박아두면 다른 PC에서 못 돈다 (Windows 이전 시 실제로 깨졌다).
+cd "$(cd "$(dirname "$0")" && pwd)"
 export OMP_NUM_THREADS=3
 log(){ echo "[step12] $1 $(date +'%m-%d %H:%M')"; }
 

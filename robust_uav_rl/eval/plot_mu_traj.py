@@ -34,7 +34,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 # 제목·범례에 한글을 쓰므로 한글 폰트를 지정한다 (없으면 네모로 깨진다).
-matplotlib.rcParams["font.family"] = "NanumGothic"
+# 한글 폰트: Ubuntu는 NanumGothic, Windows는 Malgun Gothic이 기본이다.
+# 리스트로 주면 matplotlib이 앞에서부터 설치된 것을 골라 쓰므로 두 OS에서 같은 코드가 돈다.
+matplotlib.rcParams["font.family"] = ["NanumGothic", "Malgun Gothic", "AppleGothic", "DejaVu Sans"]
 matplotlib.rcParams["axes.unicode_minus"] = False   # 한글 폰트는 유니코드 −가 없음
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))

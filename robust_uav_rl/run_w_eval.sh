@@ -1,6 +1,8 @@
 #!/bin/bash
 # 백지 학습(w_rddpg / w_td3) 평가 — 스윕(블록7) → 매트릭스(블록9) → 자전·비대칭.
-cd /home/user/Minsuk/robust_uav_rl
+# 스크립트 자신이 있는 폴더(=robust_uav_rl 패키지 폴더)로 이동한다.
+# Ubuntu 절대경로를 박아두면 다른 PC에서 못 돈다 (Windows 이전 시 실제로 깨졌다).
+cd "$(cd "$(dirname "$0")" && pwd)"
 export OMP_NUM_THREADS=6
 log(){ echo "[w] $1 $(date +'%m-%d %H:%M')"; }
 
@@ -14,7 +16,7 @@ log "스윕 완료"
 #   "추락 0%"라는 이유로 최선으로 고른 사고가 있었다.
 python -u - > w_takeoff.out 2>&1 <<'PY'
 import numpy as np, sys
-sys.path.insert(0,'/home/user/Minsuk')
+import os as _os; sys.path.insert(0, _os.path.abspath('..'))   # 저장소 루트 (cwd = 패키지 폴더)
 from robust_uav_rl.envs import JammingDroneEnv
 from robust_uav_rl.eval.evaluation_matrix import load_policy
 env=JammingDroneEnv(target_pos=np.array([0,0,1.],dtype=np.float32),gui=False,

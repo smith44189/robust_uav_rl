@@ -10,7 +10,9 @@
 #   현행 선택 기준이 이 방어 기제에 눈이 멀어 있음이 드러났으므로(진동 진폭 1.0,
 #   TD3평균 대비 96.4%의 체크포인트가 우세), 이 표는 RDDPG+DR을 과소평가한다.
 #   궤적 기반 전 구간 평균은 별도로 보고한다.
-cd /home/user/Minsuk/robust_uav_rl
+# 스크립트 자신이 있는 폴더(=robust_uav_rl 패키지 폴더)로 이동한다.
+# Ubuntu 절대경로를 박아두면 다른 PC에서 못 돈다 (Windows 이전 시 실제로 깨졌다).
+cd "$(cd "$(dirname "$0")" && pwd)"
 export OMP_NUM_THREADS=6
 log(){ echo "[all21] $1 $(date +'%m-%d %H:%M')"; }
 P=""

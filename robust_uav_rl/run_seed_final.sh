@@ -1,7 +1,9 @@
 #!/bin/bash
 # 3-seed 최종 파이프라인 — v20_true_s2 완주 → 스윕 → 6정책 통합 매트릭스.
 # 앞선 seed 1/3 평가(run_seed13_eval.sh)와 v20_true_s2 학습이 끝날 때까지 대기.
-cd /home/user/Minsuk/robust_uav_rl
+# 스크립트 자신이 있는 폴더(=robust_uav_rl 패키지 폴더)로 이동한다.
+# Ubuntu 절대경로를 박아두면 다른 PC에서 못 돈다 (Windows 이전 시 실제로 깨졌다).
+cd "$(cd "$(dirname "$0")" && pwd)"
 export OMP_NUM_THREADS=6
 log(){ echo "[final3] $1 $(date +'%m-%d %H:%M')"; }
 
@@ -33,7 +35,7 @@ log "3-seed 통합 매트릭스 완료"
 # 방향 비대칭의 seed 재현성 — 6정책 × 8모서리, 보고 블록 9.
 python -u - > corner_3seed.out 2>&1 <<'PY'
 import numpy as np, sys, itertools
-sys.path.insert(0,'/home/user/Minsuk')
+import os as _os; sys.path.insert(0, _os.path.abspath('..'))   # 저장소 루트 (cwd = 패키지 폴더)
 from robust_uav_rl.envs import JammingDroneEnv
 from robust_uav_rl.eval.evaluation_matrix import load_policy
 env=JammingDroneEnv(target_pos=np.array([0,0,1.],dtype=np.float32),gui=False,

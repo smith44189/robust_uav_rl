@@ -1,0 +1,31 @@
+# robust_uav_rl 실행 환경 (Windows / Ubuntu 공통)
+#
+#   conda env create -f environment.yml
+#   conda activate uav
+#   pip install torch --index-url https://download.pytorch.org/whl/cu128
+#   pip install -e gym-pybullet-drones --no-build-isolation --no-deps
+#
+# torch를 여기 넣지 않는 이유: conda-forge의 pytorch는 CUDA 빌드 조합이 환경마다
+# 달라 해석이 오래 걸리고, 공식 wheel이 CUDA 런타임을 자체 포함해 더 안정적이다.
+name: uav
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10          # gym-pybullet-drones 요구 버전
+  - numpy
+  - scipy
+  - pandas
+  - matplotlib
+  - pillow
+  - gymnasium
+  - pybullet             # Windows에는 PyPI wheel이 없다(소스 빌드=MSVC 필요) → conda-forge 필수
+  - transforms3d         # gym_pybullet_drones/envs/BetaAviary.py 가 임포트
+  # ★ Windows 필수: 기본 BLAS인 MKL 2026이 numpy.linalg에서 delay-load 실패
+  #   (0xc06d007f)를 일으킨다. OpenBLAS로 고정해야 np.linalg.inv가 동작하고,
+  #   URDF 파싱(BaseAviary._parseURDFParameters)이 프로세스를 죽이지 않는다.
+  - libblas=*=*openblas
+variables:
+  # Windows 콘솔 기본 코드페이지(cp949)에서 학습 로그의 한글·수식기호(‖ μ …)가
+  # UnicodeEncodeError를 낸다. UTF-8 모드로 고정.
+  PYTHONUTF8: '1'
+  PYTHONIOENCODING: utf-8

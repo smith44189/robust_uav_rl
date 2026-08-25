@@ -4,7 +4,9 @@
 #   방향 자동탐색 → 고정 (1,1,-1) : RDDPG_DR_s3과 TD3_s3의 공통 최악 모서리.
 #                  같은 방향으로 재야 정책 간 비교가 성립한다 (모서리 탐색 비용도 제거)
 #   배율 6→4, 에피소드 60→40
-cd /home/user/Minsuk/robust_uav_rl
+# 스크립트 자신이 있는 폴더(=robust_uav_rl 패키지 폴더)로 이동한다.
+# Ubuntu 절대경로를 박아두면 다른 PC에서 못 돈다 (Windows 이전 시 실제로 깨졌다).
+cd "$(cd "$(dirname "$0")" && pwd)"
 export OMP_NUM_THREADS=3
 log(){ echo "[sweep] $1 $(date +'%m-%d %H:%M')"; }
 P="--policy RDDPG_DR_s3=logs/dr_rddpg_s3/checkpoints/selected.pt \

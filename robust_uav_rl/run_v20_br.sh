@@ -7,7 +7,9 @@
 #   2) 후보 수: --save_freq 100000 → 각 6개로 동일.
 #   3) 선택: 같은 seed·같은 에피소드 수(60)로 재평가. 40은 추락률이 몇 %일 때
 #      잡음이 커서(8초에서 40ep 선택이 500ep에서 뒤집힘) 60으로 올렸다.
-cd /home/user/Minsuk/robust_uav_rl
+# 스크립트 자신이 있는 폴더(=robust_uav_rl 패키지 폴더)로 이동한다.
+# Ubuntu 절대경로를 박아두면 다른 PC에서 못 돈다 (Windows 이전 시 실제로 깨졌다).
+cd "$(cd "$(dirname "$0")" && pwd)"
 export OMP_NUM_THREADS=6
 log(){ echo "[br] $1 $(date +'%m-%d %H:%M')"; }
 

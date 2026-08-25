@@ -3,7 +3,9 @@
 #   램프 있음 : 실제 위협 모델 (rate 제약으로 1.45초에 걸쳐 차오름)
 #   램프 없음 : 진단용. μ를 첫 스텝부터 고정 → 램프의 μ̇ 정보가 사라진다.
 # 램프 가설이 맞으면 --instant에서 거부(기울기<1)가 사라져야 한다.
-cd /home/user/Minsuk/robust_uav_rl
+# 스크립트 자신이 있는 폴더(=robust_uav_rl 패키지 폴더)로 이동한다.
+# Ubuntu 절대경로를 박아두면 다른 PC에서 못 돈다 (Windows 이전 시 실제로 깨졌다).
+cd "$(cd "$(dirname "$0")" && pwd)"
 export OMP_NUM_THREADS=2
 log(){ echo "[sweep] $1 $(date +'%m-%d %H:%M')"; }
 P="--policy RDDPG_DR_s3=logs/dr_rddpg_s3/checkpoints/selected.pt \

@@ -5,7 +5,9 @@
 #
 # ★ seed는 numpy/torch/환경 셋 다 고정한다. 같은 seed 번호를 두 방법에 똑같이
 #   주므로, 같은 replicate 안에서는 두 정책이 같은 과제 스트림을 받는다.
-cd /home/user/Minsuk/robust_uav_rl
+# 스크립트 자신이 있는 폴더(=robust_uav_rl 패키지 폴더)로 이동한다.
+# Ubuntu 절대경로를 박아두면 다른 PC에서 못 돈다 (Windows 이전 시 실제로 깨졌다).
+cd "$(cd "$(dirname "$0")" && pwd)"
 export OMP_NUM_THREADS=3
 log(){ echo "[seed] $1 $(date +'%m-%d %H:%M')"; }
 

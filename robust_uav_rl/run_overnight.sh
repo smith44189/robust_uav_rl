@@ -5,7 +5,9 @@
 #   (pkill/pgrep -f 가 자기 명령줄을 매칭해 셸을 죽인 사고가 두 번 있었다).
 # ★스윕 에피소드를 30으로 낮췄다 — 후보가 410개(10런 × 41)로 많아 50이면
 #   3시간을 넘는다. 20은 선택 편향이 컸던 값이므로 그 사이를 택했다.
-cd /home/user/Minsuk/robust_uav_rl
+# 스크립트 자신이 있는 폴더(=robust_uav_rl 패키지 폴더)로 이동한다.
+# Ubuntu 절대경로를 박아두면 다른 PC에서 못 돈다 (Windows 이전 시 실제로 깨졌다).
+cd "$(cd "$(dirname "$0")" && pwd)"
 export OMP_NUM_THREADS=6
 log(){ echo "[night] $1 $(date +'%m-%d %H:%M')"; }
 
@@ -44,7 +46,7 @@ log "500ep 매트릭스 완료"
 # 3) 방향 비대칭 — 8모서리 × 10정책, 보고 블록 9.
 python -u - > corner_f.out 2>&1 <<'PY'
 import numpy as np, sys, itertools
-sys.path.insert(0,'/home/user/Minsuk')
+import os as _os; sys.path.insert(0, _os.path.abspath('..'))   # 저장소 루트 (cwd = 패키지 폴더)
 from robust_uav_rl.envs import JammingDroneEnv
 from robust_uav_rl.eval.evaluation_matrix import load_policy
 env=JammingDroneEnv(target_pos=np.array([0,0,1.],dtype=np.float32),gui=False,

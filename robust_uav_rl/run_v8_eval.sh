@@ -1,7 +1,9 @@
 #!/bin/bash
 # v_true_8s (RDDPG velocity) vs s1_td31q (plain TD3 단일Q) — 500ep 정식 평가
 # 두 정책 모두 박스 [±1.0,±1.0,±0.3], ζ=10000, 6000 에피소드 학습으로 조건 일치.
-cd /home/user/Minsuk/robust_uav_rl
+# 스크립트 자신이 있는 폴더(=robust_uav_rl 패키지 폴더)로 이동한다.
+# Ubuntu 절대경로를 박아두면 다른 PC에서 못 돈다 (Windows 이전 시 실제로 깨졌다).
+cd "$(cd "$(dirname "$0")" && pwd)"
 export OMP_NUM_THREADS=5
 log(){ echo "[v8] $1 $(date +'%m-%d %H:%M')"; }
 

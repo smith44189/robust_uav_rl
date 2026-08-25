@@ -5,7 +5,9 @@
 #  9에서 재평가한다(승자의 저주 방지).
 # ★BR은 넣지 않는다 — worst_corner가 BR을 재현하고(실측 39.80 vs 37.77) 학습이
 #  필요 없다. seed마다 BR을 새로 학습하는 것은 비용 대비 정보가 없다.
-cd /home/user/Minsuk/robust_uav_rl
+# 스크립트 자신이 있는 폴더(=robust_uav_rl 패키지 폴더)로 이동한다.
+# Ubuntu 절대경로를 박아두면 다른 PC에서 못 돈다 (Windows 이전 시 실제로 깨졌다).
+cd "$(cd "$(dirname "$0")" && pwd)"
 export OMP_NUM_THREADS=4
 log(){ echo "[s13] $1 $(date +'%m-%d %H:%M')"; }
 

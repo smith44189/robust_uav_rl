@@ -1,7 +1,9 @@
 #!/bin/bash
 # 단일 Q TD3(=DDPG)의 이륙 실패가 seed 우연인지 확인 — seed 2,3을 60만 스텝만.
 # w_td3(seed 1)은 50k 체크포인트부터 이미 전부 미이륙이었으므로 짧게도 판정된다.
-cd /home/user/Minsuk/robust_uav_rl
+# 스크립트 자신이 있는 폴더(=robust_uav_rl 패키지 폴더)로 이동한다.
+# Ubuntu 절대경로를 박아두면 다른 PC에서 못 돈다 (Windows 이전 시 실제로 깨졌다).
+cd "$(cd "$(dirname "$0")" && pwd)"
 export OMP_NUM_THREADS=10
 log(){ echo "[tc] $1 $(date +'%m-%d %H:%M')"; }
 log "seed 2,3 학습 시작 (단일 Q, 60만 스텝)"
@@ -15,7 +17,7 @@ wait
 log "학습 완료 — 이륙 판정"
 python -u - > tc_takeoff.out 2>&1 <<'PY'
 import numpy as np, sys, glob, re, os
-sys.path.insert(0,'/home/user/Minsuk')
+import os as _os; sys.path.insert(0, _os.path.abspath('..'))   # 저장소 루트 (cwd = 패키지 폴더)
 from robust_uav_rl.envs import JammingDroneEnv
 from robust_uav_rl.eval.evaluation_matrix import load_policy
 env=JammingDroneEnv(target_pos=np.array([0,0,1.],dtype=np.float32),gui=False,

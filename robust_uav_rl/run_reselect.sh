@@ -7,7 +7,9 @@
 #   21런 × 4조건이면 전수는 3.6시간이라 절반으로 줄인다.
 # ★★기존 결과와 비교하려면 모든 정책을 같은 기준으로 다시 뽑아야 한다 —
 #   그래서 RDDPG+DR뿐 아니라 21런 전부를 재선택한다.
-cd /home/user/Minsuk/robust_uav_rl
+# 스크립트 자신이 있는 폴더(=robust_uav_rl 패키지 폴더)로 이동한다.
+# Ubuntu 절대경로를 박아두면 다른 PC에서 못 돈다 (Windows 이전 시 실제로 깨졌다).
+cd "$(cd "$(dirname "$0")" && pwd)"
 export OMP_NUM_THREADS=6
 log(){ echo "[resel] $1 $(date +'%m-%d %H:%M')"; }
 R=""

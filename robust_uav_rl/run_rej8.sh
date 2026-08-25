@@ -3,7 +3,9 @@
 # ★스윕(selected.pt) 완료를 기다리지 않고 final 체크포인트로 먼저 잰다.
 #   거부율은 체크포인트 선택 기준(추락률)과 독립적인 능력이므로, final로도
 #   "배웠는가"는 판정된다. 최종 표는 스윕 후 selected.pt로 다시 낸다.
-cd /home/user/Minsuk/robust_uav_rl
+# 스크립트 자신이 있는 폴더(=robust_uav_rl 패키지 폴더)로 이동한다.
+# Ubuntu 절대경로를 박아두면 다른 PC에서 못 돈다 (Windows 이전 시 실제로 깨졌다).
+cd "$(cd "$(dirname "$0")" && pwd)"
 export OMP_NUM_THREADS=3
 log(){ echo "[rej8] $1 $(date +'%m-%d %H:%M')"; }
 P=""

@@ -5,7 +5,9 @@
 #   ζ 자살 함정이 아니라 그래디언트 스텝 고갈이었다. 붕괴하면 에피소드가 7~8스텝이
 #   되는데 예산이 "에피소드 수"로 묶여 있어, 회복 필요선 205K의 40%인 72~86K만
 #   밟고 종료됐다. → --max_steps 로 예산을 스텝 기준으로 바꾼다.
-cd /home/user/Minsuk/robust_uav_rl
+# 스크립트 자신이 있는 폴더(=robust_uav_rl 패키지 폴더)로 이동한다.
+# Ubuntu 절대경로를 박아두면 다른 PC에서 못 돈다 (Windows 이전 시 실제로 깨졌다).
+cd "$(cd "$(dirname "$0")" && pwd)"
 export OMP_NUM_THREADS=4
 log(){ echo "[20s] $1 $(date +'%m-%d %H:%M')"; }
 
