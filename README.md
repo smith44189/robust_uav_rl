@@ -87,6 +87,7 @@ https://github.com/learnsyslab/gym-pybullet-drones   @  24fccff   (2026-08-22)
 | 08-21 | [26.8.21_논문미팅_자료.md](26.8.21_논문미팅_자료.md) | **★** 논문미팅 자료 + 다음 방향(2장) + 다음 실험(3장) |
 | 08-21 | [발표자료_수정안_2026-08-21.md](발표자료_수정안_2026-08-21.md) | **★** 중간발표 PPT 정정안(사실 오류 3건 포함) |
 | 08-25 | [SETUP_Windows.md](SETUP_Windows.md) | **★** Ubuntu→Windows 이전 기록·환경 구축 |
+| 08-25 | [references/README.md](references/README.md) | **★** 참고문헌 색인 — 역할·검증 상태·추가로 받아야 할 목록 |
 
 ### 결론이 뒤집힌 지점 (읽기 전 알아둘 것)
 
@@ -107,7 +108,7 @@ https://github.com/learnsyslab/gym-pybullet-drones   @  24fccff   (2026-08-22)
 ```
 robust_uav_rl/                      ← 저장소 루트
 ├── gym-pybullet-drones/            ← 미추적. 시뮬레이터(위 핀 참조)
-├── references/                     ← 참고 논문 PDF
+├── references/                     ← 참고 논문 PDF (주제별 6폴더 + README.md 색인)
 ├── presentation/                   ← 발표자료
 └── robust_uav_rl/                  ← 연구 코드 패키지
     ├── envs/       jamming_drone_env.py (Phase 2~), adversarial_drone_env.py (Phase 1)
