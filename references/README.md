@@ -86,36 +86,49 @@
 > 실제 사용 버전은 upstream이 아니라 **learnsyslab fork @ `24fccff`** 다.
 > [../README.md](../README.md)의 시뮬레이터 핀 참조.
 
+## 07_심층RL_백본 — 우리 알고리즘의 뼈대
+
+| 논문 | 역할 |
+|---|---|
+| Silver et al., *Deterministic Policy Gradient Algorithms* (ICML 2014) | 결정론적 정책 그래디언트 정리. **"DPG 이론은 MDP를 전제한다"** 는 우리 POMDP 논증의 출발점 |
+| Lillicrap et al., *Continuous Control with Deep RL* (ICLR 2016, arXiv:1509.02971) | DDPG. 액터-크리틱 + 리플레이 + 타깃망 |
+| Fujimoto et al., *Addressing Function Approximation Error in Actor-Critic Methods* (ICML 2018, arXiv:1802.09477) | **TD3 — 우리 백본.** 지연 정책 갱신 d=2·타깃 스무딩은 그대로 쓰고, **twin critic만 껐다** (비용 최소화에서는 min의 부호가 반대. `Phase3.5_결과정리.md` §11) |
+
+## 08_평가프로토콜_worstcase — worst-case를 어떻게 재는가
+
+BR(best-response) 평가 설계의 근거. **BR 자체는 이후 폐기하고 `worst_corner`(8모서리 전수)로
+바꿨지만**(학습된 BR의 ‖μ‖가 0.351에 그쳐 손으로 짠 모서리 돌진 1.446보다 약했다),
+"왜 시도했고 왜 버렸는가"를 쓰려면 이 계열이 필요하다.
+
+| 논문 | 역할 |
+|---|---|
+| Lanctot et al., *A Unified Game-Theoretic Approach to Multiagent RL* (NeurIPS 2017, arXiv:1711.00832) | PSRO/NashConv. **exploitability가 강건성 척도**라는 게임이론 근거 |
+| Gleave et al., *Adversarial Policies: Attacking Deep RL* (ICLR 2020, arXiv:1905.10615) | 잘 학습된 고정 정책도 새로 학습한 적대자에게 무너진다 → BR 평가의 필요성 |
+| Vinitsky et al., *Robust RL using Adversarial Populations* (arXiv:2008.01825) | 공동학습 적대자 재사용 = co-adaptation 낙관 편향. adversary population은 우리의 미해결 과제이기도 하다 |
+| Zhang et al., *Robust Deep RL against Adversarial Perturbations on State Observations* (NeurIPS 2020, arXiv:2003.08938) | **SA-MDP** — 관측 교란 적대자의 정식화. 우리 privileged POMDP의 이론적 사촌 |
+| Zhang et al., *Robust RL on State Observations with Learned Optimal Adversary* (ICLR 2021, arXiv:2101.08452) | **ATLA** — "학습된 적대자로 훈련하고 학습된 최적 공격자로 평가" |
+| Sun et al., *Who Is the Strongest Enemy?* (ICLR 2022, arXiv:2106.05087) | **PA-AD** — worst-case는 최강 공격자를 학습시켜 재야 한다 |
+
+## 09_도메인_랜덤화 — 주 결과의 절반
+
+| 논문 | 역할 |
+|---|---|
+| Tobin et al., *Domain Randomization for Transferring DNNs from Simulation to the Real World* (IROS 2017, arXiv:1703.06907) | DR의 원전. **모서리 DR이 없으면 적대적 학습 단독은 baseline보다 나쁘다**(24.97 vs 22.47) — DR은 적대자가 만든 방향 편식을 교정한다 |
+
+> Peng et al., *Sim-to-Real Transfer with Dynamics Randomization* (ICRA 2018, arXiv:1710.06537)이
+> 두 번째 표준 인용인데 아직 없다 (아래 3순위).
+
 ---
 
 # 추가로 받아야 할 논문
 
 문서가 인용하는데 이 폴더에 **없는** 것을 기계적으로 뽑았다(`*.md` 전체 대상).
 
-## ★★★ 필수 — 없으면 방법론이 성립하지 않는다
+## ✅ 1·2순위 — 2026-08-25 확보 완료
 
-`발표자료_수정안_2026-08-21.md` §5가 "반드시 추가"로 지정한 것들. 백본과 주 결과의 근거인데
-현재 References에 아예 없다.
-
-| 논문 | 왜 필요한가 | 찾는 곳 |
-|---|---|---|
-| Fujimoto et al., **TD3** (ICML 2018) | **우리 백본이다.** twin critic·지연 갱신·타깃 스무딩이 전부 여기서 온다 | arXiv:1802.09477 |
-| Lillicrap et al., **DDPG** (ICLR 2016) | TD3의 전신. 결정론적 액터-크리틱 | arXiv:1509.02971 |
-| Silver et al., **DPG** (ICML 2014) | 결정론적 정책 그래디언트 정리. "DPG 이론은 MDP를 전제한다"는 우리 논증의 출발점 | PMLR 32 |
-| Tobin et al., **Domain Randomization** (IROS 2017) | **모서리 DR이 주 결과의 절반이다.** 적대자만으로는 baseline보다 나쁘다 | arXiv:1703.06907 |
-
-## ★★ 평가 프로토콜의 근거 — `Phase2_평가설계_근거.md`가 전적으로 의존
-
-BR 평가와 DR baseline 설계의 논거 전체가 이 6편에서 나오는데 한 편도 없다.
-
-| 논문 | 무엇의 근거인가 | 찾는 곳 |
-|---|---|---|
-| Gleave et al., *Adversarial Policies* (ICLR 2020) | "고정 정책은 새로 학습한 적대자에게 무너진다" — BR 평가의 필요성 | arXiv:1905.10615 |
-| Vinitsky et al., *Robust RL using Adversarial Populations* | 공동학습 적대자 재사용 = co-adaptation 낙관 편향. **문서에서 7회 인용** | arXiv:2008.01825 |
-| Zhang et al., **SA-MDP** (NeurIPS 2020) | 관측 교란 적대자의 MDP 정식화 — 우리 privileged POMDP의 이론적 사촌 | arXiv:2003.08938 |
-| Zhang et al., **ATLA** (ICLR 2021) | "학습된 적대자로 훈련하고 학습된 최적 공격자로 평가" 프로토콜 | arXiv:2101.08452 |
-| Sun et al., **PA-AD** (ICLR 2022) | "worst-case는 최강 공격자를 학습시켜 재야 한다" | arXiv:2106.05087 |
-| Lanctot et al., **PSRO/NashConv** (NeurIPS 2017) | exploitability가 강건성 척도라는 게임이론 근거 | arXiv:1711.00832 |
+`발표자료_수정안` §5가 "반드시 추가"로 지정한 백본·DR 4편과, 평가 프로토콜 6편을
+받아 `07`·`08`·`09` 폴더에 넣었다. 10편 모두 1면에서 서지를 대조해 확인했다.
+(Silver et al. DPG는 arXiv가 없어 INRIA HAL 판 `hal-00938992` 를 받았다.)
 
 ## ★ Phase 4 착수에 필요
 
@@ -139,10 +152,59 @@ BR 평가와 DR baseline 설계의 논거 전체가 이 6편에서 나오는데 
 
 ## 정리하면
 
-- **가진 것 15편**: 게임 정식화·비대칭 크리틱·위협 모델 상수는 1차 출처가 다 있다.
-  위협 모델 상수 3개는 원문에서 직접 확인했다.
-- **가장 급한 결손은 TD3와 Tobin DR** — 백본과 주 결과의 절반인데 없다.
-- **가장 위험한 결손은 평가 프로토콜 6편** — `Phase2_평가설계_근거.md`의 논거 전체가
-  손에 없는 논문에 걸려 있다. 심사에서 "그 프로토콜의 근거는?"이 나오면 원문 없이 답해야 한다.
-- **Hou 2024 / Guo 2019는 서지부터 확정해야 한다.** 문서가 박스 정당화에 쓰는데
-  저자·연도·출처가 어디에도 없다.
+**가진 것 25편.** 게임 정식화·비대칭 크리틱·백본·평가 프로토콜·DR·위협 모델까지
+1차 출처가 전부 갖춰졌다. 위협 모델 상수 3개(박스 1.79 m / rate 1.0 m/s / NIS)는
+원문에서 직접 확인했다(§04).
+
+**남은 결손은 셋뿐이고, 어느 것도 지금 작업을 막지 않는다:**
+
+| 결손 | 성격 |
+|---|---|
+| Hou 2024 / Guo 2019 | **서지 미상.** 저자·연도·출처를 먼저 확정해야 한다. 박스 논거는 §04의 DBSCAN 141 m로 대체 가능하므로 급하지 않다 |
+| EKF innovation(NIS) 표준 문헌 | Phase 4 갈래 A 설계 시점에 필요 |
+| Peng / Beyond Worst-case / Ebi / Timbers / EW 101 | 보조. 없어도 논지가 성립한다 |
+
+---
+
+# 슬라이드(A4 References)와의 대조 — 2026-08-25
+
+가장 최근 발표본의 A4 슬라이드를 폴더 현황과 맞춰 봤다. 슬라이드는
+`발표자료_수정안_2026-08-21.md` §5의 권고가 이미 반영되어 있다
+(DEEP RL BACKBONE · SIMULATOR · DOMAIN RANDOMIZATION 절 신설). 어긋나는 것 두 가지:
+
+### ① log-barrier 논문이 슬라이드에서 빠져 있다
+
+PDF는 `03_크리틱_학습법_logbarrier/`에 있는데 슬라이드에는 없다.
+`발표자료_수정안` §5는 명시적으로 넣으라고 했다:
+
+> `– Approximate LP for MDPs with Log-Barrier → tried for the critic loss; DIVERGED (reported as a negative result)`
+
+Phase 3을 통째로 쓴 시도이고 실패 조건까지 정량 규명했으므로(`Phase3_결과정리.md` §6),
+**음성 결과로 실어두는 편이 방어에 유리하다.**
+
+### ② THREAT MODEL 주석의 중간 산술이 맞지 않는다
+
+슬라이드 현재 문구:
+
+> `→ covert drift 0.0003° / 30 samples ≈ 0.1 m per 0.1 s ⇒ rate r = 1.0 m/s`
+
+0.0003° × 111 km/° = 33.3 m이고 30샘플(10 Hz 기준 3초)이면 약 11 m/s다.
+원문에도 0.0003(실험 절)과 0.00003(유도 절)이 섞여 있다.
+**결론값 1.0 m/s 자체는 옳다** — 논문이 자기 문장으로 그렇게 유도한다.
+중간 계산을 빼고 논문 문장을 인용하는 편이 안전하다:
+
+> `→ the source derives "0.1 m every 0.1 s" for covert spoofing ⇒ rate r = 1.0 m/s`
+
+### 슬라이드 절 ↔ 폴더 대응
+
+| 슬라이드 절 | 폴더 |
+|---|---|
+| COGNITIVE ELECTRONIC WARFARE | `05_전자전_인지EW` |
+| THREAT MODEL | `04_위협모델_GPS스푸핑` |
+| SIMULATOR | `06_시뮬레이터_멀티에이전트` |
+| DOMAIN RANDOMIZATION | `09_도메인_랜덤화` |
+| ROBUST ADVERSARIAL RL & H∞ | `01_적대적RL_Hinf` |
+| DEEP RL BACKBONE | `07_심층RL_백본` |
+| ASYMMETRIC ACTOR-CRITIC (POMDP) | `02_비대칭_액터크리틱` |
+| *(슬라이드에 없음 — ①)* | `03_크리틱_학습법_logbarrier` |
+| *(슬라이드에 없음 — BR 폐기로 논문 단계에서 필요)* | `08_평가프로토콜_worstcase` |
