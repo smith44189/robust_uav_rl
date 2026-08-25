@@ -50,24 +50,50 @@ export OMP_NUM_THREADS=2
 export MKL_NUM_THREADS=2
 export PYTHONUTF8=1
 
-log(){ echo "[rarl] $1 $(date +'%m-%d %H:%M')"; }
+log(){ echo "[eta0] $1 $(date +'%m-%d %H:%M')"; }
 
-# 확정 레시피와 동일. 다른 것은 --eta 0 하나뿐이다.
+# ★ 1차 시도(logs/eta0_fastadv_s1~5)는 lr_adv 1e-4(사용자와 동률)로 돌렸다가 중단했다.
+#   적대자가 rate 한계에 포화하면서 피해자가 학습을 못 했다 — 실측:
+#     s2·s3·s4  mudot 0.89~0.93 -> 0.988~1.000(포화),  에피길이 55->6, 67->8, 44->3
+#     s1·s5     mudot 0.89~0.91 -> 0.815~0.851(비포화), 에피길이 78->208, 71->149
+#   적대자가 포화하는 seed 에서만 피해자가 무너지는 깨끗한 분기다.
+#   eta 페널티가 없으면 적대자의 세기를 억제할 것이 아무것도 없기 때문이다.
+#
+#   그래서 이번에는 two-timescale 감속을 준다 (lr_adv 2.5e-5 = 사용자의 1/4).
+#   이 손잡이는 Phase 2 레시피가 "적대자가 사용자의 적응 속도보다 빨리 강해지는
+#   것"을 막으려고 확립한 것으로, 지금 실패 모드와 정확히 같은 문제를 겨냥한다.
+#
+#   ⚠ 순수한 단일인자 소거가 아니다 — f_rddpg_s*(eta=2, lr_adv 1e-4)와 비교하면
+#     eta 와 lr_adv 두 인자가 다르다. 대신 "eta=0 에 최선을 다한 baseline" 이 되어
+#     허수아비 비교라는 비판을 피한다. 동일 레시피 조건의 붕괴는
+#     logs/eta0_fastadv_s* 에 증거로 남겨 함께 보고한다.
+# 나머지는 확정 레시피와 동일하다.
 RC="--critic true --adv_action_mode velocity --eta 0 --zeta 1000 --twin_reduce none \
---critic_loss mse --lr_adv 1e-4 --episode_len 20 --max_steps 2000000 \
+--critic_loss mse --lr_adv 2.5e-5 --episode_len 20 --max_steps 2000000 \
 --max_episodes 300000 --save_freq 50000 --warmup_steps 25000 --actor_delay 0"
 
-log "RARL(η=0) seed 1~5 학습 시작 — 5런 동시, 약 8~9시간 예상"
+log "η=0 + two-timescale(lr_adv 2.5e-5) seed 1~5 — 5런 동시, 약 8~9시간 예상"
 for S in 1 2 3 4 5; do
-  nohup python -u train_phase2.py $RC --seed $S --run_name rarl_s$S \
-    > logs_rarl_s$S.out 2>&1 &
+  nohup python -u train_phase2.py $RC --seed $S --run_name eta0_s$S \
+    > logs_eta0_s$S.out 2>&1 &
 done
 wait
 log "학습 완료 — 체크포인트 선택 (블록 7, 이륙 필터 필수)"
 
 python -u eval/select_checkpoint.py \
-  --run logs/rarl_s1 logs/rarl_s2 logs/rarl_s3 logs/rarl_s4 logs/rarl_s5 \
+  --run logs/eta0_s1 logs/eta0_s2 logs/eta0_s3 logs/eta0_s4 logs/eta0_s5 \
   --zeta 1000 --episode_len 20 --episodes 30 --seed 7 --link --min_alt_ratio 0.5 \
-  > sel_rarl.out 2>&1
-sed -n '/모델별 최선/,$p' sel_rarl.out
+  > sel_eta0.out 2>&1
+sed -n '/모델별 최선/,$p' sel_eta0.out
 log "스윕 완료"
+
+# 이 실험의 판정 지표 — 적대자가 방향을 고루 훑는가, 한 점으로 붕괴하는가.
+# 기준선: eta=2 의 f_rddpg_s1 집중도 0.65, f_rddpg_s3 0.93 (완전균등이면 0.125)
+log "방향 집중도 측정"
+DIRARGS=""
+for S in 1 2 3 4 5; do
+  [ -f logs/eta0_s$S/checkpoints/selected.pt ] &&     DIRARGS="$DIRARGS --policy eta0_s$S=logs/eta0_s$S/checkpoints/selected.pt"
+done
+python -u eval/mu_direction.py --episode_len 20 --zeta 1000 --episodes 40 --seed 7   $DIRARGS   --policy RDDPG_s1=logs/f_rddpg_s1/checkpoints/selected.pt   --policy RDDPG_s3=logs/f_rddpg_s3/checkpoints/selected.pt   > dir_eta0.out 2>&1
+sed -n '/모서리 분포/,$p' dir_eta0.out
+log "전체 완료"
