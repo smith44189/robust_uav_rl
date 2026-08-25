@@ -1,3 +1,13 @@
+<!-- STATUS-BANNER -->
+> ## ⚠ 대체된 문서 (2026-07-10경)
+>
+> [Phase2_수행계획서_v2.md](Phase2_수행계획서_v2.md)(2026-07-13)가 이 문서를 대체한다.
+> v2에서 바뀐 것: 크리틱을 3단 ablation(obs/true/both)으로 확장, 목표 무작위화,
+> 비교군에 plain TD3·DR-TD3 추가, best-response 평가 도입, η 10→2, 학습 안정화 레시피.
+> 전체 상태는 [README.md](README.md)의 문서 지도 참조.
+
+---
+
 # Phase 2 Implementation Spec — Jamming을 외란으로 (Asymmetric Actor-Critic)
 
 > 이 문서는 Claude Code가 Phase 2 작업을 시작하기 위한 자족적(self-contained) 명세서입니다.
