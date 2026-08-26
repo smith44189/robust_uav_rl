@@ -70,12 +70,17 @@ def load_policy(ckpt_path: str, env):
         amode = RDDPGAsym.ckpt_adv_action_mode(ckpt)
         a_max = (np.full(3, env._pull_rate, dtype=np.float32)
                  if amode == "velocity" else adv_max)
+        # ★적대자가 확률적(가우시안)이면 마지막 층 출력이 2×adv_dim 이라, 같은 구조로
+        #   만들지 않으면 agent.load()가 shape mismatch로 실패한다. 이 함수는 사용자
+        #   정책만 쓰지만 load()는 6개 망을 모두 읽으므로 감지가 필요하다.
+        stoch = RDDPGAsym.ckpt_adv_stochastic(ckpt)
         agent = RDDPGAsym(state_dim=dim, obs_dim=dim, user_dim=4, adv_dim=3,
                           adv_max_action=a_max, critic_mode=mode, device="cpu",
-                          adv_action_mode=amode, dt=env._ctrl_dt, mu_box=adv_max)
+                          adv_action_mode=amode, dt=env._ctrl_dt, mu_box=adv_max,
+                          adv_stochastic=stoch)
         agent.load(ckpt_path)
         return (lambda o: agent.select_user_action(o, add_noise=False),
-                f"RDDPGAsym({mode},{amode})")
+                f"RDDPGAsym({mode},{amode}{',stoch' if stoch else ''})")
     elif "actor" in ckpt:
         agent = TD3(state_dim=dim, action_dim=4, max_action=1.0, device="cpu")
         agent.load(ckpt_path)
@@ -93,11 +98,16 @@ def load_br_attacker(ckpt_path: str, env):
     amode = RDDPGAsym.ckpt_adv_action_mode(ckpt)
     a_max = (np.full(3, env._pull_rate, dtype=np.float32)
              if amode == "velocity" else adv_max)
+    # 확률적(가우시안) 적대자면 같은 구조로 만들어야 load가 성공한다.
+    stoch = RDDPGAsym.ckpt_adv_stochastic(ckpt)
     agent = RDDPGAsym(state_dim=dim, obs_dim=dim, user_dim=4, adv_dim=3,
                       adv_max_action=a_max, critic_mode=mode,
                       freeze_user=True, device="cpu",
-                      adv_action_mode=amode, dt=env._ctrl_dt, mu_box=adv_max)
+                      adv_action_mode=amode, dt=env._ctrl_dt, mu_box=adv_max,
+                      adv_stochastic=stoch)
     agent.load(ckpt_path)
+    # ★확률적 적대자는 select_adv_action 이 add_noise 와 무관하게 항상 샘플링한다
+    #   (무작위성이 정책 자체이므로 평균을 쓰면 다른 정책을 평가하는 것이 된다).
     # velocity 모드 BR은 자기 상태 μ를 봐야 하므로 환경의 현재 μ를 넘긴다.
     if amode == "velocity":
         return lambda x: agent.select_adv_action(x, add_noise=False,

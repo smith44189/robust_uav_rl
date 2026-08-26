@@ -255,6 +255,8 @@ def main(args):
         critic_mode=args.critic,   # (a) obs / (b) true / (c) both — 3단 ablation
         twin_reduce=args.twin_reduce,
         actor_update=args.actor_update,  # min(기본) / max / none(단일 critic)
+        adv_stochastic=args.adv_stochastic,        # 적대자 가우시안 재정식화
+        adv_target_entropy=args.adv_target_entropy,
         critic_loss=args.critic_loss,  # mse(기본) / logbarrier
         eta_lb=args.eta_lb,
         lb_nu=args.lb_nu,
@@ -526,6 +528,14 @@ if __name__ == "__main__":
     #   낮추면 적대자가 약해지는 동시에 위협 모델이 현실화된다.
     # ★논문 Algorithm 1은 동시(simultaneous), Section 4 이론은 교대(alternating)로
     #   서로 다르다. 동시 GDA는 안장점 문제에서 순환·발산이 알려져 있다.
+    p.add_argument("--adv_stochastic", action="store_true",
+                   help="적대자 정책을 가우시안으로 재정식화 (SAC식 엔트로피 정규화). "
+                        "결정론적 정책은 혼합전략을 표현할 수 없어 8모서리 중 하나로 "
+                        "붕괴한다(집중도 0.71~0.89, 완전균등 0.125). η를 없애도 남는 "
+                        "현상이므로 원인은 H∞ 항이 아니라 결정론성이다.")
+    p.add_argument("--adv_target_entropy", type=float, default=None,
+                   help="목표 엔트로피. 기본 None이면 SAC 관례 −adv_dim(=−3). "
+                        "α는 이 목표를 맞추도록 자동 조정된다.")
     p.add_argument("--actor_update",  default="simultaneous",
                    choices=["simultaneous", "alternating"],
                    help="액터 갱신: simultaneous=논문 알고리즘 / alternating=논문 이론")

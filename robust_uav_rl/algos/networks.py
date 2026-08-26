@@ -50,6 +50,83 @@ class Actor(nn.Module):
         return self._max_action_t * self.net(state)
 
 
+class GaussianActor(nn.Module):
+    """
+    확률적(stochastic) 정책 네트워크:  상태 → 행동의 "분포".  SAC 방식.
+
+    ■ 왜 필요한가 (2026-08-26 추가)
+        제로섬 게임은 일반적으로 순수전략 균형이 없다. 그런데 결정론적 정책
+        (위 Actor)은 상태마다 행동 하나만 낼 수 있어 혼합전략을 표현하지 못한다.
+        실측: 학습된 적대자가 8개 박스 모서리 중 하나로 붕괴한다
+        (집중도 η=2에서 0.710, η=0에서 0.894, 완전균등이면 0.125).
+        η를 없애도 붕괴가 그대로였으므로 원인은 H∞ 항이 아니라 결정론성이다.
+
+        모서리 DR 은 이 혼합전략을 손으로 만들어 준 것이고, 이 클래스는 그것을
+        학습되게 한다.
+
+    ■ 구조
+        net → (평균 μ_a, log σ) 를 함께 출력. 행동은
+            u ~ N(μ_a, σ²) → a = tanh(u) × max_action
+        재매개화(reparameterization)로 샘플링하므로 그래디언트가 통과한다.
+
+        log_prob 에는 tanh 와 max_action 스케일의 야코비안 보정이 들어간다:
+            log π(a) = log N(u) − Σ log( max_action · (1 − tanh²u) + ε )
+        이 보정을 빼먹으면 엔트로피 목표가 어긋나 α 자동조정이 망가진다.
+
+    ■ 평가 시에도 샘플링한다 (중요)
+        결정론적 Actor 에서 add_noise=False 는 "탐험 노이즈를 끈다"는 뜻이었다.
+        여기서는 무작위성이 탐험 요령이 아니라 **정책 자체**다. 평균만 쓰면
+        혼합전략이 아닌 다른 정책을 평가하는 것이 되므로, 기본은 샘플링이다.
+        (deterministic=True 는 진단용으로만 쓸 것.)
+    """
+
+    LOG_STD_MIN, LOG_STD_MAX = -5.0, 2.0   # σ ∈ [0.0067, 7.4] — SAC 관례
+
+    def __init__(self, state_dim: int, action_dim: int,
+                 max_action, hidden_dim: int = 256):
+        super().__init__()
+        self.action_dim = action_dim
+        self.max_action = max_action
+        self.register_buffer(
+            "_max_action_t",
+            torch.as_tensor(max_action, dtype=torch.float32),
+            persistent=False,
+        )
+        # 마지막 층이 평균과 log σ 를 함께 낸다 (출력 2×action_dim).
+        self.net = nn.Sequential(
+            nn.Linear(state_dim, hidden_dim), nn.ReLU(),
+            nn.Linear(hidden_dim, hidden_dim), nn.ReLU(),
+            nn.Linear(hidden_dim, 2 * action_dim),
+        )
+
+    def forward(self, state: torch.Tensor, deterministic: bool = False):
+        """
+        반환: (행동, log π(행동))
+        deterministic=True 면 평균을 쓰고 log_prob 은 None (진단용).
+        """
+        mean, log_std = self.net(state).chunk(2, dim=-1)
+        log_std = log_std.clamp(self.LOG_STD_MIN, self.LOG_STD_MAX)
+
+        if deterministic:
+            return self._max_action_t * torch.tanh(mean), None
+
+        std = log_std.exp()
+        normal = torch.distributions.Normal(mean, std)
+        u = normal.rsample()                       # 재매개화 — 그래디언트 통과
+        t = torch.tanh(u)
+        action = self._max_action_t * t
+
+        # tanh + 스케일 야코비안 보정. 1 − tanh²u 가 0에 붙을 때를 대비해 ε.
+        log_prob = normal.log_prob(u) - torch.log(
+            self._max_action_t * (1.0 - t.pow(2)) + 1e-6)
+        return action, log_prob.sum(dim=-1, keepdim=True)
+
+    def entropy_estimate(self, state: torch.Tensor) -> torch.Tensor:
+        """샘플 1개 기반 엔트로피 추정 −log π(a). 로깅용."""
+        _, log_prob = self.forward(state)
+        return -log_prob
+
+
 class TwinCritic(nn.Module):
     """
     쌍둥이 Q 네트워크: Q(s, u, w)를 두 개 둔다.

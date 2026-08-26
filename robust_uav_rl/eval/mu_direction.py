@@ -116,7 +116,13 @@ def main(args):
     rows = {}
     for name, path in policies.items():
         act_fn, kind = load_policy(path, env)
-        adv_fn = load_br_attacker(path, env)     # 같은 체크포인트의 적대자
+        try:
+            adv_fn = load_br_attacker(path, env)   # 같은 체크포인트의 적대자
+        except KeyError:
+            # TD3 계열은 적대자 신경망이 없다 (μ=0 또는 스크립트 기만으로 학습).
+            # 잴 방향 자체가 없으므로 건너뛴다 — 오류가 아니다.
+            print(f"  {name:<14} 건너뜀 — 적대자 신경망 없음 (TD3 계열)")
+            continue
         rows[name] = measure(env, act_fn, adv_fn, args.episodes, args.seed, args.tail_frac)
         print(f"  {name:<14} {ckpt_label(path)}  ({kind})")
 

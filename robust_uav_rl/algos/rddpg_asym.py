@@ -77,7 +77,7 @@ import torch.nn as nn
 import torch.optim as optim
 from typing import Dict
 
-from .networks import Actor, TwinCritic
+from .networks import Actor, GaussianActor, TwinCritic
 from .replay_buffer import AsymmetricReplayBuffer
 
 
@@ -198,6 +198,18 @@ class RDDPGAsym:
         critic_mode: str = "both",
         twin_reduce: str = "min",
         actor_update: str = "simultaneous",
+        # ★확률적 적대자 (2026-08-26) — 적대자 정책을 가우시안으로 재정식화한다.
+        #   제로섬 게임은 일반적으로 순수전략 균형이 없는데 결정론적 정책은
+        #   혼합전략을 표현할 수 없다. 실측: 학습된 적대자가 8모서리 중 하나로
+        #   붕괴한다(집중도 η=2에서 0.710, η=0에서 0.894, 완전균등 0.125).
+        #   η를 없애도 붕괴가 남았으므로 원인은 H∞ 항이 아니라 결정론성이다.
+        adv_stochastic: bool = False,
+        # 목표 엔트로피. None이면 SAC 관례 −adv_dim.
+        #   velocity 모드의 행동 범위가 축별 ±pull_rate(=1.0)이라 SAC 표준값이
+        #   그대로 전이된다. α는 이 목표를 맞추도록 자동 조정된다 —
+        #   손으로 α를 잡으면 Q(400~1000)와 엔트로피(O(1))의 스케일 차 때문에
+        #   비용 설계가 바뀔 때마다 재조정해야 한다 (η·ζ에서 겪은 문제).
+        adv_target_entropy: float = None,
         adv_action_mode: str = "position",
         dt: float = None,          # 적분 간격 [s] (velocity 모드)
         mu_box = None,             # μ의 축별 박스 한계 (velocity 모드)
@@ -301,9 +313,22 @@ class RDDPGAsym:
         # Actor의 max_action에 축별 한계 벡터를 그대로 넘긴다 (networks.py가 지원).
         # velocity 모드면 적대자 입력에 현재 μ를 덧붙인다 (자기 상태를 알아야 함).
         adv_in_dim = state_dim + (adv_dim if self._vel_mode else 0)
-        self.adv_actor        = Actor(adv_in_dim, adv_dim, self.adv_max_np, hidden_dim).to(self.device)
+        self.adv_stochastic = bool(adv_stochastic)
+        AdvNet = GaussianActor if self.adv_stochastic else Actor
+        self.adv_actor        = AdvNet(adv_in_dim, adv_dim, self.adv_max_np, hidden_dim).to(self.device)
         self.adv_actor_target = copy.deepcopy(self.adv_actor)
         self.adv_actor_opt    = optim.Adam(self.adv_actor.parameters(), lr=lr_adv)
+
+        # ---- 엔트로피 온도 α (확률적 적대자 전용, SAC 자동 조정) ----
+        #   α는 log 공간에서 최적화한다 (항상 양수 보장 + 스케일 안정).
+        #   목표: E[−log π] = −target_entropy. 아래 alpha_loss가 이 등식을 강제한다.
+        self.target_entropy = (-float(adv_dim) if adv_target_entropy is None
+                               else float(adv_target_entropy))
+        if self.adv_stochastic:
+            self.log_alpha  = torch.zeros(1, requires_grad=True, device=self.device)
+            self.alpha_opt  = optim.Adam([self.log_alpha], lr=lr_adv)
+        else:
+            self.log_alpha = self.alpha_opt = None
 
         # ---- 쌍둥이 크리틱 ----
         # 입력 차원이 critic_mode에 따라 다르다 (모듈 docstring의 3단 ablation):
@@ -373,6 +398,18 @@ class RDDPGAsym:
                 else np.asarray(mu, dtype=np.float32)
             inp = np.concatenate([inp, m])
         s = torch.FloatTensor(inp).unsqueeze(0).to(self.device)
+
+        if self.adv_stochastic:
+            # ★확률적 적대자 — add_noise 인자를 무시하고 항상 샘플링한다.
+            #   결정론적 액터에서 add_noise=False 는 "탐험 노이즈를 끈다"였지만,
+            #   여기서는 무작위성이 탐험 요령이 아니라 **정책 자체**다. 평균만 쓰면
+            #   혼합전략이 아닌 다른 정책을 평가하는 것이 되므로 평가에서도 샘플링한다.
+            #   σ를 학습하므로 수동 노이즈도 더하지 않는다 (이중 계산 방지).
+            #   tanh × 축별 한계라 반환값은 이미 박스 안이다.
+            with torch.no_grad():
+                a, _ = self.adv_actor(s)
+            return a.cpu().numpy()[0]
+
         with torch.no_grad():
             mu = self.adv_actor(s).cpu().numpy()[0]
         if add_noise:
@@ -486,10 +523,18 @@ class RDDPGAsym:
             # 타깃 "적대자" 행동은 다음 "진짜 상태 x'"으로 뽑는다 (god-view 유지).
             # 축별 한계 클램프: torch.clamp의 스칼라 경계 대신
             # maximum(minimum(...)) 조합으로 벡터 경계를 안전하게 처리.
-            mu_tilde = torch.maximum(
-                torch.minimum(self.adv_actor_target(adv_in_next) + noise_mu,
-                              self._adv_max_t),
-                -self._adv_max_t)
+            if self.adv_stochastic:
+                # ★확률적 적대자: 타깃 행동을 타깃 정책에서 **샘플**한다.
+                #   TD3의 타깃 정책 스무딩(noise_mu)은 적대자 쪽에서 끈다 —
+                #   샘플링이 이미 같은 역할을 하므로 이중 적용은 노이즈 과다다.
+                #   tanh × 축별 한계라 별도 클램프도 불필요하다.
+                mu_tilde, logp_next = self.adv_actor_target(adv_in_next)
+            else:
+                logp_next = None
+                mu_tilde = torch.maximum(
+                    torch.minimum(self.adv_actor_target(adv_in_next) + noise_mu,
+                                  self._adv_max_t),
+                    -self._adv_max_t)
 
             if self._vel_mode:
                 # velocity 모드에서는 rate 제약이 행동 공간의 정의라 μ̃가 항상
@@ -522,6 +567,14 @@ class RDDPGAsym:
                 q_next = torch.max(q1_next, q2_next)
             else:                      # "none" — 단일 critic (Q1만 사용)
                 q_next = q1_next
+            if self.adv_stochastic:
+                # ★soft minimax — 최대화자(적대자)만 엔트로피 정규화된 제로섬 게임.
+                #   최대화자의 소프트 가치는 Q + α·H = Q − α·log π 다.
+                #   (최소화자인 사용자는 정규화하지 않는다 — 배포 정책은 결정론적이어야
+                #    하고, 우리가 혼합전략을 필요로 하는 쪽은 적대자다.)
+                #   크리틱과 액터가 같은 목적함수를 보게 되어 α 자동조정이 안정된다.
+                q_next = q_next - self.log_alpha.exp().detach() * logp_next
+
             # TD 타깃: 즉시 비용 + 할인된 미래가치. done이면 미래항을 0으로 끊음.
             target_q = cost + (1.0 - done) * self.gamma * q_next
 
@@ -604,9 +657,18 @@ class RDDPGAsym:
                         u_pred = self.user_actor(obs)
                 else:
                     u_pred = self.user_actor(obs)   # 사용자: 관측 õ
-                mu_pred = self.adv_actor(adv_in)    # 적대자: [x] 또는 [x, μ]
+                if self.adv_stochastic:
+                    mu_pred, logp = self.adv_actor(adv_in)   # 샘플 + log π
+                else:
+                    mu_pred, logp = self.adv_actor(adv_in), None
                 actor_loss = self.critic.q1_only(
                     critic_in, u_pred, self._critic_adv(mu_pred, mu_prev)).mean()
+                if self.adv_stochastic:
+                    # ★엔트로피 항을 손실에서 "빼" 둔다. 아래에서 적대자 그래디언트만
+                    #   neg_() 로 뒤집으므로, 결과적으로 적대자는
+                    #     ∂(−Q + α·log π)/∂φ  로 하강 = (Q + α·H) 를 최대화 한다.
+                    #   사용자 그래디언트는 영향 없다 — log π 는 θ에 의존하지 않는다.
+                    actor_loss = actor_loss - self._alpha_d() * logp.mean()
 
                 if not self.freeze_user:
                     self.user_actor_opt.zero_grad()
@@ -623,7 +685,8 @@ class RDDPGAsym:
                 # --- 교대 갱신 (논문 Section 4 primal-dual 이론) ---
                 # (1) 적대자를 상수로 두고 사용자를 먼저 갱신 → θ_{k+1}
                 with torch.no_grad():
-                    mu_fixed = self.adv_actor(adv_in)
+                    mu_fixed = (self.adv_actor(adv_in)[0] if self.adv_stochastic
+                                else self.adv_actor(adv_in))
                 u_pred = self.user_actor(obs)
                 loss_u = self.critic.q1_only(
                     critic_in, u_pred, self._critic_adv(mu_fixed, mu_prev)).mean()
@@ -635,13 +698,34 @@ class RDDPGAsym:
                 #     동시 갱신과 갈리는 유일한 지점이다.
                 with torch.no_grad():
                     u_new = self.user_actor(obs)
-                mu_pred = self.adv_actor(adv_in)
+                if self.adv_stochastic:
+                    mu_pred, logp = self.adv_actor(adv_in)
+                else:
+                    mu_pred, logp = self.adv_actor(adv_in), None
                 loss_a = self.critic.q1_only(
                     critic_in, u_new, self._critic_adv(mu_pred, mu_prev)).mean()
+                if self.adv_stochastic:
+                    # 적대자는 Q + α·H 를 최대화한다 (동시 경로와 동일한 목적).
+                    loss_a = loss_a - self._alpha_d() * logp.mean()
                 self.adv_actor_opt.zero_grad()
                 (-loss_a).backward()      # 상승 = 부호 반전 후 하강
                 self.adv_actor_opt.step()
                 actor_loss = loss_u       # 로깅용
+
+            # ---- 엔트로피 온도 α 자동 조정 (SAC 표준) ----
+            #   alpha_loss = −(log α · (log π + target_entropy))
+            #   정지점에서 E[log π] = −target_entropy 가 되어 목표 엔트로피를 맞춘다.
+            #   엔트로피가 목표보다 낮으면(log π 가 큼) α가 올라가 더 넓게 퍼지게 밀고,
+            #   높으면 α가 내려간다. σ 붕괴를 막는 장치가 이것이다.
+            if self.adv_stochastic and logp is not None:
+                alpha_loss = -(self.log_alpha
+                               * (logp.detach() + self.target_entropy)).mean()
+                self.alpha_opt.zero_grad()
+                alpha_loss.backward()
+                self.alpha_opt.step()
+                # ★검증의 핵심 지표 — σ가 0으로 붕괴하면 엔트로피가 급락한다.
+                metrics["adv_entropy"] = float(-logp.mean().item())
+                metrics["alpha"]       = float(self.log_alpha.exp().item())
 
             # 크리틱 동결 해제 (다음 크리틱 업데이트를 위해).
             for param in self.critic.parameters():
@@ -685,6 +769,10 @@ class RDDPGAsym:
         return torch.where(x < 0.0,
                            -torch.log(safe),
                            self.lb_nu * x)
+
+    def _alpha_d(self) -> torch.Tensor:
+        """현재 α (그래디언트 차단). 확률적 적대자가 아니면 호출되지 않는다."""
+        return self.log_alpha.exp().detach()
 
     def _soft_update(self, net: nn.Module, target: nn.Module):
         """
@@ -741,6 +829,23 @@ class RDDPGAsym:
         return "true" if ckpt.get("asymmetric", True) else "obs"
 
     @staticmethod
+    def ckpt_adv_stochastic(ckpt: dict) -> bool:
+        """
+        체크포인트에서 적대자가 확률적(가우시안)인지 알아낸다 (평가 스크립트 공용).
+
+        - 신 체크포인트: "adv_stochastic" bool 이 그대로 있음.
+        - 구 체크포인트: 필드가 없으므로 적대자 액터의 마지막 층 출력 차원으로
+          추론한다. GaussianActor 는 (평균, log σ)를 함께 내므로 2×adv_dim 이고,
+          결정론적 Actor 는 adv_dim 이다. adv_dim 은 3으로 고정이므로 6이면 확률적.
+        """
+        if "adv_stochastic" in ckpt:
+            return bool(ckpt["adv_stochastic"])
+        sd = ckpt.get("adv_actor", {})
+        # net.4 가 마지막 Linear (Sequential: 0 Linear,1 ReLU,2 Linear,3 ReLU,4 Linear)
+        w = sd.get("net.4.weight")
+        return bool(w is not None and w.shape[0] == 6)
+
+    @staticmethod
     def ckpt_adv_action_mode(ckpt: dict) -> str:
         """
         체크포인트에서 adv_action_mode를 알아낸다 (평가 스크립트 공용).
@@ -753,7 +858,9 @@ class RDDPGAsym:
         if "adv_action_mode" in ckpt:
             return str(ckpt["adv_action_mode"])
         w         = ckpt["adv_actor"]["net.0.weight"]            # (hidden, adv_in)
-        adv_dim   = ckpt["adv_actor"]["net.4.weight"].shape[0]   # 출력 차원
+        out_dim   = ckpt["adv_actor"]["net.4.weight"].shape[0]   # 출력 차원
+        # 확률적(GaussianActor)이면 마지막 층이 (평균, log σ) 두 벌이라 2×adv_dim 이다.
+        adv_dim   = out_dim // 2 if RDDPGAsym.ckpt_adv_stochastic(ckpt) else out_dim
         state_dim = ckpt["user_actor"]["net.0.weight"].shape[1]  # õ 차원 = x 차원
         return "velocity" if w.shape[1] == state_dim + adv_dim else "position"
 
@@ -798,6 +905,11 @@ class RDDPGAsym:
             "critic_loss":       self.critic_loss,
             "eta_lb":            self.eta_lb,
             "lb_nu":             self.lb_nu,
+            # 적대자 정책의 종류 — 로드 시 네트워크 출력 차원이 달라지므로 필수.
+            "adv_stochastic":    self.adv_stochastic,
+            "adv_target_entropy": self.target_entropy,
+            "log_alpha":         (None if self.log_alpha is None
+                                  else float(self.log_alpha.item())),
         }, path)
         print(f"[RDDPGAsym] Saved checkpoint → {path}")
 
@@ -817,6 +929,10 @@ class RDDPGAsym:
         self.critic.load_state_dict(ckpt["critic"])
         self.user_actor_target.load_state_dict(ckpt["user_actor_target"])
         self.adv_actor_target.load_state_dict(ckpt["adv_actor_target"])
+        # 엔트로피 온도 복원 (이어학습 시 α를 0부터 다시 찾지 않도록).
+        if self.adv_stochastic and ckpt.get("log_alpha") is not None:
+            with torch.no_grad():
+                self.log_alpha.fill_(float(ckpt["log_alpha"]))
         self.critic_target.load_state_dict(ckpt["critic_target"])
         self._total_it = ckpt.get("total_it", 0)
         print(f"[RDDPGAsym] Loaded checkpoint ← {path}  (it={self._total_it})")
