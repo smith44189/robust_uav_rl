@@ -51,7 +51,12 @@ def load_user_policy(ckpt_path: str, env):
                  if amode == "velocity" else adv_max)
         agent = RDDPGAsym(state_dim=dim, obs_dim=dim, user_dim=4, adv_dim=3,
                           adv_max_action=a_max, critic_mode=mode, device="cpu",
-                          adv_action_mode=amode, dt=env._ctrl_dt, mu_box=adv_max)
+                          adv_action_mode=amode, dt=env._ctrl_dt, mu_box=adv_max,
+                          # 확률적(가우시안) 적대자면 마지막 층 출력이 2×adv_dim 이라
+                          # 같은 구조로 만들지 않으면 load()가 shape mismatch 로 실패한다.
+                          # 이 함수는 사용자 정책만 쓰지만 load()는 6개 망을 모두 읽는다.
+                          adv_stochastic=RDDPGAsym.ckpt_adv_stochastic(ckpt),
+                      adv_episode_z=RDDPGAsym.ckpt_adv_episode_z(ckpt))
         agent.load(ckpt_path)
         return lambda o: agent.select_user_action(o, add_noise=False)
     elif "actor" in ckpt:

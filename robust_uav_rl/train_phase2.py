@@ -257,6 +257,8 @@ def main(args):
         actor_update=args.actor_update,  # min(기본) / max / none(단일 critic)
         adv_stochastic=args.adv_stochastic,        # 적대자 가우시안 재정식화
         adv_target_entropy=args.adv_target_entropy,
+        adv_episode_z=args.adv_episode_z,          # 에피소드 단위 잠재변수 z
+        adv_ep_target_entropy=args.adv_ep_target_entropy,
         critic_loss=args.critic_loss,  # mse(기본) / logbarrier
         eta_lb=args.eta_lb,
         lb_nu=args.lb_nu,
@@ -343,6 +345,10 @@ def main(args):
             break
 
         state, obs, _ = env.reset()
+        # 에피소드 단위 잠재변수 z 를 새로 뽑는다 (--adv_episode_z 일 때만 동작).
+        # select_adv_action 이 μ=0 을 보고 자동으로도 부르지만, 여기서 명시해 두면
+        # "에피소드마다 새 전략을 뽑는다"는 구조가 코드에 드러난다.
+        agent.reset_episode()
         ep_cost = 0.0    # 이 에피소드 누적 비용
         n_steps = 0      # 이 에피소드 스텝 수
         done    = False
@@ -533,6 +539,14 @@ if __name__ == "__main__":
                         "결정론적 정책은 혼합전략을 표현할 수 없어 8모서리 중 하나로 "
                         "붕괴한다(집중도 0.71~0.89, 완전균등 0.125). η를 없애도 남는 "
                         "현상이므로 원인은 H∞ 항이 아니라 결정론성이다.")
+    p.add_argument("--adv_episode_z", action="store_true",
+                   help="에피소드 단위 잠재변수 z 를 μ̇ 평균에 더한다 (--adv_stochastic 필요). "
+                        "스텝 단위 노이즈는 적분에서 √T 로 상쇄돼(T=43, √43=6.6) 평균이 "
+                        "방향을 결정하지만, 에피소드당 한 번 뽑은 z 는 T 배로 누적돼 "
+                        "평균과 대등해진다 — 에피소드마다 다른 방향에 커밋한다.")
+    p.add_argument("--adv_ep_target_entropy", type=float, default=None,
+                   help="z 성분의 목표 엔트로피. 기본은 σ_ep=0.5 에 해당하는 값 "
+                        "(43스텝 누적에서 z 성분이 평균 성분과 대등해지는 지점).")
     p.add_argument("--adv_target_entropy", type=float, default=None,
                    help="목표 엔트로피. 기본 None이면 SAC 관례 −adv_dim(=−3). "
                         "α는 이 목표를 맞추도록 자동 조정된다.")

@@ -99,12 +99,24 @@ class GaussianActor(nn.Module):
             nn.Linear(hidden_dim, 2 * action_dim),
         )
 
-    def forward(self, state: torch.Tensor, deterministic: bool = False):
+    def forward(self, state: torch.Tensor, deterministic: bool = False,
+                bias: torch.Tensor = None):
         """
         반환: (행동, log π(행동))
         deterministic=True 면 평균을 쓰고 log_prob 은 None (진단용).
+
+        bias : 평균에 더할 항. 에피소드 단위 잠재변수 σ_ep⊙z 를 넣는 자리다
+               (2026-08-27 추가). 평균만 옮기므로 log_prob 계산식은 그대로다 —
+               이동한 평균 기준의 정규분포에서 뽑고 그 밀도를 재기 때문이다.
+
+               ■ 왜 네트워크 입력이 아니라 가산인가
+                 z 를 입력으로 주면 적대자가 z 를 무시하도록 학습할 수 있다
+                 (최대화자에게 다양성 유지 유인이 없다 — σ 붕괴와 같은 이유).
+                 평균에 직접 더하면 구조적으로 무시할 수 없다.
         """
         mean, log_std = self.net(state).chunk(2, dim=-1)
+        if bias is not None:
+            mean = mean + bias
         log_std = log_std.clamp(self.LOG_STD_MIN, self.LOG_STD_MAX)
 
         if deterministic:

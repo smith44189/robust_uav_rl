@@ -55,7 +55,11 @@ def build_agent(ckpt_path, env):
     agent = RDDPGAsym(state_dim=dim, obs_dim=dim, user_dim=4, adv_dim=3,
                       adv_max_action=a_max, critic_mode=mode, freeze_user=True,
                       device="cpu", adv_action_mode=amode,
-                      dt=env._ctrl_dt, mu_box=box)
+                      dt=env._ctrl_dt, mu_box=box,
+                      # 확률적(가우시안) 적대자면 마지막 층 출력이 2×adv_dim 이라
+                      # 같은 구조로 만들지 않으면 load()가 shape mismatch 로 실패한다.
+                      adv_stochastic=RDDPGAsym.ckpt_adv_stochastic(ckpt),
+                      adv_episode_z=RDDPGAsym.ckpt_adv_episode_z(ckpt))
     agent.load(ckpt_path)
     return agent, amode
 

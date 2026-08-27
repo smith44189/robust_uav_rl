@@ -71,6 +71,7 @@
 """
 
 import copy         # 타깃 네트워크를 원본의 깊은 복사로 생성
+import math
 import numpy as np
 import torch
 import torch.nn as nn
@@ -210,6 +211,20 @@ class RDDPGAsym:
         #   손으로 α를 잡으면 Q(400~1000)와 엔트로피(O(1))의 스케일 차 때문에
         #   비용 설계가 바뀔 때마다 재조정해야 한다 (η·ζ에서 겪은 문제).
         adv_target_entropy: float = None,
+        # ★에피소드 단위 잠재변수 z (2026-08-27) — 혼합전략을 학습되게 만든다.
+        #   스텝 단위 가우시안만으로는 방향 붕괴가 풀리지 않았다(집중도 0.770,
+        #   결정론 0.710 대비 개선 없음). 원인은 적분 구조다:
+        #     μ = Σ μ̇·Δt 에서 결정 성분은 T배, 무작위 성분은 √T배로 자란다.
+        #     모서리까지 T=43 이므로 √43=6.6 — 매 스텝 새로 뽑은 노이즈는
+        #     +와 −가 상쇄되어 씻겨 나가고 평균이 방향을 결정한다.
+        #     σ를 키워도 μ̇가 tanh로 ±1에 묶여 평균 성분이 함께 죽는다(실측:
+        #     σ=5에서 노이즈 0.200/평균 0.203으로 대등해지나 변위가 5배 감소).
+        #   ⇒ 노이즈를 에피소드당 한 번만 뽑아 내내 같은 값을 쓰면 상쇄가 없어져
+        #     T배로 자란다. 실측 43스텝 합계 표준편차 3.3 → 21.4 (평균 성분 21.5).
+        #   여전히 가우시안이다 — 범주형 모드도, 손으로 고른 모서리도 없다.
+        adv_episode_z: bool = False,
+        # z 성분의 목표 엔트로피. None이면 −adv_dim (스텝 단위와 같은 관례).
+        adv_ep_target_entropy: float = None,
         adv_action_mode: str = "position",
         dt: float = None,          # 적분 간격 [s] (velocity 모드)
         mu_box = None,             # μ의 축별 박스 한계 (velocity 모드)
@@ -330,6 +345,39 @@ class RDDPGAsym:
         else:
             self.log_alpha = self.alpha_opt = None
 
+        # ---- 에피소드 단위 잠재변수 z 와 그 폭 σ_ep ----
+        #   행동은 u = m(x,μ) + σ_ep⊙z + σ_step⊙ξ 가 된다.
+        #   z 는 에피소드당 한 번만 뽑아 내내 고정 → 적분에서 상쇄되지 않는다.
+        #   σ_ep 도 학습한다. 손으로 정하면 "노이즈를 손으로 넣었다"는, 모서리 DR과
+        #   같은 비판을 받는다. 붕괴(σ_ep→0)는 자체 엔트로피 목표로 막는다.
+        self.adv_episode_z = bool(adv_episode_z)
+        # ★목표 엔트로피의 기본값은 SAC 관례(−행동차원)를 쓰면 안 된다.
+        #   그 관례는 tanh 를 통과한 "행동" 분포 기준인데, z 는 tanh 이전의
+        #   pre-tanh 평균에 더해지는 양이라 스케일이 다르다.
+        #   대신 원하는 σ_ep 로부터 역산한다. 목표 σ_ep = 0.5 인 근거:
+        #     43스텝 누적에서 z 성분의 표준편차가 평균 성분과 대등해지는 지점이다
+        #     (실측: σ_ep=0.5 에서 21.4 vs 평균 21.5). 이보다 작으면 방향을 못 바꾸고,
+        #     크면 공격이 무작위 걷기로 퇴화해 ‖μ‖ 가 죽는다.
+        _EP_SIGMA_DEFAULT = 0.5
+        self.ep_target_entropy = (
+            float(adv_ep_target_entropy) if adv_ep_target_entropy is not None
+            else adv_dim * (math.log(_EP_SIGMA_DEFAULT)
+                            + 0.5 * math.log(2 * math.pi * math.e)))
+        if self.adv_episode_z:
+            if not self.adv_stochastic:
+                raise ValueError("adv_episode_z 는 adv_stochastic 과 함께만 쓸 수 있다 "
+                                 "(z 는 GaussianActor 의 평균에 더해진다)")
+            # 축별 log σ_ep. 초기 0 → σ_ep=1.0 (충분히 퍼진 상태에서 시작해
+            # 엔트로피 목표가 끌어내리게 한다 — 반대 방향보다 안전하다).
+            self.log_sigma_ep  = torch.zeros(adv_dim, requires_grad=True, device=self.device)
+            self.sigma_ep_opt  = optim.Adam([self.log_sigma_ep], lr=lr_adv)
+            self.log_alpha_ep  = torch.zeros(1, requires_grad=True, device=self.device)
+            self.alpha_ep_opt  = optim.Adam([self.log_alpha_ep], lr=lr_adv)
+        else:
+            self.log_sigma_ep = self.sigma_ep_opt = None
+            self.log_alpha_ep = self.alpha_ep_opt = None
+        self._z = None          # 현재 에피소드의 z (reset_episode에서 갱신)
+
         # ---- 쌍둥이 크리틱 ----
         # 입력 차원이 critic_mode에 따라 다르다 (모듈 docstring의 3단 ablation):
         #   "obs"  → õ 스택 52   /   "true" → x 스택 52   /   "both" → concat 104
@@ -365,6 +413,36 @@ class RDDPGAsym:
     # 행동 선택
     # ------------------------------------------------------------------ #
 
+    def reset_episode(self):
+        """
+        새 에피소드의 잠재변수 z ~ N(0, I)를 뽑는다.
+
+        z는 에피소드 내내 고정되어 μ̇의 평균을 σ_ep⊙z 만큼 밀어 놓는다.
+        매 스텝 뽑는 노이즈와 달리 적분에서 상쇄되지 않으므로(T배 누적),
+        에피소드마다 다른 방향에 커밋하는 혼합전략이 된다.
+
+        select_adv_action이 μ=0을 보면 자동으로 부르지만, 학습 루프에서
+        명시적으로 불러도 된다(같은 동작).
+        """
+        if self.adv_episode_z:
+            self._z = torch.randn(self.adv_max_np.shape[0], device=self.device)
+
+    def _ep_bias(self, batch: int = None) -> torch.Tensor:
+        """
+        평균에 더할 σ_ep⊙z. adv_episode_z가 꺼져 있으면 None.
+
+        batch가 주어지면 그 크기만큼 **새 z를 뽑아** (batch, adv_dim)으로 낸다 —
+        학습 갱신용이다. 액터 손실과 TD 타깃 모두 z에 대한 기대값이므로
+        새로 뽑는 것이 불편추정이고, 덕분에 z를 리플레이 버퍼에 저장할 필요가 없다.
+        batch가 없으면 현재 에피소드의 z를 쓴다 (행동 선택용).
+        """
+        if not self.adv_episode_z:
+            return None
+        sig = self.log_sigma_ep.exp()
+        if batch is None:
+            return sig * self._z
+        return sig * torch.randn(batch, sig.shape[0], device=self.device)
+
     def select_user_action(self, obs: np.ndarray,
                            add_noise: bool = True) -> np.ndarray:
         """
@@ -399,6 +477,22 @@ class RDDPGAsym:
             inp = np.concatenate([inp, m])
         s = torch.FloatTensor(inp).unsqueeze(0).to(self.device)
 
+        # ★에피소드 경계 자동 감지 — μ가 0이면 새 에피소드다.
+        #   env.reset()이 _mu를 zeros(3)으로 초기화하고, 학습·평가 양쪽 모두
+        #   select_adv_action(..., mu=env._mu.copy())로 넘기므로 신뢰할 수 있다.
+        #
+        #   ■ 왜 명시적 호출이 아니라 자동 감지인가
+        #     명시적 reset_episode()만 두면 롤아웃 루프를 전부 고쳐야 한다
+        #     (evaluation_matrix.rollout_cell / mu_direction.measure / train_phase2 /
+        #      train_best_response …). 이번 작업에서 로더 통합 지점을 두 번 놓쳤고
+        #     (load_policy, select_checkpoint), 하나라도 빠지면 z가 안 바뀌어
+        #     조용히 잘못된 실험이 된다. 여기서 처리하면 루프를 하나도 안 건드린다.
+        #     (에피소드 중간에 μ가 정확히 0으로 돌아오는 것은 사실상 불가능하고,
+        #      설령 그래도 z 재샘플은 오류가 아니라 약간의 추가 무작위성일 뿐이다.)
+        if self.adv_episode_z:
+            if self._z is None or mu is None or not np.any(mu):
+                self.reset_episode()
+
         if self.adv_stochastic:
             # ★확률적 적대자 — add_noise 인자를 무시하고 항상 샘플링한다.
             #   결정론적 액터에서 add_noise=False 는 "탐험 노이즈를 끈다"였지만,
@@ -407,7 +501,7 @@ class RDDPGAsym:
             #   σ를 학습하므로 수동 노이즈도 더하지 않는다 (이중 계산 방지).
             #   tanh × 축별 한계라 반환값은 이미 박스 안이다.
             with torch.no_grad():
-                a, _ = self.adv_actor(s)
+                a, _ = self.adv_actor(s, bias=self._ep_bias())
             return a.cpu().numpy()[0]
 
         with torch.no_grad():
@@ -528,7 +622,10 @@ class RDDPGAsym:
                 #   TD3의 타깃 정책 스무딩(noise_mu)은 적대자 쪽에서 끈다 —
                 #   샘플링이 이미 같은 역할을 하므로 이중 적용은 노이즈 과다다.
                 #   tanh × 축별 한계라 별도 클램프도 불필요하다.
-                mu_tilde, logp_next = self.adv_actor_target(adv_in_next)
+                #   에피소드 z는 갱신마다 새로 뽑는다 — 타깃도 z에 대한 기대값이므로
+                #   불편추정이고, 덕분에 z를 버퍼에 저장할 필요가 없다.
+                mu_tilde, logp_next = self.adv_actor_target(
+                    adv_in_next, bias=self._ep_bias(adv_in_next.shape[0]))
             else:
                 logp_next = None
                 mu_tilde = torch.maximum(
@@ -658,21 +755,32 @@ class RDDPGAsym:
                 else:
                     u_pred = self.user_actor(obs)   # 사용자: 관측 õ
                 if self.adv_stochastic:
-                    mu_pred, logp = self.adv_actor(adv_in)   # 샘플 + log π
+                    # 에피소드 z는 갱신마다 새로 뽑는다 (기대값의 불편추정).
+                    mu_pred, logp = self.adv_actor(
+                        adv_in, bias=self._ep_bias(adv_in.shape[0]))
                 else:
                     mu_pred, logp = self.adv_actor(adv_in), None
                 actor_loss = self.critic.q1_only(
                     critic_in, u_pred, self._critic_adv(mu_pred, mu_prev)).mean()
                 if self.adv_stochastic:
-                    # ★엔트로피 항을 손실에서 "빼" 둔다. 아래에서 적대자 그래디언트만
-                    #   neg_() 로 뒤집으므로, 결과적으로 적대자는
-                    #     ∂(−Q + α·log π)/∂φ  로 하강 = (Q + α·H) 를 최대화 한다.
+                    # ★actor_loss 는 "적대자가 최대화하고 싶은 것" 그 자체다.
+                    #   아래에서 적대자 그래디언트만 neg_() 로 뒤집으면 Adam이
+                    #   하강 대신 상승하므로, 여기 적힌 식을 그대로 최대화한다.
+                    #     Q − α·log π = Q + α·H   (H = −log π)
                     #   사용자 그래디언트는 영향 없다 — log π 는 θ에 의존하지 않는다.
                     actor_loss = actor_loss - self._alpha_d() * logp.mean()
+                if self.adv_episode_z:
+                    # σ_ep 도 같은 방식으로 (Q + α_ep·H_ep) 를 최대화한다.
+                    #   Q 항은 σ_ep 를 0으로 밀고(무작위는 적대자에게 손해),
+                    #   엔트로피 항이 붙잡는다. ∂Q/∂σ_ep 는 위 bias 를 통해 흐른다.
+                    #   H_ep 는 θ·φ 어디에도 의존하지 않으므로 두 액터에 영향 없다.
+                    actor_loss = actor_loss + self._alpha_ep_d() * self._ep_entropy()
 
                 if not self.freeze_user:
                     self.user_actor_opt.zero_grad()
                 self.adv_actor_opt.zero_grad()
+                if self.adv_episode_z:
+                    self.sigma_ep_opt.zero_grad()
                 actor_loss.backward()
                 if not self.freeze_user:
                     self.user_actor_opt.step()
@@ -681,12 +789,17 @@ class RDDPGAsym:
                     if param.grad is not None:
                         param.grad.neg_()
                 self.adv_actor_opt.step()
+                if self.adv_episode_z and self.log_sigma_ep.grad is not None:
+                    # σ_ep 도 적대자의 일부이므로 같은 부호 반전을 적용한다.
+                    self.log_sigma_ep.grad.neg_()
+                    self.sigma_ep_opt.step()
             else:
                 # --- 교대 갱신 (논문 Section 4 primal-dual 이론) ---
                 # (1) 적대자를 상수로 두고 사용자를 먼저 갱신 → θ_{k+1}
                 with torch.no_grad():
-                    mu_fixed = (self.adv_actor(adv_in)[0] if self.adv_stochastic
-                                else self.adv_actor(adv_in))
+                    mu_fixed = (self.adv_actor(adv_in,
+                                               bias=self._ep_bias(adv_in.shape[0]))[0]
+                                if self.adv_stochastic else self.adv_actor(adv_in))
                 u_pred = self.user_actor(obs)
                 loss_u = self.critic.q1_only(
                     critic_in, u_pred, self._critic_adv(mu_fixed, mu_prev)).mean()
@@ -699,7 +812,8 @@ class RDDPGAsym:
                 with torch.no_grad():
                     u_new = self.user_actor(obs)
                 if self.adv_stochastic:
-                    mu_pred, logp = self.adv_actor(adv_in)
+                    mu_pred, logp = self.adv_actor(
+                        adv_in, bias=self._ep_bias(adv_in.shape[0]))
                 else:
                     mu_pred, logp = self.adv_actor(adv_in), None
                 loss_a = self.critic.q1_only(
@@ -707,9 +821,15 @@ class RDDPGAsym:
                 if self.adv_stochastic:
                     # 적대자는 Q + α·H 를 최대화한다 (동시 경로와 동일한 목적).
                     loss_a = loss_a - self._alpha_d() * logp.mean()
+                if self.adv_episode_z:
+                    loss_a = loss_a + self._alpha_ep_d() * self._ep_entropy()
                 self.adv_actor_opt.zero_grad()
+                if self.adv_episode_z:
+                    self.sigma_ep_opt.zero_grad()
                 (-loss_a).backward()      # 상승 = 부호 반전 후 하강
                 self.adv_actor_opt.step()
+                if self.adv_episode_z and self.log_sigma_ep.grad is not None:
+                    self.sigma_ep_opt.step()   # (-loss_a) 로 이미 부호가 뒤집혀 있다
                 actor_loss = loss_u       # 로깅용
 
             # ---- 엔트로피 온도 α 자동 조정 (SAC 표준) ----
@@ -726,6 +846,24 @@ class RDDPGAsym:
                 # ★검증의 핵심 지표 — σ가 0으로 붕괴하면 엔트로피가 급락한다.
                 metrics["adv_entropy"] = float(-logp.mean().item())
                 metrics["alpha"]       = float(self.log_alpha.exp().item())
+
+            # ---- 에피소드 z 의 온도 α_ep 자동 조정 (같은 규약) ----
+            if self.adv_episode_z:
+                H_ep = self._ep_entropy().detach()
+                alpha_ep_loss = -(self.log_alpha_ep
+                                  * (self.ep_target_entropy - H_ep)).mean()
+                self.alpha_ep_opt.zero_grad()
+                alpha_ep_loss.backward()
+                self.alpha_ep_opt.step()
+                # ★σ_ep 가 0으로 가면 z 가 무력해져 방향 혼합이 사라진다.
+                metrics["adv_sigma_ep"] = float(self.log_sigma_ep.exp().mean().item())
+                metrics["adv_ep_entropy"] = float(H_ep.item())
+                metrics["alpha_ep"] = float(self.log_alpha_ep.exp().item())
+                # ★tanh 포화율 — 적대자가 평균을 키워 tanh 를 포화시키면 z 가 묻힌다.
+                #   |μ̇| 가 한계의 95% 이상인 비율. 높으면 z 를 더해도 출력이 안 변한다.
+                with torch.no_grad():
+                    sat = (mu_pred.abs() >= 0.95 * self._adv_max_t).float().mean()
+                metrics["adv_tanh_sat"] = float(sat.item())
 
             # 크리틱 동결 해제 (다음 크리틱 업데이트를 위해).
             for param in self.critic.parameters():
@@ -773,6 +911,20 @@ class RDDPGAsym:
     def _alpha_d(self) -> torch.Tensor:
         """현재 α (그래디언트 차단). 확률적 적대자가 아니면 호출되지 않는다."""
         return self.log_alpha.exp().detach()
+
+    def _alpha_ep_d(self) -> torch.Tensor:
+        """에피소드 z 의 온도 α_ep (그래디언트 차단)."""
+        return self.log_alpha_ep.exp().detach()
+
+    def _ep_entropy(self) -> torch.Tensor:
+        """
+        z 성분 N(0, σ_ep²) 의 미분엔트로피.  H = Σ_i [ log σ_i + ½log(2πe) ].
+
+        상수 ½log(2πe)=1.4189 를 포함해야 목표 엔트로피가 절대적 의미를 갖는다
+        (빼면 목표값이 차원 수만큼 어긋난다).
+        """
+        return self.log_sigma_ep.sum() + 0.5 * math.log(2 * math.pi * math.e) \
+            * self.log_sigma_ep.shape[0]
 
     def _soft_update(self, net: nn.Module, target: nn.Module):
         """
@@ -846,6 +998,16 @@ class RDDPGAsym:
         return bool(w is not None and w.shape[0] == 6)
 
     @staticmethod
+    def ckpt_adv_episode_z(ckpt: dict) -> bool:
+        """
+        체크포인트에서 에피소드 단위 잠재변수 z 를 쓰는지 알아낸다.
+
+        구 체크포인트에는 필드가 없으므로 False. z 는 네트워크 구조를 바꾸지
+        않지만(평균에 더할 뿐) σ_ep 를 복원해야 같은 정책이 되므로 필요하다.
+        """
+        return bool(ckpt.get("adv_episode_z", False))
+
+    @staticmethod
     def ckpt_adv_action_mode(ckpt: dict) -> str:
         """
         체크포인트에서 adv_action_mode를 알아낸다 (평가 스크립트 공용).
@@ -910,6 +1072,13 @@ class RDDPGAsym:
             "adv_target_entropy": self.target_entropy,
             "log_alpha":         (None if self.log_alpha is None
                                   else float(self.log_alpha.item())),
+            # 에피소드 단위 잠재변수 z — σ_ep 가 없으면 정책을 복원할 수 없다.
+            "adv_episode_z":     self.adv_episode_z,
+            "adv_ep_target_entropy": self.ep_target_entropy,
+            "log_sigma_ep":      (None if self.log_sigma_ep is None
+                                  else self.log_sigma_ep.detach().cpu().tolist()),
+            "log_alpha_ep":      (None if self.log_alpha_ep is None
+                                  else float(self.log_alpha_ep.item())),
         }, path)
         print(f"[RDDPGAsym] Saved checkpoint → {path}")
 
@@ -933,6 +1102,14 @@ class RDDPGAsym:
         if self.adv_stochastic and ckpt.get("log_alpha") is not None:
             with torch.no_grad():
                 self.log_alpha.fill_(float(ckpt["log_alpha"]))
+        # ★σ_ep 복원 — 이것이 없으면 z 가 무의미해져 평가가 다른 정책을 재는 것이 된다.
+        if self.adv_episode_z and ckpt.get("log_sigma_ep") is not None:
+            with torch.no_grad():
+                self.log_sigma_ep.copy_(
+                    torch.as_tensor(ckpt["log_sigma_ep"], dtype=torch.float32,
+                                    device=self.device))
+                if ckpt.get("log_alpha_ep") is not None:
+                    self.log_alpha_ep.fill_(float(ckpt["log_alpha_ep"]))
         self.critic_target.load_state_dict(ckpt["critic_target"])
         self._total_it = ckpt.get("total_it", 0)
         print(f"[RDDPGAsym] Loaded checkpoint ← {path}  (it={self._total_it})")

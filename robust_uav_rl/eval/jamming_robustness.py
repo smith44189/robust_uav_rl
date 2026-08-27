@@ -105,7 +105,11 @@ def load_agent(ckpt_path: str, env):
     ckpt = torch.load(ckpt_path, map_location="cpu")
     mode = RDDPGAsym.ckpt_critic_mode(ckpt)
     agent = RDDPGAsym(state_dim=dim, obs_dim=dim, user_dim=4, adv_dim=3,
-                      adv_max_action=adv_max, critic_mode=mode)
+                      adv_max_action=adv_max, critic_mode=mode,
+                      # 확률적(가우시안) 적대자면 마지막 층 출력이 2×adv_dim 이라
+                      # 같은 구조로 만들지 않으면 load()가 shape mismatch 로 실패한다.
+                      adv_stochastic=RDDPGAsym.ckpt_adv_stochastic(ckpt),
+                      adv_episode_z=RDDPGAsym.ckpt_adv_episode_z(ckpt))
     agent.load(ckpt_path)
     return agent, mode
 

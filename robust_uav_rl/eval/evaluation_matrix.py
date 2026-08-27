@@ -77,7 +77,8 @@ def load_policy(ckpt_path: str, env):
         agent = RDDPGAsym(state_dim=dim, obs_dim=dim, user_dim=4, adv_dim=3,
                           adv_max_action=a_max, critic_mode=mode, device="cpu",
                           adv_action_mode=amode, dt=env._ctrl_dt, mu_box=adv_max,
-                          adv_stochastic=stoch)
+                          adv_stochastic=stoch,
+                      adv_episode_z=RDDPGAsym.ckpt_adv_episode_z(ckpt))
         agent.load(ckpt_path)
         return (lambda o: agent.select_user_action(o, add_noise=False),
                 f"RDDPGAsym({mode},{amode}{',stoch' if stoch else ''})")
@@ -104,7 +105,8 @@ def load_br_attacker(ckpt_path: str, env):
                       adv_max_action=a_max, critic_mode=mode,
                       freeze_user=True, device="cpu",
                       adv_action_mode=amode, dt=env._ctrl_dt, mu_box=adv_max,
-                      adv_stochastic=stoch)
+                      adv_stochastic=stoch,
+                      adv_episode_z=RDDPGAsym.ckpt_adv_episode_z(ckpt))
     agent.load(ckpt_path)
     # ★확률적 적대자는 select_adv_action 이 add_noise 와 무관하게 항상 샘플링한다
     #   (무작위성이 정책 자체이므로 평균을 쓰면 다른 정책을 평가하는 것이 된다).
