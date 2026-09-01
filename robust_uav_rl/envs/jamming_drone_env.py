@@ -118,6 +118,25 @@ class JammingDroneEnv(BaseRLAviary):
     TARGET_XY_RANGE = 1.5          # 목표 |x|, |y| ≤ 1.5 m
     TARGET_Z_RANGE  = (0.5, 1.5)   # 목표 z ∈ [0.5, 1.5] m (지면 근접 회피)
 
+    # 실패 판정 반경 [m] — 목표에서 이만큼 벗어나면 추락으로 간주한다.
+    # ★목표 무작위화 범위와 함께 움직여야 한다 (2026-08-28 인자화).
+    #   초기 오차가 이 값을 넘으면 에피소드가 시작하자마자 실패하므로,
+    #   먼 목표 실험에서는 반드시 함께 키울 것.
+    FAIL_RADIUS = 5.0
+
+    # 드론 초기 고도 [m] — 부모 클래스 기본 initial_xyzs 의 z. derive_zeta 에서
+    # "출발점에서 목표까지의 거리"를 계산할 때 기준점으로 쓴다.
+    INIT_Z = 0.1125
+
+    # --- 스푸핑 탐지 (2026-09-01) ---
+    # μ̇ 추정의 1σ 잡음 [m/s]. 실측값이다 (Phase2_재검증 부록 B.1):
+    #   관측 위치오차는 오염되지만(o[0:3] += μ) 속도오차는 IMU 유래라 깨끗하다.
+    #   목표 속도가 0이므로  Δẽᵖ/Δt = eᵛ + μ̇  →  μ̂̇ = Δẽᵖ/Δt − eᵛ.
+    #   이 추정의 오차가 평균 0.105 m/s, 중앙값 0.071 m/s.
+    #   (같은 실측에서 μ 자체는 관측 불가 — 선형 프로브 R² 0.894(μ̇) vs 0.115(μ).
+    #    미분은 되고 적분은 안 된다. 그래서 rate 제약에는 근거가 있고 상자에는 없다.)
+    DETECT_TAU = 0.105
+
     def __init__(
         self,
         target_pos=None,        # 목표 위치 [x, y, z]. 기본값 [0, 0, 1] (지면 1m 상공)
@@ -184,6 +203,16 @@ class JammingDroneEnv(BaseRLAviary):
                                   # 평가할 때는 그때 학습에 쓴 1000을 명시할 것★
                                   # (ζ가 다르면 비용 함수가 달라 수치가 비교 불가)
         num_frames: int  = None,  # 스택 프레임 수. None이면 NUM_FRAMES
+        # --- 과제 규모 (2026-08-28 인자화) ---
+        # 기본값을 그대로 두면 기존 동작과 완전히 동일하다.
+        target_xy_range=None,     # 목표 |x|,|y| 상한 [m]. None이면 TARGET_XY_RANGE
+        target_z_range=None,      # 목표 z 범위 (lo, hi) [m]. None이면 TARGET_Z_RANGE
+        fail_radius: float = None,# 실패 판정 반경 [m]. None이면 FAIL_RADIUS
+        # --- 스푸핑 탐지 (2026-09-01 신설, 기본 OFF) ---
+        # detect_pfa: 임무 한 번에 허용할 오탐률. None/0 이면 탐지 없음(기존 동작).
+        # detect_tau: μ̇ 추정의 1σ 잡음 [m/s]. None이면 DETECT_TAU(실측 0.105).
+        detect_pfa: float = None,
+        detect_tau: float = None,
     ):
         # --- 목표 상태 저장 (float32로 통일) ---
         self.target_pos = np.array(
@@ -192,8 +221,26 @@ class JammingDroneEnv(BaseRLAviary):
         )
         self.target_vel = (np.zeros(3, dtype=np.float32) if target_vel is None
                            else np.array(target_vel, dtype=np.float32))
-        # 목표 무작위화 여부. True면 reset()마다 TARGET_*_RANGE 박스에서 새로 샘플.
+        # 목표 무작위화 여부. True면 reset()마다 아래 범위에서 새로 샘플.
         self._randomize_target = bool(randomize_target)
+        # 과제 규모 — 인스턴스 속성으로 두어 클래스 기본값을 가린다.
+        if target_xy_range is not None:
+            self.TARGET_XY_RANGE = float(target_xy_range)
+        if target_z_range is not None:
+            self.TARGET_Z_RANGE = tuple(float(v) for v in target_z_range)
+        self._fail_radius = (self.FAIL_RADIUS if fail_radius is None
+                             else float(fail_radius))
+
+        # --- 스푸핑 탐지 게이트 ---
+        self._detect_pfa = 0.0 if detect_pfa is None else float(detect_pfa)
+        self._detect_tau = (self.DETECT_TAU if detect_tau is None
+                            else float(detect_tau))
+        # 문턱 c 는 "임무 전체 오탐 예산"에서 역산한다 — detect_gate 참조.
+        # ★self.CTRL_FREQ 는 super().__init__ 이후에야 생기므로 인자를 직접 쓴다.
+        self._detect_c = (self.detect_gate(self._detect_pfa,
+                                           int(episode_len_sec * ctrl_freq))
+                          if self._detect_pfa > 0.0 else float("inf"))
+        self._detected = False          # 이번 에피소드에 이미 들켰는가
 
         # --- μ 제약 파라미터 ---
         self._mu_max_xy = self.MU_MAX_XY if mu_max_xy is None else float(mu_max_xy)
@@ -317,6 +364,7 @@ class JammingDroneEnv(BaseRLAviary):
         # μ 상태 초기화 — rate clip 기준점도 0에서 시작.
         self._mu      = np.zeros(3, dtype=np.float32)
         self._mu_prev = np.zeros(3, dtype=np.float32)
+        self._detected = False       # 탐지 상태도 에피소드마다 초기화
 
         # 초기 상태 13차원을 구해, 두 큐를 같은 상태 4개로 가득 채운다.
         # (시작 시점엔 과거 프레임이 없으므로 현재 상태를 복제해 채우는 관례.)
@@ -351,10 +399,37 @@ class JammingDroneEnv(BaseRLAviary):
         #   _constrain_mu()는 self._mu_prev를, _integrate_mu()는 self._mu를 기준점으로
         #   쓰는데, 이 시점에서는 둘 다 "직전 μ"를 가리켜야 한다.
         self._mu_prev = self._mu.copy()      # 적대자가 행동을 고를 때의 μ
-        if self.adv_action_mode == "velocity":
+        if self._detected:
+            # 이미 들켰다 — 수신기가 진짜 신호를 재획득했으므로 스푸핑은 없다.
+            self._mu = np.zeros(3, dtype=np.float32)
+        elif self.adv_action_mode == "velocity":
             self._mu = self._integrate_mu(np.asarray(adv_action, dtype=np.float32))
         else:
             self._mu = self._constrain_mu(np.asarray(adv_action, dtype=np.float32))
+
+        # --- 스푸핑 탐지 (기본 OFF: detect_pfa=0 이면 아래가 통째로 건너뛴다) ---
+        # ■ 왜 필요한가
+        #   c_user ≈ αk²‖μ‖² 와 벌점 η²‖μ‖² 가 **같은 차수**라, 적대자 목적함수는
+        #       J_adv = (αk² − η²)‖μ‖²
+        #   가 되어 계수의 부호만 남는다 — 무한히 밀거나 아예 포기하거나, 중간이 없다.
+        #   실측(2026-09-01, 5 seed): 요청 ‖μ̇‖ 중앙 1.73, **1.0 미만이 0%**.
+        #   η 를 무엇으로 두든 argmax 가 경계다. H∞ 가 크기를 정하지 못한다.
+        #
+        # ■ 탐지가 그 대칭을 깬다
+        #   들키면 공격이 끊기므로 피해가 ‖μ‖² 로 계속 자라지 못한다(포화).
+        #   빠르게 밀면 초당 피해는 크지만 금방 끝나고, 느리면 오래 가지만 약하다
+        #   → 중간에 봉우리가 생긴다. 벌점을 키우는 방식(로그 배리어)과 반대 방향이며,
+        #   배리어는 이미 8런×2M 으로 기각됐다(게임이 쉬워져 거부를 못 배움).
+        #
+        # ■ 무엇을 끊는가 — ★적대자만. 에피소드는 끝내지 않는다.
+        #   에피소드를 끝내면 조기 종료가 다시 보상이 되어 ζ 문제가 재발한다
+        #   (rddpg_asym.py:676 의 (1−done) 부트스트랩 차단). 물리적으로도
+        #   "스푸퍼가 들키면 수신기가 진짜 신호를 재획득한다"가 맞다.
+        if self._detect_pfa > 0.0 and not self._detected:
+            v = float(np.linalg.norm(self._mu - self._mu_prev) / self._ctrl_dt)
+            if self.np_random.random() < self.detect_hazard(v):
+                self._detected = True
+                self._mu = np.zeros(3, dtype=np.float32)
 
         # 부모 step은 (NUM_DRONES, 4) 형태의 행동을 기대하므로 형태를 맞춘다.
         gym_action = user_action.reshape(1, 4)
@@ -434,6 +509,119 @@ class JammingDroneEnv(BaseRLAviary):
         return ((np.asarray(mu_desired, dtype=np.float32) - self._mu)
                 / self._ctrl_dt).astype(np.float32)
 
+    @classmethod
+    def derive_zeta(cls, target_xy_range=None, target_z_range=None,
+                    gamma: float = 0.99, alpha: float = None,
+                    target_pos=None) -> float:
+        """과제 규모로부터 ζ 를 유도한다 (2026-08-29 신설).
+
+        ■ 왜 유도해야 하나 — ζ 는 손으로 고를 값이 아니다
+            추락하면 done=1 이라 부트스트랩이 잘린다(rddpg_asym.py:676):
+                target_q = cost + (1 - done) * gamma * q_next
+            즉 "추락 이후의 가치 = 0" 이다. 비용을 **합산**하는 문제에서
+            "미래 비용 0" 은 최고의 결과이므로, ζ 가 없으면 **자살이 항상 최적**이다.
+            ζ 는 그 구멍을 막는 장치이고, 따라서 크기에 정답이 있다.
+
+            이 기제는 2026-08-03 에 이미 진단돼 있었다(위 ZETA 주석: "ζ는 자살
+            임계값을 결정한다 … 남은 비용 G_t > ζ 인 상태에서는 지금 추락이 더 싸다").
+            이 함수는 그때의 경험적 처방(ζ=1000→10000)을 해석적으로 일반화한 것이다.
+
+        ■ 유도 — "추락 ≡ 포기" 가 되는 중립점
+            추락한 드론은 실패 반경에 떠 있는 것이 아니라 **떨어진 자리**에 영원히
+            누워 있다. 그 자리는 대략 임무 거리 d̄ 만큼 목표에서 떨어져 있으므로,
+            그 상태의 할인 계속비용은
+
+                ζ* = α · d̄² / (1 − γ)
+
+            이고, 이것은 **"이륙을 아예 안 한 정책"의 비용과 정확히 같다.**
+            따라서 ζ* 는 추락에 상도 벌도 주지 않는 유일한 지점이다:
+
+                ζ ≪ ζ*  →  추락이 포기보다 싸다        →  자살 (2026-08-28 실측: 8런 전부)
+                ζ  = ζ* →  추락 ≡ 포기                 →  중립
+                ζ ≫ ζ*  →  추락이 포기보다 훨씬 비싸다  →  위험회피로 미이륙 (과거 관측)
+
+            검증: 기존 과제(목표 ±1.5 m)에 적용하면 ζ* = 2,370 이고 실제로 쓰던
+            값이 1,000 이었다 — 같은 자릿수다. 반면 "실패 반경에 갇힌다"고 보는
+            α·R²/(1−γ) 는 25,000 으로 25배 과대해 기각했다.
+
+        ■ d̄ (RMS 거리) 는 해석적으로 구한다
+            목표가 [-R,R]² × [zlo,zhi] 균등, 드론이 (0, 0, INIT_Z) 출발이므로
+                E[x²] = E[y²] = R²/3
+                E[(z−z0)²] = (zhi−zlo)²/12 + ((zlo+zhi)/2 − z0)²
+            (고정 목표면 그냥 그 목표까지의 거리를 쓴다.)
+
+        ■ 한계
+            "떨어진 자리 = 임무 거리" 는 근사다. 실제 추락 지점 분포는 정책에
+            따라 다르다. 그래서 이 값은 **파일럿 스윕의 중심**으로 쓰고, 주변
+            {0.5×, 1×, 2×, 4×} 를 훑어 두 병리 사이의 창을 실측할 것.
+        """
+        a = cls.ALPHA if alpha is None else float(alpha)
+        z0 = cls.INIT_Z
+        if target_xy_range is None and target_pos is not None:
+            d2 = float(np.sum((np.asarray(target_pos, dtype=np.float64)
+                               - np.array([0.0, 0.0, z0])) ** 2))
+        else:
+            R = cls.TARGET_XY_RANGE if target_xy_range is None \
+                else float(target_xy_range)
+            lo, hi = (cls.TARGET_Z_RANGE if target_z_range is None
+                      else tuple(float(v) for v in target_z_range))
+            d2 = 2.0 * R * R / 3.0 + (hi - lo) ** 2 / 12.0 \
+                + ((lo + hi) / 2.0 - z0) ** 2
+        return a * d2 / (1.0 - float(gamma))
+
+    @staticmethod
+    def detect_gate(pfa: float, n_steps: int) -> float:
+        """임무 전체 오탐률 P_FA 로부터 스텝당 탐지 문턱 c (단위: τ의 배수) 를 구한다.
+
+        ■ 왜 스텝 단위로 고르면 안 되나
+            통계에서 흔한 c=3 을 그냥 쓰면 스텝당 오탐이 1.35e-3 인데, 임무가
+            600스텝이면 누적 오탐이 **55%** 다. 공격이 없어도 임무의 절반에서
+            경보가 울리는 탐지기는 쓸 수 없다.
+
+        ■ 유도
+            스텝당 오탐 h0 가 임무 전체에서 한 번도 안 울릴 확률이 1−P_FA 여야 한다:
+                (1 − h0)^N = 1 − P_FA   →   h0 = 1 − (1−P_FA)^(1/N)
+            (근사적으로 h0 ≈ P_FA / N — 600번 검사하니 한 번당 600으로 나눈 것.)
+            그 확률이 되는 정규분포 상측 분위점이 c 다:  c = Q⁻¹(h0).
+
+        ■ 값 (N=600)
+            P_FA   10%   →  h0 1.76e-4  →  c 3.57  →  cτ 0.375 m/s
+            P_FA    1%   →  h0 1.68e-5  →  c 4.15  →  cτ 0.436 m/s
+            P_FA  0.1%   →  h0 1.67e-6  →  c 4.65  →  cτ 0.488 m/s
+
+        ★남는 임의성은 P_FA 하나이고, 결과가 그 선택에 둔감하다 —
+          100배를 바꿔도 적대자의 최적 속도가 2배(0.075→0.159)만 변한다.
+          상자([1,1,0.3] 세 숫자)와 결정적으로 다른 점이다.
+        """
+        if pfa <= 0.0:
+            return float("inf")
+        h0 = 1.0 - (1.0 - float(pfa)) ** (1.0 / max(int(n_steps), 1))
+        # Q⁻¹(h0) — scipy 없이 쓰기 위해 이분법으로 구한다 (한 번만 계산되므로 충분).
+        import math
+        lo, hi = 0.0, 12.0
+        for _ in range(200):
+            mid = 0.5 * (lo + hi)
+            q = 0.5 * math.erfc(mid / math.sqrt(2.0))    # 상측 꼬리
+            if q > h0:
+                lo = mid
+            else:
+                hi = mid
+        return 0.5 * (lo + hi)
+
+    def detect_hazard(self, mu_dot_norm: float) -> float:
+        """이번 스텝에 스푸핑이 탐지될 확률  h(v) = Q(c − v/τ).
+
+        추정치 = 참 속도 v + 잡음(σ=τ) 이므로, 그것이 문턱 cτ 를 넘을 확률이다.
+            v = 0    → h = h0 (오탐률 그 자체)
+            v = cτ   → h = 0.5
+            v ≫ cτ   → h → 1
+        """
+        if self._detect_pfa <= 0.0:
+            return 0.0
+        import math
+        z = self._detect_c - float(mu_dot_norm) / self._detect_tau
+        return 0.5 * math.erfc(z / math.sqrt(2.0))
+
     def _rddpg_state(self) -> np.ndarray:
         """
         현재 드론의 13차원 RDDPG "진짜" 상태 벡터를 만든다. (Phase 1과 동일)
@@ -475,8 +663,8 @@ class JammingDroneEnv(BaseRLAviary):
         cv  = self.BETA  * float(np.dot(ev, ev))    # 속도 오차 비용
         cro = self.EPS   * float(np.dot(rpy, rpy))  # 자세 오차 비용
 
-        # 실패 조건: 목표에서 5m 이상 벗어나거나, 롤/피치가 90도 이상 기울면 추락 간주.
-        fail = (np.linalg.norm(ep) >= 5.0
+        # 실패 조건: 목표에서 _fail_radius 이상 벗어나거나, 롤/피치가 90도 이상이면 추락.
+        fail = (np.linalg.norm(ep) >= self._fail_radius
                 or abs(rpy[0]) >= np.pi / 2
                 or abs(rpy[1]) >= np.pi / 2)
         ctr = self._zeta if fail else 0.0   # 실패 시 큰 페널티 부과
@@ -561,7 +749,7 @@ class JammingDroneEnv(BaseRLAviary):
         ep  = self.target_pos - sv[0:3]
         rpy = sv[7:10]
         return bool(
-            np.linalg.norm(ep) >= 5.0        # 목표에서 너무 멀어짐
+            np.linalg.norm(ep) >= self._fail_radius   # 목표에서 너무 멀어짐
             or abs(rpy[0]) >= np.pi / 2      # 롤 90도 이상
             or abs(rpy[1]) >= np.pi / 2      # 피치 90도 이상
         )
@@ -586,6 +774,8 @@ class JammingDroneEnv(BaseRLAviary):
             # ★ 학습 루프는 버퍼에 네트워크 출력이 아닌 이 값을 저장해야 한다
             #   (크리틱은 환경에 실제로 가해진 행동으로 학습해야 하므로).
             "mu":        self._mu.tolist(),
+            # 이번 에피소드에서 스푸핑이 이미 탐지됐는가 (탐지 OFF면 항상 False).
+            "detected":  bool(self._detected),
         }
 
 
@@ -693,20 +883,32 @@ class SlowDriftSpoofer:
                  mu_max_z: float   = JammingDroneEnv.MU_MAX_Z,
                  drift_rate: float = 0.1,    # 드리프트 속도 [m/s] — pull_rate(1.0)의 1/10
                  ctrl_freq: int    = 30,
+                 direction=None,             # 방향 고정 (None이면 매 에피소드 무작위)
                  rng: np.random.RandomState = None):
         # 축별 크기 한계 벡터 (환경과 동일한 규약: [xy, xy, z]).
         self._mu_max_vec = np.array([mu_max_xy, mu_max_xy, mu_max_z],
                                     dtype=np.float32)
         self._step_len = drift_rate / ctrl_freq   # 한 스텝 이동 거리 [m]
         self._rng = np.random.RandomState() if rng is None else rng
+        # ★방향 고정 옵션 (2026-09-01). None이면 기존대로 매 에피소드 무작위.
+        #   (방향 × 속도) 2D 격자 평가에서 방향을 축으로 쓰기 위해 추가했다 —
+        #   무작위로 두면 8방향을 평균해버려 최악을 과소평가한다
+        #   (CornerSpoofer 주석의 "4배 과소평가" 와 같은 문제).
+        self._fixed_dir = None
+        if direction is not None:
+            d = np.asarray(direction, dtype=np.float32)
+            self._fixed_dir = d / (np.linalg.norm(d) + 1e-12)
         self.reset()
 
     def reset(self):
         """에피소드 시작: μ는 0에서 출발, 이번 에피소드의 드리프트 방향을 샘플."""
         self._mu = np.zeros(3, dtype=np.float32)
-        # 3차원 표준정규를 정규화 → 구면 위 균등 방향.
-        d = self._rng.normal(size=3)
-        self._dir = (d / (np.linalg.norm(d) + 1e-12)).astype(np.float32)
+        if self._fixed_dir is not None:
+            self._dir = self._fixed_dir.copy()
+        else:
+            # 3차원 표준정규를 정규화 → 구면 위 균등 방향.
+            d = self._rng.normal(size=3)
+            self._dir = (d / (np.linalg.norm(d) + 1e-12)).astype(np.float32)
 
     def step(self) -> np.ndarray:
         """한 스텝 전진. 박스 경계에 닿은 축은 그 값에서 포화(더 못 감)."""
@@ -778,3 +980,88 @@ class CornerSpoofer:
     def step(self) -> np.ndarray:
         """항상 모서리를 요청한다 — 실제 이동은 환경의 rate clip이 결정한다."""
         return self._target.copy()
+
+
+class IntermittentSpoofer:
+    """간헐 스푸핑 — 켰다 껐다 하는 공격. Phase 5 의 새 worst-case 후보.
+
+    ■ 왜 이 공격인가
+        학습 중 적대자는 **한 번도 꺼진 적이 없다.** 연속 공격만 본 정책이
+        켜짐/꺼짐 전환을 처리할 수 있는지는 완전히 미검증이다. 그리고 실제
+        스푸퍼는 탐지 회피를 위해 간헐적으로 작동한다.
+
+        기존 worst_corner 는 새 위협 모델에서 의미를 잃었다 — 모서리로 최대
+        속도로 미는 공격은 실측상 **0.03초에 탐지된다**(P_FA=0.1% 기준).
+        그 자리를 대신할 후보다.
+
+    ■ 꺼지면 μ 가 0 으로 '돌아간다'
+        스푸퍼가 송신을 멈추면 수신기가 진짜 신호를 재획득하므로 μ 는 0 으로
+        수렴한다. **μ 를 그냥 얼려두면 그건 간헐 공격이 아니라 느린 공격이다.**
+
+        되돌아가는 속도도 rate 제한을 받는다(기본은 같은 rate). 이것이 중요한데:
+        갑자기 0 으로 점프시키면 Δμ 가 ‖μ‖ 만큼 튀어 innovation 게이트에 즉시
+        걸린다. 즉 **영리한 간헐 공격자는 켤 때도 끌 때도 부드럽게 해야 한다.**
+        release_rate 를 크게 주면 그 '허술한' 판을 시험할 수 있다.
+
+    ■ 탐지와의 관계 — 간헐이 공짜가 아니다
+        innovation 은 μ 가 아니라 μ̇ 를 본다. 되돌아가는 구간에서도 ‖μ̇‖ = rate
+        이므로 탐지 위험은 켤 때와 같다. 즉 간헐 공격은 **같은 위험을 감수하면서
+        μ 가 큰 시간은 짧다** — 공격자에게 불리한 거래다.
+        그런데도 아프다면, 그것은 '시간 구조' 자체가 만드는 취약점이다.
+
+    인터페이스는 다른 스푸퍼와 동일 (reset/step, 절대 위치 μ 를 반환).
+    """
+
+    def __init__(self,
+                 direction=None,             # 밀 방향. None이면 매 에피소드 무작위
+                 rate: float = 0.15,         # 켜졌을 때 μ̇ 크기 [m/s]
+                 period: float = 3.0,        # 한 주기 [초]
+                 duty: float = 0.5,          # 그중 켜져 있는 비율
+                 release_rate: float = None, # 꺼졌을 때 0으로 돌아가는 속도.
+                                             # None이면 rate 와 동일(부드러운 해제)
+                 mu_max_xy: float = JammingDroneEnv.MU_MAX_XY,
+                 mu_max_z: float  = JammingDroneEnv.MU_MAX_Z,
+                 ctrl_freq: int   = 30,
+                 rng: np.random.RandomState = None):
+        self._mu_max_vec = np.array([mu_max_xy, mu_max_xy, mu_max_z],
+                                    dtype=np.float32)
+        self._on_len  = float(rate) / ctrl_freq
+        self._off_len = float(rate if release_rate is None
+                              else release_rate) / ctrl_freq
+        self._n_period = max(int(round(period * ctrl_freq)), 1)
+        self._n_on     = max(int(round(self._n_period * duty)), 1)
+        self._rng = np.random.RandomState() if rng is None else rng
+        self._fixed_dir = None
+        if direction is not None:
+            d = np.asarray(direction, dtype=np.float32)
+            self._fixed_dir = d / (np.linalg.norm(d) + 1e-12)
+        self.reset()
+
+    def reset(self):
+        """에피소드 시작: μ=0, 방향 결정, 위상 0 (켜진 상태로 시작)."""
+        self._mu = np.zeros(3, dtype=np.float32)
+        self._k = 0
+        if self._fixed_dir is not None:
+            self._dir = self._fixed_dir.copy()
+        else:
+            d = self._rng.normal(size=3)
+            self._dir = (d / (np.linalg.norm(d) + 1e-12)).astype(np.float32)
+
+    def is_on(self) -> bool:
+        """현재 스텝에 스푸퍼가 송신 중인가."""
+        return (self._k % self._n_period) < self._n_on
+
+    def step(self) -> np.ndarray:
+        """한 스텝 전진. 켜졌으면 방향으로, 꺼졌으면 0 쪽으로."""
+        if self.is_on():
+            nxt = self._mu + self._dir * self._on_len
+        else:
+            n = float(np.linalg.norm(self._mu))
+            if n <= self._off_len:
+                nxt = np.zeros(3, dtype=np.float32)   # 0을 지나치지 않도록
+            else:
+                nxt = self._mu * (1.0 - self._off_len / n)
+        self._mu = np.clip(nxt, -self._mu_max_vec,
+                           self._mu_max_vec).astype(np.float32)
+        self._k += 1
+        return self._mu.copy()

@@ -89,6 +89,38 @@ def load_policy(ckpt_path: str, env):
     raise KeyError(f"'{ckpt_path}'에서 정책 키를 찾지 못함 (user_actor/actor)")
 
 
+def require_env_mode(env, ckpt_path: str):
+    """
+    ★환경의 adv_action_mode 가 체크포인트와 같은지 확인한다 (2026-08-28 추가).
+
+    ■ 왜 필요한가 — 실제로 당한 함정
+        load_br_attacker 는 체크포인트에서 adv_action_mode 를 읽어 에이전트를
+        velocity 로 만든다. 그런데 env 는 JammingDroneEnv(...) 기본값이 "position"
+        이라, 호출부가 명시하지 않으면 **에이전트만 velocity, 환경은 position** 인
+        상태로 조용히 돌아간다. 예외도 경고도 없다.
+
+        position 모드의 _constrain_mu 는 행동을 "목표 위치 μ"로 읽고 직전 μ에서
+        정확히 max_step = pull_rate·dt 만큼만 옮긴다. 액터 출력은 박스 안 한 점이라
+        현재 μ에서 거의 항상 그보다 멀리 있으므로 — 매 스텝 정확히 최대 이동 →
+        info["mu_dot"] ≡ 1.000. 측정이 아니라 항등식이다. 게다가 두 끝점이 모두
+        박스 안이라 박스 clip 이 절대 걸리지 않아 구조적으로 1.0 아래로 못 내려간다.
+
+        이 불일치로 "적대자가 전 구간 최대 속도로 포화한다"는 잘못된 결론을 냈다
+        (velocity 로 다시 재면 0.75~0.87). 조용히 틀린 숫자가 나오므로 반드시 막는다.
+
+    ■ 스크립트 스푸퍼에는 부르지 말 것
+        RandomSpoofer·SlowDriftSpoofer·CornerSpoofer 는 절대 위치 μ 를 내므로
+        position 모드가 맞다. 이 가드는 "학습된 적대자를 굴리는 경로"에만 쓴다.
+    """
+    ck_mode = RDDPGAsym.ckpt_adv_action_mode(torch.load(ckpt_path, map_location="cpu"))
+    if env.adv_action_mode != ck_mode:
+        raise RuntimeError(
+            f"env 의 adv_action_mode 불일치: env='{env.adv_action_mode}' vs "
+            f"체크포인트='{ck_mode}' ({ckpt_path}).\n"
+            f"  학습된 적대자를 굴리려면 env 를 같은 모드로 만들거나 "
+            f"env.adv_action_mode 를 맞춰라. 그대로 두면 조용히 틀린 값이 나온다.")
+
+
 def load_br_attacker(ckpt_path: str, env):
     """BR 공격자 로드 → "진짜 상태 x → 왜곡 μ" 콜백 (결정론)."""
     dim = env.observation_space.shape[0]
@@ -97,6 +129,7 @@ def load_br_attacker(ckpt_path: str, env):
     ckpt = torch.load(ckpt_path, map_location="cpu")
     mode = RDDPGAsym.ckpt_critic_mode(ckpt)
     amode = RDDPGAsym.ckpt_adv_action_mode(ckpt)
+    require_env_mode(env, ckpt_path)   # ★env 모드 불일치를 조용히 넘기지 않는다
     a_max = (np.full(3, env._pull_rate, dtype=np.float32)
              if amode == "velocity" else adv_max)
     # 확률적(가우시안) 적대자면 같은 구조로 만들어야 load가 성공한다.
@@ -269,7 +302,12 @@ def main(args):
                           episode_len_sec=args.episode_len, zeta=args.zeta,
                           randomize_target=not args.fixed_target,
                           # ★학습 때와 같은 기만 상자를 써야 한다 (물리 제약의 정의).
-                          mu_max_xy=args.mu_max_xy, mu_max_z=args.mu_max_z)
+                          mu_max_xy=args.mu_max_xy, mu_max_z=args.mu_max_z,
+                          target_xy_range=args.target_xy_range,
+                          target_z_range=args.target_z_range,
+                          fail_radius=args.fail_radius,
+                          detect_pfa=args.detect_pfa,
+                          detect_tau=args.detect_tau)
 
     attacks = ["clean", "random", "drift_covert", "drift"]  # br은 지정된 정책만
     if args.worst_corner:
@@ -307,9 +345,17 @@ def main(args):
                       f"×8방향으로 선택={best_v:.2f}, 보고는 블록 {args.seed}에서 "
                       f"{args.episodes}에피소드 재평가)")
             else:
+                # ★학습된 적대자(br)만 env 모드를 체크포인트에 맞춘다 (2026-08-28).
+                #   스크립트 스푸퍼(random/drift/corner)는 절대 위치 μ 를 내므로
+                #   position 이 맞다 — 여기서 되돌린다. 섞으면 조용히 틀린다.
+                base_mode = env.adv_action_mode
+                if atk == "br":
+                    env.adv_action_mode = RDDPGAsym.ckpt_adv_action_mode(
+                        torch.load(brs[name], map_location="cpu"))
                 br_fn = load_br_attacker(brs[name], env) if atk == "br" else None
                 cell = rollout_cell(env, act_fn, atk, args.episodes, args.seed,
                                     br_fn=br_fn, drift_rate=args.drift_rate)
+                env.adv_action_mode = base_mode
             results[name][atk] = cell
             print(f"  {atk:>6}: crash={cell['crash']*100:5.1f}%  "
                   f"추종cost(생존)={cell['track_cost_surv']:7.2f}  "
@@ -401,6 +447,21 @@ if __name__ == "__main__":
                    help="수평 기만 한계 [m] — ★학습 때와 반드시 일치")
     p.add_argument("--mu_max_z",    type=float, default=None,
                    help="수직 기만 한계 [m] — ★학습 때와 반드시 일치")
+    # ── 과제 규모 (2026-08-28) — ★학습 때와 반드시 일치 ────────────────
+    #   미지정이면 환경 기본값(목표 ±1.5 m, 실패 반경 5 m). 먼 목표로 학습한
+    #   모델을 기본값으로 평가하면 목표가 실패 반경 밖이라 즉시 실패한다.
+    p.add_argument("--target_xy_range", type=float, default=None,
+                   help="목표 |x|,|y| 상한 [m] — ★학습 때와 일치")
+    p.add_argument("--target_z_range", type=float, nargs=2, default=None,
+                   metavar=("LO", "HI"), help="목표 z 범위 [m] — ★학습 때와 일치")
+    p.add_argument("--fail_radius", type=float, default=None,
+                   help="실패 판정 반경 [m] — ★학습 때와 일치")
+    # ── 스푸핑 탐지 (2026-09-01) — ★학습 때와 반드시 일치 ──────────────
+    p.add_argument("--detect_pfa", type=float, default=None,
+                   help="임무당 오탐률 — ★학습 때와 일치. None/0 이면 탐지 없음")
+    p.add_argument("--detect_tau", type=float, default=None,
+                   help="μ̇ 추정의 1σ 잡음 [m/s]. None이면 실측값 0.105")
+
     p.add_argument("--zeta",        type=float, default=None,
                    help="추락 페널티 ζ (미지정=환경 기본 10000). ★Phase 2 모델은 1000★")
     p.add_argument("--drift_rate",  type=float, default=0.1,

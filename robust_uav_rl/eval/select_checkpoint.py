@@ -143,7 +143,12 @@ def main(args):
                           episode_len_sec=args.episode_len, zeta=args.zeta,
                           randomize_target=not args.fixed_target,
                           # ★학습 때와 같은 기만 상자를 써야 한다 (물리 제약의 정의).
-                          mu_max_xy=args.mu_max_xy, mu_max_z=args.mu_max_z)
+                          mu_max_xy=args.mu_max_xy, mu_max_z=args.mu_max_z,
+                          target_xy_range=args.target_xy_range,
+                          target_z_range=args.target_z_range,
+                          fail_radius=args.fail_radius,
+                          detect_pfa=args.detect_pfa,
+                          detect_tau=args.detect_tau)
 
     rows = []
     print(f"[sweep] {len(ckpts)}개 체크포인트 × 3조건 × {args.episodes}에피소드\n")
@@ -221,6 +226,21 @@ if __name__ == "__main__":
                    help="수평 기만 한계 [m] — ★학습 때와 일치")
     p.add_argument("--mu_max_z",    type=float, default=None,
                    help="수직 기만 한계 [m] — ★학습 때와 일치")
+    # ── 과제 규모 (2026-08-28) — ★학습 때와 반드시 일치 ────────────────
+    #   미지정이면 환경 기본값(목표 ±1.5 m, 실패 반경 5 m). 먼 목표로 학습한
+    #   모델을 기본값으로 평가하면 목표가 실패 반경 밖이라 즉시 실패한다.
+    p.add_argument("--target_xy_range", type=float, default=None,
+                   help="목표 |x|,|y| 상한 [m] — ★학습 때와 일치")
+    p.add_argument("--target_z_range", type=float, nargs=2, default=None,
+                   metavar=("LO", "HI"), help="목표 z 범위 [m] — ★학습 때와 일치")
+    p.add_argument("--fail_radius", type=float, default=None,
+                   help="실패 판정 반경 [m] — ★학습 때와 일치")
+    # ── 스푸핑 탐지 (2026-09-01) — ★학습 때와 반드시 일치 ──────────────
+    p.add_argument("--detect_pfa", type=float, default=None,
+                   help="임무당 오탐률 — ★학습 때와 일치. None/0 이면 탐지 없음")
+    p.add_argument("--detect_tau", type=float, default=None,
+                   help="μ̇ 추정의 1σ 잡음 [m/s]. None이면 실측값 0.105")
+
     p.add_argument("--zeta",        type=float, default=None,
                    help="추락 페널티 ζ (미지정=환경 기본 10000). ★Phase 2 모델은 1000★")
     p.add_argument("--min_alt_ratio", type=float, default=0.5,

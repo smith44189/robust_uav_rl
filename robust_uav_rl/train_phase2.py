@@ -50,7 +50,9 @@ from robust_uav_rl.utils.logger import Logger
 def make_env(target_pos, gui=False, episode_len=8.0, eta=10.0,
              randomize_target=True, zeta=None, pull_rate=None,
              mu_max_xy=None, mu_max_z=None, adv_action_mode="position",
-             mu_barrier=0.0, mu_barrier_radius=1.2):
+             mu_barrier=0.0, mu_barrier_radius=1.2,
+             target_xy_range=None, target_z_range=None, fail_radius=None,
+             detect_pfa=None, detect_tau=None):
     """
     환경 생성 헬퍼. 학습용/평가용 환경을 같은 방식으로 만들기 위함.
 
@@ -90,6 +92,18 @@ def make_env(target_pos, gui=False, episode_len=8.0, eta=10.0,
         #   최적해를 내부로 옮겨 해소한다. 환경 docstring 참조.
         mu_barrier=mu_barrier,
         mu_barrier_radius=mu_barrier_radius,
+        # ★과제 규모 (2026-08-28). None이면 환경 기본값 = 기존 동작과 동일.
+        #   기만 상자를 없앤 설정에서는 이 셋을 반드시 함께 키워야 한다 —
+        #   목표가 실패 반경 밖이면 에피소드가 시작하자마자 실패한다.
+        target_xy_range=target_xy_range,
+        target_z_range=target_z_range,
+        fail_radius=fail_radius,
+        # ★스푸핑 탐지 (2026-09-01). None/0 이면 기존 동작과 완전히 동일.
+        #   적대자가 크기를 조절하게 만드는 유일한 기제다 — η²‖μ‖² 는 피해와
+        #   같은 차수라 argmax 가 0 아니면 경계뿐이고, 실측상 5 seed 전부
+        #   요청 ‖μ̇‖ 중앙 1.73 · 1.0 미만 0% 였다.
+        detect_pfa=detect_pfa,
+        detect_tau=detect_tau,
     )
 
 
@@ -199,6 +213,19 @@ def main(args):
     torch.manual_seed(args.seed)
 
     # 초기 목표 (randomize_target=True면 reset()마다 재샘플되므로 초기값일 뿐).
+    # ── ζ 해석 ('auto' 면 과제 규모에서 유도) ─────────────────────────
+    if isinstance(args.zeta, str):
+        if args.zeta.lower() == "auto":
+            args.zeta = JammingDroneEnv.derive_zeta(
+                target_xy_range=args.target_xy_range,
+                target_z_range=args.target_z_range,
+                gamma=args.gamma,
+                target_pos=(None if not args.fixed_target else [0.0, 0.0, 1.0]))
+            print(f"[train] zeta=auto → {args.zeta:,.0f}  "
+                  f"(alpha*d_rms^2/(1-gamma), gamma={args.gamma})")
+        else:
+            args.zeta = float(args.zeta)
+
     target_pos = np.array([0.0, 0.0, 1.0], dtype=np.float32)
     randomize  = not args.fixed_target
 
@@ -209,14 +236,24 @@ def main(args):
                         mu_max_xy=args.mu_max_xy, mu_max_z=args.mu_max_z,
                         adv_action_mode=args.adv_action_mode,
                         mu_barrier=args.mu_barrier,
-                        mu_barrier_radius=args.mu_barrier_radius)
+                        mu_barrier_radius=args.mu_barrier_radius,
+                        target_xy_range=args.target_xy_range,
+                        target_z_range=args.target_z_range,
+                        fail_radius=args.fail_radius,
+                        detect_pfa=args.detect_pfa,
+                        detect_tau=args.detect_tau)
     env_eval = make_env(target_pos, gui=False,    episode_len=args.episode_len,
                         eta=args.eta, zeta=args.zeta, randomize_target=randomize,
                         pull_rate=args.pull_rate,
                         mu_max_xy=args.mu_max_xy, mu_max_z=args.mu_max_z,
                         adv_action_mode=args.adv_action_mode,
                         mu_barrier=args.mu_barrier,
-                        mu_barrier_radius=args.mu_barrier_radius)
+                        mu_barrier_radius=args.mu_barrier_radius,
+                        target_xy_range=args.target_xy_range,
+                        target_z_range=args.target_z_range,
+                        fail_radius=args.fail_radius,
+                        detect_pfa=args.detect_pfa,
+                        detect_tau=args.detect_tau)
 
     # 환경 RNG(목표 무작위화) 시드 주입 — 한 번만 주면 이후 reset()들이 그 스트림을
     # 결정론적으로 이어간다. env_eval은 오프셋을 줘서 학습 과제와 평가 과제가
@@ -271,6 +308,7 @@ def main(args):
         dt=env._ctrl_dt,
         mu_box=mu_box,
         actor_delay=args.actor_delay,  # 크리틱 워밍업 (warm-start 보호)
+        gamma=args.gamma,          # 할인율 (기본 0.99 = RDDPGAsym 기본값과 동일)
         lr_adv=args.lr_adv,        # 적대자 감속(two-timescale) — 아래 인자 설명 참조
     )
 
@@ -510,10 +548,21 @@ if __name__ == "__main__":
                    help="TD 타깃의 쌍둥이 축약. min=기본(Phase 2와 동일) / "
                         "max=이 과제에선 파국적(ζ 초과 시 자살 유인, 2026-08-03 실증) / "
                         "none=단일 critic(Q1만)")
-    p.add_argument("--zeta",          type=float, default=None,
-                   help="추락 페널티 ζ. 미지정이면 환경 기본값(10000). "
+    p.add_argument("--gamma",         type=float, default=0.99,
+                   help="할인율 γ (논문값 0.99). 유효 지평 1/(1−γ) = 100스텝 = 3.33초. "
+                        "★비용이 거리에 대해 조밀·단조라 근시안의 해가 작다 — 매 스텝 "
+                        "목표에 가까워지면 α‖e‖²가 즉시 줄어들므로 도착을 '볼' 필요가 "
+                        "없다. 과제를 크게 키울 때만 재검토할 것. "
+                        "--zeta auto 의 유도식에도 이 값이 들어간다")
+    p.add_argument("--zeta",          default=None,
+                   help="추락 페널티 ζ. 숫자 또는 'auto'. 미지정이면 환경 기본값(10000). "
                         "ζ가 작으면 '지금 추락'이 더 싸지는 자살 임계값이 생긴다 — "
-                        "Phase 2는 1000으로 학습했으므로 그 재현 시에만 1000 지정")
+                        "Phase 2는 1000으로 학습했으므로 그 재현 시에만 1000 지정. "
+                        "'auto' = JammingDroneEnv.derive_zeta(과제 규모, γ) 로 유도한 "
+                        "중립점 α·d_rms²/(1−γ) — 추락과 '포기'의 비용이 같아지는 값. "
+                        "★과제 규모를 바꿀 때는 ζ 도 반드시 함께 바꿔야 한다: "
+                        "비행 비용은 거리의 세제곱으로 커지는데 ζ 는 상수라, "
+                        "그대로 두면 자살이 최적이 된다 (2026-08-28 실측: 8런 전부 미이륙)")
     p.add_argument("--critic_loss",   default="mse", choices=["mse", "logbarrier"],
                    help="critic 손실. mse=기존 Bellman MSE / "
                         "logbarrier=LP 정식화의 로그 배리어 (Phase 3)")
@@ -554,6 +603,29 @@ if __name__ == "__main__":
                    choices=["simultaneous", "alternating"],
                    help="액터 갱신: simultaneous=논문 알고리즘 / alternating=논문 이론")
     # ★기만 크기 상자 — ‖μ‖가 곧 드론의 정상상태 위치 오차가 된다.
+    # ── 과제 규모 (2026-08-28) ─────────────────────────────────────────
+    # 기존 기본값은 목표가 중앙 1.5 m 거리라 드론이 1.7초에 도달하고 20초의
+    # 91%가 제자리 유지였다. 그 규모에서는 기만 상자 대각(1.446 m)이 임무 전체
+    # 규모와 같아(0.94배) 공격자에게 "최대한 밀기"가 항상 최적이 된다 —
+    # 내부 최적점이 생길 구조적 여지가 없다. 셋은 반드시 함께 움직인다.
+    p.add_argument("--target_xy_range", type=float, default=None,
+                   help="목표 |x|,|y| 상한 [m]. 미지정이면 환경 기본값 1.5")
+    p.add_argument("--target_z_range", type=float, nargs=2, default=None,
+                   metavar=("LO", "HI"),
+                   help="목표 z 범위 [m]. 미지정이면 환경 기본값 (0.5, 1.5)")
+    p.add_argument("--fail_radius", type=float, default=None,
+                   help="실패 판정 반경 [m]. 미지정이면 환경 기본값 5.0. "
+                        "★최대 초기 오차보다 반드시 커야 한다")
+    # ── 스푸핑 탐지 (2026-09-01) ─────────────────────────────────────
+    #   문턱은 τ(실측 1σ 잡음)와 에피소드 길이에서 산수로 따라오고, 우리가 고르는
+    #   것은 "임무 한 번에 헛경보 몇 %를 허용할 것인가" 하나뿐이다.
+    #   설계 지도(eval/pfa_map.py, 상자 제거 조건) 결과 0.001 이 3/3 정책에서
+    #   유일하게 합격했다 — 최적 속도 0.15~0.20 m/s (τ의 1.4~1.9배).
+    #   ★상자와 함께 쓰면 이중으로 묶여 공격이 과도하게 약해진다. 상자를 열 것.
+    p.add_argument("--detect_pfa", type=float, default=None,
+                   help="임무당 오탐률. None/0 이면 탐지 없음(기존 동작)")
+    p.add_argument("--detect_tau", type=float, default=None,
+                   help="μ̇ 추정의 1σ 잡음 [m/s]. None이면 실측값 0.105")
     p.add_argument("--adv_action_mode", default="position",
                    choices=["position", "velocity"],
                    help="적대자 행동의 의미: position=μ / velocity=μ̇ [m/s]. "

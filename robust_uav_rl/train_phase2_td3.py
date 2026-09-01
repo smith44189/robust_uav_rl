@@ -71,10 +71,18 @@ def main(args):
     # --- 환경 (본안과 동일 과제 — make_env 재사용) ---
     env      = make_env(target_pos, gui=args.gui, episode_len=args.episode_len,
                         randomize_target=randomize, zeta=args.zeta,
-                        mu_max_xy=args.mu_max_xy, mu_max_z=args.mu_max_z)
+                        mu_max_xy=args.mu_max_xy, mu_max_z=args.mu_max_z,
+                        pull_rate=args.pull_rate,
+                        target_xy_range=args.target_xy_range,
+                        target_z_range=args.target_z_range,
+                        fail_radius=args.fail_radius)
     env_eval = make_env(target_pos, gui=False,    episode_len=args.episode_len,
                         randomize_target=randomize, zeta=args.zeta,
-                        mu_max_xy=args.mu_max_xy, mu_max_z=args.mu_max_z)
+                        mu_max_xy=args.mu_max_xy, mu_max_z=args.mu_max_z,
+                        pull_rate=args.pull_rate,
+                        target_xy_range=args.target_xy_range,
+                        target_z_range=args.target_z_range,
+                        fail_radius=args.fail_radius)
 
     # 환경 RNG(목표 무작위화) 시드 주입 — 본안 train_phase2.py와 동일 규약.
     env.reset(seed=args.seed)
@@ -275,6 +283,16 @@ if __name__ == "__main__":
                    help="수평 기만 한계 [m] (본안과 반드시 일치시킬 것)")
     p.add_argument("--mu_max_z",      type=float, default=None,
                    help="수직 기만 한계 [m] (본안과 반드시 일치시킬 것)")
+    p.add_argument("--pull_rate",     type=float, default=None,
+                   help="μ 변화율 한계 [m/s] — ★본안과 일치. 미지정이면 1.0")
+    # ── 과제 규모 (2026-08-31) — ★본안과 반드시 일치 ────────────────────
+    #   TD3 는 비적대 기준선이므로, 과제가 같지 않으면 비교 자체가 성립하지 않는다.
+    p.add_argument("--target_xy_range", type=float, default=None,
+                   help="목표 |x|,|y| 상한 [m] — ★본안과 일치")
+    p.add_argument("--target_z_range",  type=float, nargs=2, default=None,
+                   metavar=("LO", "HI"), help="목표 z 범위 [m] — ★본안과 일치")
+    p.add_argument("--fail_radius",     type=float, default=None,
+                   help="실패 판정 반경 [m] — ★본안과 일치")
     # ★액터 출력 bias를 호버 추력으로 초기화하는 옵션.
     #   백지 학습에서 단일 Q baseline이 3 seed 모두 이륙을 못 배웠다(고도비 0.02~0.46).
     #   무작위 초기화 액터는 출력이 0 근처 → rpm = (0+1)/2·MAX_RPM = 0.5·MAX_RPM 인데

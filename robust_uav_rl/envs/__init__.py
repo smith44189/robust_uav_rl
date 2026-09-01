@@ -19,8 +19,9 @@ envs 패키지: 강화학습 환경(Environment) 모듈 모음.
 
 from .adversarial_drone_env import AdversarialDroneEnv
 from .jamming_drone_env import (JammingDroneEnv, RandomSpoofer,
-                                SlowDriftSpoofer, CornerSpoofer)
+                                SlowDriftSpoofer, CornerSpoofer,
+                                IntermittentSpoofer)
 
 # __all__ : `from envs import *` 사용 시 노출할 공개 심볼 목록.
 __all__ = ["AdversarialDroneEnv", "JammingDroneEnv", "RandomSpoofer",
-           "SlowDriftSpoofer", "CornerSpoofer"]
+           "SlowDriftSpoofer", "CornerSpoofer", "IntermittentSpoofer"]

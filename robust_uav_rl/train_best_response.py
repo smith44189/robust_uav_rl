@@ -89,11 +89,21 @@ def main(args):
     env      = make_env(target_pos, gui=False, episode_len=args.episode_len,
                         eta=args.eta, zeta=args.zeta, randomize_target=randomize,
                         mu_max_xy=args.mu_max_xy, mu_max_z=args.mu_max_z,
-                        adv_action_mode=args.adv_action_mode)
+                        adv_action_mode=args.adv_action_mode,
+                        target_xy_range=args.target_xy_range,
+                        target_z_range=args.target_z_range,
+                        fail_radius=args.fail_radius,
+                        detect_pfa=args.detect_pfa,
+                        detect_tau=args.detect_tau)
     env_eval = make_env(target_pos, gui=False, episode_len=args.episode_len,
                         eta=args.eta, zeta=args.zeta, randomize_target=randomize,
                         mu_max_xy=args.mu_max_xy, mu_max_z=args.mu_max_z,
-                        adv_action_mode=args.adv_action_mode)
+                        adv_action_mode=args.adv_action_mode,
+                        target_xy_range=args.target_xy_range,
+                        target_z_range=args.target_z_range,
+                        fail_radius=args.fail_radius,
+                        detect_pfa=args.detect_pfa,
+                        detect_tau=args.detect_tau)
 
     # 환경 RNG(목표 무작위화) 시드 주입 — 본안 학습 스크립트와 동일 규약.
     env.reset(seed=args.seed)
@@ -260,6 +270,22 @@ if __name__ == "__main__":
                    help="수평 기만 한계 [m] — ★피해자 학습 때와 일치")
     p.add_argument("--mu_max_z",      type=float, default=None,
                    help="수직 기만 한계 [m] — ★피해자 학습 때와 일치")
+    # ── 과제 규모 (2026-08-28) — ★피해자 학습 때와 반드시 일치 ──────────
+    #   미지정이면 환경 기본값(목표 ±1.5 m, 실패 반경 5 m). 먼 목표로 학습한
+    #   피해자를 기본값 환경에서 공격하면 목표가 실패 반경 밖이라 즉시 실패한다.
+    p.add_argument("--target_xy_range", type=float, default=None,
+                   help="목표 |x|,|y| 상한 [m] — ★피해자 학습 때와 일치")
+    p.add_argument("--target_z_range",  type=float, nargs=2, default=None,
+                   metavar=("LO", "HI"),
+                   help="목표 z 범위 [m] — ★피해자 학습 때와 일치")
+    p.add_argument("--fail_radius",     type=float, default=None,
+                   help="실패 판정 반경 [m] — ★피해자 학습 때와 일치")
+    # ── 스푸핑 탐지 (2026-09-01) — ★학습 때와 반드시 일치 ──────────────
+    p.add_argument("--detect_pfa", type=float, default=None,
+                   help="임무당 오탐률 — ★피해자 학습 때와 일치. None/0 이면 탐지 없음")
+    p.add_argument("--detect_tau", type=float, default=None,
+                   help="μ̇ 추정의 1σ 잡음 [m/s]. None이면 실측값 0.105")
+
     # ★ 피해자가 학습된 ζ와 반드시 일치시켜야 한다. ζ는 "추락이 생존보다 싼가"를
     #   결정하는 임계값이므로(Phase3_결과정리.md §2), 값이 다르면 공격자가 보는
     #   비용 지형 자체가 달라져 BR이 엉뚱한 목표를 최적화한다.
