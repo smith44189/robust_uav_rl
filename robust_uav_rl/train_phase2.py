@@ -255,6 +255,16 @@ def main(args):
                         detect_pfa=args.detect_pfa,
                         detect_tau=args.detect_tau)
 
+    # 탐지 어닐링의 목표 문턱 (최종 P_FA 에 해당하는 c).
+    c_final = (JammingDroneEnv.detect_gate(
+                   args.detect_pfa, int(args.episode_len * env.CTRL_FREQ))
+               if args.detect_pfa else float("inf"))
+    if args.detect_pfa and args.detect_anneal > 0:
+        print(f"[train] 탐지 어닐링: c {args.detect_c_start:.2f} -> {c_final:.2f} "
+              f"(문턱 {args.detect_c_start*env._detect_tau:.3f} -> "
+              f"{c_final*env._detect_tau:.3f} m/s), "
+              f"warmup {args.detect_warmup:,} + anneal {args.detect_anneal:,} 스텝")
+
     # 환경 RNG(목표 무작위화) 시드 주입 — 한 번만 주면 이후 reset()들이 그 스트림을
     # 결정론적으로 이어간다. env_eval은 오프셋을 줘서 학습 과제와 평가 과제가
     # 같은 목표 순서를 밟지 않게 한다(평가가 학습 과제를 그대로 재방문하면
@@ -372,6 +382,22 @@ def main(args):
     ep = -1
     while True:
         ep += 1
+        # ── 탐지 게이트 어닐링 (2026-09-01) ────────────────────────────
+        #   고정 문턱이면 적대자가 무작위 초기화 상태(‖μ̇‖≈1.0)에서 첫 스텝에
+        #   100% 탐지돼 μ≡0 이 되고, 크리틱이 μ 방향 데이터를 한 번도 못 봐
+        #   최대화자가 외삽 영역을 착취하며 발산한다
+        #   (실측: 6/6 런 크리틱 손실 5×10¹⁰ · 에피길이 3. 같은 시점 탐지 없음
+        #    조건은 1.3×10⁵ · 331 이었다).
+        #   문턱을 높게 시작해 목표까지 내린다 — 적대자가 먼저 공격을 배우고,
+        #   그 다음 은밀해지는 법을 배운다.
+        #   ★평가 환경(env_eval)은 손대지 않는다 — 어닐링은 학습용이다.
+        if args.detect_pfa and args.detect_anneal > 0:
+            _t = agent._total_it
+            _frac = (0.0 if _t <= args.detect_warmup else
+                     min(1.0, (_t - args.detect_warmup) / args.detect_anneal))
+            env.set_detect_gate(args.detect_c_start
+                                + _frac * (c_final - args.detect_c_start))
+
         if args.max_steps is not None:
             if agent._total_it >= args.max_steps:
                 print(f'[train] 목표 스텝 {args.max_steps:,} 도달 (ep={ep}) — 종료')
@@ -626,6 +652,14 @@ if __name__ == "__main__":
                    help="임무당 오탐률. None/0 이면 탐지 없음(기존 동작)")
     p.add_argument("--detect_tau", type=float, default=None,
                    help="μ̇ 추정의 1σ 잡음 [m/s]. None이면 실측값 0.105")
+    p.add_argument("--detect_c_start", type=float, default=12.5,
+                   help="탐지 어닐링 시작 문턱 c (τ 배수). 기본 12.5 = 문턱 1.31 m/s "
+                        "로 적대자 행동 상한(1.0)보다 높아 사실상 탐지 없음")
+    p.add_argument("--detect_warmup", type=int, default=300000,
+                   help="이 스텝까지 시작 문턱 유지 — 적대자가 먼저 공격을 배운다")
+    p.add_argument("--detect_anneal", type=int, default=700000,
+                   help="warmup 이후 이 스텝에 걸쳐 목표 문턱까지 선형 하강. "
+                        "0이면 어닐링 없이 처음부터 목표 문턱 (발산 위험)")
     p.add_argument("--adv_action_mode", default="position",
                    choices=["position", "velocity"],
                    help="적대자 행동의 의미: position=μ / velocity=μ̇ [m/s]. "
