@@ -1,5 +1,6 @@
 """Byte-preserving ZIP creation and checked extraction for research archives."""
 import hashlib
+import io
 import json
 import os
 import shutil
@@ -26,17 +27,19 @@ def safe_path(root,relative):
     return result
 
 
-def pack(root,output,entries,progress=True):
+def pack(root,output,entries,progress=True,memory=False):
     """Hash while reading the source, then independently check every ZIP member."""
     root=Path(root)
     output=Path(output)
-    if output.exists():
+    if not memory and output.exists():
         raise FileExistsError(output)
-    output.parent.mkdir(parents=True,exist_ok=True)
+    if not memory:
+        output.parent.mkdir(parents=True,exist_ok=True)
+    stream=io.BytesIO() if memory else output
     file_records=[]
     completed=0
     last_progress=time.monotonic()
-    with zipfile.ZipFile(output,'x',compression=zipfile.ZIP_DEFLATED,
+    with zipfile.ZipFile(stream,'w' if memory else 'x',compression=zipfile.ZIP_DEFLATED,
                          compresslevel=1,allowZip64=True,strict_timestamps=False) as zf:
         for entry in entries:
             src=safe_path(root,entry['path'])
@@ -60,7 +63,7 @@ def pack(root,output,entries,progress=True):
             if progress and time.monotonic()-last_progress>=10:
                 print(f'PACK {output.name}: {completed/1e6:.0f} MB source read',flush=True)
                 last_progress=time.monotonic()
-    with zipfile.ZipFile(output) as zf:
+    with zipfile.ZipFile(stream) as zf:
         names=zf.namelist()
         if len(names)!=len(set(names)) or set(names)!={r['path'] for r in file_records}:
             raise RuntimeError('Unexpected ZIP member list')
@@ -71,9 +74,13 @@ def pack(root,output,entries,progress=True):
                     value.update(block)
             if value.hexdigest()!=record['sha256']:
                 raise RuntimeError('Pack verification failed: '+record['path'])
-    return {'name':output.name,'bytes':output.stat().st_size,
-            'sha256':file_hash(output),'source_bytes':completed,'files':file_records,
-            'local_zip_contents_verified':True}
+    record={'name':output.name,'bytes':len(stream.getbuffer()) if memory else output.stat().st_size,
+            'sha256':hashlib.sha256(stream.getbuffer()).hexdigest() if memory else file_hash(output),
+            'source_bytes':completed,'files':file_records,'local_zip_contents_verified':True}
+    if memory:
+        stream.seek(0)
+        return record,stream
+    return record
 
 
 def extract_checked(archive,destination,records):

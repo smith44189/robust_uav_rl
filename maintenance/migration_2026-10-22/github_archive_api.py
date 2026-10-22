@@ -86,10 +86,12 @@ def inspect_repository():
 
 
 class ProgressReader:
-    def __init__(self,path):
+    def __init__(self,path,stream=None,size=None):
         self.path=Path(path)
-        self.file=self.path.open('rb')
-        self.total=self.path.stat().st_size
+        self.file=stream if stream is not None else self.path.open('rb')
+        self.owns_file=stream is None
+        self.total=size if size is not None else self.path.stat().st_size
+        self.file.seek(0)
         self.sent=0
         self.started=time.monotonic()
         self.last=self.started
@@ -105,19 +107,20 @@ class ProgressReader:
         return block
 
     def close(self):
-        self.file.close()
+        if self.owns_file:
+            self.file.close()
 
 
-def upload_asset(repository,release_id,path,token):
+def upload_asset(repository,release_id,path,token,stream=None,size=None):
     path=Path(path)
     if not path.name.isascii():
         raise ValueError('Use ASCII asset filenames')
     request_headers=headers(token)
     request_headers.update({'Content-Type':'application/octet-stream',
-                            'Content-Length':str(path.stat().st_size)})
+                            'Content-Length':str(size if size is not None else path.stat().st_size)})
     conn=http.client.HTTPSConnection('uploads.github.com',timeout=180,
                                      context=ssl.create_default_context())
-    reader=ProgressReader(path)
+    reader=ProgressReader(path,stream=stream,size=size)
     try:
         conn.request('POST',f'/repos/{repository}/releases/{release_id}/assets?name='+quote(path.name),
                      body=reader,headers=request_headers)

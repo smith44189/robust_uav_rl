@@ -61,6 +61,7 @@ def main():
             stream.reconfigure(encoding='utf-8',errors='backslashreplace')
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--workers',type=int,choices=range(1,5),default=3)
+    parser.add_argument('--memory',action='store_true',help='Keep at most workers ZIPs in RAM instead of filling the staging drive')
     args=parser.parse_args()
     plan=json.loads((HERE/'publication_plan.json').read_text(encoding='utf-8'))
     if plan['repo']!=REPOSITORY or plan['release_tag']!=TAG or Path(plan['root']).resolve()!=ROOT:
@@ -114,13 +115,22 @@ def main():
         local=stage/name
         record_file=stage/(name+'.record.json')
         record=json.loads(record_file.read_text(encoding='utf-8')) if record_file.exists() else None
+        memory_buffer=None
         if record and name in existing:
             server=verified_server_asset(existing[name],record)
             with lock:
                 state['parts'][name]=server
                 write_json(state_file,state)
             return record,server
-        if record:
+        if args.memory:
+            print('START '+name+' (RAM staging)',flush=True)
+            generated,memory_buffer=pack(ROOT,local,spec['files'],memory=True)
+            if record and generated['sha256']!=record['sha256']:
+                memory_buffer.close()
+                raise RuntimeError('Resume ZIP bytes differ: '+name)
+            record=generated
+            write_json(record_file,record)
+        elif record:
             if not local.is_file() or file_hash(local)!=record['sha256']:
                 raise RuntimeError('Local resume ZIP is missing/different: '+name)
         else:
@@ -135,7 +145,8 @@ def main():
             asset=None
             for attempt in range(1,4):
                 try:
-                    asset=upload_asset(REPOSITORY,release_id,local,token)
+                    asset=upload_asset(REPOSITORY,release_id,local,token,
+                                       stream=memory_buffer,size=record['bytes'])
                     break
                 except (OSError,GitHubError) as exc:
                     found=release_assets(release_id,token).get(name)
@@ -153,9 +164,12 @@ def main():
             state['parts'][name]=server
             write_json(state_file,state)
             done=len(state['parts'])
-        if local.resolve().parent!=stage or local.name!=spec['name']:
-            raise RuntimeError('Staging cleanup path is not the generated ZIP')
-        local.unlink()
+        if memory_buffer is not None:
+            memory_buffer.close()
+        else:
+            if local.resolve().parent!=stage or local.name!=spec['name']:
+                raise RuntimeError('Staging cleanup path is not the generated ZIP')
+            local.unlink()
         print(f'VERIFIED {name} ({done}/{len(plan["parts"])})',flush=True)
         return record,server
 
@@ -180,7 +194,8 @@ def main():
     # recovery refs and credential-containing external repository histories are excluded.
     bundle=stage/'git-history.bundle'
     if not bundle.exists():
-        git('bundle','create',str(bundle),'--branches','--tags')
+        git('-c','pack.threads=2','-c','pack.windowMemory=32m','-c','pack.deltaCacheSize=32m',
+            'bundle','create',str(bundle),'--branches','--tags')
     git('bundle','verify',str(bundle))
     bundle_record={'name':bundle.name,'bytes':bundle.stat().st_size,'sha256':file_hash(bundle)}
     assets=release_assets(release_id,token)
