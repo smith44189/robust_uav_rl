@@ -1,0 +1,73 @@
+{
+  "audit_date": "2026-10-07",
+  "question": "Active importance sampling for a learned conditional-mean CVaR policy-gradient boundary correction.",
+  "status": "Conditional candidate only. Boundary-focused IS and inexpensive-surrogate screening are prior art; no novelty certification.",
+  "sources": [
+    {
+      "title": "Pathwise Estimation of Probability Sensitivities Through Terminating or Steady-State Simulations",
+      "authors": "L. Jeff Hong and Guangwu Liu",
+      "publication": "Operations Research 58(2):357-370, 2010; online 2009-11-19",
+      "url": "https://pubsonline.informs.org/doi/10.1287/opre.1090.0739",
+      "read_scope": "Primary publisher abstract and metadata; full original body not obtained.",
+      "overlap": "Importance sampling accelerates kernel probability-sensitivity convergence from n^{-2/5} to n^{-1/2}.",
+      "limit": "Does not by itself establish a result for unknown conditional means learned from noisy inner rollouts. Do not cite its exact assumptions as checked."
+    },
+    {
+      "title": "Importance Sampling for Option Greeks with Discontinuous Payoffs",
+      "authors": "Shaolong Tong and Guangwu Liu",
+      "publication": "INFORMS Journal on Computing 28(2):223-235, 2016",
+      "url": "https://pubsonline.informs.org/doi/10.1287/ijoc.2015.0674",
+      "body_url": "https://storage.prod.researchhub.com/uploads/papers/2021/12/11/TongLiuGreeksFinal.pdf",
+      "read_scope": "Original manuscript Sections 2-4, Eq(2)-(6), Theorem 1 and component-function construction; publisher metadata confirmed.",
+      "overlap": "Targets lim_epsilon E[g(S)1{|h(S)|<=epsilon}]/(2epsilon). Samples from a thickened boundary strip, then takes its vanishing-width limit to obtain an unbiased expectation representation.",
+      "assumptions": "Computable sample functions/pathwise derivatives; known Markov transition densities/CDFs in construction; support coverage within strip; almost-sure limits and integrable envelopes justify limit-expectation interchange.",
+      "remaining_difference": "A learned task conditional mean, estimated quantile, estimated derivative contrast and noisy rollout residual are absent. Fixed-nuisance oracle variance removal alone is essentially this established mechanism."
+    },
+    {
+      "title": "An adaptive importance sampling algorithm for risk-averse optimization",
+      "authors": "Sandra Pieraccini and Tommaso Vanzan",
+      "publication": "Journal of Computational Physics 547:114548, 2026; online 2025-11-27",
+      "url": "https://doi.org/10.1016/j.jcp.2025.114548",
+      "body_url": "https://arxiv.org/html/2502.10084v1",
+      "read_scope": "Sections 2-3, Eq(13)-(14), Algorithm 2, assumptions and Theorem 3.",
+      "overlap": "Updates a cheap reduced-order model, screens candidate inputs before expensive objective/gradient evaluation, and importance-samples the current CVaR risk region. Adapts sample counts and proposal along optimization.",
+      "assumptions": "Surrogate has a computable a-posteriori error bound ensuring proposal covers actual risk region. Smooth strongly convex sample objectives and conditional gradient-error control underpin displayed linear-convergence theorem.",
+      "remaining_difference": "Deterministic expensive response/gradient given an input, rather than unknown expected return from stochastic trajectories. Tail-region sampling differs from estimating an orthogonal boundary-residual gradient."
+    },
+    {
+      "title": "Exponential Adaptive Smoothing and Importance Sampling for Optimization of the Conditional Value-at-Risk",
+      "authors": "Will Asness, Brendan Keith, Boyan Lazarov, Anton Malandii, Stan Uryasev",
+      "publication": "arXiv preprint, 2026-06-09",
+      "url": "https://arxiv.org/abs/2606.11515",
+      "body_url": "https://arxiv.org/html/2606.11515v1",
+      "read_scope": "Abstract, dual smoothing construction and stochastic convex subproblem section.",
+      "overlap": "Bregman primal-dual CVaR optimization learns a tail-concentrated sampling distribution while smoothing the objective; convergence is established for convex objectives.",
+      "remaining_difference": "Does not analyze a nested unknown conditional-mean tail boundary or policy-gradient orthogonal residual. Blocks broad claims of first smoothing-plus-adaptive-IS CVaR optimization."
+    },
+    {
+      "title": "Active Clinical Trials for Personalized Medicine",
+      "authors": "Stanislav Minsker, Ying-Qi Zhao, Guang Cheng",
+      "publication": "Journal of the American Statistical Association 111(514):875-887, 2016",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5179145/",
+      "doi": "https://doi.org/10.1080/01621459.2015.1066682",
+      "read_scope": "Algorithm 1, Sections 2.2-3 and Theorem 3.1.",
+      "overlap": "Expensive noisy labels are requested only where a learned conditional-mean contrast confidence band straddles zero. Cheap covariate screening and confidence-based unknown-boundary refinement already have active-learning guarantees.",
+      "assumptions": "Known covariate law for analysis, Lipschitz conditional outcomes, boundedness/kernel/regular-support and margin conditions; budget counts randomized subjects.",
+      "remaining_difference": "Target is optimal binary treatment classification/value, not an importance-weighted gradient of task-mean CVaR at a moving quantile."
+    }
+  ],
+  "inference": {
+    "fixed_nuisance_IS": "Conditional on independently fitted nuisance functions, exact importance weighting preserves the expectation of that fixed estimator. It does not make it unbiased for the true hard-CVaR gradient.",
+    "oracle_variance": "For a scalar correction H_h=K_h(mu_hat-q_hat)*(v_hat-kappa_hat)*(R-mu_hat), the classical variance-minimizing proposal is proportional to p(z)*sqrt(E[H_h^2|z]) (subject to constraints). Kernel times derivative-contrast magnitude omits conditional residual scale unless assumed bounded/homoscedastic. This optimal-sampling identity is not a new theorem.",
+    "mixture": "A nominal mixture component preserves coverage for the full gradient. Analyze total-estimator cross-covariance rather than only boundary-term variance.",
+    "unknown_normalizer": "If proposal normalizer is estimated using a finite cheap context pool, exact weighting applies to the explicitly defined pool distribution or requires a valid normalizer construction; a plug-in random normalizer must not be called exact automatically.",
+    "budget": "Count nuisance-fitting rollouts, fresh gradient rollouts, boundary/quantile fitting, candidate screening, rejected cheap candidates, and proposal normalization separately. Report rollout savings and wall-clock savings as different claims.",
+    "passive_lower_bound": "An iid passive-estimation lower bound does not cover a resettable active-sampling model. Conversely, an oracle proposal demonstration is not an end-to-end active learning rate."
+  },
+  "narrow_viable_gate": [
+    "Specify an unknown conditional-mean simulator oracle and a proposal that can be built from charged noisy data.",
+    "Show a nontrivial bound on the cost of finding and tracking the boundary/derivative contrast, beyond known oracle IS variance reduction.",
+    "Demonstrate equal-total-rollout improvements over nominal sampling, inexpensive-surrogate tail sampling, boundary-only sampling and conditional-variance-aware sampling; keep adverse nuisance regimes visible."
+  ],
+  "recommendation": "Worth a bounded test of learned-boundary construction and total budget if current pilots show an effect. Do not select a primary paper solely from fixed-nuisance active variance improvement or claim generic active boundary sampling is new."
+}

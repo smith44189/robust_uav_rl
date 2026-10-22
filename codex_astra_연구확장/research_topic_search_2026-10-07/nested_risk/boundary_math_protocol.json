@@ -1,0 +1,12 @@
+{
+  "date": "2026-10-07",
+  "status_at_creation": "analytic_formulas_derived_before_numerical_checks",
+  "scope": "Independent mathematical check only, no training, no policy fitting, no empirical method-selection claim.",
+  "model": "Z1,Z2,epsilon independent N(0,1); R_theta=Z1+theta*Z2+sigma*epsilon; at theta=0, mu=Z1 and v=Z2; alpha=1/2.",
+  "nuisance": "muhat=Z1+t*Z2, qhat=0, vhat=Z2, kappa=0. Symmetry ensures both hard and Gaussian-smoothed population tail mass alpha exactly.",
+  "t_values": [0,0.01,0.05,0.2,0.5],
+  "h_values": [0.05,0.1,0.2,0.5],
+  "reward_noise_sigma": 1,
+  "checks": ["closed form versus independent one-dimensional Gaussian integration", "hard-weight finite-bandwidth linear remainder", "matched smooth-weight exact first-order cancellation", "1/h corrector variance", "all source hashes"],
+  "main_limits": ["Oracle v and exact population q/kappa are analytical controls", "Corrected target at finite h is smoothed risk gradient", "Finite h hard-indicator correction is only approximately orthogonal", "Kernel variance can erase bias reduction", "Generic Neyman orthogonalization and kernel smoothing are existing ideas"]
+}

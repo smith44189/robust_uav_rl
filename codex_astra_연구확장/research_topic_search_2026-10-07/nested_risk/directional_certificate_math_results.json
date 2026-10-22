@@ -1,0 +1,257 @@
+{
+  "status": "passed",
+  "checks": 2013,
+  "source_sha256": "eb232e70a56a8900ddf88437fd2f812120de67cb6246aebff85ea859bdc61f41",
+  "randomized_exact_cases": 500,
+  "examples": {
+    "all_means_ambiguous_gradients_positive": {
+      "inputs": [
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "1/5",
+          "1/5",
+          "1/5",
+          "1/5"
+        ],
+        [
+          "2/5",
+          "2/5",
+          "2/5",
+          "2/5"
+        ],
+        2
+      ],
+      "bounds": {
+        "lower": {
+          "value": "1/5",
+          "selected": [
+            0,
+            1
+          ],
+          "threshold": "0"
+        },
+        "upper": {
+          "value": "2/5",
+          "selected": [
+            0,
+            1
+          ],
+          "threshold": "0"
+        }
+      },
+      "number_of_feasible_tail_sets": 6,
+      "feasible_sets": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "tail_identified": false,
+      "positive_direction_certified": true,
+      "negative_direction_certified": false
+    },
+    "irrelevant_bad_gradient_task_excluded": {
+      "inputs": [
+        [
+          "0",
+          "1/5",
+          "1/5",
+          "4/5"
+        ],
+        [
+          "1/10",
+          "1/2",
+          "1/2",
+          "1"
+        ],
+        [
+          "3/10",
+          "1/10",
+          "3/25",
+          "-2"
+        ],
+        [
+          "2/5",
+          "1/5",
+          "11/50",
+          "-1"
+        ],
+        2
+      ],
+      "bounds": {
+        "lower": {
+          "value": "1/5",
+          "selected": [
+            0,
+            1
+          ],
+          "threshold": "1/5"
+        },
+        "upper": {
+          "value": "31/100",
+          "selected": [
+            0,
+            2
+          ],
+          "threshold": "1/5"
+        }
+      },
+      "number_of_feasible_tail_sets": 2,
+      "feasible_sets": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "tail_identified": false,
+      "positive_direction_certified": true,
+      "negative_direction_certified": false
+    },
+    "boundary_gradient_conflict_unresolved": {
+      "inputs": [
+        [
+          "0",
+          "1/5",
+          "1/5"
+        ],
+        [
+          "1/10",
+          "1/2",
+          "1/2"
+        ],
+        [
+          "1/10",
+          "1/2",
+          "-1/2"
+        ],
+        [
+          "1/10",
+          "1/2",
+          "-1/2"
+        ],
+        2
+      ],
+      "bounds": {
+        "lower": {
+          "value": "-1/5",
+          "selected": [
+            0,
+            2
+          ],
+          "threshold": "1/5"
+        },
+        "upper": {
+          "value": "3/10",
+          "selected": [
+            0,
+            1
+          ],
+          "threshold": "1/5"
+        }
+      },
+      "number_of_feasible_tail_sets": 2,
+      "feasible_sets": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "tail_identified": false,
+      "positive_direction_certified": false,
+      "negative_direction_certified": false
+    },
+    "exact_mean_tie_gradient_face": {
+      "inputs": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-1",
+          "1"
+        ],
+        [
+          "-1",
+          "1"
+        ],
+        1
+      ],
+      "bounds": {
+        "lower": {
+          "value": "-1",
+          "selected": [
+            0
+          ],
+          "threshold": "0"
+        },
+        "upper": {
+          "value": "1",
+          "selected": [
+            1
+          ],
+          "threshold": "0"
+        }
+      },
+      "number_of_feasible_tail_sets": 2,
+      "feasible_sets": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "tail_identified": false,
+      "positive_direction_certified": false,
+      "negative_direction_certified": false
+    }
+  },
+  "confidence_radius": "For each of 2N R/G coordinate streams, radius sigma*sqrt(2*log(2*N*pi^2*n^2/(3*delta))/n). Known subGaussian proxy, iid observations per task, all-n union bound. Correlation within a paired (R,G) draw is allowed.",
+  "adaptation": "Arms/tasks may be selected using past observations; the all-sample-count event makes the interval valid at stopping. Score clipping or estimated subGaussian parameters change the target/coverage and are not implicitly allowed.",
+  "tie_caveat": "The optimizer is exact for the closed top-k face, permitting all boundary ties. A positive true k-gap gives a unique gradient. At a tie, the positive-direction derivative of the lower-tail mean is the minimum over active-face directional gradients. Requiring the entire interval to be positive is sufficient but may be conservative.",
+  "allocation_candidate": "Baseline engineering rule: use extremizing sets S_lower/S_upper; evaluate hypothetical one-task doubling of both R/G sample counts at fixed means (radii divided by sqrt(2), with the actual logarithmic confidence factor if used), choose greatest resulting interval-width decrease per extra sample, and include deterministic round-robin exploration. This is a heuristic, not a proved instance-optimal allocation.",
+  "research_gate": "CI validity and avoiding unnecessary top-k identification are not themselves new. A contribution needs a sharp gradient-contrast-dependent complexity result or demonstrable labelled-sample advantage over strong generic pure-exploration/functional-estimation baselines."
+}

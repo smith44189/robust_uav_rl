@@ -181,10 +181,19 @@ def draw_static(ax, r, n_arrow=12, k0=0):
 
 def main(args):
     policies = parse_kv(args.policy)
+    # ★과제 규모 인자를 명시한다 (2026-09-03 추가).
+    #   없으면 환경 기본값(1.5 m 과제)으로 만들어져 5 m 정책을 다른 과제에서
+    #   그리게 된다 — select_br.py 에서 같은 결함을 발견해 br_eval.py 를 새로
+    #   만들었다. 여기서는 인자를 추가해 고친다.
     env = JammingDroneEnv(target_pos=np.array([0, 0, 1.], dtype=np.float32),
                           gui=False, episode_len_sec=args.episode_len,
                           zeta=args.zeta, randomize_target=not args.fixed_target,
-                          adv_action_mode="velocity")
+                          adv_action_mode="velocity",
+                          mu_max_xy=args.mu_max_xy, mu_max_z=args.mu_max_z,
+                          target_xy_range=args.target_xy_range,
+                          target_z_range=(tuple(args.target_z_range)
+                                           if args.target_z_range else None),
+                          fail_radius=args.fail_radius)
     box = float(np.linalg.norm([env._mu_max_xy, env._mu_max_xy, env._mu_max_z]))
     atk_list = args.attacks
 
@@ -283,14 +292,29 @@ def main(args):
     #      단축이 동일하게 걸리고, 화면 길이가 곧 오차 크기가 된다.
     #      --corner 로 모서리를 고정할 것. 정책별 최악 모서리를 쓰면 안 된다.
     a0 = args.gif_attack
-    RAD = max(need_rad(data[(n, a0)], k0) for n in names) * 1.08
-    figA = plt.figure(figsize=(6.6 * len(names), 7.0))
+    # ★--rad 를 주면 그 값으로 고정한다 (2026-09-04 추가).
+    #   한 파일 안의 패널끼리는 원래 공통이지만, **파일이 다르면 각자 계산**한다.
+    #   정책별로 GIF 를 따로 만들면 축척이 달라져 모델 간 길이 비교가 깨진다.
+    #   여러 파일을 나란히 놓고 볼 때는 같은 --rad 를 주어야 한다.
+    RAD = (args.rad if args.rad > 0 else
+           max(need_rad(data[(n, a0)], k0) for n in names) * 1.08)
+    _auto = max(need_rad(data[(n, a0)], k0) for n in names) * 1.08
+    if args.rad > 0 and _auto > args.rad:
+        print(f"  ⚠ --rad {args.rad:.2f} 가 필요 반경 {_auto:.2f} 보다 작다 "
+              f"— 궤적 일부가 화면 밖으로 나간다")
+    print(f"  자동 반경 {_auto:.2f} m, 사용 반경 {RAD:.2f} m")
+    # ★패널 배치 (2026-09-04): 1×N 가로 한 줄은 정책이 3개 이상이면 각 패널이
+    #   너무 작아진다. --gif_cols 로 열 수를 정하고 나머지는 행으로 접는다.
+    #   기본은 정책 4개 이상일 때 2열(=2×2), 그 이하는 한 줄.
+    _nc = args.gif_cols if args.gif_cols > 0 else (2 if len(names) >= 4 else len(names))
+    _nr = int(np.ceil(len(names) / _nc))
+    figA = plt.figure(figsize=(7.6 * _nc, 7.4 * _nr))
     arts = []
     T = min(len(data[(n, a0)]["pos"]) for n in names)
     frames = list(range(0, T, args.stride))
     for k, name in enumerate(names):
         r = data[(name, a0)]
-        ax = figA.add_subplot(1, len(names), k + 1, projection="3d")
+        ax = figA.add_subplot(_nr, _nc, k + 1, projection="3d")
         lab = a0 if a0 != "corner" else f"모서리 {corners[name]}"
         setup_ax(ax, r, "", k0=k0, rad=RAD)
         ax.scatter(*r["target"], color="limegreen", s=300, marker="*",
@@ -309,6 +333,10 @@ def main(args):
         tt = ax.set_title("", fontsize=13, fontweight="bold")
         arts.append((r, lr, lf, le, lmu, hr, hf, tt, name, lab))
 
+    _w = figA.get_size_inches()[0]   # 그림 전체 폭 (범례 열 수 판단용)
+    # ★범례가 잘리지 않게 그림 폭에 맞춰 열 수를 정한다 (2026-09-04).
+    #   항목 5개를 ncol=3 고정으로 두면 정책 1개(폭 6.6인치)에서 좌우가 잘렸다.
+    _ncol = 2 if _w < 9 else (3 if _w < 16 else 5)
     figA.legend(handles=[
         Line2D([], [], color=C_REAL, lw=3.0, label="실제 위치 (물리적으로 어디 있나)"),
         Line2D([], [], color=C_FAKE, lw=1.9, ls="--", label="관측 위치 (드론이 믿는 곳)"),
@@ -316,8 +344,8 @@ def main(args):
         Line2D([], [], color="0.35", lw=1.6, label="μ = 실제 ↔ 관측 (기만 벡터)"),
         Line2D([], [], color="limegreen", marker="*", ls="", ms=17,
                markeredgecolor="k", label="목표 (패널 정중앙)"),
-    ], loc="lower center", ncol=3, fontsize=11.5, frameon=True,
-        bbox_to_anchor=(0.5, 0.005))
+    ], loc="lower center", ncol=_ncol, fontsize=10.5 if _w < 9 else 11.5,
+        frameon=True, bbox_to_anchor=(0.5, 0.005))
     txt = figA.suptitle("", fontsize=15, fontweight="bold")
 
     def update(f):
@@ -346,7 +374,10 @@ def main(args):
 
     ani = animation.FuncAnimation(figA, update, frames=frames, blit=False)
     os.makedirs(os.path.dirname(args.out_gif) or ".", exist_ok=True)
-    figA.subplots_adjust(bottom=0.11, top=0.90)
+    # 행이 여러 개면 아래 범례가 차지하는 상대 비중이 작아진다.
+    _b = (0.20 if _ncol == 2 else 0.13) / max(_nr, 1) ** 0.6
+    figA.subplots_adjust(bottom=max(_b, 0.06), top=1.0 - 0.10 / max(_nr, 1) ** 0.6,
+                         wspace=0.02, hspace=0.10)
     ani.save(args.out_gif, writer=animation.PillowWriter(fps=args.fps))
     print(f"저장 → {args.out_gif}   ({len(frames)}프레임, "
           f"{args.stride*args.fps/int(env.CTRL_FREQ):.2f}배속, 공통 반경 {RAD:.2f} m)")
@@ -361,6 +392,11 @@ if __name__ == "__main__":
     p.add_argument("--out_gif", default="")
     p.add_argument("--gif_attack", default="corner", help="GIF로 만들 공격 조건")
     p.add_argument("--stride", type=int, default=2, help="몇 스텝마다 1프레임")
+    p.add_argument("--gif_cols", type=int, default=0,
+                   help="GIF 패널 열 수. 0=자동(정책 4개 이상이면 2열=2×2). "
+                        "1×N 가로 한 줄은 정책이 많으면 패널이 작아진다")
+    p.add_argument("--rad",    type=float, default=0.0,
+                   help="GIF 패널 반경[m] 고정. 0=자동. **여러 정책을 각각 다른 파일로 만들 때는 반드시 같은 값을 줄 것** — 안 그러면 축척이 달라 길이 비교가 깨진다")
     p.add_argument("--fps",    type=int, default=15,
                    help="stride 2 × fps 15 = 제어 30 Hz와 같아 1배속")
     p.add_argument("--arrows", type=int, default=12, help="정적 그림의 μ 화살표 개수")
@@ -378,5 +414,13 @@ if __name__ == "__main__":
     p.add_argument("--corner_seed",     type=int,   default=7)
     p.add_argument("--corner_episodes", type=int,   default=20)
     p.add_argument("--zeta",            type=float, default=1000.0)
+    p.add_argument("--mu_max_xy",       type=float, default=None)
+    p.add_argument("--mu_max_z",        type=float, default=None)
+    p.add_argument("--target_xy_range", type=float, default=None,
+                   help="5 m 과제는 6.0")
+    p.add_argument("--target_z_range",  type=float, nargs=2, default=None,
+                   help="5 m 과제는 1 3")
+    p.add_argument("--fail_radius",     type=float, default=None,
+                   help="5 m 과제는 14")
     p.add_argument("--fixed_target", action="store_true")
     main(p.parse_args())

@@ -1,0 +1,89 @@
+{
+  "date": "2026-10-14",
+  "reviewer": "/root/literature",
+  "status": "passed_upper_and_same_family_lower_independent_proof_review",
+  "material_blockers": [],
+  "upper_document": {
+    "file": "nearcritical_same_optimum.md",
+    "sha256": "aa11a3be50f3888e18d00ee7e1bd9592e8aa9fe6d1d55bfa309d40dcb8cc5270",
+    "read_scope": "Entire proof, lines 1-240; independent algebraic and scope review, no numerical rerun",
+    "verdict": "No material mathematical or scope error found."
+  },
+  "upper_arguments_checked": [
+    {
+      "lines": "5-42",
+      "assessment": "The calibration envelope b=Z*kappa/c_minus bounds F_ell minus own-critical G for all feasible occupancies. The public correlation interval and the true full stationary-policy regret comparator remain fixed in definition. The own-critical scalar s(M) is derived from each model, not confused with the unknown true/proxy reward correlation."
+    },
+    {
+      "lines": "44-104",
+      "assessment": "Varying projected norms require the stated normalized-vector factor 2. The c, s, alpha and transverse-coordinate derivative bounds are valid on the positive-alpha interpolation segment. Adding the two calibration envelopes gives the public safety bound. Taking its minimum with the uniform L_F model-error bound correctly prevents a spurious infinite-data error floor."
+    },
+    {
+      "lines": "106-145",
+      "assessment": "The own-critical ray is public b-safe. Its endpoint deficit bound yields H_h<=ray_regret<=H_h+b. For t>=b, comparison with this feasible anchor supplies the full-optimum axial floor under b+xi<=a_minus*tmin/2. The active-facet bound gives the stated anchor-to-optimum gap without substituting the ray as the performance comparator."
+    },
+    {
+      "lines": "147-179",
+      "assessment": "The reverse transfer of the true eta-optimum and nominal occupancy mixing retain R_eta^*(P). The weight 2*Delta/(eta+Delta-b) lies in [0,1] exactly under Delta<=eta-b. The mixture's safety loss is beta=eta-Delta. The comparator transfers and convexity argument give the displayed full-regret bound. Conditions b<eta, eta<=1/2 and b+xi axial control are explicitly included."
+    },
+    {
+      "lines": "181-216",
+      "assessment": "The geometry-dominated corollary correctly retains 2*H*b/sqrt(eta). Its additive eta^-1+epsilon^-2 sufficient dependence is conditional on calibration resolution, local entry and solver accuracy. The fallback follows from Delta<=L_F*model_error and requires error of order min(eta,epsilon*sqrt(eta)), giving the stated conservative eta^-2+eta^-1*epsilon^-2 sufficient order. Neither is called a matching joint minimax theorem."
+    },
+    {
+      "lines": "218-240",
+      "assessment": "The document correctly distinguishes b>eta as loss of a sufficient anchor condition from actual unsafety. The actual normal perturbation examples are restricted to their family and are not called a general statistical lower bound. General varying-q theory, structured fixed-q computation, valid class-constrained estimation, global optimization and numerical population checks are separated."
+    }
+  ],
+  "prior_scope": {
+    "ledger": "literature_calibration_scope.json",
+    "assessment": "The confidence-set, convex interpolation, safe-margin sensitivity and Slater amplification mechanisms are standard. The document appropriately claims a specific same-public-eta occupancy-functional extension with explicit calibration cost rather than a new generic mechanism. Publication novelty remains unverified."
+  },
+  "lower_document": {
+    "file": "normal_hard_pair_same_family.md",
+    "sha256": "61d18d9dbc151279237e8826ff213b4e6fde4e8ff3d4a1a4a66367bdda6fe5c6",
+    "status": "passed",
+    "read_scope": "Entire analytic proof, lines 1-262; independent derivation/scope reading, no numerical rerun",
+    "verdict": "No material mathematical or scope error found.",
+    "arguments_checked": [
+      "The normal rotation fixes the all-ones direction and retains q=.25. The E0 row norm and the .01 parameter range ensure stochastic transitions in the stated interval, with successor probability derivative bounded by one.",
+      "The public lower utility is at most -sin(phi)*alpha for all feasible policies, including off-axis and negative-alpha policies. Consequently eta-safety gives the cap alpha<=A_i without restricting the learner to rays.",
+      "The cap is feasible because tau>=.8 and A_i<=.6. Its endpoint regret is dominated by the h deficit, which is at least .06>eta. Every eta-safe policy has F_h<=a_h*A_i, proving the cap's optimality over the FULL stationary eta-safe class and full correlation interval.",
+      "Epsilon-near-optimality forces alpha_i>=A_i-epsilon/a_h. The uniform same-policy actual-occupancy bound gives |alpha_1-alpha_2|<=18*|phi_1-phi_2|; comparing model-specific occupancy intervals alone is correctly avoided.",
+      "The arcsine bound |phi_1-phi_2|<=64*eta*epsilon and eta<=1/300 yield at most 3.84*epsilon axial transport. The output event defined using fixed alternative phi_2 separates success sets of ALL stationary stochastic outputs, including randomized algorithm output.",
+      "Ordered Bernoulli row KL is at most (64^2/.09)*eta^2*epsilon^2<50000*eta^2*epsilon^2. Standard stopped adaptive change of measure yields the displayed expected-total-sample bound in both worlds. Infinite expected stopping time is correctly handled as satisfying the lower bound.",
+      "Reward scaling .2 changes the denominator constant to 50000/(.2^4)=31250000, with eta_real<=1/1500 and epsilon_real<=.004. The reward ambiguity class is preserved under the stated affine transformation.",
+      "The hard pair lies in |s-ell|<2*eta but its own-critical ray loses at least 4*eta/3. It therefore does not contradict the upper theorem's b<eta regime. A wider tube is not mislabeled the same statistical subclass as the narrow positive result."
+    ],
+    "experiment_prior_scope": {
+      "analytic_public_phi_interval": "[0,.01]",
+      "pair_range": "0<eta<=1/300, 0<epsilon<=.02",
+      "narrow_box_pair_inclusion": "eta<=.4*sin(Phi)",
+      "Phi_006_eta_limit": 0.00239998560002592,
+      "frozen_Phi_006_eta_003_contains_pair": false,
+      "assessment": "The lower bound is not automatically assigned to the frozen experiment's exact parameter box. This caveat is explicit and correct."
+    },
+    "prior_assessment": "This is a specific same-family realization and all-stationary-output deployment argument. The active-constraint/Slater sensitivity mechanism, product exponent and change-of-measure method are standard and are correctly not claimed new. A full classification of nearcritical regimes or publication novelty is not established."
+  },
+  "numeric_metadata_read_only": {
+    "source": "nearcritical_same_optimum_checks.json",
+    "reported_checks": 44952,
+    "reported_status": "passed",
+    "independently_rerun_in_this_review": false,
+    "interpretation": "Supportive population checks, not a substitute for the analytic proof or finite-sample coverage."
+  },
+  "lower_numeric_metadata_read_only": {
+    "source": "normal_hard_pair_same_family_checks.json",
+    "reported_checks": 2616472,
+    "reported_hard_pairs": 25,
+    "reported_status": "passed",
+    "independently_rerun_in_this_review": false,
+    "interpretation": "The analytic lower bound covers all stationary outputs; the finite policy mesh only supports checking algebra and constants. No new transition data were generated."
+  },
+  "limits": [
+    "No new transitions, policy training, optimizer run or literature search during this proof review.",
+    "The fresh sampling experiment, its numerical implementation and its coverage observations are not independently audited by this proof review.",
+    "The stated orders suppress declared class constants; no practical sample bound is inferred."
+  ],
+  "modifications": "Only this new peer_review_calibration.json. The proof, code, data and prior artifacts remain unchanged."
+}

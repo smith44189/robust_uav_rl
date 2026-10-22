@@ -30,6 +30,8 @@ python train_phase2.py --load logs/phase2_both/checkpoints/rddpg_asym_ep500.pt
 """
 
 import argparse
+import hashlib
+import json
 import os
 import sys
 import numpy as np
@@ -43,14 +45,138 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from robust_uav_rl.envs import JammingDroneEnv, CornerSpoofer, RandomSpoofer, SlowDriftSpoofer
 from robust_uav_rl.algos import RDDPGAsym
 from robust_uav_rl.utils.logger import Logger
+from robust_uav_rl.training_dr import episode_spoofer
+from robust_uav_rl.utils.run_manifest import write_run_manifest
 
 
 # ------------------------------------------------------------------ #
 
-def make_env(target_pos, gui=False, episode_len=8.0, eta=10.0,
+def _parse_rho(v):
+    """--spoof_velocity 를 환경이 받는 형태로.  "random" 은 그대로, 나머지는 실수.
+       ★환경 쪽에 검증(문자열은 "random" 만, 실수는 [0,1])이 있으므로 오타는 거기서 걸린다."""
+    if isinstance(v, str) and v.strip().lower() == "random":
+        return "random"
+    return float(v)
+
+
+# ─────────────────────────────────────────────────────────────────────────── #
+#  환경 센서·상자 인자의 단일 출처
+#
+#  ★왜 함수로 묶는가
+#      같은 인자 묶음이 학습·평가 환경 6곳(train_phase2 ×2, train_phase2_td3 ×2,
+#      train_best_response ×2)에 필요하다.  각 호출부에 손으로 쓰면 한 곳만
+#      빠져도 **에러 없이** 다른 실험이 된다 — 이 저장소에서 두 번 발생했다
+#      (load_policy / select_checkpoint 통합 누락).  출처를 하나로 만든다.
+#
+#  ★train_phase2 자신은 add_env_sensor_args 를 쓰지 않는다
+#      이미 상세한 help 를 갖춘 정의를 인라인으로 갖고 있고, 그것을 옮기면
+#      기존 동작을 건드릴 위험이 있다.  대신 두 정의가 어긋나지 않는지
+#      확인하는 표류 시험(scratchpad/argdrift.py)을 둔다.
+# ─────────────────────────────────────────────────────────────────────────── #
+
+ENV_SENSOR_ARGS = (
+    "eps_yaw_rate", "sensor_noise_p", "sensor_noise_v", "imu_noise",
+    "imu_bias_sd", "baro_noise", "spoof_velocity", "kf_q_mudot",
+    "estimator", "q_nu_ddot", "no_estimator_box", "estimator_clip",
+    "no_fuse_position", "pos_window", "pos_ref_window",
+    "baro_weight", "baro_window", "imu_bias_frame", "no_mu_clip",
+)
+
+
+def env_sensor_kwargs(args):
+    """args → make_env 의 센서·상자 키워드.  6개 호출부가 모두 이것을 쓴다."""
+    return dict(
+        mu_clip=not args.no_mu_clip,
+        eps_yaw_rate=args.eps_yaw_rate,
+        sensor_noise_p=args.sensor_noise_p,
+        sensor_noise_v=args.sensor_noise_v,
+        imu_noise=args.imu_noise,
+        imu_bias_sd=args.imu_bias_sd,
+        baro_noise=args.baro_noise,
+        spoof_velocity=_parse_rho(args.spoof_velocity),
+        kf_q_mudot=args.kf_q_mudot,
+        estimator=args.estimator,
+        q_nu_ddot=args.q_nu_ddot,
+        estimator_box=not args.no_estimator_box,
+        estimator_clip=args.estimator_clip,
+        fuse_position=not args.no_fuse_position,
+        pos_window=args.pos_window,
+        pos_ref_window=args.pos_ref_window,
+        baro_weight=args.baro_weight,
+        baro_window=args.baro_window,
+        imu_bias_frame=args.imu_bias_frame,
+    )
+
+
+def add_env_sensor_args(p):
+    """env_sensor_kwargs 와 짝을 이루는 argparse 등록 (TD3·BR 용).
+       기본값은 train_phase2 의 정의와 반드시 같아야 한다 — 표류 시험이 확인한다."""
+    p.add_argument("--no_mu_clip",        action="store_true",
+                   help="★상자(축별 크기 한계) 제거. rate 한계만 남으므로 도달 "
+                        "가능 최대는 pull_rate × episode_len. --mu_max_xy/z 는 "
+                        "그대로 둘 것(대본 공격자 진폭 단위). 센서 모드와 함께 "
+                        "쓰려면 --no_estimator_box 도 줄 것.")
+    p.add_argument("--eps_yaw_rate",      type=float, default=0.0,
+                   help="요 각속도 벌점 ε_ω. 비용에 ε_ω·ω_z² 를 더한다. "
+                        "0=기존 동작, 물리 교정값 0.051. "
+                        "★비교하는 모든 팔에 같은 값을 줄 것.")
+    p.add_argument("--sensor_noise_p",    type=float, default=0.0,
+                   help="GPS 위치 잡음 σ_p [m]. >0 이면 센서 모델·μ 추정기가 "
+                        "켜지고 상태가 13→17 차원(관측 52→68)이 된다.")
+    p.add_argument("--sensor_noise_v",    type=float, default=0.05,
+                   help="GPS 속도(도플러) 잡음 σ_v [m/s]")
+    p.add_argument("--imu_noise",         type=float, default=0.02,
+                   help="관성 속도 백색잡음 σ_i [m/s]")
+    p.add_argument("--imu_bias_sd",       type=float, default=0.02,
+                   help="★가속도계 바이어스 표준편차 σ_b [m/s²] (에피소드 상수). "
+                        "방해항 ν = ∫drift dt = σ_b × 200 [m] 를 정하므로 μ 추정 "
+                        "가능성 자체를 결정한다. 0.02 = 공장 교정 후 원시 바이어스, "
+                        "0.002 = GPS 보조로 온라인 추정·제거한 뒤의 잔여값. "
+                        "0.02 에서는 방해항 4.0 m 가 신호(0.1~1.4 m)를 압도해 "
+                        "추정기가 폐기보다 나쁘다(실측 2.448 vs 1.414).")
+    p.add_argument("--baro_noise",        type=float, default=0.2,
+                   help="기압계 고도 잡음 σ_a [m]")
+    p.add_argument("--spoof_velocity",    default="1.0",
+                   help="속도 채널 기만 비율 ρ ∈ [0,1], 또는 \"random\" "
+                        "(에피소드마다 U[0,1]).")
+    p.add_argument("--kf_q_mudot",        type=float, default=1e-2,
+                   help="μ̇ 과정잡음. rhofree 에서는 1e0 이 튜닝 최적값.")
+    p.add_argument("--estimator",         type=str,   default="kf",
+                   choices=["kf", "rhofree", "int", "none"],
+                   help="μ 추정기 종류. rhofree = ρ 무관 항등식 기반.")
+    p.add_argument("--q_nu_ddot",         type=float, default=3e-1,
+                   help="rhofree 방해항 ν̈ 의 과정잡음.")
+    p.add_argument("--no_estimator_box",  action="store_true",
+                   help="추정치 μ̂ clip 을 끈다. --no_mu_clip 과 함께 쓸 때 필수.")
+    p.add_argument("--estimator_clip",    type=float, default=None,
+                   help="μ̂ clip 반경 [m]. None 이면 기만 상자를 쓴다.")
+    p.add_argument("--no_fuse_position",  action="store_true",
+                   help="검사 B(위치 채널) 융합을 끈다.")
+    p.add_argument("--pos_window",        type=int,   default=60,
+                   help="검사 B 이동평균 창 [스텝]")
+    p.add_argument("--pos_ref_window",    type=int,   default=10,
+                   help="검사 B 기준점 구간 [스텝]. 1 ≤ W0 ≤ W")
+    p.add_argument("--baro_weight",       type=float, default=1.0,
+                   help="검사 C(기압계) 가중. 1.0 = z 를 통째로 대체")
+    p.add_argument("--baro_window",       type=int,   default=60,
+                   help="검사 C 이동평균 창 [스텝]")
+    p.add_argument("--imu_bias_frame",    default="body", choices=["body", "nav"],
+                   help="가속도계 바이어스 좌표계")
+    return p
+
+
+def make_env(target_pos, gui=False, episode_len=8.0, eta=10.0, eta_dot=0.0,
              randomize_target=True, zeta=None, pull_rate=None,
-             mu_max_xy=None, mu_max_z=None, adv_action_mode="position",
-             mu_barrier=0.0, mu_barrier_radius=1.2,
+             mu_max_xy=None, mu_max_z=None, mu_clip=True,
+             adv_action_mode="position",
+             mu_barrier=0.0, mu_barrier_radius=1.2, eps_yaw_rate=0.0,
+             sensor_noise_p=0.0, sensor_noise_v=0.05, imu_noise=0.02,
+             imu_bias_sd=0.02, baro_noise=0.2,
+             spoof_velocity=True, kf_q_mudot=1e-2,
+             estimator="kf", q_nu_ddot=3e-1,
+             estimator_box=True, estimator_clip=None,
+             fuse_position=True, pos_window=60, pos_ref_window=10,
+             baro_weight=1.0, baro_window=60, imu_bias_frame="body",
              target_xy_range=None, target_z_range=None, fail_radius=None,
              detect_pfa=None, detect_tau=None):
     """
@@ -77,6 +203,7 @@ def make_env(target_pos, gui=False, episode_len=8.0, eta=10.0,
         gui=gui,
         episode_len_sec=episode_len,
         eta=eta,
+        eta_dot=eta_dot,   # μ̇ 벌점 (0 = 끔). 환경 생성자 주석 참조
         zeta=zeta,   # None이면 환경 기본값(ZETA)
         randomize_target=randomize_target,
         # ★적대자 약화/현실화 손잡이 — 탐지 하한 0.105 m/s 대비 배수를 정한다.
@@ -86,12 +213,44 @@ def make_env(target_pos, gui=False, episode_len=8.0, eta=10.0,
         #   외란이 과도하다는 판단(2026-08-06). None이면 환경 기본값.
         mu_max_xy=mu_max_xy,
         mu_max_z=mu_max_z,
+        # ★상자(축별 크기 한계) 적용 여부. False 면 rate 한계만 남는다
+        #   (도달 가능 최대 = pull_rate × episode_len).
+        #   mu_max_xy/z 는 지우지 않는다 — DR·평가의 대본 공격자 진폭 단위이자
+        #   추정기 clip 한계로 계속 쓰이기 때문이다. 그것까지 키우면
+        #   "상자 제거"가 아니라 "공격 증폭"이 된다.
+        mu_clip=mu_clip,
         adv_action_mode=adv_action_mode,
         # ★적대자 배리어 (기본 0 = OFF, 기존 동작과 완전 동일).
         #   경계해가 만드는 세 병리(η 스위치화 / clip 야코비안 0 / tanh 포화)를
         #   최적해를 내부로 옮겨 해소한다. 환경 docstring 참조.
         mu_barrier=mu_barrier,
         mu_barrier_radius=mu_barrier_radius,
+        eps_yaw_rate=eps_yaw_rate,
+        sensor_noise_p=sensor_noise_p,
+        # ★센서 잡음 모수 — 지금까지 CLI 에 없어서 실험에서 바꿀 수 없었다.
+        #   특히 imu_bias_sd 가 방해항 ν = ∫drift dt = σ_b × 200 [m] 를 정한다:
+        #     σ_b=0.02  → 4.0 m  (신호 μ 는 0.1~1.4 m → 식별 불가)
+        #     σ_b=0.002 → 0.4 m  (GPS 보조로 바이어스를 추정·제거한 뒤의 잔여값)
+        #   즉 이 한 모수가 μ 추정 가능성 자체를 결정한다.
+        sensor_noise_v=sensor_noise_v,
+        imu_noise=imu_noise,
+        imu_bias_sd=imu_bias_sd,
+        baro_noise=baro_noise,
+        spoof_velocity=spoof_velocity,
+        kf_q_mudot=kf_q_mudot,
+        # ★추정기 종류. "rhofree" 는 ρ(속도채널 반영 비율)에 무관한 항등식
+        #   w ≡ ∫r_v dt + Z = μ + ν + 잡음 을 측정으로 쓰므로 ρ 를 몰라도 된다
+        #   (실측: kf 는 ρ 에 따라 램프 오차가 127.1% 변하고, rhofree 는 1.1%).
+        estimator=estimator,
+        q_nu_ddot=q_nu_ddot,
+        estimator_box=estimator_box,
+        estimator_clip=estimator_clip,
+        fuse_position=fuse_position,
+        pos_window=pos_window,
+        pos_ref_window=pos_ref_window,
+        baro_weight=baro_weight,
+        baro_window=baro_window,
+        imu_bias_frame=imu_bias_frame,
         # ★과제 규모 (2026-08-28). None이면 환경 기본값 = 기존 동작과 동일.
         #   기만 상자를 없앤 설정에서는 이 셋을 반드시 함께 키워야 한다 —
         #   목표가 실패 반경 밖이면 에피소드가 시작하자마자 실패한다.
@@ -231,24 +390,32 @@ def main(args):
 
     # --- 학습용/평가용 환경 (μ 제약은 물리 법칙이므로 두 환경이 동일) ---
     env      = make_env(target_pos, gui=args.gui, episode_len=args.episode_len,
-                        eta=args.eta, zeta=args.zeta, randomize_target=randomize,
+                        eta=args.eta, eta_dot=args.eta_dot,
+                        zeta=args.zeta, randomize_target=randomize,
                         pull_rate=args.pull_rate,
                         mu_max_xy=args.mu_max_xy, mu_max_z=args.mu_max_z,
                         adv_action_mode=args.adv_action_mode,
                         mu_barrier=args.mu_barrier,
                         mu_barrier_radius=args.mu_barrier_radius,
+                        # ★환경 센서·상자 인자는 단일 출처에서 온다.
+                        #   손으로 나열하면 한 곳만 빠져도 조용히 다른 실험이 된다.
+                        **env_sensor_kwargs(args),
                         target_xy_range=args.target_xy_range,
                         target_z_range=args.target_z_range,
                         fail_radius=args.fail_radius,
                         detect_pfa=args.detect_pfa,
                         detect_tau=args.detect_tau)
     env_eval = make_env(target_pos, gui=False,    episode_len=args.episode_len,
-                        eta=args.eta, zeta=args.zeta, randomize_target=randomize,
+                        eta=args.eta, eta_dot=args.eta_dot,
+                        zeta=args.zeta, randomize_target=randomize,
                         pull_rate=args.pull_rate,
                         mu_max_xy=args.mu_max_xy, mu_max_z=args.mu_max_z,
                         adv_action_mode=args.adv_action_mode,
                         mu_barrier=args.mu_barrier,
                         mu_barrier_radius=args.mu_barrier_radius,
+                        # ★환경 센서·상자 인자는 단일 출처에서 온다.
+                        #   손으로 나열하면 한 곳만 빠져도 조용히 다른 실험이 된다.
+                        **env_sensor_kwargs(args),
                         target_xy_range=args.target_xy_range,
                         target_z_range=args.target_z_range,
                         fail_radius=args.fail_radius,
@@ -271,6 +438,7 @@ def main(args):
     # 일반화가 아니라 암기를 재는 셈이 된다).
     env.reset(seed=args.seed)
     env_eval.reset(seed=args.seed + 10_000)
+    write_run_manifest(run_dir, args, env)
 
     # --- 차원 정보 ---
     state_dim = env.observation_space.shape[0]  # 진짜 x 스택 52 (= 13차원 × 4프레임)
@@ -280,21 +448,33 @@ def main(args):
 
     # 적대자 축별 한계 = 환경의 μ 물리 제약과 반드시 일치해야 한다.
     # (액터 출력 스케일·노이즈 스케일·클리핑이 모두 이 벡터를 기준으로 동작)
-    mu_box  = np.array([env._mu_max_xy, env._mu_max_xy, env._mu_max_z],
-                       dtype=np.float32)
+    # ★--no_mu_clip 이면 환경이 크기 상한을 걸지 않으므로 에이전트의 TD 타깃
+    #   clip 도 걸려서는 안 된다(걸리면 에이전트가 환경보다 좁은 게임을 푼다).
+    #   rate 한계만 남으므로 도달 가능 최대는 pull_rate × episode_len 이다.
+    #   유한한 값을 주는 이유: torch.clamp 에 inf 를 넣으면 이후 연산에서
+    #   0×inf = NaN 이 생길 수 있다.
+    if args.no_mu_clip:
+        mu_box = np.full(3, float(env._pull_rate) * float(args.episode_len),
+                         dtype=np.float32)
+    else:
+        mu_box = np.array([env._mu_max_xy, env._mu_max_xy, env._mu_max_z],
+                          dtype=np.float32)
     # ★velocity 모드에서 "행동 한계"는 μ의 박스가 아니라 μ̇의 rate 한계다.
     #   이래야 탐험 노이즈 σ=0.2가 행동 범위의 20%로 정상 스케일된다
     #   (position 모드에서는 0.2×1.0=0.2 m 인데 한 스텝 허용이 0.033 m라 6배였다).
     if args.adv_action_mode == "velocity":
         adv_max = np.full(3, env._pull_rate, dtype=np.float32)
     else:
-        adv_max = np.array([env._mu_max_xy, env._mu_max_xy, env._mu_max_z],
-                       dtype=np.float32)
+        # position 모드에서는 행동이 곧 μ 이므로 mu_box 와 반드시 같아야 한다.
+        # (기본 설정에서는 위 else 분기와 같은 값 → 기존 동작 그대로)
+        adv_max = mu_box.copy()
 
     # --- 비대칭 RDDPG 에이전트 생성 ---
     agent = RDDPGAsym(
         state_dim=state_dim,
         obs_dim=obs_dim,
+        buffer_size=args.buffer_size,
+        device=args.device,
         user_dim=user_dim,
         adv_dim=adv_dim,
         user_max_action=1.0,       # 정규화된 행동 범위
@@ -315,9 +495,15 @@ def main(args):
         adv_rate_step=(None if args.adv_action_mode == "velocity"
                        else env._pull_rate * env._ctrl_dt),
         adv_action_mode=args.adv_action_mode,
+        critic_adv_projection=args.critic_adv_projection,
         dt=env._ctrl_dt,
         mu_box=mu_box,
         actor_delay=args.actor_delay,  # 크리틱 워밍업 (warm-start 보호)
+        lr_actor=args.lr_actor,
+        policy_freq=args.policy_freq,
+        actor_anchor_coef=args.actor_anchor_coef,
+        actor_grad_clip=args.actor_grad_clip,
+        actor_residual_scale=args.actor_residual_scale,
         gamma=args.gamma,          # 할인율 (기본 0.99 = RDDPGAsym 기본값과 동일)
         lr_adv=args.lr_adv,        # 적대자 감속(two-timescale) — 아래 인자 설명 참조
     )
@@ -329,7 +515,16 @@ def main(args):
     # from-scratch로는 기만 하에서 hover 습득에 실패했으므로(1차 학습 진단),
     # "hover는 이미 아는" Phase 1 사용자 액터에서 출발해 기만 대응에 집중시킨다.
     elif args.warmstart:
-        agent.warmstart_user(args.warmstart)
+        # ★프레임 수를 넘긴다 — 센서 모드에서 52 → 68 로 늘어난 입력을
+        #   프레임 단위로 0 채워 확장할 때 필요하다 (프레임 수는 형상만으로
+        #   유일하게 정해지지 않는다).
+        agent.warmstart_user(args.warmstart, n_frames=env._n_frames)
+        if args.warmstart_critic:
+            agent.warmstart_critic(args.warmstart_critic)
+
+    # Candidate zero: preserves the exact common actor before any critic gradient.
+    # Validation may select this if fine-tuning only damages nominal flight.
+    agent.save(os.path.join(ckpt_dir, "rddpg_asym_init.pt"))
 
     # ---- 워밍업: 버퍼 채우기 ---------------------------------------- #
     # 학습 초반 버퍼가 비어 있으면 배치를 못 만들므로, 먼저 경험을 쌓는다.
@@ -343,6 +538,18 @@ def main(args):
     # 적대자 쪽은 매 스텝 박스 안 균등분포 무작위 μ를 "요청"하고, 환경이 rate
     # 제약을 걸어 실제로는 부드러운 궤적이 된다 (실제 적용값은 info["mu"]).
     use_policy_warmup = bool(args.warmstart or args.load)
+    if args.matched_warmup_rng and use_policy_warmup:
+        raise ValueError("--matched_warmup_rng diagnostic requires from-scratch warmup")
+    if args.matched_warmup_rng:
+        user_seed = np.random.SeedSequence([int(args.seed), 7101]).generate_state(1)[0]
+        attack_seed = np.random.SeedSequence([int(args.seed), 7102]).generate_state(1)[0]
+        warmup_user_rng = np.random.RandomState(user_seed)
+        warmup_attack_rng = np.random.RandomState(attack_seed)
+    else:
+        warmup_user_rng = warmup_attack_rng = np.random
+    warmup_hashes = {k: hashlib.sha256() for k in ("user_action", "attack_request", "transition")}
+    warmup_terms = 0
+    warmup_request_norm = warmup_executed_norm = 0.0
     print(f"[warmup] Collecting {args.warmup_steps} steps "
           f"({'정책+노이즈' if use_policy_warmup else '균등 무작위'}) …")
     state, obs, _ = env.reset()
@@ -350,12 +557,21 @@ def main(args):
         if use_policy_warmup:
             u = agent.select_user_action(obs, add_noise=True)
         else:
-            u = np.random.uniform(-1.0, 1.0, user_dim).astype(np.float32)
-        mu_req = np.random.uniform(-adv_max, adv_max).astype(np.float32)
+            u = warmup_user_rng.uniform(-1.0, 1.0, user_dim).astype(np.float32)
+        mu_req = (np.zeros(3, dtype=np.float32) if args.warmup_attack == "none" else
+                  warmup_attack_rng.uniform(-adv_max, adv_max).astype(np.float32))
         next_state, next_obs, cost, term, trunc, info = env.step(u, mu_req)
         adv_a = np.array(info["mu_dot" if args.adv_action_mode == "velocity" else "mu"],
                          dtype=np.float32)
         mu_pv = np.array(info["mu_prev"], dtype=np.float32)
+        warmup_hashes["user_action"].update(u.tobytes())
+        warmup_hashes["attack_request"].update(mu_req.tobytes())
+        for value in (state, obs, u, adv_a, np.asarray([cost, float(term)], np.float32),
+                      next_state, next_obs, mu_pv):
+            warmup_hashes["transition"].update(np.asarray(value, np.float32).tobytes())
+        warmup_terms += int(term)
+        warmup_request_norm += float(np.linalg.norm(mu_req))
+        warmup_executed_norm += float(np.linalg.norm(adv_a))
         # ★ 버퍼에는 요청값(mu_req)이 아닌 "실제 적용된" μ를 저장한다 —
         #   크리틱은 환경에 실제로 가해진 행동으로 학습해야 하기 때문.
         # 부트스트랩 마스크: 추락(term)일 때만 미래가치 차단. 시간초과(trunc)는 유지.
@@ -366,6 +582,24 @@ def main(args):
             state, obs, _ = env.reset()
         else:
             state, obs = next_state, next_obs
+
+    warmup_audit = dict(steps=args.warmup_steps, attack=args.warmup_attack,
+                        matched_rng=bool(args.matched_warmup_rng),
+                        user_rng_stream=7101 if args.matched_warmup_rng else None,
+                        attack_rng_stream=7102 if args.matched_warmup_rng else None,
+                        user_action_sha256=warmup_hashes["user_action"].hexdigest(),
+                        attack_request_sha256=warmup_hashes["attack_request"].hexdigest(),
+                        transition_sha256=warmup_hashes["transition"].hexdigest(),
+                        terminations=warmup_terms,
+                        mean_request_norm=warmup_request_norm/max(args.warmup_steps, 1),
+                        mean_executed_rate_norm=warmup_executed_norm/max(args.warmup_steps, 1))
+    with open(os.path.join(run_dir, "warmup_audit.json"), "x", encoding="utf-8") as f:
+        json.dump(warmup_audit, f, ensure_ascii=False, indent=2)
+    if args.matched_warmup_rng:
+        # Attack-dependent warmup episode lengths consume different numbers of
+        # target samples. Restart the training target stream so W0/W1 differ in
+        # replay warmup content, not in all subsequent target sequences as well.
+        env.reset(seed=args.seed + 20_000)
 
     # ---- 본 학습 루프 ---------------------------------------------- #
     print(f"[train] critic={args.critic}  "
@@ -424,12 +658,9 @@ def main(args):
         #   최악/최선 비가 RDDPG 3.6배 vs TD3 1.4배였다.
         #   ★시작점만 흔드는 것으로는 부족하다 — 적대자가 1.7초면 자기 선호 방향으로
         #   되돌아가므로 20초 에피소드의 8%만 노출된다. 에피소드 전체를 바꿔야 한다.
-        dr_ep = (args.dr_corner_prob > 0.0
-                 and np.random.rand() < args.dr_corner_prob)
-        if dr_ep:
-            dr_spoofer = CornerSpoofer(mu_max_xy=env._mu_max_xy,
-                                       mu_max_z=env._mu_max_z)
-            dr_spoofer.reset()
+        dr_spoofer = episode_spoofer(
+            env, args.seed, ep, args.dr_corner_prob, args.dr_uniform)
+        dr_ep = dr_spoofer is not None
 
         # --- 한 에피소드 진행 ---
         while not done:
@@ -459,15 +690,35 @@ def main(args):
             agent.store(state, obs, u, mu_exec, cost,
                         next_state, next_obs, float(term), adv_mu_prev=mu_pv)
             step_metrics = agent.train()
+            if not all(np.isfinite(v) for v in step_metrics.values()):
+                raise FloatingPointError(f"Non-finite training metrics at update {agent._total_it}")
+            if agent._total_it >= next_save:
+                agent.save(os.path.join(ckpt_dir, f"rddpg_asym_s{next_save//1000}k.pt"))
+                next_save += args.save_freq
 
             # 적대자 왜곡 크기 ‖μ‖ 추이 기록 (검증 기준 4: clip 경계에 붙박이면
             # cost 부호/η 문제 신호, 0에 붙박이면 η 과대 신호. 전략적으로 변해야 정상).
+            # ★주의: velocity 모드에서 mu_exec 은 μ̇ 이므로 이 값은 ‖μ̇‖ 이고
+            #   rate 한계(pull_rate)에서 포화한다. 아래 mu_abs_norm 이 진짜 ‖μ‖ 다.
             step_metrics["mu_norm"] = float(np.linalg.norm(mu_exec))
+            # ★누적 기만 크기 ‖μ‖ — --no_mu_clip(상자 제거) 의 핵심 관측량이다.
+            #   상자가 없어도 rate 한계가 μ 를 묶는다는 주장을 학습 중에 확인한다
+            #   (도달 가능 최대 = pull_rate × episode_len).  로깅 전용이므로
+            #   실험 자체에는 영향이 없다.
+            step_metrics["mu_abs_norm"] = float(
+                np.linalg.norm(np.asarray(info["mu"], dtype=np.float64)))
+            step_metrics.update(c_user=float(env._last_c_user), c_game=float(cost),
+                                dr_episode=float(dr_ep),
+                                mu_request_norm=float(np.linalg.norm(mu)),
+                                mu_executed_rate_norm=float(np.linalg.norm(info["mu_dot"])),
+                                z_box_hit=float(abs(info["mu"][2]) >= env._mu_max_z - 1e-5))
             logger.step(step_metrics)
 
             ep_cost += cost
             n_steps += 1
             state, obs = next_state, next_obs
+            if args.max_steps is not None and agent._total_it >= args.max_steps:
+                break
 
         extra = {}   # 이 에피소드의 추가 기록(평가 지표 등)
 
@@ -492,9 +743,11 @@ def main(args):
             cl = row.get("mean_critic_loss", float("nan"))
             al = row.get("mean_actor_loss",  float("nan"))
             mn = row.get("mean_mu_norm",     float("nan"))
+            ma = row.get("mean_mu_abs_norm", float("nan"))
             print(f"[train] ep={ep+1:5d}  steps={n_steps:4d}  "
                   f"cost={ep_cost:+8.2f}  "
-                  f"critic={cl:.4f}  actor={al:.4f}  ‖μ‖={mn:.3f}")
+                  f"critic={cl:.4f}  actor={al:.4f}  "
+                  f"‖μ̇‖={mn:.3f}  ‖μ‖={ma:.3f}")
 
         # --- 주기적 체크포인트 저장 ---
         # ★스텝 기준. 에피소드 기준으로 저장하면 붕괴가 길었던 런일수록 후보가
@@ -519,6 +772,15 @@ def main(args):
 if __name__ == "__main__":
     # 커맨드라인 인자 정의 (모든 하이퍼파라미터를 실행 시 조절 가능).
     p = argparse.ArgumentParser()
+    p.add_argument("--buffer_size", type=int, default=1_000_000)
+    p.add_argument("--warmup_attack", default="random", choices=["random", "none"],
+                   help="Use none for a common clean warmup across the matched ablations")
+    p.add_argument("--matched_warmup_rng", action="store_true",
+                   help="Use independent user/attack warmup RNGs and reseed the training target stream afterward")
+    p.add_argument("--critic_adv_projection", default="projected",
+                   choices=["legacy", "projected"],
+                   help="Diagnostic Q action semantics: historical requested rate or environment-executed rate")
+    p.add_argument("--device", default="auto", choices=["auto", "cpu", "cuda"])
     p.add_argument("--critic",        default="both", choices=["obs", "true", "both"],
                    help="크리틱 입력 (3단 ablation): obs=(a) 대칭 baseline / "
                         "true=(b) state-only 비대칭(biased baseline) / "
@@ -537,8 +799,15 @@ if __name__ == "__main__":
                    help="총 그래디언트 스텝 목표. 지정하면 이 값에 도달할 때까지 "
                         "학습하며 max_episodes는 상한으로만 쓰인다")
     p.add_argument("--dr_corner_prob", type=float, default=0.0,
-                   help="확률 p로 에피소드 전체를 무작위 박스 모서리 스크립트 공격으로 "
-                        "대체 (domain randomization). 0=사용 안 함")
+                   help="확률 p로 에피소드 전체를 스크립트 공격으로 대체 "
+                        "(domain randomization). 0=사용 안 함. 방향은 "
+                        "--dr_uniform 으로 고른다")
+    p.add_argument("--dr_uniform", action="store_true",
+                   help="DR 방향을 8개 모서리가 아니라 **구면 균등**으로 뽑는다. "
+                        "'왜 하필 모서리인가' 라는 임의성 비판을 없애고, 평가(방향×속도 "
+                        "격자)와 학습이 같은 분포를 쓰지 않게 해 순환을 끊는다. "
+                        "실측: 모서리 학습 정책은 모서리 평가에서 TD3 대비 4.1배, "
+                        "구면 균등 평가에서 1.26배 우세 — 평가가 학습을 보상하고 있었다")
     p.add_argument("--warmup_steps",  type=int,   default=1000,   # 워밍업 스텝
                    help="학습 전 무작위로 모을 전이 수")
     p.add_argument("--eval_freq",     type=int,   default=100,    # 평가 주기(에피소드)
@@ -555,6 +824,62 @@ if __name__ == "__main__":
                    help="PyBullet GUI 창 표시 (디버깅용, 느림)")
     p.add_argument("--load",          default=None,
                    help="이어서 학습할 체크포인트 경로")
+    # ── 센서 모델 (Phase 7).  sensor_noise_p=0 이면 통째로 꺼지고 Phase 6 와 동일 ──
+    p.add_argument("--sensor_noise_p",    type=float, default=0.0,
+                   help="GPS 위치 잡음 σ_p [m]. ★0 이면 센서 모델 OFF (Phase 6 동일). "
+                        "Phase 7 기본 실험값 1.0")
+    p.add_argument("--spoof_velocity",    default="1.0",
+                   help='속도채널 반영 비율 ρ. 실수[0,1] 또는 "random"(=U[0,1]). '
+                        '학습은 "random" 권장 — 공격자의 채널 선택에 로버스트해야 한다')
+    p.add_argument("--kf_q_mudot",        type=float, default=1e-2,
+                   help="칼만 μ̇ 과정잡음. 140개 격자에서 정한 값 (기존 1e-4 는 100배 오조율)")
+    p.add_argument("--sensor_noise_v",    type=float, default=0.05,
+                   help="GPS 속도(도플러) 잡음 σ_v [m/s]")
+    p.add_argument("--imu_noise",         type=float, default=0.02,
+                   help="관성 속도 백색잡음 σ_i [m/s]")
+    p.add_argument("--imu_bias_sd",       type=float, default=0.02,
+                   help="★가속도계 바이어스 표준편차 σ_b [m/s²]. 방해항 "
+                        "ν = ∫drift dt = σ_b × 200 [m] 를 정한다. "
+                        "0.02=원시 바이어스, 0.002=GPS 보조 추정 후 잔여값. "
+                        "0.02 에서는 방해항이 신호를 압도해 추정기가 무력하다.")
+    p.add_argument("--baro_noise",        type=float, default=0.2,
+                   help="기압계 고도 잡음 σ_a [m]")
+    p.add_argument("--estimator",         type=str,   default="kf",
+                   choices=["kf", "rhofree", "int", "none"],
+                   help="μ 추정기 종류. kf(기본)=속도채널 칼만+위치/기압 융합, "
+                        "rhofree=ρ(속도채널 반영 비율) 무관 항등식 기반 4상태 "
+                        "칼만 [μ,μ̇,ν,ν̇], int=단순 적분, none=추정기 없음. "
+                        "★rhofree 를 쓰면 --kf_q_mudot 1e0 --q_nu_ddot 3e-1 이 "
+                        "환경 내 튜닝 최적값이다(최악 오차 0.823 vs kf 1.080).")
+    p.add_argument("--q_nu_ddot",         type=float, default=3e-1,
+                   help="rhofree 방해항 ν̈ 의 과정잡음. ν = e^p(0) − ∫drift dt 는 "
+                        "초기 위치오차와 IMU 드리프트를 합친 미지항이다. "
+                        "estimator=rhofree 가 아니면 무시된다.")
+    p.add_argument("--no_estimator_box",  action="store_true",
+                   help="추정치 μ̂ 의 clip 을 끈다. ★--no_mu_clip 과 함께 쓸 때 "
+                        "필수 — 안 끄면 μ 는 20 m 까지 가는데 μ̂ 이 상자(1 m)에서 "
+                        "포화해 드론이 큰 기만을 원리적으로 보상할 수 없다 "
+                        "(환경이 assert 로 막는다).")
+    p.add_argument("--estimator_clip",    type=float, default=None,
+                   help="μ̂ clip 반경 [m] (스칼라 → 3축 공통). None 이면 기만 "
+                        "상자를 그대로 쓴다. --no_estimator_box 를 주면 무시된다.")
+    p.add_argument("--no_fuse_position",  action="store_true",
+                   help="검사 B(위치 채널) 융합을 끈다 — 절제실험용. "
+                        "끄면 최악의 경우 이득이 유의하지 않아진다 (t=1.01)")
+    p.add_argument("--pos_window",        type=int,   default=60,
+                   help="검사 B 이동평균 창 [스텝]")
+    p.add_argument("--pos_ref_window",    type=int,   default=10,
+                   help="검사 B 기준 구간 [스텝].  1 ≤ W0 ≤ W 여야 한다")
+    p.add_argument("--baro_weight",       type=float, default=1.0,
+                   help="z축을 검사 C(창평균 기압계)로 대체하는 비중")
+    p.add_argument("--baro_window",       type=int,   default=60,
+                   help="검사 C 이동평균 창 [스텝]")
+    p.add_argument("--imu_bias_frame",    default="body", choices=["body","nav"],
+                   help="가속도계 바이어스를 고정하는 좌표계. body 가 물리적으로 옳다")
+    p.add_argument("--eps_yaw_rate",      type=float, default=0.0,
+                   help="요 각속도 벌점 ε_ω. 비용에 ε_ω·ω_z² 를 더한다. "
+                        "0=기존 동작. 물리 교정값 0.051 (Crazyflie 최대 요 "
+                        "회전율 800°/s 를 위치오차 1 m 와 같게 놓은 값)")
     p.add_argument("--mu_barrier",        type=float, default=0.0,
                    help="적대자 배리어 η_b. 비용에 +η_b·log(1−‖μ‖²/R²) 추가. "
                         "0이면 OFF(기존 동작과 완전 동일). 내부해 m*=√(R²−η_b/(α−η²))")
@@ -563,9 +888,19 @@ if __name__ == "__main__":
                         "(같으면 도달 가능 지점에서 log(0)=−∞)")
     p.add_argument("--eta",           type=float, default=10.0,   # H∞ 왜곡항 계수
                    help="비용의 η (−η²‖μ‖²). 논문 Table A.3 값 10 (기본)")
+    p.add_argument("--eta_dot",       type=float, default=0.0,    # μ̇ 벌점 계수
+                   help="비용의 η_d (−η_d²‖μ̇‖²). 0=끔(기존 동작). η 와 달리 "
+                        "**내부 최적**을 만든다 — η 는 피해와 같은 적분이라 "
+                        "계수의 부호만 남지만(항상 최대 속도 or 포기), η_d 는 "
+                        "상자 포화 덕에 v* = B·√(2α/3)/η_d 에서 봉우리가 생긴다. "
+                        "η_d=3.7→v*=1.0, 12.4→0.30, 24.9→0.15, ≥38.7→공격 포기. "
+                        "velocity 모드에서 적대자 행동이 곧 μ̇ 이므로 w=μ̇ 인 "
+                        "정규 H∞ 게임이 된다(η 는 적분기 상태를 벌하던 것)")
     p.add_argument("--warmstart",     default=None,
                    help="Phase 1 RDDPG 체크포인트 경로 — 사용자 액터만 가져와 "
                         "초기화 (from-scratch hover 습득 실패 대책)")
+    p.add_argument("--warmstart_critic", default=None,
+                   help="clean checkpoint의 critic도 이식. 새 적대자 입력 열은 0으로 확장")
     p.add_argument("--actor_delay",   type=int, default=20000,
                    help="크리틱 워밍업: 처음 N 그래디언트 스텝은 크리틱만 학습 "
                         "(무작위 초기화 크리틱이 warm-start 액터를 파괴하는 것 "
@@ -669,6 +1004,16 @@ if __name__ == "__main__":
                    help="수평 기만 한계 [m] (기본 None=환경값 1.0)")
     p.add_argument("--mu_max_z",      type=float, default=None,
                    help="수직 기만 한계 [m] (기본 None=환경값 0.3)")
+    p.add_argument("--no_mu_clip",     action="store_true",
+                   help="★상자(축별 크기 한계) 제거. μ 에 크기 상한을 걸지 않는다. "
+                        "무제한이 아니다 — rate 한계(pull_rate·Δt)가 남으므로 "
+                        "도달 가능 최대는 pull_rate × episode_len (기본 1.0×20=20 m) "
+                        "이고, 임무는 fail_radius 에서 먼저 끝난다. "
+                        "★--mu_max_xy/z 는 그대로 둘 것 — 그것은 DR·평가의 대본 "
+                        "공격자 진폭 단위다. 함께 키우면 '상자 제거'가 아니라 "
+                        "'공격 증폭'이 되어 옛 결과와 비교가 불가능해진다. "
+                        "★센서 모드와 함께 쓰려면 --estimator_box 를 끌 것 "
+                        "(안 끄면 환경이 assert 로 막는다).")
     p.add_argument("--pull_rate",     type=float, default=None,
                    help="μ 변화율 한계 [m/s] (기본 None=환경 기본값 1.0)")
     p.add_argument("--seed",          type=int,   default=0,
@@ -680,4 +1025,14 @@ if __name__ == "__main__":
                         "느리게(예: 2.5e-5) 두는 two-timescale 감속이 안정화 수단 "
                         "— 적대자가 천천히 강해져 사용자가 따라갈 시간을 확보. "
                         "★ ablation 공정성: (a)/(b)/(c)에 반드시 같은 값 사용")
+    p.add_argument("--lr_actor", type=float, default=1e-4,
+                   help="사용자 actor 학습률. 모든 대조군에 동일하게 적용")
+    p.add_argument("--policy_freq", type=int, default=2,
+                   help="actor/target 갱신 간격. 기본 2는 기존 동작")
+    p.add_argument("--actor_anchor_coef", type=float, default=0.0,
+                   help="warm-start 초기 정책 행동에 대한 MSE 고정 항 계수. 0=끔")
+    p.add_argument("--actor_grad_clip", type=float, default=0.0,
+                   help="사용자 actor gradient global-norm clip. 0=끔")
+    p.add_argument("--actor_residual_scale", type=float, default=1.0,
+                   help="초기 정책에서 허용할 residual 행동 비율 [0,1]. 1=기존 동작")
     main(p.parse_args())

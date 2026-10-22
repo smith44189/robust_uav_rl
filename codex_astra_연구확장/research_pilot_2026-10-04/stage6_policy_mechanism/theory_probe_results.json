@@ -1,0 +1,210 @@
+{
+  "status": "completed",
+  "created_utc": "2026-10-04T15:02:59.696723+00:00",
+  "source_hashes": {
+    "theory_probe.py": "859e0ab61a41d74767127deb4aa819093ab7d48cf5df2ca97aeb34dc9c2cf301",
+    "theory_probe_protocol.json": "dc56a76d34b9d154eccff32861b93bdbf65766532ed6305965d4723891a2dad8"
+  },
+  "initial_state_affine_lines": {
+    "0": [
+      {
+        "attack": 0,
+        "cheap_y": 0,
+        "intercept": "29/1000",
+        "slope": "0",
+        "noquery_branch": "29/1000",
+        "query_branch": "1/5"
+      },
+      {
+        "attack": 1,
+        "cheap_y": 1,
+        "intercept": "29/1000",
+        "slope": "-19/1000",
+        "noquery_branch": "29/1000",
+        "query_branch": "1/100"
+      }
+    ],
+    "1": [
+      {
+        "attack": 0,
+        "cheap_y": 1,
+        "intercept": "421/1000",
+        "slope": "-171/1000",
+        "noquery_branch": "421/1000",
+        "query_branch": "1/4"
+      },
+      {
+        "attack": 1,
+        "cheap_y": 0,
+        "intercept": "671/2000",
+        "slope": "0",
+        "noquery_branch": "671/2000",
+        "query_branch": "3/50"
+      }
+    ]
+  },
+  "exact_optimization": {
+    "minimum": "1193/20000",
+    "breakpoints": [
+      "0",
+      "1/2",
+      "1"
+    ],
+    "minimizing_points": [
+      "1/2",
+      "1"
+    ],
+    "minimizing_intervals": [
+      {
+        "lower": "1/2",
+        "upper": "1"
+      }
+    ],
+    "segments": [
+      {
+        "lower": "0",
+        "upper": "1/2",
+        "intercept": "341/5000",
+        "slope": "-171/10000",
+        "active_attacks": {
+          "0": 0,
+          "1": 0
+        }
+      },
+      {
+        "lower": "1/2",
+        "upper": "1",
+        "intercept": "1193/20000",
+        "slope": "0",
+        "active_attacks": {
+          "0": 0,
+          "1": 1
+        }
+      }
+    ]
+  },
+  "independent_direct_tree_checks": 101,
+  "checked_theta_values": [
+    "0",
+    "1/100",
+    "1/50",
+    "3/100",
+    "1/25",
+    "1/20",
+    "3/50",
+    "7/100",
+    "2/25",
+    "9/100",
+    "1/10",
+    "11/100",
+    "3/25",
+    "13/100",
+    "7/50",
+    "3/20",
+    "4/25",
+    "17/100",
+    "9/50",
+    "19/100",
+    "1/5",
+    "21/100",
+    "11/50",
+    "23/100",
+    "6/25",
+    "1/4",
+    "13/50",
+    "27/100",
+    "7/25",
+    "29/100",
+    "3/10",
+    "31/100",
+    "8/25",
+    "33/100",
+    "17/50",
+    "7/20",
+    "9/25",
+    "37/100",
+    "19/50",
+    "39/100",
+    "2/5",
+    "41/100",
+    "21/50",
+    "43/100",
+    "11/25",
+    "9/20",
+    "23/50",
+    "47/100",
+    "12/25",
+    "49/100",
+    "1/2",
+    "51/100",
+    "13/25",
+    "53/100",
+    "27/50",
+    "11/20",
+    "14/25",
+    "57/100",
+    "29/50",
+    "59/100",
+    "3/5",
+    "61/100",
+    "31/50",
+    "63/100",
+    "16/25",
+    "13/20",
+    "33/50",
+    "67/100",
+    "17/25",
+    "69/100",
+    "7/10",
+    "71/100",
+    "18/25",
+    "73/100",
+    "37/50",
+    "3/4",
+    "19/25",
+    "77/100",
+    "39/50",
+    "79/100",
+    "4/5",
+    "81/100",
+    "41/50",
+    "83/100",
+    "21/25",
+    "17/20",
+    "43/50",
+    "87/100",
+    "22/25",
+    "89/100",
+    "9/10",
+    "91/100",
+    "23/25",
+    "93/100",
+    "47/50",
+    "19/20",
+    "24/25",
+    "97/100",
+    "49/50",
+    "99/100",
+    "1"
+  ],
+  "all_exact_checks_passed": true,
+  "continuation_dp_states": 35,
+  "comparison_only_after_optimization": {
+    "reference_sha256": "c4a635ccb5e9d8393e41c368a43fbb7f434857ebaaabe2627843f4e4699722d8",
+    "reference_path": "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_pilot_2026-10-04\\stage5_exact_query_game\\h3_reference\\cases\\h3_p10_delayed_c1_b1\\result.json",
+    "full_LP_value_as_saved": 0.0587904761904762,
+    "best_fixed_value_as_saved": 0.06820000000000001,
+    "exact_family_value": 0.05965,
+    "remaining_gap_to_full_LP": 0.0008595238095238031,
+    "original_fixed_gap": 0.009409523809523812,
+    "fraction_of_original_gap_closed": 0.9086538461538468,
+    "saved_policy_probabilities_used": false
+  },
+  "interpretation": [
+    "B=1 leaves no query decision after any trusted query result. This cannot demonstrate allocation of later queries based on certified attack consumption.",
+    "A certificate can still change future control: when the sole attack is detected, subsequent cheap sensor labels are clean.",
+    "This one-coin family and its explicit one-flag controller are fixed independently of the saved full LP policy probabilities.",
+    "The full minimizer interval must be reported, not a fitted single theta.",
+    "Any residual gap is relative to this declared policy/controller class; standard exact DP and an affine-envelope calculation are not new research contributions."
+  ]
+}

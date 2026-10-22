@@ -1,0 +1,120 @@
+{
+  "date": "2026-10-13",
+  "audit_type": "Independent design review before the Stage3 learning producer or outcomes were supplied to this auditor",
+  "status": "Recommendations and verification plan; not evidence of a learning advantage",
+  "primary_question": "Does all-size-8-subgroup averaging improve actual shared-parameter policy learning at equal response-generation cost beyond cheap fixed groups and an unnormalized RLOO baseline?",
+  "scope": {
+    "environment": "Constructed finite categorical contextual bandit with actual on-policy response sampling and binary rewards",
+    "allowed_claim": "A controlled learning mechanism check under the recorded prompt distribution, policy family, optimizer, sample budget and reward law",
+    "excluded_claims": [
+      "Language-model reasoning, long-horizon control, real token efficiency or GPU throughput",
+      "A new U-statistic or Rao-Blackwell principle",
+      "Actual learning improvement inferred only from equal expected gradients or lower gradient variance",
+      "A globally conservative scalar surrogate for arbitrary clipped multi-epoch neural GRPO"
+    ]
+  },
+  "recommended_primary_budget_contract": {
+    "responses_per_prompt_per_update": 32,
+    "prompt_law": "The same predeclared prompt distribution or full prompt batch for every method. No rejection or resampling of all-same groups.",
+    "common_parent_batch": "Generate 32 IID on-policy categorical responses for each attempted prompt; every method is charged 32 responses even if random uniforms are paired across arms.",
+    "fixed_group_2": "Average 16 disjoint size-2 groups from the 32 responses",
+    "fixed_group_4": "Average 8 disjoint size-4 groups",
+    "fixed_group_8": "Average 4 disjoint size-8 groups",
+    "fixed_group_16": "Average 2 disjoint size-16 groups",
+    "all_subgroup_k8_n16": "Average two disjoint size-16 supergroups, each averaging every size-8 subgroup",
+    "all_subgroup_k8_n32": "Average every size-8 subgroup of the 32 responses",
+    "rloo32": "Use the entire size-32 group with a leave-one-out mean baseline; a strong low-cost comparator using all pair information",
+    "optional_rloo8": "Average four disjoint size-8 RLOO groups to isolate full-group baseline efficiency",
+    "update_count": "Equal optimizer updates and prompt attempts as well as equal generated responses. A secondary unequal-update experiment must have a separate interpretation.",
+    "reuse": "All subgroups reuse the same generated responses and are not counted as additional generations. Computation for coefficient construction and optimizer work is recorded separately.",
+    "padding": "No padded, enumerated or counterfactual subgroup is called an executed response. Every actual generation, including all-same groups, remains charged."
+  },
+  "target_distinctions": [
+    {
+      "family": "Fixed-K normalized on-policy score update",
+      "meaning": "Changing K can change the prompt weighting and hence the expected update. Finite-K8 preservation is a property, not by itself a desirable research objective.",
+      "binary_reward_identity": "For each prompt with p=P(R=1) in (0,1), let d=E[score|R=1]-E[score|R=0]. The expected normalized K-group update is H_K(p)*d, whereas the true reward gradient is p*(1-p)*d. This remains valid for vector categorical scores; nuisance score variability adds variance without changing the mean.",
+      "mean_reference": "Check subgroup K8 and disjoint K8 against their common expected update; compare all methods against actual expected reward for learning."
+    },
+    {
+      "family": "RLOO",
+      "formula": "A_i=R_i-sum_{j!=i}R_j/(n-1)=n/(n-1)*(R_i-Rbar)",
+      "meaning": "With IID on-policy responses and a detached leave-one-out baseline, the mean score update is the true expected-reward gradient. Do not measure its error against the different normalized K8 target."
+    },
+    {
+      "family": "Dr.GRPO-inspired unnormalized group centering",
+      "formula": "A_i=R_i-Rbar",
+      "finite_group_relation": "For the same fixed n and fixed response weighting, its sampled surrogate and gradient are exactly (n-1)/n times RLOO. Its on-policy score expectation has the same constant factor. This is not an independent direction-improvement mechanism.",
+      "naming": "The fixed-length categorical experiment does not test the response-length correction of full Dr.GRPO. Label the baseline as inspired by its unnormalized advantage convention.",
+      "optimizer_caution": "Scalar gradient factors can be absorbed by an SGD learning rate, while Adam epsilon, clipping and transients can prevent exact scale invariance. Record the definitions instead of treating the names as automatically distinct algorithms."
+    }
+  ],
+  "nuisance_model_requirements": [
+    "Generate nuisance variability through a normalized parameter-dependent categorical policy, not by adding arbitrary noise to a gradient.",
+    "Verify that the recorded score is the derivative of the complete response log probability and that the reward depends only on the declared reward-relevant response component.",
+    "Record whether nuisance and reward-relevant components share parameters. Independent parameter blocks and shared parameters can have different optimizer consequences.",
+    "Include a zero-nuisance control and retain all predeclared nuisance strengths. Do not select only a noise level favorable to subgroup averaging.",
+    "Include shared prompts whose reward gradients disagree, plus a simpler nonconflicting control. A one-direction problem can be solved almost as well by many estimators.",
+    "Exact policy means and gradients are evaluation references, not inputs to practical training or outcome-dependent sampling."
+  ],
+  "loss_and_optimizer_contract": {
+    "normalization": "Freeze ddof, standard-deviation epsilon, all-same-group zero handling and advantage detachment. The Stage2 decimal homogeneous reward correction must remain covered.",
+    "categorical_response": "A response is one complete sampled categorical outcome in this pilot; its cost proxy is one response, not one natural-language token.",
+    "one_fresh_update": "With a single update evaluated at the sampling policy, likelihood ratios equal one and clipping is inactive. Such a test concerns the on-policy score update rather than the repeated-epoch behavior of PPO clipping.",
+    "if_repeated_updates_are_added": "Freeze sampling-policy log probabilities and coefficients; record optimizer steps separately. Signed positive/negative subgroup coefficients must be preserved at active clipping. Mean advantage alone is insufficient for general finite-alphabet rewards.",
+    "if_variable_tokens_are_added": "Apply the min/max clipping operation to each token before taking each response's token mean; do not clip a mean ratio. Random subgroup-total-token denominators are outside the verified compression contract.",
+    "sgd": "Equal expected gradients imply equal expected one-step parameter displacement, not equal expected reward after a nonlinear finite step.",
+    "adam": "Record beta1, beta2, epsilon, initialization, bias correction and sign convention. Equal expected gradients or reduced gradient variance do not guarantee better Adam trajectories.",
+    "gradient_clipping": "Record every applied clip. Clipping changes the actual estimator and can erase the expected-update identity. A claimed non-clipping regime needs measured clip counts."
+  },
+  "tuning_and_confirmation": {
+    "equal_opportunity": "Give every method the same predeclared learning-rate search grid within each optimizer. A single shared rate can disadvantage unnormalized baselines because gradient scales differ.",
+    "selection": "Select from development seeds only, using the same actual-reward metric and rule for every method. Prefer one selected rate per method and optimizer across the declared cases, rather than tuning every test condition separately.",
+    "transparency": "Retain and report all development rates, case-level results and selection scores; preserve ties under a fixed deterministic rule.",
+    "confirmation": "Freeze source, model, cases, budgets, initializations, chosen rates and metric before disjoint confirmation seeds. Report paired seed uncertainty without treating checkpoints or responses as independent replications.",
+    "failure": "Keep numerical failures and budget overflows in the disposition table. Do not replace them with newly favorable seeds or silently shorten their cost accounting."
+  },
+  "recommended_metrics": {
+    "primary": "Area under the exact expected-reward learning curve against cumulative actual training responses over a fixed budget, using a frozen checkpoint grid and explicit quadrature rule",
+    "secondary": [
+      "Final exact expected reward at the fixed response budget",
+      "Per-prompt reward, aggregate reward and initial-to-final improvement",
+      "Paired differences versus disjoint K8 and versus the development-selected strongest practical baseline",
+      "Gradient norm, gradient clipping count, nuisance-component norm, parameter norm and policy entropy as diagnostics"
+    ],
+    "uncertainty": "Training seeds are the independent units. Use paired seed differences and retain case-level estimates; provide a predeclared equal-case aggregate if desired. Avoid unstable relative percentages when the denominator is near zero.",
+    "exact_evaluation": "Enumerating the finite response space gives noise-free expected reward conditional on each trained policy. It is privileged evaluation, not extra sampled training evidence; charge zero sampled evaluation responses but record analytic evaluations separately.",
+    "sampled_evaluation_if_used": "Use fresh independent evaluation namespaces and report evaluation responses separately from training. Never use the final confirmation evaluation to select a checkpoint or rate.",
+    "target_attainment": "If sample cost to a reward threshold is shown, freeze the threshold before outcomes and mark nonattainment as censored. Do not discard nonattaining arms or average only successful costs."
+  },
+  "independent_verification_plan": [
+    "Snapshot hashes of the protocol, scientific source, Stage2 dependencies and saved data before importing any producer module; disable bytecode writes.",
+    "Independently enumerate categorical probabilities, reward means and score expectations; verify complete-policy scores by finite differences or autograd of log probabilities.",
+    "On small actual sampled batches, enumerate all size-K subsets and compare advantages, loss and vector gradients with hypergeometric compression, including all-same and active-clipping controls where applicable.",
+    "Use saved actions, parameters and optimizer states to replay selected complete learning trajectories with separate arithmetic for coefficients, gradients, SGD and Adam. Sample initial, intermediate and final steps across all methods and model conditions.",
+    "Verify identical initial parameters, intended random-number pairing, distinct confirmation seeds and exact training/evaluation generation counts. Reusing random numbers does not remove either arm's charged generation cost.",
+    "Independently recompute reward curves, cost axes, AUC, final values, development choices and paired confirmation summaries from raw traces.",
+    "Check that exact means, true gradients and future evaluation outcomes enter only evaluation or explicitly privileged diagnostic arms, never the practical update or stopping decisions.",
+    "Confirm all predeclared arms and failed/censored runs are represented, and all protected Stage2 sources and results remain unchanged."
+  ],
+  "decision_guidance_not_a_new_success_threshold": [
+    "A subgroup advantage over disjoint K8 supports a variance-reduction mechanism only within the preserved K8 target.",
+    "If small fixed groups or RLOO match or exceed actual-reward learning at the same generation cost, do not claim useful overall sample efficiency solely from the K8 comparison.",
+    "A gain confined to one constructed nuisance level, optimizer or development-selected condition warrants a restricted mechanism conclusion, not a general algorithm recommendation.",
+    "A null result is retained as a reason to stop this particular method candidate; it does not disprove subgroup identities or all possible RLVR uses.",
+    "Even a confirmed toy gain requires a distinct practical contribution and prior-work gap before committing to LLM or large GPU experiments."
+  ],
+  "primary_definition_sources_checked": [
+    {
+      "title": "Back to Basics: Revisiting REINFORCE Style Optimization for Learning from Human Feedback in LLMs",
+      "url": "https://arxiv.org/html/2402.14740v2",
+      "use": "RLOO as a REINFORCE-style baseline; the exact finite-n relation above is direct algebra for this pilot, not a new paper contribution."
+    },
+    {
+      "title": "Understanding R1-Zero-Like Training: A Critical Perspective",
+      "url": "https://arxiv.org/html/2503.20783v2",
+      "version_date": "2025-10-06",
+      "use": "Section 3 defines normalized GRPO and Dr.GRPO's removal of length and standard-deviation normalization. The fixed-length pilot tests only the unnormalized-advantage part."
+    }
+  ]
+}

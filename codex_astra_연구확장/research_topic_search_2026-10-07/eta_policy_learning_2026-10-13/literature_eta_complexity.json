@@ -1,0 +1,120 @@
+{
+  "audit_date": "2026-10-13",
+  "owned_file": "literature_eta_complexity.json",
+  "old_files_read_only": [
+    "research_reset_2026-10-13/eta_safe_learning_upper_bound.md",
+    "research_reset_2026-10-13/literature_boundary_scope.json"
+  ],
+  "decision": {
+    "product_exponent_novel": false,
+    "generic_confidence_method_novel": false,
+    "direct_entire_problem_theorem_identified": false,
+    "closest_overlap": "The epsilon^-2 times Slater-margin^-2 rate and its underlying mixture-sensitivity mechanism are already explicit in Vaswani, Yang and Szepesvari (NeurIPS 2022).",
+    "remaining_defensible_scope": "A sharp realization of that known strict-feasibility hardness inside the correlated-proxy model, tied to its previously derived dynamics-conditioned threshold, exact safety-regret price and boundary discontinuity. The nonlinear dependence of F on q(P) means existing CMDP theorems cannot simply be invoked without a reduction.",
+    "publication_gate": "Product rate plus a confidence-interval learner alone is insufficient as a new three-month main contribution. Preserve the structural question and results; assess whether their joint characterization supplies a substantive new conclusion.",
+    "no_global_rejection": "This does not refute the threshold or exact-price theorem, and does not establish that the entire correlated-proxy problem is already solved."
+  },
+  "target_and_parameter_mapping": {
+    "current_target": "With probability at least 1-delta, output u with F_l,p(u)>=-eta and H_p(u)<=inf_{v:F_l,p(v)>=-eta}H_p(v)+epsilon_perf.",
+    "crucial_distinction": "The benchmark is the eta-safe optimum. This is strict feasibility for a shifted constraint, even though eta was introduced as a relaxation of original no-harm safety.",
+    "original_relaxed_target": "Output F_l,p(u)>=-eta while comparing performance to the EXACT-zero-safe optimum is a different and often easier task.",
+    "local_hard_region": "For p<p0 and u in [0,1], F_l,p(u)=-d(p)u with d(p)>0; negative u is dominated by the reference.",
+    "slater_identity": "max_u [F_l,p(u)+eta]=eta, attained at u=0. Thus the Slater margin is exactly eta in this region.",
+    "active_constraint": "If eta/d(p) lies below the unconstrained regret minimizer, the safe optimum is u*=eta/d(p) and regret locally decreases linearly with u.",
+    "sensitivity": "When d(p)=Theta(eta) and d'(p) stays nonzero, changing p by Theta(eta*epsilon_perf) changes the safety cap by Theta(epsilon_perf). Bernoulli KL is quadratic in this parameter difference on an interior p interval.",
+    "originality_status": "This reproduces a known small-margin sensitivity mechanism in a constrained optimization problem. Establishing its faithful occurrence under the coupled correlated-reward and occupancy model is a specific structural result, not a new generic rate."
+  },
+  "primary_sources": [
+    {
+      "id": "VASWANI_YANG_SZEPESVARI_NEURIPS2022",
+      "title": "Near-Optimal Sample Complexity Bounds for Constrained MDPs",
+      "authors": "Sharan Vaswani; Lin F. Yang; Csaba Szepesvari",
+      "publication": "NeurIPS 2022, volume 35",
+      "urls": [
+        "https://papers.nips.cc/paper_files/paper/2022/hash/14a5ebc9cd2e507cd811df78c15bf5d7-Abstract-Conference.html",
+        "https://arxiv.org/html/2206.06270",
+        "https://proceedings.neurips.cc/paper_files/paper/2022/file/14a5ebc9cd2e507cd811df78c15bf5d7-Paper-Conference.pdf"
+      ],
+      "sections_read": "Problem Formulation; Theorem 5.1; Section 7 and Theorem 7.1; Appendix E.1.",
+      "assumptions": "Finite discounted CMDP, known bounded per-step reward and constraint reward, unknown transition matrix, generative sampling; Slater zeta=max_pi V_c^pi-b.",
+      "verified_rate": "Strict-feasibility upper and minimax lower bounds have dependence epsilon^-2*zeta^-2, with additional SA and (1-gamma)^-5 factors and logarithms. Theorem 5.1's N is per state-action row.",
+      "exact_mechanism": "Appendix E.1 uses two arms: rewards H and zero, constraint means b-zeta and b+zeta. A constraint-mean error epsilon' shifts the optimal mixture and creates reward error of order H*epsilon'/zeta. It therefore requires epsilon'=O(epsilon*zeta/H).",
+      "mapping_limit": "Our F_{r,P} contains q(P)-dependent normalization and a norm residual, rather than a fixed known per-step reward. The theorem is not an automatic black-box solution to the full correlated-proxy problem.",
+      "implication": "The product exponent and small-margin mixture sensitivity cannot be claimed as first discoveries."
+    },
+    {
+      "id": "BESIDE_NEURIPS2022",
+      "title": "Active Learning with Safety Constraints",
+      "authors": "Romain Camilleri; Andrew Wagenmaker; Jamie Morgenstern; Lalit Jain; Kevin Jamieson",
+      "publication": "NeurIPS 2022",
+      "urls": [
+        "https://arxiv.org/html/2206.11183",
+        "https://papers.nips.cc/paper_files/paper/2022/file/d6929af3791b2cec21c136b573aa87f2-Paper-Conference.pdf"
+      ],
+      "sections_read": "Definition 1.1; Theorem 1; Appendix Theorem 2 and Lemma A.1.",
+      "assumptions": "Finite known action/answer feature sets, unknown linear reward and safety parameters, noisy observations.",
+      "verified_target": "The main guarantee permits safety violation epsilon and compares reward with the originally safe optimum. Complexity balances safety gaps and optimality gaps.",
+      "implication": "Using epsilon for BOTH approximate safety and reward is not the same guarantee as our exact eta-shifted safety plus epsilon_perf optimality against the eta-safe optimum.",
+      "no_contradiction": "A rate without a separate eta^-2 factor for the easier relaxed target does not contradict the proposed product lower bound for our stricter target."
+    },
+    {
+      "id": "LIU_YANG_VASWANI_LINEAR_CMDP",
+      "title": "Sample Complexity Bounds for Linear Constrained MDPs with a Generative Model",
+      "authors": "Xingtu Liu; Lin F. Yang; Sharan Vaswani",
+      "publication": "arXiv 2507.02089, first submitted 2025-07-02; venue status not relied on in this audit",
+      "urls": [
+        "https://arxiv.org/abs/2507.02089",
+        "https://arxiv.org/html/2507.02089"
+      ],
+      "sections_read": "Theorem 4; Corollary 9; associated strict-feasibility transfer argument.",
+      "verified_result": "Theorem 4 contrasts relaxed-feasibility error O(f) with strict-feasibility reward error O(f/[zeta*(1-gamma)]). Corollary 9 instantiates the product zeta^-2*epsilon^-2 dependence for linear CMDPs.",
+      "assumptions": "Known linear features and generative access; MDP-solver and policy-evaluation oracle guarantees for linear reward/constraint combinations.",
+      "implication": "Constraint tightening and inverse-margin error amplification are established general techniques. Nonlinear occupancy functionals require additional justification, but reusing these principles is not a new algorithm."
+    }
+  ],
+  "current_upper_bound_review": {
+    "claim_from_old_note": "For the one-unknown-Bernoulli-row family, N>=2 L^2 (2+M/eta)^2 log(2/delta)/epsilon_perf^2 suffices; old explicit constants L=5.2,M=0.7 are conservative.",
+    "proof_classification": "Standard confidence-set robustification, scaling a feasible comparator toward the known reference, and uniform continuity over the unknown parameter.",
+    "valid_strength": "The argument covers model estimates, q estimates and policy choice based on the same observations; it does not require independent nuisance fits.",
+    "limits": [
+      "One fixed-N event is not an anytime stopping guarantee.",
+      "The stated constants do not measure the best possible confidence-tightening baseline.",
+      "One-dimensional interval optimization is not a general tabular CMDP or neural RL solver.",
+      "A numerically small objective error does not alone prove constraint feasibility."
+    ],
+    "empirical_interpretation": "An exact interval method may substantially improve finite-budget decisions over the deliberately loose L=5.2 construction. That is a comparison of certificate tightness, not sufficient evidence of a new sample-complexity rate or method superiority."
+  },
+  "lower_bound_scope_checks": [
+    "Explicitly state the eta and epsilon_perf ranges for which both hard models remain in the active-constraint region and all state, reward-variance and observation-probability bounds are uniform.",
+    "The product lower bound is a worst-case statement over p=p(eta,epsilon_perf) or a specified local family. Do not assert it at every fixed p, particularly the critical p0.",
+    "Specify whether the theorem lower-bounds expected sample size, a fixed budget, or a high-probability stopping time. These are different statements.",
+    "Use one common observation model and the same structural knowledge for the upper and lower bounds; do not give the upper bound an exact q or derivative oracle unavailable to the lower bound.",
+    "Because the only unknown row is Bernoulli(p), count informative root-row observations. Sampling known absorbing rows adds cost but no information.",
+    "Separate the joint (safety and performance) error guarantee from separate delta allocations. Apply the change-of-measure inequality to a genuinely incompatible answer event.",
+    "Under the bounded reward transformation, eta and epsilon_perf must both be expressed in the same scaled reward units.",
+    "Matching eta and epsilon exponents does not establish optimal dependence on state dimension, discount, correlation endpoints or all constants."
+  ],
+  "experiment_fairness": {
+    "required_strong_comparators": [
+      "A single-model confidence-tightening method using the same Bernoulli confidence interval and the exact scalar constraint structure.",
+      "The interval-robust policy using valid global optimization over the SAME parameter confidence set.",
+      "An uncertified plug-in policy, labeled explicitly as lacking the same guarantee, to expose the cost of statistical protection.",
+      "The true-model eta-safe optimum only as an evaluation oracle, never as an inference input."
+    ],
+    "avoid_weak_self_baseline": "Do not claim algorithmic superiority solely from beating the old globally loose L=5.2 sufficient bound. Compute a valid tighter analytic or interval-local bound before using confidence-tightening as a strong efficiency comparator.",
+    "common_costs": "Use matched generated Bernoulli observations, report physical shared-data counts separately from per-method logical charges, and include pilot/tuning interaction costs where applicable.",
+    "stopping": "If selecting the first certified checkpoint, use an explicit finite-checkpoint delta allocation or an anytime confidence sequence. Do not sum cumulative checkpoint budgets as newly generated interactions.",
+    "outcomes": "Retain reference-policy outputs, abstention and capped runs; compare safety and performance under the same target and error budget. Do not count fewer accepted improvements as an efficiency gain.",
+    "interpretation": "A method that exploits exact one-dimensional structure is a justified baseline/specialized implementation. Equal outputs after granting another solver the same structural theorem do not invalidate the theorem."
+  },
+  "recommended_claim_language": {
+    "acceptable": "We characterize safe improvement and the induced learning boundary for correlated reward uncertainty. On an explicit family, the eta-safe optimization problem realizes the known inverse-Slater-margin sample-cost mechanism, and our upper and lower bounds characterize its eta/epsilon dependence.",
+    "unacceptable": [
+      "We first discover eta^-2 epsilon^-2 safety learning complexity.",
+      "BESIDE contradicts this lower bound because it has epsilon^-2 complexity.",
+      "This proves all safe RL needs inverse eta-squared sampling.",
+      "The interval method is a novel algorithm because it outperforms a deliberately conservative global Lipschitz certificate."
+    ],
+    "next_paper_gate": "Keep the current title question about correlated-proxy feasibility, safety price and learnability. A product-rate theorem should be supporting characterization; a top-conference contribution still needs the new structural conclusions to be consequential beyond this one-dimensional reduction."
+  }
+}

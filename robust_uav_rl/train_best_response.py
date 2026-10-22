@@ -40,8 +40,10 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from robust_uav_rl.envs import JammingDroneEnv
 from robust_uav_rl.algos import RDDPGAsym
+from robust_uav_rl.utils.run_manifest import write_run_manifest
 from robust_uav_rl.utils.logger import Logger
-from robust_uav_rl.train_phase2 import make_env
+from robust_uav_rl.train_phase2 import (make_env, add_env_sensor_args,
+                                        env_sensor_kwargs)
 
 
 def evaluate_attack(env_eval, agent, n_episodes: int = 5):
@@ -87,27 +89,32 @@ def main(args):
     target_pos = np.array([0.0, 0.0, 1.0], dtype=np.float32)
     randomize  = not args.fixed_target
     env      = make_env(target_pos, gui=False, episode_len=args.episode_len,
-                        eta=args.eta, zeta=args.zeta, randomize_target=randomize,
+                        eta=args.eta, eta_dot=args.eta_dot,
+                        zeta=args.zeta, randomize_target=randomize,
                         mu_max_xy=args.mu_max_xy, mu_max_z=args.mu_max_z,
                         adv_action_mode=args.adv_action_mode,
                         target_xy_range=args.target_xy_range,
                         target_z_range=args.target_z_range,
                         fail_radius=args.fail_radius,
                         detect_pfa=args.detect_pfa,
-                        detect_tau=args.detect_tau)
+                        detect_tau=args.detect_tau,
+                        **env_sensor_kwargs(args))
     env_eval = make_env(target_pos, gui=False, episode_len=args.episode_len,
-                        eta=args.eta, zeta=args.zeta, randomize_target=randomize,
+                        eta=args.eta, eta_dot=args.eta_dot,
+                        zeta=args.zeta, randomize_target=randomize,
                         mu_max_xy=args.mu_max_xy, mu_max_z=args.mu_max_z,
                         adv_action_mode=args.adv_action_mode,
                         target_xy_range=args.target_xy_range,
                         target_z_range=args.target_z_range,
                         fail_radius=args.fail_radius,
                         detect_pfa=args.detect_pfa,
-                        detect_tau=args.detect_tau)
+                        detect_tau=args.detect_tau,
+                        **env_sensor_kwargs(args))
 
     # 환경 RNG(목표 무작위화) 시드 주입 — 본안 학습 스크립트와 동일 규약.
     env.reset(seed=args.seed)
     env_eval.reset(seed=args.seed + 10_000)
+    write_run_manifest(run_dir, args, env)
 
     dim = env.observation_space.shape[0]
     mu_box = np.array([env._mu_max_xy, env._mu_max_xy, env._mu_max_z],
@@ -119,6 +126,7 @@ def main(args):
     # --- BR 공격자 에이전트: 피해자 동결 + 적대자/크리틱만 학습 ---
     agent = RDDPGAsym(
         state_dim=dim, obs_dim=dim, user_dim=4, adv_dim=3,
+        buffer_size=args.buffer_size, device=args.device,
         adv_max_action=adv_max,
         critic_mode="both",          # 공격자에게 가장 강한 정보 조건 (x+õ)
         # ★ 여기서 학습하는 주체는 적대자(최대화자)다. 최적화기가 끌리는 방향의
@@ -193,12 +201,19 @@ def main(args):
             agent.store(state, obs, u, mu_exec, c, ns, no, float(term),
                         adv_mu_prev=mu_pv)
             step_metrics = agent.train()
+            if not all(np.isfinite(v) for v in step_metrics.values()):
+                raise FloatingPointError(f"Non-finite training metrics at update {agent._total_it}")
+            if agent._total_it >= next_save:
+                agent.save(os.path.join(ckpt_dir, f"br_s{next_save//1000}k.pt"))
+                next_save += args.save_freq
             step_metrics["mu_norm"] = float(np.linalg.norm(mu_exec))
             logger.step(step_metrics)
 
             ep_cost += c
             n_steps += 1
             state, obs = ns, no
+            if args.max_steps is not None and agent._total_it >= args.max_steps:
+                break
 
         extra = {}
         if (ep + 1) % args.eval_freq == 0:
@@ -234,6 +249,8 @@ def main(args):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
+    p.add_argument("--buffer_size", type=int, default=1_000_000)
+    p.add_argument("--device", default="auto", choices=["auto", "cpu", "cuda"])
     p.add_argument("--victim",        required=True,
                    help="공격할 피해자 정책 체크포인트 "
                         "(RDDPGAsym 'user_actor' 또는 TD3 'actor' 자동 감지)")
@@ -258,6 +275,9 @@ if __name__ == "__main__":
                    help="체크포인트 저장 주기 [그래디언트 스텝]")
     p.add_argument("--log_freq",      type=int,   default=10)
     p.add_argument("--episode_len",   type=float, default=8.0)
+    p.add_argument("--eta_dot",       type=float, default=0.0,
+                   help="비용의 η_d (−η_d²‖μ̇‖²). ★본안 학습과 반드시 일치시킬 것★ "
+                        "— BR 은 환경 비용을 최대화하므로 다르면 다른 게임을 푼다")
     p.add_argument("--eta",           type=float, default=10.0,
                    help="objective=game일 때의 η (track이면 미사용). 논문 Table A.3 값 10")
     p.add_argument("--fixed_target",  action="store_true")
@@ -298,4 +318,7 @@ if __name__ == "__main__":
                         "피해자의 가치를 먼저 학습하는 스텝 수")
     p.add_argument("--seed",          type=int,   default=0,
                    help="BR 학습 seed — 복수 seed로 돌려 최강 공격을 보고할 것")
+    # ★피해자가 학습된 환경과 정확히 같은 설정을 줘야 한다 — 다르면 BR 은 다른
+    #   게임을 푸는 셈이 되어 "상자 없이도 유계"라는 검증이 무의미해진다.
+    add_env_sensor_args(p)
     main(p.parse_args())

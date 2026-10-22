@@ -1,27 +1,29 @@
-# ---- 학습/평가 산출물 (코드 롤백 목적의 저장소이므로 추적하지 않음) ----
-# 학습 로그·체크포인트 (수 GB까지 커질 수 있음)
-logs/
-# 학습·평가 스크립트의 콘솔 출력 리다이렉트 파일
-*.out
-# run_*.sh 의 진행 로그 (*.out 과 같은 성격)
-*.log
-# 비행 기록 등 시뮬레이션 산출물
-results/
-
-# ---- 외부 의존성 ----
-# 별도 git 저장소로 관리되는 시뮬레이터 (utiasDSL/gym-pybullet-drones 클론)
-gym-pybullet-drones/
-
-# ---- 파이썬/에디터 부산물 ----
+# Scientific source/results/logs are intentionally retained in ordinary Git.
+# Large binary artifacts are preserved in the private research archive Release.
 __pycache__/
-*.pyc
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
 .vscode/
-
-# ---- 대용량 모델 파일 (logs/ 밖에 실수로 생길 경우 대비한 안전망) ----
+.claude/
+.env
+.env.*
 *.pt
-
-# ---- 평가 산출물 중 재생성 가능한 대용량 ----
-# 에피소드별 원시 덤프 (약 20 MB). 요약 CSV(dr.csv 등)는 추적하므로 결과는 보존된다.
-*_per_episode.csv
-# 애니메이션 (약 28 MB). eval/plot_traj3d.py 로 언제든 재생성 가능.
+*.pth
+*.ckpt
+*.npz
+*.gz
 *.gif
+*.mp4
+*.avi
+*.mov
+*.bin
+*.zip
+/tmp/
+/codex_astra_연구확장/research_topic_search_2026-10-07/literature_dr/RoML-pearl/
+/codex_astra_연구확장/research_topic_search_2026-10-07/literature_dr/RoML-maml/
+/codex_astra_연구확장/research_topic_search_2026-10-07/literature_dr/RobustMetaRL/
+/codex_astra_연구확장/research_topic_search_2026-10-07/literature_dr/PDTS/
+/.restore_downloads/

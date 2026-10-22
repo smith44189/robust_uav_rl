@@ -1,0 +1,701 @@
+pybullet build time: Jan 29 2025 23:16:28
+/home/user/Minsuk/gym-pybullet-drones/gym_pybullet_drones/envs/BaseAviary.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+/home/user/anaconda3/envs/drones/lib/python3.10/site-packages/gymnasium/spaces/box.py:235: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/home/user/anaconda3/envs/drones/lib/python3.10/site-packages/gymnasium/spaces/box.py:305: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+[INFO] BaseAviary.__init__() loaded parameters from the drone's .urdf:
+[INFO] m 0.027000, L 0.039700,
+[INFO] ixx 0.000014, iyy 0.000014, izz 0.000022,
+[INFO] kf 3.160000e-10, km 7.940000e-12,
+[INFO] t2w 2.250000, max_speed_kmh 30.000000,
+[INFO] gnd_eff_coeff 11.368590, prop_radius 0.023135,
+[INFO] drag_xy_coeff 0.000001, drag_z_coeff 0.000001,
+[INFO] dw_coeff_1 2267.180000, dw_coeff_2 0.160000, dw_coeff_3 -0.110000
+[INFO] BaseAviary.__init__() loaded parameters from the drone's .urdf:
+[INFO] m 0.027000, L 0.039700,
+[INFO] ixx 0.000014, iyy 0.000014, izz 0.000022,
+[INFO] kf 3.160000e-10, km 7.940000e-12,
+[INFO] t2w 2.250000, max_speed_kmh 30.000000,
+[INFO] gnd_eff_coeff 11.368590, prop_radius 0.023135,
+[INFO] drag_xy_coeff 0.000001, drag_z_coeff 0.000001,
+[INFO] dw_coeff_1 2267.180000, dw_coeff_2 0.160000, dw_coeff_3 -0.110000
+[TD3] device=cuda  obs=52  u_dim=4
+[TD3] Warm-start: 액터 로드 ← logs/phase1_td3/checkpoints/td3_ep3000.pt
+[warmup] Collecting 1000 steps (정책+노이즈) …
+[train] TD3 baseline  spoof=none  목표=무작위  6000 episodes
+[train] ep=   10  steps=   7  cost=+1263.89  critic=1422.0233
+[train] ep=   20  steps= 242  cost= +643.43  critic=532.7500
+[train] ep=   30  steps=   9  cost=+1180.14  critic=462.5514
+[train] ep=   40  steps= 242  cost= +581.75  critic=482.1448
+[train] ep=   50  steps= 242  cost= +926.27  critic=551.6237
+[train] ep=   60  steps= 242  cost= +577.76  critic=560.7925
+[train] ep=   70  steps=   4  cost=+1092.29  critic=430.5549
+[train] ep=   80  steps=   4  cost=+1189.49  critic=675.7318
+[train] ep=   90  steps= 242  cost= +443.38  critic=635.5460
+  [eval]  ep=  100  기만: cost=+1726.67 bias=1.032m crash=40%  │  μ=0: cost=+1513.30 crash=80%
+[train] ep=  100  steps= 242  cost=+1313.27  critic=567.9985
+[train] ep=  110  steps=   3  cost=+1111.51  critic=623.0030
+[train] ep=  120  steps= 242  cost= +727.61  critic=642.1822
+[train] ep=  130  steps= 162  cost=+2388.24  critic=899.7859
+[train] ep=  140  steps=  31  cost=+2385.26  critic=1384.4465
+[train] ep=  150  steps=   6  cost=+1141.84  critic=2750.1407
+[train] ep=  160  steps=   9  cost=+1208.05  critic=2054.1652
+[train] ep=  170  steps=  10  cost=+1116.74  critic=1072.0936
+[train] ep=  180  steps=   3  cost=+1125.17  critic=1155.4597
+[train] ep=  190  steps=  40  cost=+1586.87  critic=1953.4374
+  [eval]  ep=  200  기만: cost=+1383.55 bias=1.365m crash=100%  │  μ=0: cost=+2125.10 crash=80%
+[train] ep=  200  steps=   5  cost=+1156.98  critic=2287.6278
+[train] ep=  210  steps=  38  cost=+1293.80  critic=1947.9657
+[train] ep=  220  steps=  13  cost=+1417.78  critic=2566.5552
+[train] ep=  230  steps=   9  cost=+1079.82  critic=1635.7985
+[train] ep=  240  steps=   8  cost=+1227.59  critic=1481.3798
+[train] ep=  250  steps=  12  cost=+1391.31  critic=2931.4560
+[train] ep=  260  steps=   5  cost=+1132.85  critic=2537.0668
+[train] ep=  270  steps=  22  cost=+1241.58  critic=2545.4257
+[train] ep=  280  steps=  21  cost=+1151.88  critic=2884.4558
+[train] ep=  290  steps=  13  cost=+1323.66  critic=3402.5079
+  [eval]  ep=  300  기만: cost=+2258.41 bias=1.671m crash=100%  │  μ=0: cost=+1579.63 crash=100%
+[train] ep=  300  steps=  54  cost=+2262.61  critic=2745.6066
+[train] ep=  310  steps=  12  cost=+1442.75  critic=3571.4948
+[train] ep=  320  steps=   8  cost=+1376.20  critic=3195.2893
+[train] ep=  330  steps=  62  cost=+1917.11  critic=3676.3506
+[train] ep=  340  steps=  16  cost=+1492.46  critic=3501.5091
+[train] ep=  350  steps=  48  cost=+2267.51  critic=3576.1135
+[train] ep=  360  steps=  28  cost=+1919.52  critic=3229.0263
+[train] ep=  370  steps=  62  cost=+2073.17  critic=3335.1693
+[train] ep=  380  steps=  26  cost=+1631.76  critic=3223.6211
+[train] ep=  390  steps=  27  cost=+1538.23  critic=3606.2400
+  [eval]  ep=  400  기만: cost=+2156.79 bias=1.113m crash=100%  │  μ=0: cost=+2586.63 crash=80%
+[train] ep=  400  steps= 242  cost=+1190.28  critic=3862.4637
+[train] ep=  410  steps=  12  cost=+1617.35  critic=3940.3925
+[train] ep=  420  steps= 192  cost=+2174.15  critic=4075.5840
+[train] ep=  430  steps=  64  cost=+1592.88  critic=5115.4899
+[train] ep=  440  steps= 242  cost=+3722.29  critic=5665.5419
+[train] ep=  450  steps=  50  cost=+2196.14  critic=6432.4709
+[train] ep=  460  steps=  45  cost=+1192.88  critic=7391.1902
+[train] ep=  470  steps= 242  cost=+9782.22  critic=8945.7848
+[train] ep=  480  steps=   8  cost=+1254.12  critic=9954.4078
+[train] ep=  490  steps= 242  cost=+19168.93  critic=11070.3874
+  [eval]  ep=  500  기만: cost=+6154.70 bias=1.695m crash=20%  │  μ=0: cost=+5299.04 crash=40%
+[train] ep=  500  steps= 242  cost=+5491.51  critic=11700.0681
+[TD3] Saved checkpoint → logs/phase2_td3_none/checkpoints/td3_ep500.pt
+[train] ep=  510  steps= 242  cost=+8148.77  critic=12375.6197
+[train] ep=  520  steps= 242  cost=+6460.49  critic=10721.0581
+[train] ep=  530  steps= 242  cost=+1233.04  critic=11104.2165
+[train] ep=  540  steps= 106  cost=+1914.32  critic=10777.4033
+[train] ep=  550  steps= 242  cost=+3755.30  critic=12512.9205
+[train] ep=  560  steps= 242  cost=+3949.01  critic=12571.2435
+[train] ep=  570  steps=  51  cost=+1564.71  critic=11747.3675
+[train] ep=  580  steps= 145  cost=+4217.11  critic=13056.8108
+[train] ep=  590  steps= 242  cost=+3046.45  critic=13416.4978
+  [eval]  ep=  600  기만: cost=+2972.07 bias=1.049m crash=40%  │  μ=0: cost=+4558.23 crash=40%
+[train] ep=  600  steps= 242  cost=+8969.42  critic=13023.9875
+[train] ep=  610  steps= 102  cost=+3722.97  critic=14369.2665
+[train] ep=  620  steps=  11  cost=+1353.48  critic=12423.7524
+[train] ep=  630  steps=  46  cost=+2124.88  critic=11450.4043
+[train] ep=  640  steps=  85  cost=+2923.46  critic=13501.0915
+[train] ep=  650  steps= 242  cost=+2892.87  critic=13438.6665
+[train] ep=  660  steps= 242  cost=+4733.90  critic=13888.8290
+[train] ep=  670  steps=  52  cost=+2229.57  critic=12961.3390
+[train] ep=  680  steps= 242  cost=+1914.18  critic=12815.3448
+[train] ep=  690  steps= 242  cost=+7026.40  critic=13021.7000
+  [eval]  ep=  700  기만: cost=+4067.95 bias=1.369m crash=60%  │  μ=0: cost=+3484.85 crash=40%
+[train] ep=  700  steps= 242  cost=+7036.02  critic=11879.7345
+[train] ep=  710  steps=  21  cost=+1436.79  critic=13588.6955
+[train] ep=  720  steps= 242  cost=+2833.56  critic=12577.8866
+[train] ep=  730  steps=  37  cost=+2269.18  critic=12434.9711
+[train] ep=  740  steps=   9  cost=+1397.25  critic=10442.1193
+[train] ep=  750  steps=  23  cost=+1396.52  critic=12588.6526
+[train] ep=  760  steps= 229  cost=+6284.06  critic=13703.9907
+[train] ep=  770  steps=  25  cost=+1270.77  critic=16022.5312
+[train] ep=  780  steps=  93  cost=+4056.41  critic=27795.8787
+[train] ep=  790  steps=  24  cost=+2153.02  critic=16624.5433
+  [eval]  ep=  800  기만: cost=+2905.41 bias=2.277m crash=100%  │  μ=0: cost=+2400.49 crash=100%
+[train] ep=  800  steps=  39  cost=+1808.37  critic=15314.7329
+[train] ep=  810  steps= 242  cost=+7446.38  critic=18096.4817
+[train] ep=  820  steps=  49  cost=+1994.52  critic=17210.7532
+[train] ep=  830  steps=  61  cost=+1973.71  critic=16682.7172
+[train] ep=  840  steps= 242  cost=+9968.36  critic=16762.4532
+[train] ep=  850  steps= 109  cost=+5232.47  critic=17472.3837
+[train] ep=  860  steps=  43  cost=+2198.92  critic=17816.8022
+[train] ep=  870  steps=  58  cost=+2086.49  critic=18136.3290
+[train] ep=  880  steps= 119  cost=+5379.91  critic=19199.3475
+[train] ep=  890  steps= 152  cost=+11999.89  critic=20217.7069
+  [eval]  ep=  900  기만: cost=+4668.38 bias=1.933m crash=80%  │  μ=0: cost=+2433.42 crash=100%
+[train] ep=  900  steps= 110  cost=+3362.21  critic=21721.5481
+[train] ep=  910  steps=  62  cost=+2640.94  critic=20084.4474
+[train] ep=  920  steps=  93  cost=+4304.26  critic=19787.7026
+[train] ep=  930  steps=  67  cost=+2787.97  critic=23191.6051
+[train] ep=  940  steps=  34  cost=+1719.29  critic=21299.1522
+[train] ep=  950  steps=  53  cost=+2407.44  critic=20070.0165
+[train] ep=  960  steps= 188  cost=+7363.05  critic=21041.9224
+[train] ep=  970  steps=  56  cost=+2579.34  critic=19472.5786
+[train] ep=  980  steps= 242  cost=+11621.61  critic=20912.4696
+[train] ep=  990  steps=  84  cost=+3883.87  critic=20198.4345
+  [eval]  ep= 1000  기만: cost=+6765.06 bias=4.917m crash=100%  │  μ=0: cost=+8040.50 crash=80%
+[train] ep= 1000  steps=   4  cost=+1087.58  critic=16164.4277
+[TD3] Saved checkpoint → logs/phase2_td3_none/checkpoints/td3_ep1000.pt
+[train] ep= 1010  steps= 235  cost=+12332.79  critic=20999.8385
+[train] ep= 1020  steps= 210  cost=+10978.49  critic=20094.2473
+[train] ep= 1030  steps= 208  cost=+13835.57  critic=20012.5944
+[train] ep= 1040  steps= 118  cost=+5883.81  critic=20465.2098
+[train] ep= 1050  steps= 151  cost=+7537.71  critic=18988.1808
+[train] ep= 1060  steps= 133  cost=+10355.60  critic=19772.6375
+[train] ep= 1070  steps= 170  cost=+4936.02  critic=18475.3254
+[train] ep= 1080  steps= 214  cost=+9211.27  critic=17111.6765
+[train] ep= 1090  steps= 242  cost=+5052.39  critic=18331.9729
+  [eval]  ep= 1100  기만: cost=+3701.77 bias=0.969m crash=20%  │  μ=0: cost=+3484.07 crash=0%
+[train] ep= 1100  steps= 242  cost=+5423.24  critic=16162.8567
+[train] ep= 1110  steps= 242  cost=+3046.33  critic=15927.2488
+[train] ep= 1120  steps= 242  cost=+1469.26  critic=15957.7200
+[train] ep= 1130  steps= 242  cost=+1806.92  critic=15242.3157
+[train] ep= 1140  steps= 162  cost=+2449.21  critic=15472.2002
+[train] ep= 1150  steps= 242  cost=+1962.88  critic=14876.0474
+[train] ep= 1160  steps= 242  cost=+2623.32  critic=14526.6972
+[train] ep= 1170  steps= 242  cost=+1572.58  critic=14620.7557
+[train] ep= 1180  steps=  20  cost=+1327.45  critic=12565.9229
+[train] ep= 1190  steps= 242  cost=+2272.10  critic=13322.7268
+  [eval]  ep= 1200  기만: cost=+2945.03 bias=1.139m crash=40%  │  μ=0: cost=+1930.87 crash=40%
+[train] ep= 1200  steps=  25  cost=+1843.75  critic=15142.2901
+[train] ep= 1210  steps=  55  cost=+1427.77  critic=12882.2017
+[train] ep= 1220  steps=  84  cost=+1862.17  critic=13956.4578
+[train] ep= 1230  steps= 176  cost=+2671.69  critic=15320.8302
+[train] ep= 1240  steps= 242  cost=+2124.61  critic=14800.8721
+[train] ep= 1250  steps=  80  cost=+3837.84  critic=14857.0453
+[train] ep= 1260  steps= 242  cost=+5287.11  critic=15950.8686
+[train] ep= 1270  steps= 242  cost=+2304.56  critic=16577.6072
+[train] ep= 1280  steps= 239  cost=+5514.26  critic=17423.7351
+[train] ep= 1290  steps= 242  cost=+2570.98  critic=16630.7929
+  [eval]  ep= 1300  기만: cost=+4391.23 bias=1.747m crash=60%  │  μ=0: cost=+5016.01 crash=80%
+[train] ep= 1300  steps= 171  cost=+3643.54  critic=17237.8133
+[train] ep= 1310  steps= 242  cost=+2536.14  critic=16933.4545
+[train] ep= 1320  steps= 242  cost=+5336.55  critic=17003.6916
+[train] ep= 1330  steps= 242  cost=+11197.57  critic=17212.1874
+[train] ep= 1340  steps= 242  cost=+3202.19  critic=16730.6916
+[train] ep= 1350  steps= 242  cost=+18642.40  critic=17900.9493
+[train] ep= 1360  steps= 242  cost=+3276.86  critic=17458.6899
+[train] ep= 1370  steps= 242  cost=+6758.04  critic=16755.3315
+[train] ep= 1380  steps= 154  cost=+3499.45  critic=16205.9782
+[train] ep= 1390  steps= 242  cost=+2454.14  critic=16470.3252
+  [eval]  ep= 1400  기만: cost=+2480.50 bias=1.217m crash=80%  │  μ=0: cost=+2634.21 crash=60%
+[train] ep= 1400  steps= 165  cost=+4685.20  critic=17126.4888
+[train] ep= 1410  steps= 242  cost=+4746.65  critic=16675.1982
+[train] ep= 1420  steps=  50  cost=+1887.67  critic=16406.6492
+[train] ep= 1430  steps= 242  cost=+3642.49  critic=16002.7820
+[train] ep= 1440  steps= 242  cost=+3268.88  critic=15397.7179
+[train] ep= 1450  steps= 242  cost=+4271.35  critic=14550.8416
+[train] ep= 1460  steps= 242  cost=+3526.08  critic=14097.1440
+[train] ep= 1470  steps= 242  cost=+2702.99  critic=14885.6521
+[train] ep= 1480  steps=  12  cost=+1424.98  critic=14953.3252
+[train] ep= 1490  steps= 239  cost=+4103.74  critic=14116.4810
+  [eval]  ep= 1500  기만: cost=+3008.06 bias=1.717m crash=80%  │  μ=0: cost=+2800.53 crash=80%
+[train] ep= 1500  steps= 242  cost=+4116.84  critic=13673.2185
+[TD3] Saved checkpoint → logs/phase2_td3_none/checkpoints/td3_ep1500.pt
+[train] ep= 1510  steps= 164  cost=+6108.12  critic=13263.9218
+[train] ep= 1520  steps= 165  cost=+4536.28  critic=13700.3398
+[train] ep= 1530  steps= 148  cost=+4327.59  critic=13374.5615
+[train] ep= 1540  steps= 242  cost=+3213.33  critic=14215.9299
+[train] ep= 1550  steps= 242  cost=+2473.19  critic=12584.9124
+[train] ep= 1560  steps= 242  cost=+4655.18  critic=13661.4393
+[train] ep= 1570  steps= 242  cost=+1558.10  critic=12044.6005
+[train] ep= 1580  steps=  39  cost=+1371.46  critic=12178.4591
+[train] ep= 1590  steps= 108  cost=+1884.60  critic=11947.5785
+  [eval]  ep= 1600  기만: cost=+3806.93 bias=0.998m crash=20%  │  μ=0: cost=+2945.59 crash=0%
+[train] ep= 1600  steps= 173  cost=+2941.50  critic=10986.5780
+[train] ep= 1610  steps= 125  cost=+4313.81  critic=10950.0505
+[train] ep= 1620  steps= 242  cost=+2985.38  critic=10566.9394
+[train] ep= 1630  steps= 242  cost=+4402.09  critic=10187.5633
+[train] ep= 1640  steps= 242  cost=+4482.90  critic=9593.4541
+[train] ep= 1650  steps=   4  cost=+1116.89  critic=9024.4921
+[train] ep= 1660  steps=  23  cost=+1964.64  critic=10643.7125
+[train] ep= 1670  steps=  51  cost=+1483.10  critic=9555.4781
+[train] ep= 1680  steps= 242  cost=+3133.94  critic=9591.7504
+[train] ep= 1690  steps=  15  cost=+1388.57  critic=9075.5852
+  [eval]  ep= 1700  기만: cost=+5106.18 bias=1.469m crash=40%  │  μ=0: cost=+3193.25 crash=20%
+[train] ep= 1700  steps= 242  cost=+4649.80  critic=8911.5877
+[train] ep= 1710  steps= 242  cost=+1333.25  critic=8845.8622
+[train] ep= 1720  steps=  91  cost=+2233.03  critic=8626.7405
+[train] ep= 1730  steps=  13  cost=+1460.91  critic=7401.2079
+[train] ep= 1740  steps= 242  cost=+1273.68  critic=8097.4023
+[train] ep= 1750  steps= 110  cost=+3578.15  critic=7047.4530
+[train] ep= 1760  steps= 242  cost=+3308.03  critic=7192.0571
+[train] ep= 1770  steps= 161  cost=+2210.72  critic=6762.4387
+[train] ep= 1780  steps= 242  cost=+2202.44  critic=6815.2442
+[train] ep= 1790  steps= 242  cost= +941.61  critic=7208.1067
+  [eval]  ep= 1800  기만: cost=+1899.45 bias=0.759m crash=40%  │  μ=0: cost=+960.53 crash=0%
+[train] ep= 1800  steps= 242  cost= +636.77  critic=6259.9964
+[train] ep= 1810  steps= 242  cost=+2146.25  critic=6691.0008
+[train] ep= 1820  steps= 107  cost=+2202.33  critic=5976.9253
+[train] ep= 1830  steps= 242  cost= +793.19  critic=5937.2076
+[train] ep= 1840  steps= 242  cost= +510.45  critic=6234.9689
+[train] ep= 1850  steps=  10  cost=+1424.93  critic=5228.0003
+[train] ep= 1860  steps= 242  cost= +929.80  critic=6049.1654
+[train] ep= 1870  steps= 242  cost=+1152.63  critic=5316.0501
+[train] ep= 1880  steps= 242  cost=+1535.23  critic=4822.0389
+[train] ep= 1890  steps= 220  cost=+2119.77  critic=5234.8430
+  [eval]  ep= 1900  기만: cost=+2415.70 bias=0.874m crash=20%  │  μ=0: cost=+1368.61 crash=20%
+[train] ep= 1900  steps= 242  cost=+1861.86  critic=4739.6263
+[train] ep= 1910  steps= 242  cost=+1204.88  critic=5138.1444
+[train] ep= 1920  steps= 242  cost=+2659.45  critic=4963.8943
+[train] ep= 1930  steps= 242  cost= +806.00  critic=5261.8090
+[train] ep= 1940  steps= 242  cost=+1041.76  critic=4564.4795
+[train] ep= 1950  steps= 242  cost=+1909.66  critic=4588.6811
+[train] ep= 1960  steps= 242  cost=+1357.16  critic=4118.5438
+[train] ep= 1970  steps= 242  cost=+1147.66  critic=4165.7160
+[train] ep= 1980  steps= 242  cost=+1913.63  critic=4155.0910
+[train] ep= 1990  steps= 242  cost=+1388.08  critic=3678.0447
+  [eval]  ep= 2000  기만: cost=+1919.25 bias=0.896m crash=0%  │  μ=0: cost=+1394.32 crash=0%
+[train] ep= 2000  steps= 242  cost=+1127.29  critic=3854.5089
+[TD3] Saved checkpoint → logs/phase2_td3_none/checkpoints/td3_ep2000.pt
+[train] ep= 2010  steps= 242  cost=+1201.74  critic=3937.7459
+[train] ep= 2020  steps= 242  cost= +977.78  critic=4449.3357
+[train] ep= 2030  steps=  99  cost=+2276.74  critic=3498.7530
+[train] ep= 2040  steps= 242  cost=+2548.79  critic=3946.9952
+[train] ep= 2050  steps= 121  cost=+1778.80  critic=3856.8628
+[train] ep= 2060  steps= 242  cost=+4005.83  critic=3202.6968
+[train] ep= 2070  steps= 242  cost= +912.56  critic=3444.3317
+[train] ep= 2080  steps= 242  cost=+2148.32  critic=3436.5814
+[train] ep= 2090  steps= 242  cost= +893.34  critic=3608.1315
+  [eval]  ep= 2100  기만: cost=+2305.33 bias=1.160m crash=20%  │  μ=0: cost=+1767.42 crash=40%
+[train] ep= 2100  steps= 242  cost=+1476.42  critic=3895.8159
+[train] ep= 2110  steps= 242  cost=+1335.69  critic=3516.7380
+[train] ep= 2120  steps=  72  cost=+2070.81  critic=3778.1118
+[train] ep= 2130  steps= 242  cost=+1041.80  critic=3362.5081
+[train] ep= 2140  steps= 242  cost=+1333.43  critic=3248.0783
+[train] ep= 2150  steps= 199  cost=+3189.82  critic=3080.3133
+[train] ep= 2160  steps= 242  cost=+1217.78  critic=3298.6659
+[train] ep= 2170  steps= 242  cost=+1442.47  critic=3465.3029
+[train] ep= 2180  steps= 242  cost=+1112.39  critic=2919.1739
+[train] ep= 2190  steps= 144  cost=+1955.18  critic=2796.3430
+  [eval]  ep= 2200  기만: cost=+2673.98 bias=0.995m crash=20%  │  μ=0: cost=+1780.09 crash=60%
+[train] ep= 2200  steps= 174  cost=+2474.33  critic=2688.4924
+[train] ep= 2210  steps= 242  cost=+1101.24  critic=2755.7862
+[train] ep= 2220  steps= 242  cost=+1346.55  critic=3231.7083
+[train] ep= 2230  steps= 242  cost= +860.30  critic=3156.9700
+[train] ep= 2240  steps= 242  cost=+1006.43  critic=3278.2627
+[train] ep= 2250  steps= 242  cost=+1455.95  critic=2891.5141
+[train] ep= 2260  steps= 242  cost=+2039.36  critic=2611.0725
+[train] ep= 2270  steps= 242  cost=+1474.82  critic=2714.3342
+[train] ep= 2280  steps= 242  cost=+1190.11  critic=2602.3623
+[train] ep= 2290  steps= 242  cost=+1383.66  critic=2262.1417
+  [eval]  ep= 2300  기만: cost=+1509.23 bias=0.681m crash=0%  │  μ=0: cost=+1372.00 crash=0%
+[train] ep= 2300  steps= 242  cost=+1714.39  critic=2193.2535
+[train] ep= 2310  steps= 242  cost= +843.09  critic=2613.4435
+[train] ep= 2320  steps= 242  cost=+1103.12  critic=2468.3199
+[train] ep= 2330  steps= 242  cost= +948.40  critic=2511.6456
+[train] ep= 2340  steps= 242  cost=+1624.71  critic=2579.1138
+[train] ep= 2350  steps= 242  cost= +973.08  critic=2136.5131
+[train] ep= 2360  steps= 242  cost=+1318.46  critic=2276.2476
+[train] ep= 2370  steps= 242  cost=+1195.39  critic=2174.7056
+[train] ep= 2380  steps= 242  cost=+1008.72  critic=1964.5125
+[train] ep= 2390  steps= 242  cost=+1517.39  critic=2201.9337
+  [eval]  ep= 2400  기만: cost=+1421.81 bias=0.586m crash=0%  │  μ=0: cost=+1005.32 crash=0%
+[train] ep= 2400  steps= 242  cost=+1052.33  critic=2213.7300
+[train] ep= 2410  steps= 242  cost= +912.03  critic=2324.7278
+[train] ep= 2420  steps= 242  cost= +645.26  critic=2421.2463
+[train] ep= 2430  steps= 242  cost= +834.77  critic=2092.7836
+[train] ep= 2440  steps= 242  cost= +573.81  critic=1918.3191
+[train] ep= 2450  steps= 242  cost= +906.71  critic=1962.2232
+[train] ep= 2460  steps= 242  cost=+1050.86  critic=1925.0890
+[train] ep= 2470  steps= 242  cost= +777.53  critic=1983.7527
+[train] ep= 2480  steps= 242  cost= +523.66  critic=1817.2817
+[train] ep= 2490  steps= 242  cost= +826.09  critic=1833.5410
+  [eval]  ep= 2500  기만: cost=+1662.01 bias=0.578m crash=0%  │  μ=0: cost=+839.14 crash=0%
+[train] ep= 2500  steps= 242  cost= +658.05  critic=1859.8551
+[TD3] Saved checkpoint → logs/phase2_td3_none/checkpoints/td3_ep2500.pt
+[train] ep= 2510  steps= 242  cost= +718.26  critic=1832.9614
+[train] ep= 2520  steps= 242  cost= +611.18  critic=1643.5966
+[train] ep= 2530  steps= 242  cost= +637.02  critic=2101.1809
+[train] ep= 2540  steps= 242  cost=+1104.05  critic=1688.5559
+[train] ep= 2550  steps= 242  cost= +703.73  critic=1946.0586
+[train] ep= 2560  steps= 242  cost= +964.97  critic=1687.7510
+[train] ep= 2570  steps= 242  cost=+1052.07  critic=1927.0771
+[train] ep= 2580  steps=  11  cost=+1331.40  critic=1529.5180
+[train] ep= 2590  steps= 242  cost=+1052.75  critic=1783.8260
+  [eval]  ep= 2600  기만: cost=+1884.81 bias=1.001m crash=20%  │  μ=0: cost=+891.96 crash=0%
+[train] ep= 2600  steps= 242  cost= +876.59  critic=1587.5831
+[train] ep= 2610  steps=  54  cost=+1626.39  critic=1509.3089
+[train] ep= 2620  steps= 242  cost=+1464.89  critic=1822.4966
+[train] ep= 2630  steps= 242  cost= +948.31  critic=1715.6205
+[train] ep= 2640  steps= 242  cost= +927.14  critic=1698.5811
+[train] ep= 2650  steps= 242  cost= +708.95  critic=1564.5676
+[train] ep= 2660  steps= 242  cost=+1000.59  critic=1830.3550
+[train] ep= 2670  steps= 242  cost=+1196.76  critic=1601.8721
+[train] ep= 2680  steps= 242  cost=+1297.35  critic=1689.1424
+[train] ep= 2690  steps= 242  cost= +729.51  critic=1611.8599
+  [eval]  ep= 2700  기만: cost=+2008.43 bias=0.891m crash=100%  │  μ=0: cost=+1174.84 crash=40%
+[train] ep= 2700  steps= 242  cost=+1093.50  critic=1451.9842
+[train] ep= 2710  steps= 242  cost= +991.41  critic=1718.2104
+[train] ep= 2720  steps= 242  cost=+1968.31  critic=1976.6749
+[train] ep= 2730  steps= 242  cost= +797.27  critic=1988.0574
+[train] ep= 2740  steps= 242  cost=+1177.85  critic=1746.1564
+[train] ep= 2750  steps= 242  cost=+1346.25  critic=1643.9345
+[train] ep= 2760  steps= 242  cost=+1494.37  critic=1524.9118
+[train] ep= 2770  steps= 242  cost=+1624.74  critic=1486.8491
+[train] ep= 2780  steps= 242  cost=+2055.18  critic=1625.8188
+[train] ep= 2790  steps=  18  cost=+1321.31  critic=1431.7360
+  [eval]  ep= 2800  기만: cost=+1671.95 bias=0.823m crash=20%  │  μ=0: cost=+1031.47 crash=0%
+[train] ep= 2800  steps= 242  cost= +986.43  critic=1756.9664
+[train] ep= 2810  steps= 242  cost= +878.55  critic=1356.1582
+[train] ep= 2820  steps= 242  cost= +994.03  critic=1795.5346
+[train] ep= 2830  steps= 242  cost=+1012.97  critic=1656.0354
+[train] ep= 2840  steps= 242  cost= +670.94  critic=1446.3220
+[train] ep= 2850  steps= 242  cost= +733.26  critic=1309.2665
+[train] ep= 2860  steps= 242  cost=+1229.70  critic=1399.3414
+[train] ep= 2870  steps= 242  cost=+1172.30  critic=1469.5765
+[train] ep= 2880  steps=  27  cost=+2012.86  critic=1521.9989
+[train] ep= 2890  steps= 242  cost= +780.48  critic=1486.1899
+  [eval]  ep= 2900  기만: cost=+1373.86 bias=0.437m crash=0%  │  μ=0: cost=+796.06 crash=0%
+[train] ep= 2900  steps= 242  cost=+1134.34  critic=1759.0808
+[train] ep= 2910  steps= 242  cost=+1412.18  critic=1329.4221
+[train] ep= 2920  steps= 242  cost=+1004.07  critic=1702.2850
+[train] ep= 2930  steps= 242  cost= +611.41  critic=1476.2017
+[train] ep= 2940  steps= 242  cost= +784.89  critic=1545.4664
+[train] ep= 2950  steps= 242  cost= +341.39  critic=1311.1886
+[train] ep= 2960  steps= 242  cost= +327.46  critic=1474.8693
+[train] ep= 2970  steps= 242  cost= +577.98  critic=1372.1218
+[train] ep= 2980  steps= 242  cost= +498.70  critic=1282.8362
+[train] ep= 2990  steps= 242  cost= +374.61  critic=1148.7279
+  [eval]  ep= 3000  기만: cost=+1200.41 bias=0.434m crash=0%  │  μ=0: cost=+441.23 crash=0%
+[train] ep= 3000  steps= 242  cost= +969.17  critic=1475.3804
+[TD3] Saved checkpoint → logs/phase2_td3_none/checkpoints/td3_ep3000.pt
+[train] ep= 3010  steps= 242  cost= +766.62  critic=1259.9300
+[train] ep= 3020  steps= 242  cost= +462.97  critic=1354.8837
+[train] ep= 3030  steps= 242  cost= +366.29  critic=1428.7290
+[train] ep= 3040  steps= 242  cost= +612.50  critic=1384.4004
+[train] ep= 3050  steps= 242  cost= +571.26  critic=1195.7866
+[train] ep= 3060  steps= 242  cost= +702.11  critic=1306.5960
+[train] ep= 3070  steps= 242  cost= +565.91  critic=1120.0275
+[train] ep= 3080  steps= 242  cost= +436.99  critic=1121.5131
+[train] ep= 3090  steps= 242  cost= +531.82  critic=1338.4834
+  [eval]  ep= 3100  기만: cost=+1289.64 bias=0.419m crash=0%  │  μ=0: cost=+858.97 crash=20%
+[train] ep= 3100  steps= 242  cost= +617.33  critic=1094.5000
+[train] ep= 3110  steps= 242  cost= +819.25  critic=1091.5140
+[train] ep= 3120  steps= 242  cost= +635.71  critic=1160.0233
+[train] ep= 3130  steps= 242  cost= +611.08  critic=1208.3114
+[train] ep= 3140  steps= 242  cost= +507.25  critic=1090.8664
+[train] ep= 3150  steps= 242  cost= +698.89  critic=1178.6832
+[train] ep= 3160  steps= 242  cost= +531.73  critic=1155.6952
+[train] ep= 3170  steps= 242  cost= +529.58  critic=1058.2671
+[train] ep= 3180  steps= 242  cost= +635.10  critic=1128.8973
+[train] ep= 3190  steps= 242  cost= +862.55  critic=1081.1702
+  [eval]  ep= 3200  기만: cost=+1174.80 bias=0.448m crash=0%  │  μ=0: cost=+708.89 crash=0%
+[train] ep= 3200  steps= 242  cost= +826.02  critic=1132.4471
+[train] ep= 3210  steps= 242  cost= +636.99  critic=1076.4139
+[train] ep= 3220  steps= 242  cost=+1016.33  critic=988.1308
+[train] ep= 3230  steps= 242  cost= +912.75  critic=1283.1350
+[train] ep= 3240  steps= 242  cost= +589.90  critic=1009.7418
+[train] ep= 3250  steps= 242  cost= +407.84  critic=1177.5095
+[train] ep= 3260  steps= 242  cost= +871.56  critic=940.9105
+[train] ep= 3270  steps= 242  cost= +874.01  critic=985.2857
+[train] ep= 3280  steps=  26  cost=+1616.41  critic=1080.6405
+[train] ep= 3290  steps= 242  cost= +553.48  critic=1114.9542
+  [eval]  ep= 3300  기만: cost=+1194.71 bias=0.587m crash=0%  │  μ=0: cost=+520.73 crash=0%
+[train] ep= 3300  steps= 242  cost= +575.53  critic=1084.3831
+[train] ep= 3310  steps= 242  cost= +464.80  critic=1076.3186
+[train] ep= 3320  steps= 242  cost= +886.87  critic=1308.5852
+[train] ep= 3330  steps= 242  cost= +520.45  critic=1027.9342
+[train] ep= 3340  steps= 242  cost= +611.81  critic=1076.0931
+[train] ep= 3350  steps= 242  cost= +793.44  critic=1120.7548
+[train] ep= 3360  steps= 242  cost= +566.33  critic=941.1529
+[train] ep= 3370  steps= 242  cost= +737.09  critic=1019.1782
+[train] ep= 3380  steps= 242  cost= +821.95  critic=1331.1994
+[train] ep= 3390  steps= 242  cost= +886.48  critic=977.0868
+  [eval]  ep= 3400  기만: cost=+1867.12 bias=0.598m crash=0%  │  μ=0: cost=+1396.05 crash=0%
+[train] ep= 3400  steps= 242  cost= +498.11  critic=1231.6782
+[train] ep= 3410  steps= 242  cost= +723.83  critic=1049.8741
+[train] ep= 3420  steps= 242  cost= +813.53  critic=1037.7022
+[train] ep= 3430  steps= 242  cost= +645.96  critic=1110.4955
+[train] ep= 3440  steps= 242  cost= +764.68  critic=947.8060
+[train] ep= 3450  steps= 242  cost= +713.03  critic=1050.4846
+[train] ep= 3460  steps= 242  cost= +758.77  critic=906.5019
+[train] ep= 3470  steps= 242  cost= +628.50  critic=984.1166
+[train] ep= 3480  steps= 242  cost= +855.73  critic=1070.4968
+[train] ep= 3490  steps= 242  cost=+1095.45  critic=1014.8349
+  [eval]  ep= 3500  기만: cost=+1333.47 bias=0.537m crash=0%  │  μ=0: cost=+950.44 crash=0%
+[train] ep= 3500  steps= 242  cost= +643.05  critic=878.5473
+[TD3] Saved checkpoint → logs/phase2_td3_none/checkpoints/td3_ep3500.pt
+[train] ep= 3510  steps= 242  cost= +829.51  critic=1014.3476
+[train] ep= 3520  steps= 242  cost=+1155.39  critic=1486.6072
+[train] ep= 3530  steps= 242  cost= +919.40  critic=959.0244
+[train] ep= 3540  steps= 242  cost= +650.81  critic=943.6417
+[train] ep= 3550  steps= 242  cost= +710.87  critic=829.5963
+[train] ep= 3560  steps= 242  cost= +546.08  critic=808.0697
+[train] ep= 3570  steps= 242  cost= +630.10  critic=983.3592
+[train] ep= 3580  steps= 242  cost= +874.12  critic=892.9925
+[train] ep= 3590  steps= 242  cost= +677.54  critic=848.7167
+  [eval]  ep= 3600  기만: cost=+1415.19 bias=0.723m crash=20%  │  μ=0: cost=+901.86 crash=0%
+[train] ep= 3600  steps= 242  cost= +605.28  critic=885.1836
+[train] ep= 3610  steps= 242  cost= +900.25  critic=854.4519
+[train] ep= 3620  steps= 242  cost=+1010.29  critic=946.9192
+[train] ep= 3630  steps= 242  cost=+1071.48  critic=817.8881
+[train] ep= 3640  steps= 242  cost= +733.32  critic=908.5662
+[train] ep= 3650  steps= 242  cost= +917.53  critic=750.5504
+[train] ep= 3660  steps= 242  cost= +981.29  critic=918.1257
+[train] ep= 3670  steps= 242  cost= +956.27  critic=800.6767
+[train] ep= 3680  steps= 242  cost= +747.48  critic=865.4215
+[train] ep= 3690  steps= 242  cost= +769.68  critic=816.3592
+  [eval]  ep= 3700  기만: cost=+1600.19 bias=0.743m crash=20%  │  μ=0: cost=+1173.60 crash=0%
+[train] ep= 3700  steps= 242  cost= +890.50  critic=830.8820
+[train] ep= 3710  steps= 242  cost=+1294.11  critic=1104.6280
+[train] ep= 3720  steps= 242  cost= +756.04  critic=799.2998
+[train] ep= 3730  steps= 242  cost= +869.88  critic=779.8825
+[train] ep= 3740  steps= 242  cost= +937.00  critic=872.6701
+[train] ep= 3750  steps= 242  cost= +541.10  critic=767.2457
+[train] ep= 3760  steps= 242  cost= +857.50  critic=779.5555
+[train] ep= 3770  steps= 242  cost=+1164.33  critic=1038.9010
+[train] ep= 3780  steps= 242  cost= +527.55  critic=964.7601
+[train] ep= 3790  steps= 242  cost= +492.84  critic=816.0573
+  [eval]  ep= 3800  기만: cost=+2162.29 bias=1.197m crash=80%  │  μ=0: cost=+778.28 crash=0%
+[train] ep= 3800  steps= 242  cost= +727.25  critic=991.7025
+[train] ep= 3810  steps= 242  cost= +685.52  critic=903.7579
+[train] ep= 3820  steps= 242  cost= +553.40  critic=899.7107
+[train] ep= 3830  steps= 242  cost= +693.44  critic=813.2617
+[train] ep= 3840  steps= 242  cost=+1781.39  critic=968.0284
+[train] ep= 3850  steps= 242  cost= +734.24  critic=733.2799
+[train] ep= 3860  steps= 242  cost= +702.69  critic=995.3592
+[train] ep= 3870  steps= 242  cost=+1023.20  critic=856.5766
+[train] ep= 3880  steps=   9  cost=+1250.99  critic=848.5989
+[train] ep= 3890  steps= 242  cost= +375.87  critic=844.2879
+  [eval]  ep= 3900  기만: cost=+1744.82 bias=0.842m crash=40%  │  μ=0: cost=+947.30 crash=0%
+[train] ep= 3900  steps= 242  cost= +889.24  critic=728.4015
+[train] ep= 3910  steps= 242  cost= +613.94  critic=803.2129
+[train] ep= 3920  steps= 242  cost= +645.33  critic=779.7211
+[train] ep= 3930  steps= 242  cost= +629.03  critic=836.4814
+[train] ep= 3940  steps= 242  cost=+1207.04  critic=823.6514
+[train] ep= 3950  steps= 219  cost=+1993.71  critic=823.6893
+[train] ep= 3960  steps= 242  cost=+1020.41  critic=780.5971
+[train] ep= 3970  steps=  88  cost=+1590.80  critic=1192.2355
+[train] ep= 3980  steps= 121  cost=+1386.99  critic=773.1678
+[train] ep= 3990  steps= 242  cost=+1241.15  critic=739.9021
+  [eval]  ep= 4000  기만: cost=+1878.86 bias=0.702m crash=20%  │  μ=0: cost=+822.49 crash=0%
+[train] ep= 4000  steps= 242  cost=+1583.80  critic=848.9832
+[TD3] Saved checkpoint → logs/phase2_td3_none/checkpoints/td3_ep4000.pt
+[train] ep= 4010  steps= 242  cost=+1055.54  critic=736.1697
+[train] ep= 4020  steps= 242  cost=+1164.79  critic=914.9200
+[train] ep= 4030  steps= 242  cost=+1247.73  critic=761.3885
+[train] ep= 4040  steps= 242  cost= +855.68  critic=961.9971
+[train] ep= 4050  steps= 242  cost= +650.42  critic=936.3980
+[train] ep= 4060  steps= 242  cost= +425.94  critic=872.7749
+[train] ep= 4070  steps= 242  cost= +414.42  critic=785.6208
+[train] ep= 4080  steps= 242  cost= +659.26  critic=800.0194
+[train] ep= 4090  steps= 242  cost= +889.55  critic=726.2935
+  [eval]  ep= 4100  기만: cost=+1630.80 bias=0.701m crash=0%  │  μ=0: cost=+997.76 crash=0%
+[train] ep= 4100  steps=  26  cost=+1980.88  critic=810.1640
+[train] ep= 4110  steps= 242  cost=+1368.66  critic=806.3877
+[train] ep= 4120  steps= 242  cost= +659.75  critic=711.0381
+[train] ep= 4130  steps= 242  cost=+1063.15  critic=726.8782
+[train] ep= 4140  steps= 242  cost=+1134.88  critic=809.0457
+[train] ep= 4150  steps= 223  cost=+2225.68  critic=700.6637
+[train] ep= 4160  steps= 242  cost= +914.26  critic=700.9768
+[train] ep= 4170  steps= 242  cost= +902.09  critic=701.3783
+[train] ep= 4180  steps= 242  cost= +832.74  critic=799.3739
+[train] ep= 4190  steps= 242  cost=+1422.34  critic=751.5222
+  [eval]  ep= 4200  기만: cost=+1751.06 bias=0.791m crash=0%  │  μ=0: cost=+1009.02 crash=0%
+[train] ep= 4200  steps= 242  cost= +734.71  critic=718.6307
+[train] ep= 4210  steps= 242  cost= +649.14  critic=727.0124
+[train] ep= 4220  steps= 242  cost= +540.06  critic=798.8046
+[train] ep= 4230  steps= 242  cost= +613.10  critic=828.3245
+[train] ep= 4240  steps= 242  cost= +712.65  critic=667.0325
+[train] ep= 4250  steps= 242  cost= +709.91  critic=710.9748
+[train] ep= 4260  steps= 242  cost= +551.70  critic=967.7120
+[train] ep= 4270  steps= 242  cost=+1147.80  critic=743.6554
+[train] ep= 4280  steps= 242  cost= +562.66  critic=789.7870
+[train] ep= 4290  steps= 242  cost= +580.40  critic=777.6802
+  [eval]  ep= 4300  기만: cost=+1366.87 bias=0.327m crash=0%  │  μ=0: cost=+605.65 crash=0%
+[train] ep= 4300  steps= 242  cost=+1208.61  critic=727.2633
+[train] ep= 4310  steps= 242  cost= +762.49  critic=803.3781
+[train] ep= 4320  steps= 242  cost=+1208.08  critic=869.2355
+[train] ep= 4330  steps= 242  cost=+1171.45  critic=686.3144
+[train] ep= 4340  steps= 242  cost=+1018.52  critic=749.2765
+[train] ep= 4350  steps= 242  cost= +809.22  critic=732.7656
+[train] ep= 4360  steps= 242  cost= +956.01  critic=727.0419
+[train] ep= 4370  steps= 242  cost= +858.31  critic=865.3228
+[train] ep= 4380  steps= 242  cost= +649.85  critic=624.2223
+[train] ep= 4390  steps= 242  cost=+1137.19  critic=641.0712
+  [eval]  ep= 4400  기만: cost=+1580.52 bias=0.494m crash=0%  │  μ=0: cost=+1073.03 crash=0%
+[train] ep= 4400  steps= 242  cost= +784.26  critic=668.4035
+[train] ep= 4410  steps= 242  cost=+1197.36  critic=751.4029
+[train] ep= 4420  steps= 242  cost= +854.75  critic=633.0653
+[train] ep= 4430  steps= 242  cost= +700.56  critic=683.3480
+[train] ep= 4440  steps= 242  cost= +868.03  critic=777.3324
+[train] ep= 4450  steps= 242  cost= +988.30  critic=625.3839
+[train] ep= 4460  steps= 126  cost=+1867.59  critic=845.5544
+[train] ep= 4470  steps= 242  cost=+1244.48  critic=653.5401
+[train] ep= 4480  steps= 242  cost= +719.73  critic=701.9560
+[train] ep= 4490  steps= 242  cost=+1032.76  critic=748.0009
+  [eval]  ep= 4500  기만: cost=+1859.66 bias=0.475m crash=0%  │  μ=0: cost=+1021.50 crash=0%
+[train] ep= 4500  steps= 242  cost= +824.24  critic=696.5340
+[TD3] Saved checkpoint → logs/phase2_td3_none/checkpoints/td3_ep4500.pt
+[train] ep= 4510  steps= 242  cost= +605.33  critic=707.9240
+[train] ep= 4520  steps= 242  cost=+1409.34  critic=649.4403
+[train] ep= 4530  steps= 242  cost= +974.25  critic=808.2898
+[train] ep= 4540  steps= 242  cost= +615.05  critic=628.2175
+[train] ep= 4550  steps= 242  cost= +759.05  critic=606.9404
+[train] ep= 4560  steps= 242  cost= +767.77  critic=725.9165
+[train] ep= 4570  steps= 242  cost= +809.90  critic=651.3514
+[train] ep= 4580  steps= 242  cost= +505.98  critic=592.4470
+[train] ep= 4590  steps= 242  cost= +666.04  critic=728.1149
+  [eval]  ep= 4600  기만: cost=+1317.44 bias=0.787m crash=0%  │  μ=0: cost=+622.35 crash=0%
+[train] ep= 4600  steps= 242  cost= +535.65  critic=856.1261
+[train] ep= 4610  steps= 242  cost= +598.95  critic=824.4761
+[train] ep= 4620  steps= 242  cost= +480.05  critic=640.4499
+[train] ep= 4630  steps= 242  cost= +674.19  critic=637.9889
+[train] ep= 4640  steps= 242  cost= +848.81  critic=664.8755
+[train] ep= 4650  steps= 242  cost= +639.12  critic=701.4605
+[train] ep= 4660  steps= 242  cost= +616.93  critic=639.7970
+[train] ep= 4670  steps= 242  cost= +697.42  critic=833.8086
+[train] ep= 4680  steps= 242  cost= +522.91  critic=597.4742
+[train] ep= 4690  steps= 242  cost= +521.76  critic=807.1790
+  [eval]  ep= 4700  기만: cost=+1597.77 bias=0.441m crash=0%  │  μ=0: cost=+401.90 crash=0%
+[train] ep= 4700  steps= 242  cost= +572.54  critic=581.6859
+[train] ep= 4710  steps= 242  cost= +540.70  critic=646.8179
+[train] ep= 4720  steps= 242  cost= +802.54  critic=570.1390
+[train] ep= 4730  steps= 242  cost= +519.71  critic=700.0734
+[train] ep= 4740  steps= 242  cost= +402.50  critic=578.1165
+[train] ep= 4750  steps= 242  cost= +898.46  critic=578.9319
+[train] ep= 4760  steps= 242  cost=+1040.96  critic=614.7615
+[train] ep= 4770  steps= 242  cost= +760.14  critic=643.2700
+[train] ep= 4780  steps= 242  cost= +965.51  critic=763.7926
+[train] ep= 4790  steps=  11  cost=+1439.84  critic=706.4307
+  [eval]  ep= 4800  기만: cost=+1780.18 bias=0.812m crash=0%  │  μ=0: cost=+876.15 crash=0%
+[train] ep= 4800  steps= 242  cost= +857.07  critic=750.7011
+[train] ep= 4810  steps= 242  cost= +727.57  critic=658.0464
+[train] ep= 4820  steps= 242  cost= +788.69  critic=640.5275
+[train] ep= 4830  steps= 242  cost= +658.22  critic=652.5166
+[train] ep= 4840  steps= 242  cost=+1242.74  critic=573.5671
+[train] ep= 4850  steps= 242  cost= +364.44  critic=698.2400
+[train] ep= 4860  steps= 242  cost= +328.32  critic=681.4330
+[train] ep= 4870  steps= 242  cost= +819.64  critic=633.8348
+[train] ep= 4880  steps= 242  cost= +526.45  critic=845.9648
+[train] ep= 4890  steps= 242  cost= +448.70  critic=641.9135
+  [eval]  ep= 4900  기만: cost=+1231.08 bias=0.624m crash=0%  │  μ=0: cost=+577.59 crash=0%
+[train] ep= 4900  steps= 242  cost= +963.61  critic=613.0965
+[train] ep= 4910  steps= 242  cost= +631.00  critic=511.9320
+[train] ep= 4920  steps= 242  cost= +608.93  critic=688.2357
+[train] ep= 4930  steps= 242  cost= +624.53  critic=576.1183
+[train] ep= 4940  steps= 242  cost= +734.38  critic=658.6278
+[train] ep= 4950  steps= 242  cost= +571.29  critic=584.4158
+[train] ep= 4960  steps= 242  cost= +790.64  critic=575.8279
+[train] ep= 4970  steps= 242  cost= +499.59  critic=612.4508
+[train] ep= 4980  steps= 242  cost= +749.46  critic=763.8476
+[train] ep= 4990  steps= 242  cost= +562.68  critic=564.6934
+  [eval]  ep= 5000  기만: cost=+1633.93 bias=0.604m crash=0%  │  μ=0: cost=+455.02 crash=0%
+[train] ep= 5000  steps= 242  cost= +535.88  critic=931.5796
+[TD3] Saved checkpoint → logs/phase2_td3_none/checkpoints/td3_ep5000.pt
+[train] ep= 5010  steps= 242  cost= +279.59  critic=577.0596
+[train] ep= 5020  steps= 242  cost= +714.91  critic=658.0202
+[train] ep= 5030  steps= 242  cost= +205.69  critic=853.9455
+[train] ep= 5040  steps= 242  cost= +332.50  critic=777.3784
+[train] ep= 5050  steps= 242  cost= +684.33  critic=749.5988
+[train] ep= 5060  steps= 242  cost= +247.24  critic=586.4257
+[train] ep= 5070  steps= 242  cost= +363.54  critic=630.0605
+[train] ep= 5080  steps= 242  cost= +610.40  critic=816.4104
+[train] ep= 5090  steps= 242  cost= +218.67  critic=497.9131
+  [eval]  ep= 5100  기만: cost=+1331.53 bias=0.608m crash=0%  │  μ=0: cost=+452.98 crash=0%
+[train] ep= 5100  steps= 242  cost= +688.76  critic=648.2001
+[train] ep= 5110  steps= 242  cost= +590.69  critic=602.0803
+[train] ep= 5120  steps= 242  cost= +273.62  critic=482.0257
+[train] ep= 5130  steps= 242  cost= +619.34  critic=650.1842
+[train] ep= 5140  steps= 242  cost= +346.34  critic=544.5264
+[train] ep= 5150  steps= 242  cost= +591.13  critic=492.2966
+[train] ep= 5160  steps= 242  cost= +490.57  critic=725.1582
+[train] ep= 5170  steps= 242  cost= +483.32  critic=501.5137
+[train] ep= 5180  steps= 242  cost= +638.33  critic=812.0951
+[train] ep= 5190  steps= 242  cost= +501.95  critic=561.2939
+  [eval]  ep= 5200  기만: cost=+1398.65 bias=0.429m crash=0%  │  μ=0: cost=+559.47 crash=0%
+[train] ep= 5200  steps= 242  cost= +263.98  critic=488.0190
+[train] ep= 5210  steps= 242  cost= +596.62  critic=531.4749
+[train] ep= 5220  steps= 242  cost= +183.66  critic=442.9064
+[train] ep= 5230  steps= 242  cost= +552.76  critic=476.3054
+[train] ep= 5240  steps= 242  cost= +551.70  critic=620.7050
+[train] ep= 5250  steps= 242  cost= +644.39  critic=499.8191
+[train] ep= 5260  steps= 242  cost= +410.15  critic=474.5544
+[train] ep= 5270  steps= 242  cost= +516.71  critic=445.0908
+[train] ep= 5280  steps= 242  cost= +579.37  critic=581.1831
+[train] ep= 5290  steps= 242  cost= +862.85  critic=535.4482
+  [eval]  ep= 5300  기만: cost=+1542.64 bias=0.726m crash=0%  │  μ=0: cost=+498.09 crash=0%
+[train] ep= 5300  steps= 242  cost= +446.36  critic=503.1776
+[train] ep= 5310  steps= 242  cost= +585.07  critic=574.7513
+[train] ep= 5320  steps= 242  cost= +625.95  critic=628.1705
+[train] ep= 5330  steps= 242  cost= +493.28  critic=447.4949
+[train] ep= 5340  steps= 242  cost= +621.25  critic=483.7483
+[train] ep= 5350  steps= 242  cost=+1024.42  critic=458.6170
+[train] ep= 5360  steps= 242  cost= +575.06  critic=424.1614
+[train] ep= 5370  steps= 242  cost= +295.95  critic=427.7204
+[train] ep= 5380  steps= 242  cost= +318.70  critic=483.6960
+[train] ep= 5390  steps= 242  cost= +299.66  critic=446.9187
+  [eval]  ep= 5400  기만: cost=+1289.35 bias=0.500m crash=0%  │  μ=0: cost=+480.68 crash=0%
+[train] ep= 5400  steps= 242  cost= +550.48  critic=484.2486
+[train] ep= 5410  steps= 242  cost= +547.64  critic=475.0180
+[train] ep= 5420  steps= 242  cost= +694.79  critic=526.0233
+[train] ep= 5430  steps=  20  cost=+1719.37  critic=399.5512
+[train] ep= 5440  steps= 242  cost= +785.01  critic=455.2846
+[train] ep= 5450  steps= 242  cost= +663.64  critic=403.7641
+[train] ep= 5460  steps= 242  cost= +471.20  critic=432.6061
+[train] ep= 5470  steps= 242  cost= +223.89  critic=396.2107
+[train] ep= 5480  steps= 242  cost= +211.87  critic=370.9530
+[train] ep= 5490  steps= 242  cost= +401.53  critic=434.9899
+  [eval]  ep= 5500  기만: cost=+1214.27 bias=0.425m crash=0%  │  μ=0: cost=+359.64 crash=0%
+[train] ep= 5500  steps= 242  cost= +705.54  critic=374.1428
+[TD3] Saved checkpoint → logs/phase2_td3_none/checkpoints/td3_ep5500.pt
+[train] ep= 5510  steps=  13  cost=+1396.99  critic=375.4321
+[train] ep= 5520  steps= 242  cost= +405.14  critic=363.5007
+[train] ep= 5530  steps= 242  cost= +712.12  critic=319.9893
+[train] ep= 5540  steps= 242  cost= +872.80  critic=323.6458
+[train] ep= 5550  steps= 242  cost= +749.00  critic=305.8835
+[train] ep= 5560  steps= 242  cost= +717.44  critic=293.8909
+[train] ep= 5570  steps= 242  cost= +313.98  critic=320.2506
+[train] ep= 5580  steps= 242  cost= +504.27  critic=313.1279
+[train] ep= 5590  steps= 242  cost= +573.43  critic=276.7268
+  [eval]  ep= 5600  기만: cost=+1273.82 bias=0.410m crash=0%  │  μ=0: cost=+491.12 crash=0%
+[train] ep= 5600  steps= 242  cost= +635.72  critic=338.4835
+[train] ep= 5610  steps= 242  cost= +681.80  critic=274.1672
+[train] ep= 5620  steps= 242  cost= +574.15  critic=308.7208
+[train] ep= 5630  steps= 242  cost= +854.21  critic=272.4767
+[train] ep= 5640  steps= 242  cost= +616.06  critic=295.1788
+[train] ep= 5650  steps= 242  cost= +485.27  critic=300.2933
+[train] ep= 5660  steps= 242  cost= +722.00  critic=269.9731
+[train] ep= 5670  steps= 242  cost= +725.69  critic=312.8105
+[train] ep= 5680  steps= 242  cost= +731.19  critic=313.0736
+[train] ep= 5690  steps= 242  cost=+1149.15  critic=262.1037
+  [eval]  ep= 5700  기만: cost=+1337.58 bias=0.594m crash=0%  │  μ=0: cost=+641.41 crash=0%
+[train] ep= 5700  steps= 242  cost= +774.13  critic=315.3631
+[train] ep= 5710  steps= 242  cost= +699.12  critic=287.8290
+[train] ep= 5720  steps= 242  cost= +802.59  critic=245.7917
+[train] ep= 5730  steps= 242  cost= +654.38  critic=283.5040
+[train] ep= 5740  steps= 242  cost= +685.35  critic=290.2804
+[train] ep= 5750  steps= 242  cost= +722.79  critic=272.3830
+[train] ep= 5760  steps= 242  cost= +719.46  critic=262.0992
+[train] ep= 5770  steps= 242  cost= +662.18  critic=232.6199
+[train] ep= 5780  steps= 242  cost= +622.12  critic=212.2007
+[train] ep= 5790  steps= 242  cost= +630.99  critic=191.1725
+  [eval]  ep= 5800  기만: cost=+1514.92 bias=0.504m crash=0%  │  μ=0: cost=+799.64 crash=0%
+[train] ep= 5800  steps= 242  cost= +453.68  critic=253.9547
+[train] ep= 5810  steps= 242  cost= +762.84  critic=222.8647
+[train] ep= 5820  steps= 242  cost= +641.68  critic=197.2173
+[train] ep= 5830  steps= 242  cost= +772.55  critic=198.1733
+[train] ep= 5840  steps= 242  cost= +544.79  critic=174.5320
+[train] ep= 5850  steps= 242  cost= +563.59  critic=180.5008
+[train] ep= 5860  steps=  28  cost=+1642.17  critic=241.7122
+[train] ep= 5870  steps= 242  cost= +973.52  critic=186.2695
+[train] ep= 5880  steps= 242  cost= +501.82  critic=206.9264
+[train] ep= 5890  steps= 242  cost= +820.19  critic=169.8308
+  [eval]  ep= 5900  기만: cost=+1817.54 bias=0.885m crash=100%  │  μ=0: cost=+1424.76 crash=60%
+[train] ep= 5900  steps= 242  cost= +951.17  critic=176.7248
+[train] ep= 5910  steps= 242  cost=+1059.60  critic=235.9515
+[train] ep= 5920  steps= 242  cost=+1046.74  critic=168.7881
+[train] ep= 5930  steps=  91  cost=+1473.55  critic=181.0843
+[train] ep= 5940  steps= 242  cost=+1117.69  critic=179.7701
+[train] ep= 5950  steps= 242  cost= +962.11  critic=189.9869
+[train] ep= 5960  steps= 242  cost=+1165.12  critic=161.2222
+[train] ep= 5970  steps= 242  cost= +763.70  critic=195.0321
+[train] ep= 5980  steps=  95  cost=+1500.93  critic=144.3374
+[train] ep= 5990  steps= 242  cost= +789.76  critic=210.9746
+  [eval]  ep= 6000  기만: cost=+1751.40 bias=0.541m crash=80%  │  μ=0: cost=+510.34 crash=0%
+[train] ep= 6000  steps= 242  cost= +844.05  critic=219.5744
+[TD3] Saved checkpoint → logs/phase2_td3_none/checkpoints/td3_ep6000.pt
+[TD3] Saved checkpoint → logs/phase2_td3_none/checkpoints/td3_final.pt
+[train] Done.

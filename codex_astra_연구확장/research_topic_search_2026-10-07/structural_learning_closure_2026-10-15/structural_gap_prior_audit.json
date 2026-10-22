@@ -1,0 +1,168 @@
+{
+  "reviewer": "/root/literature",
+  "date": "2026-10-15",
+  "cutoff": "2026-10-15",
+  "status": "completed_scoped_primary_audit",
+  "markdown_sha256": "7b517065e54f88d1a60f5622e5484adc8e3f89ec11ca5ec30b30e3ede0f1d9ea",
+  "scope": "Four additional primary papers plus two reused direct sources. Relevant definitions/theorems read. No sampling or old-file modification. Not an exhaustive priority search.",
+  "inputs": [
+    {
+      "path": "../novelty_generalization_2026-10-15/fixed_neighborhood_corollary.md",
+      "sha256": "4d2a9739cc419fdcc9d2933260fcadedfdcee39871c931464d2438b514e8f13a"
+    },
+    {
+      "path": "../novelty_generalization_2026-10-15/reduction_theorem.md",
+      "sha256": "4781929139755bed54aa291a1ab3d134089baaf476346a48b292cc80d1d4a12c"
+    },
+    {
+      "path": "../novelty_generalization_2026-10-15/novelty_reduction_audit.json",
+      "sha256": "dd1ad3fc49cfa4e5596aa35ed18cabb41990c8fcb52b256da567501f1cfd321e"
+    },
+    {
+      "path": "../joint_regime_varying_q_2026-10-14/literature_joint_regime.json",
+      "sha256": "c137b817f5adb67bd0a50597d2ec3cf756a75a00c8f4c737fc17b442d0eacb4b"
+    },
+    {
+      "path": "abstract_modulus_reduction.md",
+      "sha256": "f7a9bbf1ef0c511af1d93eff0617c314ed705d9cbcbdcab7d44ad8bc31c93733"
+    },
+    {
+      "path": "structural_information_gap.md",
+      "sha256": "6c673f8a347133c08d698973755f9b1b54ca035c94bc9c6e894cd9307ac8f430"
+    }
+  ],
+  "new_sources": [
+    {
+      "id": "reda_tirinzoni_degenne_2021",
+      "title": "Dealing With Misspecification In Fixed-Confidence Linear Top-m Identification",
+      "publication": "NeurIPS 2021; arXiv first 2021-11-02",
+      "urls": [
+        "https://papers.nips.cc/paper_files/paper/2021/file/d5fcc35c94879a4afad61cacca56192c-Paper.pdf",
+        "https://arxiv.org/abs/2111.01479"
+      ],
+      "read": "Section 2, Eq2, Theorem1, Lemma2, Section3.1",
+      "theorem": "Fixed-confidence top-m complexity uses alternatives in the declared model class. Section3.1 explicitly discusses failure to adapt below that lower bound on a more structured subset.",
+      "comparison": "Direct principle overlap; not a literal theorem for continuous stationary-policy output or nonlinear transition-dependent safety. Does not rule out every form of instance adaptation."
+    },
+    {
+      "id": "lindner_etal_2022",
+      "title": "Interactively Learning Preference Constraints in Linear Bandits",
+      "publication": "ICML 2022, PMLR162:13505-13527; conference 2022-07-17/23",
+      "urls": [
+        "https://proceedings.mlr.press/v162/lindner22a.html",
+        "https://proceedings.mlr.press/v162/lindner22a/lindner22a.pdf"
+      ],
+      "read": "Definition1, Theorem1, Definition2, Proposition1, policy-feature application appendix",
+      "theorem": "Known finite features/reward, unknown linear constraint. H=min_design max_reward-competitive-arm ||x||^2_Ainv/(constraint gap)^2. Unsafe queries permitted; final recommendation must be feasible.",
+      "comparison": "Safety verification and policies-as-feature-arms are prior. Unknown-P nonlinear features require additional reduction."
+    },
+    {
+      "id": "wang_wagenmaker_jamieson_2022",
+      "title": "Best Arm Identification with Safety Constraints",
+      "publication": "AISTATS 2022, PMLR151:9114-9146; conference 2022-03-28/30",
+      "urls": [
+        "https://proceedings.mlr.press/v151/wang22h.html",
+        "https://proceedings.mlr.press/v151/wang22h/wang22h.pdf"
+      ],
+      "read": "Section3 definitions; Section4 Theorem1",
+      "theorem": "Positive linear dose-response coefficients, unit Gaussian noise, unbounded upper dose: lower bound includes safety-threshold learning and optimal safe-reward gap terms.",
+      "comparison": "Requires safe queries. Its oracle restricted-pull theorem cannot be numerically substituted into our unrestricted generative-query setting."
+    },
+    {
+      "id": "cai_low_2004",
+      "title": "An adaptation theory for nonparametric confidence intervals",
+      "publication": "Annals of Statistics 32(5):1805-1840, 2004; author arXiv upload 2005-03-29",
+      "urls": [
+        "https://arxiv.org/abs/math/0503662",
+        "https://arxiv.org/pdf/math/0503662",
+        "https://doi.org/10.1214/009053604000000049"
+      ],
+      "read": "Eq5, Theorem1, Section2.2",
+      "theorem": "Honest confidence length over F evaluated on F1 is lower-bounded by between-class modulus, not just within-F1 modulus.",
+      "comparison": "Direct conceptual honest-adaptation precedent; Gaussian fixed-n linear-functional CI is not our sequential nonlinear policy problem."
+    }
+  ],
+  "reused_direct_sources": [
+    {
+      "id": "beside_2022",
+      "title": "Active Learning with Safety Constraints",
+      "publication": "NeurIPS 2022",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2022/file/d6929af3791b2cec21c136b573aa87f2-Supplemental-Conference.pdf",
+      "read": "Supplement Theorem3, Lemma4 and proof",
+      "finding": "Verification lower bound includes best-arm safety certification. Known linear features and independent Gaussian observations. Authors explicitly do not claim exact instance-optimal matching."
+    },
+    {
+      "id": "kaufmann_cappe_garivier_2016",
+      "title": "On the Complexity of Best-Arm Identification in Multi-Armed Bandit Models",
+      "publication": "JMLR 17(1), 2016",
+      "url": "https://jmlr.org/papers/volume17/kaufman16a/kaufman16a.pdf",
+      "read": "Lemma1 and event-based consequence",
+      "finding": "Adaptive row sampling is a direct application after policy-output event separation; mutual absolute continuity and almost-sure finite stopping hold in the Bernoulli family."
+    }
+  ],
+  "reduction": {
+    "exact_direct_tool": "Kaufmann Lemma1",
+    "query_mapping": "Arm=(state,action); observation=successor Bernoulli; adaptive row queries; N=sum row counts.",
+    "event": "E={alpha_0(output stationary policy)>2/3}",
+    "model_specific_facts": [
+      "P0 same-eta epsilon-success gives alpha0>=11/15.",
+      "Alternative phi=asin(eta/.4)<3eta; safety plus actual-policy transport gives alpha0<.58.",
+      "Every row KL(P0||Pphi)<=100eta^2."
+    ],
+    "consequence": "E_P0 N>=kl(1-delta,delta)/(100eta^2)",
+    "conditions": "eta<=eta_r, epsilon<=.02, 0<delta<.5, almost-sure finite stopping, declared class contains the alternative; output stationary stochastic policies, randomized selection allowed.",
+    "what_is_not_a_direct_corollary": "All-output separation and correlated-proxy geometry must be independently derived. BESIDE/ACOL linear oracle assumptions do not literally hold.",
+    "what_is_prior": "Honesty over the larger declared class retains its alternatives even when truth is in the smaller favorable class."
+  },
+  "upper_reduction_scope": {
+    "current_document": "abstract_modulus_reduction.md",
+    "classification": "problem-specific specialization of optimizer-free convex repair and C1,1 Taylor bounds",
+    "no_new_generic_principle": true,
+    "optimizer_uniqueness_or_strong_KKT_required": false,
+    "nonautomatic_assumptions": [
+      "quadratic near-safe error bound",
+      "full-regret positive-axis floor",
+      "ray-facet anchor gap",
+      "actual deployment with changing q and proxy normalization",
+      "class-valid model confidence and certified global nominal solve"
+    ],
+    "original_proxy_guarantees_acknowledged": "Theorem3 occupancy statistical guarantees and Theorem4 gradient guarantees already exist; AppendixI defines the robust-value-regret extension."
+  },
+  "judgment": {
+    "go_no_go": "no_go_for_structural_information_gap_alone_as_three_month_top_venue_centerpiece",
+    "reason": "Strong direct overlap in the central adaptation principle; statistical lower is a short established reduction after explicit geometry. Current geometry is a correct specialization, not a demonstrated new general learning mechanism.",
+    "novelty_established": false,
+    "exact_entire_MDP_result_found_in_prior": false,
+    "absence_is_not_novelty_evidence": true,
+    "not_claimed": [
+      "All adaptation is impossible.",
+      "All problem-specific theorems are literally already published.",
+      "Any safe-RL direction is impossible.",
+      "The two-row experiment necessarily contains the hard normal curve.",
+      "Matching an additional local rate automatically constitutes an independent top-venue contribution."
+    ]
+  },
+  "access_limits": [
+    "Some OpenReview PDF endpoints returned a challenge; no bypass attempted. Official proceedings originals were used.",
+    "No comprehensive proof of absence or venue acceptance prediction."
+  ],
+  "actions": {
+    "new_environment_samples": 0,
+    "old_files_modified": 0
+  },
+  "pointwise_matching_closure": {
+    "status": "completed_independent_read_only_review_passed",
+    "proof_file": "structural_information_gap.md",
+    "proof_sha256": "6c673f8a347133c08d698973755f9b1b54ca035c94bc9c6e894cd9307ac8f430",
+    "peer_review": "peer_review_structural_information.json",
+    "wide_rate": "At P0, tilde-Theta(eta^-2+eta^-1 epsilon^-2) for the declared 2D family",
+    "conditions": "0<eta<=1e-6, 0<epsilon<=.02, 0<delta<=1/4; all stationary-policy outputs; same eta-safe full regret; fixed q=.25",
+    "narrow_lower_condition": "Direct joint lower only epsilon<=(3/40000)*sqrt(eta); outside, eta^-2 absorbs the term with a much larger fixed constant.",
+    "known_class_result": "Uniform explicit sufficient O((1+eta^-1+epsilon^-2) log(1/delta)) when phi=0 is public. No joint matching lower claimed for that subclass.",
+    "algorithm_closure": "Class-valid contrasts, observable sequential confidence stop, deterministic fallback, expected-sample tail, and finite-precision global grid with strict feasibility slack.",
+    "reviewer_judgment": "This is a completed model-specific statistical characterization. Generic honesty/adaptation novelty remains unsupported; standalone top-venue investment no-go unchanged.",
+    "checker_reported_checks": 175503,
+    "checker_rerun_by_this_reviewer": false,
+    "new_transition_observations": 0
+  }
+}

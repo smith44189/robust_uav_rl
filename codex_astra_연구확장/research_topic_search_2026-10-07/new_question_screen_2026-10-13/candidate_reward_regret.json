@@ -1,0 +1,115 @@
+{
+  "candidate_id": "C4_unknown_correlation_robust_regret",
+  "audit_date": "2026-10-13",
+  "title_ko": "상관계수가 불확실한 proxy reward의 regret 최적화",
+  "decision": "conditional_structural_candidate_only_not_selected_as_a_paper",
+  "novelty_assessment_ko": "ICLR 2026 원문의 명시적 후속 문제와 연결된다. 다만 minimax regret, 비지배 정책, 가중치 불확실성 최적화 자체는 오래된 주제다. 현재의 두 끝점 축약과 정확한 동일 명제를 조사한 원문에서 찾지는 못했지만, 문헌 부재를 증명한 것은 아니다. 짧은 2차원 Pareto 구조 명제만으로 우수 학회 논문 기여가 충분하다고 판단하지 않는다.",
+  "primary_sources": [
+    {
+      "title": "Robust Optimization for Mitigating Reward Hacking with Correlated Proxies",
+      "authors": "Zixuan Liu, Xiaolin Sun, Zizhan Zheng",
+      "date_status": "ICLR 2026, confirmed by the author-hosted conference PDF; arXiv first posted 2026-04-13",
+      "url": "https://arxiv.org/html/2604.12086",
+      "conference_pdf": "https://www.cs.tulane.edu/~zzheng3/publication/reward_hacking_iclr26.pdf",
+      "read_scope": "Section 3.1, equations 4/9, Theorem 1, Appendix I including its minimax-regret paragraph",
+      "exact_scope_ko": "고정 reference occupancy에 대해 reward 평균·분산 및 proxy와의 정확한 Pearson correlation을 제한한다. 절대연속 occupancy와 정규화 아래 고정 r의 worst return에 닫힌 식이 있다. Appendix I는 불확실한 r에 대한 robust-return regret와 여러 r의 학습을 후속 방향으로 제시한다. 원문은 occupancy 추정이 핵심 난점이라고 명시한다.",
+      "what_is_already_proposed": "J_r(pi)=min_R J(pi,R); Reg(pi,r)=max_pi' J_r(pi')-J_r(pi); minimize_pi max_r Reg(pi,r).",
+      "not_claimed_here": "새 regret 목적을 처음 제안했다고 하지 않는다. 원문이 끝점 정리를 불가능하다고 주장했다고도 하지 않는다."
+    },
+    {
+      "title": "Robust Policy Computation in Reward-Uncertain MDPs Using Nondominated Policies",
+      "authors": "Kevin Regan, Craig Boutilier",
+      "date_status": "AAAI 2010",
+      "url": "https://ojs.aaai.org/index.php/AAAI/article/view/7740",
+      "full_text": "https://www.cs.toronto.edu/~cebly/Papers/Regan_Boutilier_aaai10.pdf",
+      "read_scope": "Occupancy representation; equations 4-11; nondominated-policy construction",
+      "assumptions_and_result_ko": "유한 할인 MDP, 알려진 transition, bounded polyhedral reward uncertainty를 사용한다. regret는 동일한 reward r 아래 최적 occupancy와 선택 occupancy의 선형 효용 차이다. 비지배 정책 집합과 LP를 통해 minimax regret를 계산하고 근사 집합 오차도 다룬다.",
+      "novelty_threat_ko": "regret와 occupancy의 결합, 비지배 대안 제거는 신규성이 없다. 다만 correlated-proxy 원문의 각 정책별 내부 worst reward를 적용한 J_r는 선형 reward 효용과 같지 않아, 이 논문이 즉시 동일한 두 끝점 정리를 준다고 단정하면 안 된다."
+    },
+    {
+      "title": "Computing Minimax Regret by Bounding the Weight Space From Within and Without",
+      "authors": "Guillaume Escamocher, Paolo Viappiani, Nic Wilson",
+      "date_status": "MODeM 2025 workshop manuscript; other venue status not verified",
+      "url": "https://modem2025.vub.ac.be/papers/MODeM_2025_paper_3.pdf",
+      "read_scope": "Weight/utility definitions; Lemma 1; Theorem 1; undominated algorithm",
+      "assumptions_and_result_ko": "효용 벡터와 비음수 합1 가중치 공간을 둔다. 내부·외부 convex hull의 가중치로 pairwise/max regret를 하한·상한하며, polytope 극점과 비지배 대안 제거로 LP 호출을 줄인다.",
+      "novelty_threat_ko": "불확실 가중치를 대표 극점으로 줄이는 발상은 표준에 가깝다. 그러나 현재의 가중치 원호 (r,sqrt(1-r^2))는 두 끝점의 선분이 아니다. 합1 재정규화는 r별 regret 크기를 바꾸므로 이 정리의 직접 적용에는 주의가 필요하다."
+    },
+    {
+      "title": "Regret-based Sampling of Pareto Fronts for Multi-Objective Robot Planning Problems",
+      "authors": "Alexander Botros, Nils Wilde, Armin Sadeghi, Javier Alonso-Mora, Stephen L. Smith",
+      "date_status": "Author-hosted manuscript at a 2024TRO path; final bibliographic date not independently confirmed",
+      "url": "https://ece.uwaterloo.ca/~sl2smith/papers/2024TRO-Regret_Base_Sampling.pdf",
+      "read_scope": "Assumptions 1-2; Theorem 1; regret-based weight selection",
+      "assumptions_and_result_ko": "유계 다목적 값과 scalarized 문제의 solver를 사용한다. 고정 선택에 대한 regret가 가중치 벡터의 convex 함수임을 보이고, 최악으로 대표되는 가중치를 추가하는 방식과 근사 solver 확장을 다룬다.",
+      "novelty_threat_ko": "균일한 weight grid보다 적은 oracle 호출로 regret를 제어한다는 넓은 기여는 선행과 겹친다. 현재 제안은 특정 원호와 두 목적 tradeoff의 정확한 끝점 성질로 좁혀야 한다."
+    },
+    {
+      "title": "Mitigating Goal Misgeneralization via Minimax Regret",
+      "authors": "Karim Abdel Sadek, Matthew Farrugia-Roberts, Usman Anwar, Hannah Erlebach, Christian Schroeder de Witt, David Krueger, Michael Dennis",
+      "date_status": "arXiv v1 2025-07-03; venue status not verified in this audit",
+      "url": "https://arxiv.org/html/2507.03068v1",
+      "read_scope": "UMDP and regret definitions; Section 4.3 assumptions; Section 5 interpretation",
+      "assumptions_and_result_ko": "proxy를 구별하는 환경에 학습 접근이 가능하고, 그 환경에서 true goal에 유리한 신뢰할 reward signal이 있다고 가정한다. 적절한 minimax expected regret 최적화와 goal misgeneralization 방지의 관계를 다룬다.",
+      "novelty_threat_ko": "regret를 줄이면 reward hacking이 해결된다는 일반 동기는 새롭지 않다. 이 결과의 신뢰할 reward 및 환경 접근 가정을, true reward가 숨은 correlated-proxy 문제에 그대로 옮길 수는 없다."
+    }
+  ],
+  "mathematical_object": {
+    "reference": "q=mu_ref is a fixed normalized discounted occupancy; restrict feasible mu to support(q). On that support q_i>0. The standardized proxy R obeys q^T R=0 and sum_i q_i R_i^2=1.",
+    "coordinates": "x(mu)=R^T mu; z(mu)=diag(q)^(-1/2)(mu-q); v=diag(q)^(1/2)R; y(mu)=||(I-vv^T)z(mu)||_2.",
+    "identity": "y(mu)^2=chi2(mu||q)-x(mu)^2; y is a nonnegative convex norm of an affine map.",
+    "fixed_correlation_utility": "F_r(mu)=r*x(mu)-sqrt(1-r^2)*y(mu), with common reward mean/scale fixed across r.",
+    "correlation_interval": "0<r_lo<r_hi<1",
+    "regret": "V_r=max_nu F_r(nu); H(mu)=max_{r in [r_lo,r_hi]} [V_r-F_r(mu)].",
+    "distinction_from_true_reward_regret": "This is regret between robust lower-envelope utilities. It is generally different from max_R [max_nu J(nu,R)-J(mu,R)], where one common realized reward evaluates both policies.",
+    "normalization_warning": "Dividing F_r by r or by r+sqrt(1-r^2) preserves the optimizer for a fixed r but generally changes minimax regret across r. Such a reparameterization cannot silently justify an endpoint result."
+  },
+  "proposed_structural_result_audit": {
+    "status": "Plausible exact structural reduction under the stated assumptions; independent proof verification is assigned separately to the root's theory auditor.",
+    "claim": "For Pareto-efficient mu in objectives maximize x and minimize y, H(mu)=max(V_rlo-F_rlo(mu), V_rhi-F_rhi(mu)). An optimizer of the endpoint objective is Pareto-efficient when both endpoint weights are strictly positive, giving a minimax-value reduction.",
+    "reasoning": "A competitor dominating neither efficient mu nor being dominated has opposite-sign differences in utility coordinates (x,-y); its weighted difference along the positive-quadrant circle is monotone. A competitor dominated by mu contributes at most zero and can be removed because the self-competitor contributes zero. Thus worst nonnegative regret occurs at an endpoint.",
+    "important_correction": "Pareto efficiency does not make every competitor's two differences opposite-signed: dominated competitors have both nonpositive. They must be explicitly discarded or bounded by zero.",
+    "convex_program": "Compute V_rlo and V_rhi separately. Then minimize t over feasible occupancy mu and u>=y(mu), with t>=V_rlo-r_lo*x(mu)+sqrt(1-r_lo^2)*u and the corresponding upper-endpoint inequality.",
+    "solver_count": "Two correlation scenarios, normally three convex solves total: two endpoint optimum values plus one minimax-regret solve. Known finite-MDP occupancy flow constraints make these SOCP-representable.",
+    "not_a_generic_vertex_corollary": "Every interior point of a circular arc can be an extreme point of its convex hull. Generic convexity in the weight vector alone does not remove the interior arc; the two-objective efficiency argument is essential.",
+    "novelty_strength": "A useful special-case proposition, potentially closing a specific future-work subproblem. By itself it is short and insufficient evidence for a full top-tier learning paper.",
+    "not_covered_without_further_work": [
+      "Arbitrary scalarizations or multiple independent unknown correlations",
+      "Arbitrary structured reward restrictions whose worst-return formula differs",
+      "Intervals crossing zero or endpoint degeneracies without separate proof",
+      "Occupancy outside reference support",
+      "Approximate neural endpoint optimizers with unknown benchmark constants",
+      "Actual hidden-reward regret or guaranteed improvement under an incorrect ambiguity set"
+    ]
+  },
+  "what_would_make_a_research_project": {
+    "needed_beyond_lemma": "A defensible finite-data learning contribution that handles occupancy estimation and endpoint benchmark error, with a useful regret guarantee and practical policy learning under the same information as baselines. Merely inserting the endpoint formula into PPO is not enough.",
+    "strong_baselines": [
+      "Original fixed-r Max-Min and ORPO with equally budgeted tuning and no true-reward selection",
+      "Dense-r minimax-regret optimization, sharing occupancy statistics rather than training all r from scratch",
+      "A simple two-endpoint primal-dual method from the structural reduction",
+      "Classical convex occupancy/SOCP optimum as a privileged tabular reference",
+      "Reference policy and ordinary proxy optimization"
+    ],
+    "core_fairness_warning": "If a dense grid includes both endpoints, its exact optimum already equals the reduced optimum under the theorem. Expected gain is computational/statistical efficiency, not a better population objective. Reusing the same estimated x,y across all r makes extra grid evaluation cheap, so avoided grid size alone may yield little real benefit.",
+    "learning_bottleneck": "Unknown dynamics, occupancy density ratios, estimation near zero orthogonal norm, and inaccurate endpoint-optimum values remain. The structural reduction does not identify correlation or validate the true-reward ambiguity set."
+  },
+  "cheap_two_week_gate": {
+    "status": "Design recommendation only; no new training executed in this audit",
+    "days_1_to_3": "Finish proof including dominated competitors and degeneracies. Compare with the primary minimax-regret and uncertain-weight results above; search specifically for normalized biobjective-arc regret. Stop a novelty claim if a direct theorem already contains the reduction.",
+    "days_4_to_6": "Small known finite MDPs: independently verify endpoint SOCP versus dense correlation separation, including dominated policies where fixed-policy endpoint reduction can fail. Treat exact agreement as an engineering check, not a learning gain.",
+    "days_7_to_14": "Only if a new finite-data idea exists: learn on sampled finite MDPs with shared occupancy estimation for every baseline. Evaluate objective regret, true reward separately, transitions, optimizer work and actual runtime. Freeze development/confirmation seeds and parameter ranges first.",
+    "stop_criteria": [
+      "The endpoint result is directly covered by an existing theorem.",
+      "Only the elementary exact-model reduction remains after literature review.",
+      "The simple shared-statistics endpoint/dense-grid baseline removes the purported efficiency gain.",
+      "Guarantees require hidden true rewards or exact occupancy during training.",
+      "Estimated occupancy or endpoint benchmark error overwhelms the benefit.",
+      "Only the surrogate regret improves while relevant hidden-reward performance consistently deteriorates."
+    ],
+    "three_month_assessment": "Conditional, not approved: narrow finite-data theory plus a small RL demonstration could fit; a general neural occupancy-estimation guarantee is much less credible. Four remote GPUs have not been accessed or verified and are unnecessary for the first gate."
+  },
+  "bottom_line_for_candidate_table_ko": "직접적인 최신 후속 문제와 연결된 조건부 후보. 두 끝점 구조는 감사할 가치가 있으나, 현 단계에서 학습 알고리즘의 독창성·효과는 미확보. 기존 minimax regret를 새 이름으로 제안해서는 안 됨.",
+  "prior_files_modified": [],
+  "new_experiments_run_by_this_audit": []
+}

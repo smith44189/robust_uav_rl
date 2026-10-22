@@ -1,0 +1,227 @@
+{
+  "date": "2026-10-12",
+  "track": "C: alternatives beyond directional certification; observation information and hidden attack budgets",
+  "decision": "No alternative in this track is ready to be selected as the three-month main topic. Two precise questions remain only behind theory-first falsification gates.",
+  "scope": {
+    "performed": "Read-only audit of concise prior reports and primary papers, plus one exact rational counterexample sanity check in this new folder.",
+    "not_performed": "No new RL training, large GPU job, prior-result modification, RoML experiment, or common-random-number allocation experiment.",
+    "documents_are_evidence_not_current_instructions": true,
+    "remote_four_gpu_access_assumed": false,
+    "novelty_status": "Search overlap is evidence against broad claims, not proof that every possible restricted theorem is already known. Unsearched gaps are not counted as novelty."
+  },
+  "local_evidence": [
+    {
+      "path": "../../연구현황과_논문화_인계_2026-10-04.md",
+      "finding": "The existing UAV results support performance gains from robust training/domain randomization but do not isolate an H-infinity-specific advantage. Clean velocity and initialization can make a position-only attack bypassable.",
+      "sha256_at_audit_completion": "6290305dbd31e692a559edc470a0d9343279d23f70d29ad0f2a88aafd091d8b1"
+    },
+    {
+      "path": "../../research_pilot_2026-10-04/stage2_sensor_control/센서조건_폐루프_판별결과_2026-10-04.md",
+      "finding": "10,752 evaluations separated clean-anchor/clean-velocity integration from ambiguous corrupted-sensor cases. This rejected the generic add-memory-for-position-spoofing proposal; it did not disprove recurrent RL in other information structures.",
+      "sha256_at_audit_completion": "167054139e7ea8f0e5fb1158d88ba6a9b378988350e6baf6f5eed39a810e095a"
+    },
+    {
+      "path": "../../research_pilot_2026-10-04/stage7_structural_audit/측정규칙_구조판별과_후보C_결정_2026-10-05.md",
+      "finding": "All 13 fixed H3 B=1 cases reached full-game optimal value with a private mixture of simple query triggers and fully history-dependent optimized control. Twelve equalities were already implied by earlier subclasses. The restricted class is not behaviorally universal. This closes the existing complex-query-policy narrative, not all hidden-budget control.",
+      "sha256_at_audit_completion": "14089af53f017ec1a5a43d318013e5dc313202cb44074d0d28afe804a694091e"
+    },
+    {
+      "path": "../directional_next/stage3_update/실제정책변경_총비용_판별결과_2026-10-12.md",
+      "finding": "In the fresh 64-seed actual-update confirmation, direction screening increased primary total cost about 10-12% in all six conditions and passed zero investment gates. A positive derivative can accompany a harmful finite step after the tail changes. A new question must improve the proposal or real update objective, rather than relabel the failed certification stage.",
+      "sha256_at_audit_completion": "6e01f09f49562ccbd939b681c4719349940dbb2027e5b416e3d23d5c708cf62b"
+    }
+  ],
+  "candidate_questions": [
+    {
+      "id": "C1_control_relevant_identifiability",
+      "question": "For a finite-horizon unknown latent-state control system with an adaptive corrupted observation channel and a specified trusted reward/action history, can robust-policy learning depend on distinguishability of states requiring different optimal actions, rather than on reconstruction of every latent-state coordinate?",
+      "required_model_precision": [
+        "State exactly which signals are trusted and available during deployment. A reward computed only by the simulator/evaluator cannot be passed to the policy.",
+        "Fix a finite attack class or a structural constraint; an arbitrary erasing channel reduces the worst case to the reward/action-only POMDP.",
+        "Define observational equivalence using the entire causal action/reward/observation history under interventions, not a marginal observation distribution.",
+        "Separate unknown-model learning rates from known-model planning and from privileged simulator-state representation training."
+      ],
+      "theory_target_if_reopened": "A restricted model class with a nontrivial upper and lower sample-complexity bound controlled by action-relevant distinguishability, together with a strict separation from full-state identification. Generic POMDP reduction, a simulation lemma, or the statement that common optimal actions suffice is not enough.",
+      "elementary_starting_quantity_not_claimed_novel": "For a compatible state set B and known full-state Q*, Gamma(B)=min_{p in simplex(A)} max_{s in B}[V*(s)-sum_a p(a)Q*(s,a)]. Gamma can vanish while states remain unidentifiable; conversely constant V* does not imply Gamma=0. Extending this to learning requires more than this one-step matrix game.",
+      "closest_prior_ids": [
+        "reward_observation_2026",
+        "optimal_attack_defense_2024",
+        "revealing_lower_2023",
+        "me_pomdp_2025",
+        "functional_observability_2022",
+        "empowerment_2026",
+        "rate_distortion_2025"
+      ],
+      "novelty_threat": "Reward/action-history bypass, control-relevant representation, robust partial-observation planning, and revealing-POMDP learnability all already exist. Merely combining a recurrent policy, trusted rewards, and attacks is application glue. The current search has not established that an action-equivalence-dependent learning rate escapes existing PSR/POMG complexity measures.",
+      "strong_baselines": [
+        "Reward/action-only recurrent policy with exactly the same trusted deployment signals",
+        "Classical functional observer or robust set-membership filter plus controller, where applicable",
+        "Known-model robust POMDP/POTBSG solution on the smallest exact instance",
+        "Full observation-history policy and the same policy without the proposed representation loss",
+        "Control-relevant representation baseline, including inverse-dynamics/bisimulation where their assumptions hold"
+      ],
+      "first_72_hour_gate": "Write the exact structural assumption and a two-model indistinguishability lower bound. Produce a family where the proposed learning guarantee is strictly sharper than invoking an existing revealing-POMDP/PSR result, and check that reward-only control or a functional observer does not already solve it. If only a value-smoothness correction or tiny known-model example remains, stop before neural training.",
+      "three_month_feasibility": "Low until this gate passes; four GPUs do not resolve the main theoretical uncertainty. A narrow finite-state result plus two continuous-control demonstrations could fit three months only after a genuine separation is proved.",
+      "status": "not_selected_generic_form_closed_restricted_learning_question_unresolved"
+    },
+    {
+      "id": "C2_hidden_budget_information_gap",
+      "question": "When a pathwise bounded number of adversarial deviations is not retrospectively observed, under what structural assumptions can a small defender information state preserve robust value without exposing the attacker's remaining budget?",
+      "required_model_precision": [
+        "Distinguish fixed uncertain model parameters from online adaptive deviations and from an expected attack-energy penalty.",
+        "The attacker privately tracks its remaining budget; the defender sees only permitted causal signals. Do not feed the true budget to the defender or assume a Bayesian posterior under an unspecified adaptive attacker.",
+        "There is no trusted-query action in the proposed question. Repeating the Stage5-7 query-trigger comparison is not a new experiment.",
+        "Any simplified information state must be compared against full-history randomized policies with the same information pattern."
+      ],
+      "theory_target_if_reopened": "A tractable subclass or approximation theorem with error/computation explicitly controlled by budget ambiguity, rather than generic state augmentation. A proof that observing the budget can help is too elementary on its own.",
+      "closest_prior_ids": [
+        "ldst_2012",
+        "grad_2024",
+        "optimal_attack_defense_2024",
+        "budget_deterministic_2026",
+        "general_nonrect_2026",
+        "me_pomdp_2025",
+        "me_finite_2026"
+      ],
+      "exact_uncovered_assumption_in_one_forebear": "LDST Section 4 explicitly lets the decision maker retrospectively observe parameter deviations, enabling its (s,d) dynamic program. Hidden observation spoofing does not satisfy that assumption. This is a scope difference, not evidence of a new algorithmic result.",
+      "novelty_threat": "POTBSGs already model hidden attack actions; GRAD already treats temporally coupled attacks as a game. The new hidden-budget problem is contained in those broad models. A belief/set update is standard, and the previous exact query game has already shown why policy-complexity narratives can disappear under simple randomized baselines.",
+      "strong_baselines": [
+        "Full-history exact sequence-form game for short horizons, including hidden budget",
+        "Disclosed-budget LDST dynamic program only as a privileged upper bound",
+        "Always-assume-full-budget robust policy and a robust support-set controller",
+        "Private mixtures of simple finite-memory controllers, not only deterministic memoryless policies",
+        "GRAD/PSRO with budget-respecting attack policies if a later neural experiment is justified"
+      ],
+      "first_72_hour_gate": "Before any learning run, derive a compressed information state sufficient for a named nontrivial subclass, or prove a quantitative approximation guarantee unavailable from generic POMDP reduction. Audit against LDST, k-rectangular formulations, POTBSG and ME-POMDP results. Reject if it is merely hiding an extra state coordinate or needs exact history enumeration without a new complexity result.",
+      "three_month_feasibility": "Low-to-medium only if an analytic structural lemma is found immediately. General POSG learning/planning is too broad; no large training budget is currently justified.",
+      "status": "not_selected_scope_difference_real_but_contribution_unestablished"
+    }
+  ],
+  "primary_literature": [
+    {
+      "id": "ldst_2012",
+      "title": "Lightning Does Not Strike Twice: Robust MDPs with Coupled Uncertainty",
+      "date_status": "ICML 2012; arXiv submitted 2012-06-18",
+      "url": "https://icml.cc/2012/papers/215.pdf",
+      "read_sections": "Section 2 model; Section 4 information pattern; Theorem 5 and Algorithm 1",
+      "definition_result": "Bounds how often nominal parameters may deviate. Adaptive Section 4 makes deviations retrospectively observable. Theorem 5 solves a finite-horizon zero-sum game using state and remaining deviation budget; fixed nonadaptive uncertainty has different complexity.",
+      "consequence": "Budget-limited robust control and budget state augmentation are established. Hidden budget violates the stated observation assumption, but this alone is not novelty."
+    },
+    {
+      "id": "grad_2024",
+      "title": "Game-Theoretic Robust RL Handles Temporally-Coupled Perturbations",
+      "date_status": "ICLR 2024; arXiv first 2023-07-22",
+      "url": "https://arxiv.org/html/2307.12062v3",
+      "read_sections": "Definitions 3.1-3.2, Proposition 3.3, Algorithm 2 and Appendix A scope",
+      "definition_result": "Observation/action perturbations obey a pointwise norm bound and a consecutive-perturbation difference bound. Defense is a partially observed zero-sum game trained with a PSRO population. Approximate equilibrium convergence is stated for finite horizon/discrete actions under best-response assumptions.",
+      "consequence": "Temporal coupling, recurrent adversarial defense and population training cannot be advertised as the new contribution. Neural best responses are not exact worst-case certificates."
+    },
+    {
+      "id": "optimal_attack_defense_2024",
+      "title": "Optimal Attack and Defense on Reinforcement Learning",
+      "date_status": "AAAI 2024; arXiv first 2023-11-30; arXiv title uses 'for'",
+      "url": "https://arxiv.org/html/2312.00198",
+      "read_sections": "Interaction subtimes; Propositions 1-6; Appendix B hardness reduction",
+      "definition_result": "Online manipulation may affect state, observation, action or reward. A fixed-victim attack becomes a meta-MDP; robust defense becomes a partially observable turn-based stochastic game. Observation attacks encode POMDP hardness. Efficient defense results exclude perceived-state attacks under their stated conditions.",
+      "consequence": "The causal information pattern matters, but generic attacker/defender game reduction is already known."
+    },
+    {
+      "id": "budget_deterministic_2026",
+      "title": "Robust Deterministic Policies for Markov Decision Processes under Budgeted Uncertainty",
+      "date_status": "arXiv preprint first 2024-12-17, revised v2 2026-08-27; venue not verified",
+      "url": "https://arxiv.org/html/2412.12879v2",
+      "read_sections": "Sections 2.1-2.3; Theorems 1-3",
+      "definition_result": "Studies deterministic history-independent policies under LDST parameter budgets. Even two-stage uncertainty in one terminal reward yields strong NP-hardness; the unrestricted problem has constant-factor inapproximability. A restricted two-stage problem admits an approximation.",
+      "consequence": "Do not confuse deterministic and randomized controller classes or static uncertain rows with pathwise online attacks."
+    },
+    {
+      "id": "general_nonrect_2026",
+      "title": "Provably Efficient Algorithms for S- and Non-Rectangular Robust MDPs with General Parameterization",
+      "date_status": "arXiv preprint submitted 2026-02-11; venue not verified",
+      "url": "https://arxiv.org/html/2602.11387v1",
+      "read_sections": "Linearly parameterized uncertainty definition; Theorem 5.2; Lemma 5.3; Section 7",
+      "definition_result": "For the nonrectangular uncertainty formulation, its stated global guarantee retains an approximation term D delta_Xi/(1-gamma), with additional policy/gradient/transition assumptions. It is not an exact solution of arbitrary hidden adaptive attacks.",
+      "consequence": "Broad nonrectangular policy-gradient theory is crowded; a generic worst-case Bellman update or gradient method is not a fresh problem statement."
+    },
+    {
+      "id": "me_pomdp_2025",
+      "title": "Multi-Environment POMDPs: Discrete Model Uncertainty Under Partial Observability",
+      "date_status": "Accepted NeurIPS 2025 (arXiv comments); arXiv submitted 2025-10-27",
+      "url": "https://arxiv.org/html/2510.23744v1",
+      "read_sections": "Sections 3-4; Theorems 1-4 and exact/point-based planning construction",
+      "definition_result": "A finite family shares state/action/observation spaces but may differ in transition, observation and reward models. It maximizes worst-case value over a fixed environment choice, reduces to adversarial-initial-belief POMDPs, and gives exact/approximate planning algorithms preserving policies.",
+      "consequence": "Unknown persistent observation or model identity is already explicitly represented; this differs from an attacker choosing a new allowed manipulation online."
+    },
+    {
+      "id": "me_finite_2026",
+      "title": "Multi-Environment POMDPs with Finite-Horizon Objectives",
+      "date_status": "arXiv preprint submitted 2026-05-08; venue not verified",
+      "url": "https://arxiv.org/html/2605.07537v1",
+      "read_sections": "Finite-horizon threshold problem, Theorem 1, Theorem 2",
+      "definition_result": "With adversarially chosen initial state, finite-horizon threshold and approximate threshold problems are PSPACE-complete. A specialized practical algorithm exploits multi-belief/value structure.",
+      "consequence": "A tiny exact-game demonstration or general hidden-model planning proposal is not by itself a new scalable RL contribution."
+    },
+    {
+      "id": "reward_observation_2026",
+      "title": "Reward as Observation: Learning Reward-Based Policies for Rapid Adaptation",
+      "date_status": "arXiv v1 submitted 2026-09-30; venue not verified",
+      "url": "https://arxiv.org/html/2610.00729v1",
+      "read_sections": "Sections III-IV, Appendix A Definition 1/Assumption 1/Theorem 1",
+      "definition_result": "Uses reward/action histories for transfer when observation spaces change but underlying dynamics/reward remain shared. The practical method uses recurrent PPO and expert guidance. Appendix A assumes uniformly bounded state reconstruction error and Lipschitz optimal V* to assert a value-gap bound.",
+      "consequence": "Reward-only observation bypass is already a direct prior. Its stated value-smoothness theorem has an elementary counterexample; repairing that statement alone does not establish a substantial new topic.",
+      "independent_math_check": "value_smoothness_counterexample.json"
+    },
+    {
+      "id": "revealing_lower_2023",
+      "title": "Lower Bounds for Learning in Revealing POMDPs",
+      "date_status": "ICML 2023; arXiv first 2023-02-02",
+      "url": "https://proceedings.mlr.press/v202/chen23ae/chen23ae.pdf",
+      "read_sections": "Introduction and revealing/PSR definitions; main PAC/regret lower-bound statements",
+      "definition_result": "Revealing conditions constrain single- or multi-step emission/action operators. Multi-step revealing POMDPs have stronger sample/regret obstructions than fully observed MDPs, including polynomial-regret lower behavior T^(2/3) in the studied general class.",
+      "consequence": "Adding trusted observations or reward histories must be translated to an explicit observable operator and compared with established learnability parameters."
+    },
+    {
+      "id": "functional_observability_2022",
+      "title": "Functional observability and target state estimation in large-scale networks",
+      "date_status": "PNAS 2022; arXiv submitted 2022-01-18",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8740740/",
+      "read_sections": "Functional-observability rank/graph conditions and cyberattack-detection application",
+      "definition_result": "Reconstructs a targeted state function without requiring full-state observability; develops sensor placement and reduced-order observers, including an attack-detection application.",
+      "consequence": "Claiming that control need not reconstruct every state coordinate is not new. A nonlinear unknown-model RL rate or distinct attack information result is required."
+    },
+    {
+      "id": "empowerment_2026",
+      "title": "Learning to Perceive the World Through Control: Empowerment-Based Representation Learning",
+      "date_status": "arXiv preprint submitted 2026-05-28; venue not verified",
+      "url": "https://arxiv.org/html/2605.30656v1",
+      "read_sections": "Definition 5.3; Theorem 5.4; policy-minimality qualification; representation identifiability discussion",
+      "definition_result": "Under a stated state factorization, empowerment admits policies invariant to control-irrelevant components. Selecting invariant optimal policies additionally uses a minimality assumption; representation/control invariance is not asserted for arbitrary endogenous adversarial corruption.",
+      "consequence": "Control-relevant representation and active interaction are established themes. Endogenous adaptive sensor corruption is a scope difference that still needs a new theorem."
+    },
+    {
+      "id": "rate_distortion_2025",
+      "title": "Provably Invincible Adversarial Attacks on Reinforcement Learning Systems: A Rate-Distortion Information-Theoretic Approach",
+      "date_status": "arXiv v1 submitted 2025-10-15; venue not verified",
+      "url": "https://arxiv.org/html/2510.13792v1",
+      "read_sections": "Random-kernel planning setup; Theorems 4.1 and 5.1; Sections 6-7",
+      "definition_result": "The central planning construction hides a random transition kernel through a delusional kernel channel. Theorem 4.1 concerns a stationary policy optimizing expected values simultaneously across starting states; Section 6 adds episode-constant observation shifts as a model-free extension.",
+      "consequence": "Do not interpret broad invincibility language as a theorem for every history-dependent learner with additional trusted online feedback. Conversely, generic information-loss lower bounds are already a direct prior."
+    }
+  ],
+  "not_a_new_contribution": [
+    "Replacing raw attacked position with an integrator, KF or clean-feature policy",
+    "Adding an RNN or trusted query to an otherwise standard partially observed game",
+    "Appending an observed attack-budget coordinate to make the process Markov",
+    "Using a learned adversary without comparison to scripted attacks and policy-space mixtures",
+    "Fixing a single weak theorem in a recent preprint and treating that repair as a full main-track paper",
+    "Reviving directional certification despite a stronger direct actual-update evaluation baseline"
+  ],
+  "recommended_next_action_for_parent": "Prioritize other independently screened tracks if they produce a concrete gap. Retain C1/C2 as theory-only questions, with a 72-hour proof/overlap gate and no GPU allocation. Do not present either as the newly selected topic.",
+  "artifact_checks": {
+    "json_valid": true,
+    "local_evidence_paths_exist": true,
+    "cross_reference_ids_exist": true,
+    "exact_counterexample_cases": 4,
+    "prior_source_edits_performed": false
+  }
+}

@@ -1,0 +1,66 @@
+pybullet build time: Jan 29 2025 23:16:28
+/home/user/Minsuk/gym-pybullet-drones/gym_pybullet_drones/envs/BaseAviary.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+[INFO] BaseAviary.__init__() loaded parameters from the drone's .urdf:
+[INFO] m 0.027000, L 0.039700,
+[INFO] ixx 0.000014, iyy 0.000014, izz 0.000022,
+[INFO] kf 3.160000e-10, km 7.940000e-12,
+[INFO] t2w 2.250000, max_speed_kmh 30.000000,
+[INFO] gnd_eff_coeff 11.368590, prop_radius 0.023135,
+[INFO] drag_xy_coeff 0.000001, drag_z_coeff 0.000001,
+[INFO] dw_coeff_1 2267.180000, dw_coeff_2 0.160000, dw_coeff_3 -0.110000
+/home/user/anaconda3/envs/drones/lib/python3.10/site-packages/gymnasium/spaces/box.py:235: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/home/user/anaconda3/envs/drones/lib/python3.10/site-packages/gymnasium/spaces/box.py:305: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/phase1_rddpg_v3/checkpoints/rddpg_final.pt  (it=425935)
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/phase1_rddpg_v3/checkpoints/rddpg_final.pt  (it=425935)
+
+phase1_RDDPG
+  모서리                   블록0      블록9
+  (-1, -1, -1)        24.40    24.93
+  (-1, -1, 1)         23.74    23.96
+  (-1, 1, -1)         29.05    29.34
+  (-1, 1, 1)          28.38    28.51
+  (1, -1, -1)         20.13    20.28
+  (1, -1, 1)          19.56    19.83
+  (1, 1, -1)          24.50    24.80
+  (1, 1, 1)           23.80    23.80
+  최악      블록0=(-1, 1, -1) (29.05)   블록9=(-1, 1, -1) (29.34)
+  비대칭    블록0=1.5x   블록9=1.5x
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/phase1_td3/checkpoints/td3_ep3000.pt  (it=406735)
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/phase1_td3/checkpoints/td3_ep3000.pt  (it=406735)
+
+phase1_TD3  
+  모서리                   블록0      블록9
+  (-1, -1, -1)        20.53    20.55
+  (-1, -1, 1)         19.66    19.62
+  (-1, 1, -1)         26.11    25.80
+  (-1, 1, 1)          24.75    24.35
+  (1, -1, -1)         15.89    16.03
+  (1, -1, 1)          15.23    15.72
+  (1, 1, -1)          20.86    20.87
+  (1, 1, 1)           19.89    19.93
+  최악      블록0=(-1, 1, -1) (26.11)   블록9=(-1, 1, -1) (25.80)
+  비대칭    블록0=1.7x   블록9=1.6x
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/v20_true/checkpoints/selected.pt  (it=1000338)
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/v20_true/checkpoints/selected.pt  (it=1000338)
+
+v20_true    
+  모서리                   블록0      블록9
+  (-1, -1, -1)        20.85    23.00
+  (-1, -1, 1)         20.57    22.78
+  (-1, 1, -1)         10.64    10.99
+  (-1, 1, 1)           9.94    10.25
+  (1, -1, -1)         39.64    38.78
+  (1, -1, 1)          40.23    39.00
+  (1, 1, -1)          24.40    25.30
+  (1, 1, 1)           23.30    23.97
+  최악      블록0=(1, -1, 1) (40.23)   블록9=(1, -1, 1) (39.00)
+  비대칭    블록0=4.0x   블록9=3.8x

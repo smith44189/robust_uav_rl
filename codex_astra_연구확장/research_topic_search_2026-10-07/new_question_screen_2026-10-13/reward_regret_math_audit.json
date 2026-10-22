@@ -1,0 +1,70 @@
+{
+  "date": "2026-10-13",
+  "owner": "/root/hinf_evidence",
+  "verdict": "The endpoint reduction is mathematically valid for the stated robust-value regret. It is a short two-objective geometric argument, not yet a novelty or publication claim.",
+  "primary_source_check": {
+    "title": "Robust Optimization for Mitigating Reward Hacking with Correlated Proxies",
+    "url": "https://arxiv.org/html/2604.12086",
+    "version": "arXiv2604.12086v1,13April2026; this audit does not independently verify the venue label",
+    "read": "Section3.1 Eq4/Eq9 and AppendixI min-max-regret paragraph",
+    "match": "Eq9 gives J_r(mu)=M+V*[r*x(mu)-sqrt(1-r^2)*y(mu)], where x is normalized proxy return and y=sqrt(chi_square(mu||q)-x^2). AppendixI defines regret as max_nu J_r(nu)-J_r(mu), matching the proposed target. Reference occupancy and proxy normalization are fixed. Support outside q is unconstrained and may yield arbitrarily poor rewards. The paper explicitly leaves unknown-r regret and occupancy estimation as future questions.",
+    "source_scope": "The full reward-class formula is checked. Extra feature restrictions, reward bounds or other uncertainty constraints require a fresh derivation. No claim that the paper's theorem is false or that this reduction is absent from all prior work."
+  },
+  "setup": {
+    "decision_set": "The same r-independent nonempty policy/occupancy set U is used both for the learner and the comparator max_nu. For exact attainment and SOCP claims, use a compact finite-state occupancy polytope with known dynamics, optionally with additional linear restrictions.",
+    "correlation_interval": "0<=l<h<=1; the l=h case is a trivial single-scenario problem.",
+    "functions": "x(mu) is affine, y(mu)>=0. The geometric endpoint proof does not require convexity of U or y. Convex y and convex U are needed for the proposed convex implementation.",
+    "objective": "f_r(mu)=r*x(mu)-sqrt(1-r^2)*y(mu); V_r=max_nu in U f_r(nu); F(mu)=sup_r in[l,h] [V_r-f_r(mu)]; H(mu)=max_{r in{l,h}}[V_r-f_r(mu)].",
+    "scale": "A common positive reward scale multiplies all regrets and changes no policy. Any policy-independent M(r) cancels at each r. An arbitrary r-dependent positive scale V(r) weights scenarios differently and is outside the endpoint result.",
+    "support_and_existence": "Restrict to mu absolutely continuous with respect to q and finite weighted L2 density. Require a nonempty normalized correlated reward class for every r. With only two reference-support points, the centered reward space is one-dimensional, so equality correlation strictly between0and1 with positive fixed variance may be infeasible. At least one orthogonal direction or an equivalent nonemptiness assumption is needed."
+  },
+  "norm_identity": {
+    "definition": "For finite full-support q, e=sqrt(q), a=sqrt(q)*Rproxy, with ||e||=||a||=1 and e^T*a=0. Let Q=I-e*e^T-a*a^T and B=Q*diag(q^(-1/2)). Then x(mu)=Rproxy^T*mu and y(mu)=||B*mu||_2 on sum(mu)=1.",
+    "proof": "The vector diag(q^(-1/2))*mu has component1 along e and componentx along a. Subtracting those squared components from its squared norm gives sum(mu_i^2/q_i)-1-x^2=chi_square(mu||q)-x^2. Q is an orthogonal projection, so y is a convex norm of a linear map.",
+    "zero_residual": "When y=0, the worst-return formula is still defined. A formula for a particular adversarial reward that divides by y needs a separate arbitrary orthogonal-unit-vector choice."
+  },
+  "endpoint_proof": [
+    "Fix a candidate mu and an alternative nu. Write A=x(nu)-x(mu), B=y(mu)-y(nu). Its gain is d_r=A*r+B*sqrt(1-r^2).",
+    "If A>=0,B<=0, d_r is nondecreasing; if A<=0,B>=0, it is nonincreasing. This remains true at r0/1 without differentiating there. If A<=0,B<=0, d_r<=0 and cannot exceed regret, which is nonnegative because nu=mu is available.",
+    "Only A>0,B>0 can produce an interior maximum beyond both endpoints. Thus H(mu)=F(mu) whenever no alternative strictly improves BOTH x and -y. This weak Pareto condition is sufficient; the stronger condition forbidding a strict improvement in just one coordinate is unnecessary.",
+    "If mu globally minimizes H and an alternative strictly improves both coordinates, the alternative improves f_l and f_h strictly, including when l0 or h1. Consequently its endpoint objective is strictly smaller, a contradiction. Every exact endpoint minimizer therefore satisfies the sufficient weak Pareto condition.",
+    "Since H<=F pointwise, min H<=min F. An endpoint minimizer has F=H=min H, proving min F=min H. Convexity is not used in this geometric argument. Interior endpoints additionally rule out ordinary one-coordinate strict Pareto domination at an exact minimizer.",
+    "A blanket equality F(mu)=H(mu) for every policy is false: for candidate(x,y)=(0,1) and alternative(1,0), interval[0,1] gives endpoint regret1 but interior regret sqrt2. The reduction is an optimization result, not a universal evaluation identity."
+  ],
+  "approximate_optimization": {
+    "result": "Let tstar=min H=min F. Define Delta=acos(l)-acos(h) and kappa=sec(Delta/2)<=sqrt2. Every feasible mu satisfies F(mu)-tstar <= kappa*[H(mu)-tstar]. In particular, an endpoint epsilon-optimal feasible solution is continuum kappa*epsilon-optimal without Pareto postprocessing.",
+    "proof": [
+      "For a strict-both-improving alternative nu, let d_l,d_h>0 and e=H(mu)-tstar. Because H(nu)<=H(mu)-min(d_l,d_h) and tstar<=H(nu), min(d_l,d_h)<=e.",
+      "Parameterize weights by angle phi=acos(r). Any interior unit weight is lambda times one endpoint weight plus beta times the other, where lambda,beta>=0, lambda,beta<=1 and lambda+beta<=kappa. These follow from the sine interpolation coefficients on an arc of length at most pi/2.",
+      "If M=max(d_l,d_h) and m=min(d_l,d_h), then d_r<=M+(kappa-1)*m<=H(mu)+(kappa-1)*e=tstar+kappa*e. Non-strict-both alternatives are bounded by H(mu) from monotonicity or nonpositivity. Taking the supremum proves the result."
+    ],
+    "benchmark_errors": "If both endpoint benchmark values have absolute error at most delta and the resulting surrogate problem is solved globally to epsilon, then H(mu)<=tstar+epsilon+2*delta and F(mu)<=tstar+kappa*(epsilon+2*delta). If endpoint values are certified lower bounds within delta, the2delta term improves todelta. Occupancy/score estimation error needs its own additional uniform bound.",
+    "limitations": "An optimizer success flag or a neural gradient norm is not a global epsilon certificate. These statements assume feasible output and certified endpoint/value accuracy. No neural-policy convergence or finite-data occupancy guarantee is supplied. The constant is not claimed novel."
+  },
+  "convex_program": {
+    "benchmarks": "Compute V_j=max_{mu in U,t>=||Bmu||} r_j*x(mu)-sqrt(1-r_j^2)*t for j=l,h.",
+    "final_program": "Minimize tau over mu in U,t,tau subject to ||Bmu||<=t and V_j-r_j*x(mu)+sqrt(1-r_j^2)*t<=tau for both endpoints.",
+    "solve_count": "Generically two endpoint benchmark conic optimizations plus one final epigraph conic optimization: three solves. At r1 the endpoint benchmark is linear; at r0, if the reference occupancy belongs to U, its optimum is0. These special cases can reduce work.",
+    "what_is_not_proved": "An unknown-dynamics deep-RL implementation need not be a tractable SOCP. Occupancy flow feasibility and the fixed reference density must be available or estimated with justified errors."
+  },
+  "different_regret_warning": {
+    "target_here": "max_nu min_R J(nu,R)-min_R J(mu,R), with the reward adversary separately optimized for each policy at each r.",
+    "not_the_same_target": "sup_R[max_nu J(nu,R)-J(mu,R)] uses the SAME reward for both policies. Its alternative gain is r*[x(nu)-x(mu)]+sqrt(1-r^2)*||B(nu-mu)||, not r*Delta_x-sqrt(1-r^2)*[y(nu)-y(mu)]. The positive-positive interior case can then occur even for a Pareto-efficient candidate.",
+    "counterexample_scope": "In the abstract linear-norm class x(t)=t,y(t)=t for0<=t<=1, t0 is Pareto efficient for x high/y low. Against t1 its same-reward gain is r+sqrt(1-r^2), whose maximum on[.2,.9] is interior. This shows the geometric endpoint argument cannot be transplanted to same-reward regret.",
+    "reward_hacking_claim": "The endpoint theorem addresses robustness to the correlation parameter under a particular conservative value criterion. It is not by itself a bound on realized true-reward regret or on reward hacking in arbitrary deployment states."
+  },
+  "verification": {
+    "source": "reward_regret_math_probe.py",
+    "results": "reward_regret_math_probe_results.json",
+    "checks": 12014,
+    "deterministic_pointcloud_interval_cases": 500,
+    "maximum_inequality_violation_before_tolerance": 2.220446049250313e-16,
+    "maximum_norm_identity_error": 3.0531133177191805e-16,
+    "included": "Both boundary endpoints, one boundary, strict interior intervals, arbitrary dominated policies, endpoint optima, kappa approximation inequality, and independent dense-grid checks against analytic pairwise extrema.",
+    "policy_responses": 0,
+    "random_draws": 0,
+    "training_updates": 0
+  },
+  "research_judgment": "This resolves the proposed scalar-r continuum robust-value regret formulation cheaply in exact occupancy space. That makes it a useful reduction/baseline, but likely too short and geometrically standard to carry a top-conference paper alone. The unresolved part must be a distinct occupancy-estimation, data-access, or computational contribution with a precise theorem; an explicit future-work paragraph is not itself evidence of sufficient novelty. Do not manufacture a favorable toy to upgrade this lemma into a full topic.",
+  "files": "Only new audit/source/result files in new_question_screen_2026-10-13 are written. Prior sources and outcomes are unchanged."
+}

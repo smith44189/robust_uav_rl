@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-07",
+  "purpose": "Test whether selecting simulator queries near a noisy task-risk boundary reduces boundary-correction noise at equal query cost. Conditional variance audit, not policy learning.",
+  "base_protocol": "boundary_protocol_01.json",
+  "training_tasks": [128, 512, 2048],
+  "candidate_pool_size": 4096,
+  "tail_fractions": [0.25, 0.5],
+  "bandwidths": [0.05, 0.1, 0.2, 0.4],
+  "datasets": 256,
+  "seed_base": 613180,
+  "evaluation_queries": 1024,
+  "replications_per_query": 2,
+  "uniform_proposal_fraction": 0.25,
+  "samplers": ["uniform", "low_value_tail", "boundary_only", "boundary_gradient_contrast"],
+  "target": "Exact lower-tail mean of task gradients on a fixed 4096-task uniform candidate pool; each dataset draws fresh pool and nuisance training data. This isolates conditional rollout allocation from outer-task sampling error.",
+  "sampler_details": "q=0.25/N+0.75*s/sum(s); s=hard predicted lower-tail membership, K_h(muhat-q), or K_h(muhat-q)*abs(ghat-kappa). Uniform uses q=1/N. All proposal calculations use fitted nuisance predictions and task coordinates only, never actual pool return means, gradients, or evaluation outcomes.",
+  "estimator": "Corrected soft gradient from boundary_protocol_01. For sampled context j multiply its residual score by 1/(N*q_j). Constant kappa remains outside average. Uniform hard and soft plug-in baselines included.",
+  "evaluation": "For each fixed learned model and pool, enumerate Bernoulli action and Rademacher reward-noise outcomes to compute exact mean/variance of per-task score. Two IID rollouts/query, 1024 IID context queries with replacement. MSE=conditional bias squared + exact query variance. Outcomes are mathematical evaluation oracles, not available to sampler.",
+  "fair_budget": "Each arm pays same 2*n_train training rollouts plus 2048 query rollouts. Computing predictions on 4096 candidate contexts costs zero environment transitions but nonzero computation, explicitly reported. No claim of free nuisance learning, no end-to-end complexity theorem.",
+  "negative_controls": "Report all sample sizes, alpha and h; boundary-only is essential baseline. If gradient-contrast weighting adds no improvement over boundary-only, do not claim that component contributes.",
+  "scope": "Correctly specified linear contextual bandit and finite candidate pool. Importance sampling is established; novelty remains under literature audit."
+}

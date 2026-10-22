@@ -1,0 +1,111 @@
+{
+  "date": "2026-10-13",
+  "decision": "generic_correction_is_standard_IPW; no_new_algorithm_or_3_month_topic_established",
+  "priority_recommendation_ko": "싸게 탈락시킬 판별 순서의 1순위로 둘 수는 있으나, 학술적 유망도 1순위로 표현하면 안 된다. 48-72시간 이내에 표준 재가중과 active model identification을 넘어서는 구체적 구조가 없으면 이 후보의 2주 실험도 시작하지 않는다.",
+  "change_of_measure": {
+    "assumptions": [
+      "The environment transition/emission kernels are unchanged between logging and the reference experiment.",
+      "The actual logging probabilities b_j(a_j|history_j) are known. In the Markov setting these reduce to b_j(a_j|x_j). A fitted marginal policy is not interchangeable with the actual logging propensity without another argument.",
+      "Reference policy u has support included in b at every relevant history. For the proposed audit u(a|x)=1/|A|.",
+      "A replay tuple begins from distribution rho_b. The reference experiment uses that same starting distribution, then follows u for the entire chosen window.",
+      "The trajectory functional is integrable; gradient interchange needs the usual domination/differentiability conditions."
+    ],
+    "identity": "W_t,k = product_{j=t}^{t+k-1} u(a_j|x_j)/b_j(a_j|history_j); E_b[W_t,k L_theta(tau_t:t+k)] = E_{rho_b,u}[L_theta(tau_t:t+k)].",
+    "application": "The identity applies to any fixed ACRO inverse-classification or ACDF forward/inverse loss computed from that window. It is pointwise in theta at population level. Full-window IPW therefore recovers the reference objective; merely removing the exogenous-free behavior assumption through this equality is a standard application, not a new method.",
+    "limits": [
+      "The equality is not finite-sample identification, stable optimization, or a generalization guarantee for learned representations.",
+      "Clipped weights and self-normalized finite batches generally change the equality. They remain important practical baselines if their bias is reported.",
+      "Reweighting only the window does not change its starting marginal. To match a uniform-policy stationary starting distribution, one needs an additional starting-density ratio or reweighting of the preceding trajectory from a common initial law.",
+      "Overlapping replay windows are dependent. The identity remains valid termwise, but iid concentration must not be assumed.",
+      "No-overlap data can make intervention necessary for identification, but adding this case solely to force an advantage is not a new result."
+    ]
+  },
+  "initial_correlation": {
+    "conclusion": "Initial endogenous-exogenous correlation is not by itself the violation of the exo-free inverse-posterior cancellation.",
+    "scope": "Under the joint block/decodable state assumptions used for the ACRO factorization argument, conditioning on x_t fixes its latent s_t,e_t. With exo-free actions over the entire future window, the nuisance transition factor cancels in P_u(a_t|x_t,x_t+k), regardless of the starting joint law rho_b(s_t,e_t). Appropriate support/coverage is still required.",
+    "warning": "Do not generalize this cancellation to arbitrary POMDPs, an observation that fails to determine the relevant latent state, changed kernels, or a different starting distribution without proof.",
+    "exact_probe": "The new probe repeats the identity with independent, positively correlated, and negatively correlated starting distributions; all full-IPW endpoint posteriors coincide with the uniform-action target."
+  },
+  "why_first_action_IPW_fails": {
+    "reference_distribution": "First-action weighting changes only a_t to u and leaves b_{t+1:t+k-1} unchanged. Subsequent actions can transmit nuisance dependence into the endogenous endpoint.",
+    "four_state_example": {
+      "state": "x=(s,e), s,e in {0,1}",
+      "dynamics": "s_next=s XOR a; e_next flips e with probability 1/4",
+      "logging": "P_b(a=e|x)=9/10",
+      "target": "two uniform actions from the same initial x distribution",
+      "posterior": "With s0=s2, first-action-only IPW gives P(a0=0|e0=e2=0)=41/50 and P(a0=0|e0=e2=1)=9/50. Full-window IPW gives 1/2 in both cases.",
+      "exact_results": "405 checks pass using Fraction arithmetic for probabilities. For all three starting laws the first-action-only endpoint tuple law is at total variation distance 1/5 from the reference law. The model's nuisance chain is irreducible and aperiodic.",
+      "interpretation": "A nuisance-using inverse predictor can still improve the first-action-weighted log loss. This is a standard policy-change counterexample, not evidence that an adaptive intervention algorithm is needed or novel.",
+      "files": ["observation_ipw_probe.py", "observation_ipw_probe_results.json"]
+    }
+  },
+  "stronger_known_weighting_baseline": {
+    "formula": "For T=(x_t,a_t,x_t+k) and L_theta measurable in T, use W_T=E_b[W_t,k|T]=p_{rho_b,u}(T)/p_b(T). Then E_b[W_T L_theta(T)] equals the same reference loss, with no larger variance than W_t,k L_theta(T) when the conditional weight is exact.",
+    "application_limit": "This conditioning must include all variables needed by the loss; a complete ACDF composite loss may require a larger tuple. Estimated conditional ratios are not exact oracle weights and incur their own statistical cost.",
+    "probe_weight_second_moments": {"full_window": "625/81 = 7.716049382716049", "oracle_endpoint_conditioned": "13225/3321 = 3.9822342667871125"},
+    "warning": "These are weight second moments, not universal estimator variances or learning sample complexities. The probe uses evaluation-only exact model probabilities. Showing a large raw trajectory-weight moment does not establish an intervention advantage over conditional or model-based correction."
+  },
+  "active_versus_uniform_assessment": {
+    "not_new_by_itself": [
+      "Adaptive allocation to uncertain or hard-to-estimate state-action regions instead of uniform exploration.",
+      "Selecting an experiment that separates surviving finite model hypotheses.",
+      "A gain caused only by many irrelevant identical states receiving wasteful uniform samples.",
+      "A generic KL information-allocation lower bound with the environment renamed as a representation problem."
+    ],
+    "potential_structural_target_not_established": "Identify a control-sufficient latent partition without first identifying all nuisance transitions, using logged trajectories plus costly reachable interventions, and prove a finite-sample cost dependence that explicitly benefits from the logged coverage while not scaling with nuisance-state count. The partition and useful intervention locations must be learned without latent labels. This could distinguish the target from full-model estimation, but none of the necessary new bound or implementable rule has been established.",
+    "cost_rules": [
+      "Charge travel to the intervention state, every intervened step, failed/rejected trajectories, and any data collected while waiting.",
+      "Uniform and adaptive methods receive the same original logs, propensities, action budget, access mode, and tuning budget.",
+      "Separate fixed-burst-length selection from adaptation of burst length; otherwise an advantage can be a hidden horizon-budget change.",
+      "Include a generic active model/partition identification baseline, not only uniform bursts and uncorrected ACRO.",
+      "A latent-state oracle is evaluation-only and cannot choose the candidate's intervention locations."
+    ]
+  },
+  "narrowed_gate": {
+    "first_48_72_hours_before_any_GPU": [
+      "Write a finite target partition/equivalence relation and prove why the particular sampled loss identifies it; retain the standard IPW identity as a baseline lemma, not a contribution.",
+      "Specify one implementable extra-intervention rule and one nontrivial instance-dependent quantity beyond generic coverage or standard model-discrimination KL.",
+      "Check whether conditional-IPW, estimated tabular dynamics, or ordinary active model identification already yields the proposed theorem and experimental benefit.",
+      "Require a controlled finite example where improved partition learning changes downstream action choice; a lower inverse-prediction loss or lower weight variance alone is insufficient."
+    ],
+    "stop_at_72_hours_if": "No structural theorem target and non-oracle rule beyond standard IS/active identification remain. Do not run additional nuisance dimensions or visual tasks just to seek a favorable number.",
+    "only_if_survives_to_two_weeks": "Freeze one finite family and one small visual-control family, compare equal-cost corrected and active baselines, include fresh confirmation seeds and all intervention-access cost, and require improved downstream control per additional interaction. This is a research-question screen, not a 3-month topic selection."
+  },
+  "primary_sources": [
+    {
+      "title": "Conditional Importance Sampling for Off-Policy Learning",
+      "venue_year": "AISTATS 2020",
+      "urls": ["https://proceedings.mlr.press/v108/rowland20b.html", "https://proceedings.mlr.press/v108/rowland20b/rowland20b.pdf"],
+      "read_scope": "Equation (3), support condition, Proposition 3.1/proof, Section 4 and Proposition 4.2",
+      "relevance": "The proof explicitly applies beyond returns to arbitrary trajectory functionals. Conditional importance weights preserve the target and reduce variance when conditioning is sufficient. This directly blocks novelty claims for full-window or endpoint-conditioned correction alone."
+    },
+    {
+      "title": "Principled Offline RL in the Presence of Rich Exogenous Information",
+      "urls": ["https://arxiv.org/pdf/2211.00164"],
+      "read_scope": "Appendix B, Eq. (5) and its cancellation proof, as inspected in the preceding audit",
+      "relevance": "The inverse-posterior invariance argument conditions on the starting observation and uses an exo-free policy across the window. The present audit does not claim initial factor independence is necessary."
+    },
+    {
+      "title": "Multistep Inverse Is Not All You Need",
+      "urls": ["https://arxiv.org/html/2403.11940v1"],
+      "read_scope": "Appendix B behavior/coverage assumptions and Theorem D.1, as inspected in the preceding audit",
+      "relevance": "Its population correctness and witness analysis are prior work. Recovering an admissible exo-free reference loss via standard weighting is not a new ACDF theorem. Additional stationary-distribution or sample-complexity statements require separate justification."
+    },
+    {
+      "title": "Active Model Estimation in Markov Decision Processes",
+      "venue_year": "UAI 2020",
+      "urls": ["https://proceedings.mlr.press/v124/tarbouriech20a.html"],
+      "read_scope": "Official proceedings abstract; full theorem not audited in this task",
+      "relevance": "Adaptive collection focused on harder transition estimates is already a formal research problem with sample-complexity analysis. This source is a warning about generic allocation novelty, not an assertion of an exact reduction for latent partition repair."
+    },
+    {
+      "title": "kappa-Explorer: A Unified Framework for Active Model Estimation in MDPs",
+      "status": "2026 arXiv preprint v1; venue not verified",
+      "urls": ["https://arxiv.org/html/2602.20404v1"],
+      "read_scope": "Tabular setting, Theorem 5 and practical Algorithm 2 discussion",
+      "relevance": "Optimizes complexity-aware state-action occupancy for model estimation. Its theorem uses an optimistic planning oracle and constrained occupancy domain; the lighter practical update is presented as a heuristic. It does not establish the candidate's hidden-partition result, but makes generic uncertainty-driven allocation an inadequate distinction."
+    }
+  ],
+  "files_policy": "Only new files in new_question_screen_2026-10-13 were created. No previous candidate file, source, experiment, or report was edited.",
+  "limitations": "This exact small model verifies a mathematical scope distinction. No adaptive intervention method was implemented, no novel theorem proved, and no literature-absence conclusion made."
+}

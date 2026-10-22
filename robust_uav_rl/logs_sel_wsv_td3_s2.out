@@ -1,0 +1,43 @@
+pybullet build time: Oct 21 2025 12:15:52
+[INFO] BaseAviary.__init__() loaded parameters from the drone's .urdf:
+[INFO] m 0.027000, L 0.039700,
+[INFO] ixx 0.000014, iyy 0.000014, izz 0.000022,
+[INFO] kf 3.160000e-10, km 7.940000e-12,
+[INFO] t2w 2.250000, max_speed_kmh 30.000000,
+[INFO] gnd_eff_coeff 11.368590, prop_radius 0.023135,
+[INFO] drag_xy_coeff 0.000001, drag_z_coeff 0.000001,
+[INFO] dw_coeff_1 2267.180000, dw_coeff_2 0.160000, dw_coeff_3 -0.110000
+C:\Users\user\anaconda3\envs\uav\lib\site-packages\gymnasium\spaces\box.py:231: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+C:\Users\user\anaconda3\envs\uav\lib\site-packages\gymnasium\spaces\box.py:297: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+[sweep] 7개 체크포인트 × 3조건 × 10에피소드
+
+[TD3] device=cpu  obs=68  u_dim=4
+[TD3] Loaded checkpoint ← logs/wsv_td3_s2\checkpoints\td3_final.pt  (it=300303)
+  logs\wsv_td3_s2\checkpoints\td3_final.pt                     crash평균= 20.0%  cost평균= 133.97  고도비=0.69  (random 10%/clean 20%/drift 10%/corner 40%)  corner비용=155.0
+[TD3] device=cpu  obs=68  u_dim=4
+[TD3] Loaded checkpoint ← logs/wsv_td3_s2\checkpoints\td3_s100k.pt  (it=100340)
+  logs\wsv_td3_s2\checkpoints\td3_s100k.pt                     crash평균= 60.0%  cost평균= 216.48  고도비=1.34  (random 90%/clean 50%/drift 30%/corner 70%)  corner비용=293.5
+[TD3] device=cpu  obs=68  u_dim=4
+[TD3] Loaded checkpoint ← logs/wsv_td3_s2\checkpoints\td3_s150k.pt  (it=150288)
+  logs\wsv_td3_s2\checkpoints\td3_s150k.pt                     crash평균= 42.5%  cost평균= 238.72  고도비=1.11  (random 70%/clean 20%/drift 40%/corner 40%)  corner비용=186.5
+[TD3] device=cpu  obs=68  u_dim=4
+[TD3] Loaded checkpoint ← logs/wsv_td3_s2\checkpoints\td3_s200k.pt  (it=200017)
+  logs\wsv_td3_s2\checkpoints\td3_s200k.pt                     crash평균= 55.0%  cost평균= 306.02  고도비=0.75  (random 80%/clean 40%/drift 30%/corner 70%)  corner비용=330.3
+[TD3] device=cpu  obs=68  u_dim=4
+[TD3] Loaded checkpoint ← logs/wsv_td3_s2\checkpoints\td3_s250k.pt  (it=250081)
+  logs\wsv_td3_s2\checkpoints\td3_s250k.pt                     crash평균= 35.0%  cost평균= 202.95  고도비=0.50  (random 40%/clean 0%/drift 40%/corner 60%)  corner비용=312.3
+[TD3] device=cpu  obs=68  u_dim=4
+[TD3] Loaded checkpoint ← logs/wsv_td3_s2\checkpoints\td3_s300k.pt  (it=300303)
+  logs\wsv_td3_s2\checkpoints\td3_s300k.pt                     crash평균= 20.0%  cost평균= 133.97  고도비=0.69  (random 10%/clean 20%/drift 10%/corner 40%)  corner비용=155.0
+[TD3] device=cpu  obs=68  u_dim=4
+[TD3] Loaded checkpoint ← logs/wsv_td3_s2\checkpoints\td3_s50k.pt  (it=50000)
+  logs\wsv_td3_s2\checkpoints\td3_s50k.pt                      crash평균=100.0%  cost평균=1237.30  고도비=0.67  (random 100%/clean 100%/drift 100%/corner 100%)  corner비용=1385.4
+
+==========================================================================================
+★ 모델별 최선 체크포인트
+==========================================================================================
+  wsv_td3_s2             → td3_final.pt             crash평균= 20.0%  cost평균= 133.97
+==========================================================================================
+주의: 이 선택에 쓴 seed와 다른 seed로 최종 평가(evaluation_matrix)를 돌려야 선택 편향이 없다.

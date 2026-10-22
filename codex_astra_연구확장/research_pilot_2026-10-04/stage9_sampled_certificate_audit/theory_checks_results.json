@@ -1,0 +1,1236 @@
+{
+  "status": "completed",
+  "created_utc": "2026-10-07T08:21:23.100040+00:00",
+  "source_path": "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_pilot_2026-10-04\\stage9_sampled_certificate_audit\\theory_checks.py",
+  "source_sha256": "f3af380f6b23503b0bb2d8e304dd842367af930832e52a1c016ba2977369db7d",
+  "protocol_sha256": "16c1afc108177a66bdb6e64e2e3b224b83b24fa4aa59ec11691ef16bf190fbf5",
+  "upstream_games_py_sha256": "fc84a7ba1dbde83bc2c64b4ddba43d566e4c4979eefd9bc84aa74a5d135e35c6",
+  "scope": "Exact finite counterexamples and standard conditional inequalities. No sampled outcomes, attacker training, new theorem, or claim of neural applicability.",
+  "arithmetic": "Fractions are exact; decimal values and Hoeffding radius displays use floating point.",
+  "notation": {
+    "fixed_defender_induced_MDP": "r_x(s,b)=sum_a x(s,a)r(s,a,b); P_x(s,b)=sum_a x(s,a)P(s,a,b)",
+    "normalized_value": "V_y=(1-gamma)*(I-gamma*P_xy)^(-1)*r_xy",
+    "target_gap": "epsilon_BR=rho^T(V_star-V_y)",
+    "Bellman_backup": "B_b(v)=(1-gamma)*r_x(s,b)+gamma*P_x(s,b)^T v",
+    "T": "T v=max_b B_b(v)",
+    "T_y": "T_y v=sum_b y(s,b)B_b(v)",
+    "occupancy": "d_y^T=rho^T(I-gamma P_xy)^(-1), unnormalized sum_s d_y(s)=1/(1-gamma)"
+  },
+  "standard_certificate": {
+    "true_value_case": "epsilon_BR <= ||T V_y-V_y||_infinity/(1-gamma). Residual is nonnegative at every state.",
+    "approximate_critic_basic": "epsilon_BR <= [||T v-v||_infinity+||T_y v-v||_infinity]/(1-gamma).",
+    "interval_case": "If L(s,b)<=B_b(v)(s)<=U(s,b) simultaneously, alpha=max_s(max_b U-v_s), beta=min_s(sum_b y L-v_s), then epsilon_BR <= (alpha-beta)/(1-gamma). Cap by reward range rmax-rmin.",
+    "proof": "T v<=v+alpha*1 makes v+alpha/(1-gamma)*1 an optimal-Bellman supersolution; T_y v>=v+beta*1 makes v+beta/(1-gamma)*1 a policy-Bellman subsolution. Monotone contraction gives Vstar below the former and Vy above the latter, so rho cancels v.",
+    "normalization_warning": "Normalization bounds value/gap by reward range, but the normalized Bellman residual still divides by (1-gamma). If the residual is instead measured using UNnormalized values/rewards, normalized gap is bounded by that unnormalized residual without another division.",
+    "observability_requirement": "Backups must cover every relevant state/action, not only actions sampled by the current attacker. Mean TD/policy-evaluation residual does not bound the Bellman optimality residual.",
+    "positive_conditional_example": {
+      "R": [
+        [
+          {
+            "exact": "0",
+            "decimal": 0.0
+          },
+          {
+            "exact": "0",
+            "decimal": 0.0
+          }
+        ],
+        [
+          {
+            "exact": "0",
+            "decimal": 0.0
+          },
+          {
+            "exact": "1",
+            "decimal": 1.0
+          }
+        ]
+      ],
+      "P": [
+        [
+          [
+            {
+              "exact": "1",
+              "decimal": 1.0
+            },
+            {
+              "exact": "0",
+              "decimal": 0.0
+            }
+          ],
+          [
+            {
+              "exact": "0",
+              "decimal": 0.0
+            },
+            {
+              "exact": "1",
+              "decimal": 1.0
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "exact": "0",
+              "decimal": 0.0
+            },
+            {
+              "exact": "1",
+              "decimal": 1.0
+            }
+          ],
+          [
+            {
+              "exact": "0",
+              "decimal": 0.0
+            },
+            {
+              "exact": "1",
+              "decimal": 1.0
+            }
+          ]
+        ]
+      ],
+      "gamma": {
+        "exact": "9/10",
+        "decimal": 0.9
+      },
+      "rho": [
+        {
+          "exact": "1/2",
+          "decimal": 0.5
+        },
+        {
+          "exact": "1/2",
+          "decimal": 0.5
+        }
+      ],
+      "y": [
+        [
+          {
+            "exact": "0",
+            "decimal": 0.0
+          },
+          {
+            "exact": "1",
+            "decimal": 1.0
+          }
+        ],
+        [
+          {
+            "exact": "1/10",
+            "decimal": 0.1
+          },
+          {
+            "exact": "9/10",
+            "decimal": 0.9
+          }
+        ]
+      ],
+      "true_policy_value": [
+        {
+          "exact": "81/100",
+          "decimal": 0.81
+        },
+        {
+          "exact": "9/10",
+          "decimal": 0.9
+        }
+      ],
+      "critic": [
+        {
+          "exact": "4/5",
+          "decimal": 0.8
+        },
+        {
+          "exact": "9/10",
+          "decimal": 0.9
+        }
+      ],
+      "backup_lower": [
+        [
+          {
+            "exact": "719/1000",
+            "decimal": 0.719
+          },
+          {
+            "exact": "809/1000",
+            "decimal": 0.809
+          }
+        ],
+        [
+          {
+            "exact": "809/1000",
+            "decimal": 0.809
+          },
+          {
+            "exact": "909/1000",
+            "decimal": 0.909
+          }
+        ]
+      ],
+      "backup_upper": [
+        [
+          {
+            "exact": "721/1000",
+            "decimal": 0.721
+          },
+          {
+            "exact": "811/1000",
+            "decimal": 0.811
+          }
+        ],
+        [
+          {
+            "exact": "811/1000",
+            "decimal": 0.811
+          },
+          {
+            "exact": "911/1000",
+            "decimal": 0.911
+          }
+        ]
+      ],
+      "assumed_half_width_not_a_sampling_claim": {
+        "exact": "1/1000",
+        "decimal": 0.001
+      },
+      "true_gap": {
+        "exact": "19/200",
+        "decimal": 0.095
+      },
+      "certificate": {
+        "alpha": {
+          "exact": "11/1000",
+          "decimal": 0.011
+        },
+        "beta": {
+          "exact": "-1/1000",
+          "decimal": -0.001
+        },
+        "raw_upper": {
+          "exact": "3/25",
+          "decimal": 0.12
+        },
+        "gap_upper": {
+          "exact": "3/25",
+          "decimal": 0.12
+        }
+      },
+      "exact_value_residual_bound": {
+        "exact": "1/10",
+        "decimal": 0.1
+      }
+    }
+  },
+  "unobserved_action_impossibility": {
+    "examples": [
+      {
+        "model": "all_actions_bad",
+        "reward_means": [
+          [
+            {
+              "exact": "-1",
+              "decimal": -1.0
+            },
+            {
+              "exact": "-1",
+              "decimal": -1.0
+            }
+          ]
+        ],
+        "current_policy_value": [
+          {
+            "exact": "-1",
+            "decimal": -1.0
+          }
+        ],
+        "optimal_value": [
+          {
+            "exact": "-1",
+            "decimal": -1.0
+          }
+        ],
+        "true_gap": {
+          "exact": "0",
+          "decimal": 0.0
+        },
+        "policy_evaluation_residual": {
+          "exact": "0",
+          "decimal": 0.0
+        },
+        "optimality_residual": {
+          "exact": "0",
+          "decimal": 0.0
+        },
+        "observed_data": "Every on-policy sample is (state0,action0,reward=-1,next_state0).",
+        "likelihood_of_any_finite_on_policy_dataset": {
+          "exact": "1",
+          "decimal": 1.0
+        }
+      },
+      {
+        "model": "unobserved_action_good",
+        "reward_means": [
+          [
+            {
+              "exact": "-1",
+              "decimal": -1.0
+            },
+            {
+              "exact": "1",
+              "decimal": 1.0
+            }
+          ]
+        ],
+        "current_policy_value": [
+          {
+            "exact": "-1",
+            "decimal": -1.0
+          }
+        ],
+        "optimal_value": [
+          {
+            "exact": "1",
+            "decimal": 1.0
+          }
+        ],
+        "true_gap": {
+          "exact": "2",
+          "decimal": 2.0
+        },
+        "policy_evaluation_residual": {
+          "exact": "0",
+          "decimal": 0.0
+        },
+        "optimality_residual": {
+          "exact": "1/5",
+          "decimal": 0.2
+        },
+        "observed_data": "Every on-policy sample is (state0,action0,reward=-1,next_state0).",
+        "likelihood_of_any_finite_on_policy_dataset": {
+          "exact": "1",
+          "decimal": 1.0
+        }
+      }
+    ],
+    "conclusion": "The two deterministic data-generating models have identical on-policy data laws for every sample count (even indefinitely), but gap is 0 versus 2. Any uniformly valid deterministic upper bound based only on those data must allow 2. Randomized high-probability certificates cannot reject the indistinguishable bad world except within their failure budget.",
+    "scope": "This is an identifiability obstruction without coverage, not a lower bound ruling out structured extrapolation, external prior knowledge, or generative querying."
+  },
+  "gradient_residual_audit": {
+    "true_direct_gradient": "g(s,b)=d_y(s)*B_b(V_y)(s)",
+    "Frank_Wolfe_residual": "G_FW=max_z <gradient J(y),z-y>=sum_s d_y(s)*(T V_y-V_y)(s)",
+    "coverage_bound": "If all d_y(s)>0, gap <= max_s[d_ystar(s)/d_y(s)]*G_FW. In particular if rho_min>0, gap <= G_FW/[(1-gamma)*rho_min].",
+    "projected_mapping_conversion": "For G_eta=(Proj(y+eta*g)-y)/eta on a feasible set of Euclidean diameter D, G_FW<=(D+eta*||g||)*||G_eta||. Thus using a projected residual needs step size, norm/parameterization and coverage factors; it is not itself the BR gap.",
+    "conversion_proof": "Projection optimality gives <g-G_eta,z-y_plus><=0; expand <g,z-y> and bound ||z-y_plus||<=D.",
+    "exact_examples": [
+      {
+        "rho": [
+          {
+            "exact": "1",
+            "decimal": 1.0
+          },
+          {
+            "exact": "0",
+            "decimal": 0.0
+          }
+        ],
+        "current_y": [
+          [
+            {
+              "exact": "1",
+              "decimal": 1.0
+            },
+            {
+              "exact": "0",
+              "decimal": 0.0
+            }
+          ],
+          [
+            {
+              "exact": "1",
+              "decimal": 1.0
+            },
+            {
+              "exact": "0",
+              "decimal": 0.0
+            }
+          ]
+        ],
+        "true_gradient": [
+          [
+            {
+              "exact": "0",
+              "decimal": 0.0
+            },
+            {
+              "exact": "0",
+              "decimal": 0.0
+            }
+          ],
+          [
+            {
+              "exact": "0",
+              "decimal": 0.0
+            },
+            {
+              "exact": "0",
+              "decimal": 0.0
+            }
+          ]
+        ],
+        "unnormalized_occupancy": [
+          {
+            "exact": "10",
+            "decimal": 10.0
+          },
+          {
+            "exact": "0",
+            "decimal": 0.0
+          }
+        ],
+        "Frank_Wolfe_gap": {
+          "exact": "0",
+          "decimal": 0.0
+        },
+        "projected_mapping_eta": {
+          "exact": "1",
+          "decimal": 1.0
+        },
+        "projected_mapping_norm_squared": {
+          "exact": "0",
+          "decimal": 0.0
+        },
+        "true_BR_gap": {
+          "exact": "9/10",
+          "decimal": 0.9
+        },
+        "true_Bellman_optimality_residual": {
+          "exact": "1/10",
+          "decimal": 0.1
+        },
+        "missing_coverage": "State1 is unvisited under current policy; changing both state choices improves return."
+      },
+      {
+        "rho": [
+          {
+            "exact": "99/100",
+            "decimal": 0.99
+          },
+          {
+            "exact": "1/100",
+            "decimal": 0.01
+          }
+        ],
+        "current_y": [
+          [
+            {
+              "exact": "1",
+              "decimal": 1.0
+            },
+            {
+              "exact": "0",
+              "decimal": 0.0
+            }
+          ],
+          [
+            {
+              "exact": "1",
+              "decimal": 1.0
+            },
+            {
+              "exact": "0",
+              "decimal": 0.0
+            }
+          ]
+        ],
+        "true_gradient": [
+          [
+            {
+              "exact": "0",
+              "decimal": 0.0
+            },
+            {
+              "exact": "0",
+              "decimal": 0.0
+            }
+          ],
+          [
+            {
+              "exact": "0",
+              "decimal": 0.0
+            },
+            {
+              "exact": "1/100",
+              "decimal": 0.01
+            }
+          ]
+        ],
+        "unnormalized_occupancy": [
+          {
+            "exact": "99/10",
+            "decimal": 9.9
+          },
+          {
+            "exact": "1/10",
+            "decimal": 0.1
+          }
+        ],
+        "Frank_Wolfe_gap": {
+          "exact": "1/100",
+          "decimal": 0.01
+        },
+        "projected_mapping_eta": {
+          "exact": "1",
+          "decimal": 1.0
+        },
+        "projected_mapping_norm_squared": {
+          "exact": "1/20000",
+          "decimal": 5e-05
+        },
+        "true_BR_gap": {
+          "exact": "901/1000",
+          "decimal": 0.901
+        },
+        "true_Bellman_optimality_residual": {
+          "exact": "1/10",
+          "decimal": 0.1
+        },
+        "optimal_to_current_occupancy_ratio": {
+          "exact": "901/10",
+          "decimal": 90.1
+        },
+        "mismatch_times_FW_bound": {
+          "exact": "901/1000",
+          "decimal": 0.901
+        },
+        "rho_min_bound_before_reward_range_cap": {
+          "exact": "10",
+          "decimal": 10.0
+        }
+      },
+      {
+        "rho": [
+          {
+            "exact": "9999/10000",
+            "decimal": 0.9999
+          },
+          {
+            "exact": "1/10000",
+            "decimal": 0.0001
+          }
+        ],
+        "current_y": [
+          [
+            {
+              "exact": "1",
+              "decimal": 1.0
+            },
+            {
+              "exact": "0",
+              "decimal": 0.0
+            }
+          ],
+          [
+            {
+              "exact": "1",
+              "decimal": 1.0
+            },
+            {
+              "exact": "0",
+              "decimal": 0.0
+            }
+          ]
+        ],
+        "true_gradient": [
+          [
+            {
+              "exact": "0",
+              "decimal": 0.0
+            },
+            {
+              "exact": "0",
+              "decimal": 0.0
+            }
+          ],
+          [
+            {
+              "exact": "0",
+              "decimal": 0.0
+            },
+            {
+              "exact": "1/10000",
+              "decimal": 0.0001
+            }
+          ]
+        ],
+        "unnormalized_occupancy": [
+          {
+            "exact": "9999/1000",
+            "decimal": 9.999
+          },
+          {
+            "exact": "1/1000",
+            "decimal": 0.001
+          }
+        ],
+        "Frank_Wolfe_gap": {
+          "exact": "1/10000",
+          "decimal": 0.0001
+        },
+        "projected_mapping_eta": {
+          "exact": "1",
+          "decimal": 1.0
+        },
+        "projected_mapping_norm_squared": {
+          "exact": "1/200000000",
+          "decimal": 5e-09
+        },
+        "true_BR_gap": {
+          "exact": "90001/100000",
+          "decimal": 0.90001
+        },
+        "true_Bellman_optimality_residual": {
+          "exact": "1/10",
+          "decimal": 0.1
+        },
+        "optimal_to_current_occupancy_ratio": {
+          "exact": "90001/10",
+          "decimal": 9000.1
+        },
+        "mismatch_times_FW_bound": {
+          "exact": "90001/100000",
+          "decimal": 0.90001
+        },
+        "rho_min_bound_before_reward_range_cap": {
+          "exact": "10",
+          "decimal": 10.0
+        }
+      },
+      {
+        "rho": [
+          {
+            "exact": "1/2",
+            "decimal": 0.5
+          },
+          {
+            "exact": "1/2",
+            "decimal": 0.5
+          }
+        ],
+        "current_y": [
+          [
+            {
+              "exact": "1",
+              "decimal": 1.0
+            },
+            {
+              "exact": "0",
+              "decimal": 0.0
+            }
+          ],
+          [
+            {
+              "exact": "1",
+              "decimal": 1.0
+            },
+            {
+              "exact": "0",
+              "decimal": 0.0
+            }
+          ]
+        ],
+        "true_gradient": [
+          [
+            {
+              "exact": "0",
+              "decimal": 0.0
+            },
+            {
+              "exact": "0",
+              "decimal": 0.0
+            }
+          ],
+          [
+            {
+              "exact": "0",
+              "decimal": 0.0
+            },
+            {
+              "exact": "1/2",
+              "decimal": 0.5
+            }
+          ]
+        ],
+        "unnormalized_occupancy": [
+          {
+            "exact": "5",
+            "decimal": 5.0
+          },
+          {
+            "exact": "5",
+            "decimal": 5.0
+          }
+        ],
+        "Frank_Wolfe_gap": {
+          "exact": "1/2",
+          "decimal": 0.5
+        },
+        "projected_mapping_eta": {
+          "exact": "1",
+          "decimal": 1.0
+        },
+        "projected_mapping_norm_squared": {
+          "exact": "1/8",
+          "decimal": 0.125
+        },
+        "true_BR_gap": {
+          "exact": "19/20",
+          "decimal": 0.95
+        },
+        "true_Bellman_optimality_residual": {
+          "exact": "1/10",
+          "decimal": 0.1
+        },
+        "optimal_to_current_occupancy_ratio": {
+          "exact": "19/10",
+          "decimal": 1.9
+        },
+        "mismatch_times_FW_bound": {
+          "exact": "19/20",
+          "decimal": 0.95
+        },
+        "rho_min_bound_before_reward_range_cap": {
+          "exact": "10",
+          "decimal": 10.0
+        }
+      }
+    ],
+    "softmax_saturation_examples": [
+      {
+        "good_action_probability": {
+          "exact": "1/100",
+          "decimal": 0.01
+        },
+        "true_gap": {
+          "exact": "99/100",
+          "decimal": 0.99
+        },
+        "scalar_logit_derivative": {
+          "exact": "99/10000",
+          "decimal": 0.0099
+        },
+        "direct_policy_projected_mapping_norm_squared": {
+          "exact": "1/2",
+          "decimal": 0.5
+        }
+      },
+      {
+        "good_action_probability": {
+          "exact": "1/10000",
+          "decimal": 0.0001
+        },
+        "true_gap": {
+          "exact": "9999/10000",
+          "decimal": 0.9999
+        },
+        "scalar_logit_derivative": {
+          "exact": "9999/100000000",
+          "decimal": 9.999e-05
+        },
+        "direct_policy_projected_mapping_norm_squared": {
+          "exact": "1/2",
+          "decimal": 0.5
+        }
+      },
+      {
+        "good_action_probability": {
+          "exact": "1/1000000",
+          "decimal": 1e-06
+        },
+        "true_gap": {
+          "exact": "999999/1000000",
+          "decimal": 0.999999
+        },
+        "scalar_logit_derivative": {
+          "exact": "999999/1000000000000",
+          "decimal": 9.99999e-07
+        },
+        "direct_policy_projected_mapping_norm_squared": {
+          "exact": "1/2",
+          "decimal": 0.5
+        }
+      }
+    ],
+    "stage8_boundary": "Stage8 uses direct row-simplex policies and uniform full-support rho in a known finite MDP. Therefore the zero-coverage counterexample does not refute the applicable coverage-dependent gradient-domination result there. Neural/logit or incomplete-coverage settings require extra analysis."
+  },
+  "statistical_conditions": {
+    "parent_protocol_review": "The specified Hoeffding factors and union budget are correct for reward observations in [-1,1], S=3 and M=240, separately for each replicate.",
+    "reward_radius": "sqrt(2 log(4M/delta)/n), tail <= delta/(2M)",
+    "transition_coordinate_radius": "sqrt(log(4MS/delta)/(2n)), tail <= delta/(2MS)",
+    "total_failure_budget": {
+      "exact": "1/20",
+      "decimal": 0.05
+    },
+    "M": 240,
+    "S": 3,
+    "display_radii": [
+      {
+        "n": 100,
+        "reward_mean_radius": 0.4441320875148715,
+        "transition_coordinate_radius": 0.23410764454288951
+      },
+      {
+        "n": 1000,
+        "reward_mean_radius": 0.14044689785122255,
+        "transition_coordinate_radius": 0.07403133744126193
+      },
+      {
+        "n": 10000,
+        "reward_mean_radius": 0.044413208751487146,
+        "transition_coordinate_radius": 0.023410764454288954
+      },
+      {
+        "n": 100000,
+        "reward_mean_radius": 0.014044689785122258,
+        "transition_coordinate_radius": 0.007403133744126194
+      },
+      {
+        "n": 1000000,
+        "reward_mean_radius": 0.004441320875148715,
+        "transition_coordinate_radius": 0.0023410764454288953
+      }
+    ],
+    "uniformity": "Confidence is over the entire row means and transition coordinates. Intersect coordinate intervals with probability simplex; optimize p^T v over this set. This event is uniform in any finite critic v and feasible policies x,y, including data-dependent choices from the same sample.",
+    "joint_row_mixing": "Compute lower/upper reward-plus-transition backup per (s,a,b), then sum over x(s,a). These bound the induced attacker backup, even though independently optimizing rows may be conservative.",
+    "reward_transition_correlation": "Separate union bounds do not require reward and next-state observations to be independent, provided the individual bounded-sample concentration assumptions hold. The parent generator in fact samples them independently.",
+    "alternative_holdout": "For critic v chosen independently of fresh held-out transitions, directly concentrate Z=(1-gamma)R+gamma v(S'). Its range length is at most (1-gamma)*(rmax-rmin)+gamma*span(v). Applying a fixed-v bound to v fitted on the same data is not automatically valid.",
+    "on_policy_data": "A fixed sample-count concentration statement cannot silently be reused at a data-dependent stopping count. Use uniform-over-prespecified-prefix counts or a confidence sequence; missing rows must keep the full admissible model range. Coverage is quantitative through visited state/action counts.",
+    "replicates": "The 0.95 simultaneous model event applies to each replicate across its four games and five sample sizes. It is not a 0.95 event simultaneously across all 30 replicates.",
+    "no_new_result": "These are standard finite-model confidence and Bellman contraction arguments. Sample-efficiency improvements require comparison against established policy-certificate/model-based planning methods."
+  },
+  "two_defender_extension": {
+    "valid_target": "On the common event Mtrue in C, Delta_true=R_xnew(Mtrue)-R_xold(Mtrue) <= sup_{M in C}[R_xnew(M)-R_xold(M)], where each R_x(M) independently optimizes its attacker.",
+    "independent_interval_bound": "sup_C R_xnew - inf_C R_xold is valid but can be looser because its extrema need not use the same model.",
+    "simple_exact_example": {
+      "known_model_family": "One-state reward matrix A_theta=[[theta,theta-1/5],[theta-1/10,theta-3/10]], theta in [3/10,7/10]; old x=e0, new x=e1.",
+      "illustrative_points": [
+        {
+          "theta": {
+            "exact": "3/10",
+            "decimal": 0.3
+          },
+          "A": [
+            [
+              {
+                "exact": "3/10",
+                "decimal": 0.3
+              },
+              {
+                "exact": "1/10",
+                "decimal": 0.1
+              }
+            ],
+            [
+              {
+                "exact": "1/5",
+                "decimal": 0.2
+              },
+              {
+                "exact": "0",
+                "decimal": 0.0
+              }
+            ]
+          ],
+          "old_risk": {
+            "exact": "3/10",
+            "decimal": 0.3
+          },
+          "new_risk": {
+            "exact": "1/5",
+            "decimal": 0.2
+          },
+          "difference": {
+            "exact": "-1/10",
+            "decimal": -0.1
+          }
+        },
+        {
+          "theta": {
+            "exact": "1/2",
+            "decimal": 0.5
+          },
+          "A": [
+            [
+              {
+                "exact": "1/2",
+                "decimal": 0.5
+              },
+              {
+                "exact": "3/10",
+                "decimal": 0.3
+              }
+            ],
+            [
+              {
+                "exact": "2/5",
+                "decimal": 0.4
+              },
+              {
+                "exact": "1/5",
+                "decimal": 0.2
+              }
+            ]
+          ],
+          "old_risk": {
+            "exact": "1/2",
+            "decimal": 0.5
+          },
+          "new_risk": {
+            "exact": "2/5",
+            "decimal": 0.4
+          },
+          "difference": {
+            "exact": "-1/10",
+            "decimal": -0.1
+          }
+        },
+        {
+          "theta": {
+            "exact": "7/10",
+            "decimal": 0.7
+          },
+          "A": [
+            [
+              {
+                "exact": "7/10",
+                "decimal": 0.7
+              },
+              {
+                "exact": "1/2",
+                "decimal": 0.5
+              }
+            ],
+            [
+              {
+                "exact": "3/5",
+                "decimal": 0.6
+              },
+              {
+                "exact": "2/5",
+                "decimal": 0.4
+              }
+            ]
+          ],
+          "old_risk": {
+            "exact": "7/10",
+            "decimal": 0.7
+          },
+          "new_risk": {
+            "exact": "3/5",
+            "decimal": 0.6
+          },
+          "difference": {
+            "exact": "-1/10",
+            "decimal": -0.1
+          }
+        }
+      ],
+      "joint_difference_upper": {
+        "exact": "-1/10",
+        "decimal": -0.1
+      },
+      "independent_difference_upper": {
+        "exact": "3/10",
+        "decimal": 0.3
+      }
+    },
+    "limitations": "The cancellation requires the known shared-parameter model family. Shared random seeds or a shared dataset alone do not justify coupling otherwise independent reward rows. This common-offset example is algebraically elementary and makes no novelty or scalable optimization claim."
+  },
+  "primary_references": [
+    {
+      "title": "Agarwal, Kakade, Lee, Mahajan (JMLR 2021), On the Theory of Policy Gradient Methods",
+      "url": "https://jmlr.org/papers/v22/19-736.html",
+      "relevance": "Direct-policy optimization, distribution mismatch, and parameterization-sensitive stationarity; existing gradient-domination theory."
+    },
+    {
+      "title": "Dann, Li, Wei, Brunskill (ICML 2019), Policy Certificates: Towards Accountable Reinforcement Learning",
+      "url": "https://proceedings.mlr.press/v97/dann19a.html",
+      "relevance": "Pre-existing finite-data policy performance and suboptimality certificates."
+    },
+    {
+      "title": "Agarwal, Kakade, Yang (COLT 2020), Model-Based Reinforcement Learning with a Generative Model is Minimax Optimal",
+      "url": "https://proceedings.mlr.press/v125/agarwal20b.html",
+      "relevance": "Known generative-model planning and data-dependent value/model estimation dependence; generic certification is not new."
+    }
+  ],
+  "checks": [
+    {
+      "name": "stationary_optimum_exists_0",
+      "passed": true
+    },
+    {
+      "name": "all_actions_bad/observed_action_identical",
+      "passed": true
+    },
+    {
+      "name": "all_actions_bad/policy_evaluation_residual_zero",
+      "passed": true
+    },
+    {
+      "name": "all_actions_bad/normalization_factor_is_tight",
+      "passed": true
+    },
+    {
+      "name": "stationary_optimum_exists_4",
+      "passed": true
+    },
+    {
+      "name": "unobserved_action_good/observed_action_identical",
+      "passed": true
+    },
+    {
+      "name": "unobserved_action_good/policy_evaluation_residual_zero",
+      "passed": true
+    },
+    {
+      "name": "unobserved_action_good/normalization_factor_is_tight",
+      "passed": true
+    },
+    {
+      "name": "unobserved_action/gaps_0_vs_2",
+      "passed": true
+    },
+    {
+      "name": "stationary_optimum_exists_9",
+      "passed": true
+    },
+    {
+      "name": "coverage/fw_0",
+      "passed": true
+    },
+    {
+      "name": "coverage/mapping_0",
+      "passed": true
+    },
+    {
+      "name": "coverage/gap_0",
+      "passed": true
+    },
+    {
+      "name": "coverage/bellman_bound_0",
+      "passed": true
+    },
+    {
+      "name": "coverage/zero_true_projected_gradient_positive_gap",
+      "passed": true
+    },
+    {
+      "name": "coverage/fw_1/100",
+      "passed": true
+    },
+    {
+      "name": "coverage/mapping_1/100",
+      "passed": true
+    },
+    {
+      "name": "coverage/gap_1/100",
+      "passed": true
+    },
+    {
+      "name": "coverage/bellman_bound_1/100",
+      "passed": true
+    },
+    {
+      "name": "coverage/mismatch_bound_1/100",
+      "passed": true
+    },
+    {
+      "name": "coverage/coarse_bound_1/100",
+      "passed": true
+    },
+    {
+      "name": "coverage/fw_1/10000",
+      "passed": true
+    },
+    {
+      "name": "coverage/mapping_1/10000",
+      "passed": true
+    },
+    {
+      "name": "coverage/gap_1/10000",
+      "passed": true
+    },
+    {
+      "name": "coverage/bellman_bound_1/10000",
+      "passed": true
+    },
+    {
+      "name": "coverage/mismatch_bound_1/10000",
+      "passed": true
+    },
+    {
+      "name": "coverage/coarse_bound_1/10000",
+      "passed": true
+    },
+    {
+      "name": "coverage/fw_1/2",
+      "passed": true
+    },
+    {
+      "name": "coverage/mapping_1/2",
+      "passed": true
+    },
+    {
+      "name": "coverage/gap_1/2",
+      "passed": true
+    },
+    {
+      "name": "coverage/bellman_bound_1/2",
+      "passed": true
+    },
+    {
+      "name": "coverage/mismatch_bound_1/2",
+      "passed": true
+    },
+    {
+      "name": "coverage/coarse_bound_1/2",
+      "passed": true
+    },
+    {
+      "name": "softmax/value_1/100",
+      "passed": true
+    },
+    {
+      "name": "softmax/gradient_1/100",
+      "passed": true
+    },
+    {
+      "name": "softmax/direct_mapping_not_small_1/100",
+      "passed": true
+    },
+    {
+      "name": "softmax/value_1/10000",
+      "passed": true
+    },
+    {
+      "name": "softmax/gradient_1/10000",
+      "passed": true
+    },
+    {
+      "name": "softmax/direct_mapping_not_small_1/10000",
+      "passed": true
+    },
+    {
+      "name": "softmax/value_1/1000000",
+      "passed": true
+    },
+    {
+      "name": "softmax/gradient_1/1000000",
+      "passed": true
+    },
+    {
+      "name": "softmax/direct_mapping_not_small_1/1000000",
+      "passed": true
+    },
+    {
+      "name": "positive/true_gap",
+      "passed": true
+    },
+    {
+      "name": "positive/certificate",
+      "passed": true
+    },
+    {
+      "name": "positive/covers_true_gap",
+      "passed": true
+    },
+    {
+      "name": "positive/optimal_value_upper_0",
+      "passed": true
+    },
+    {
+      "name": "positive/policy_value_lower_0",
+      "passed": true
+    },
+    {
+      "name": "positive/optimal_value_upper_1",
+      "passed": true
+    },
+    {
+      "name": "positive/policy_value_lower_1",
+      "passed": true
+    },
+    {
+      "name": "positive/exact_value_residual_bound",
+      "passed": true
+    },
+    {
+      "name": "confidence/M_240",
+      "passed": true
+    },
+    {
+      "name": "confidence/total_failure_allocation",
+      "passed": true
+    },
+    {
+      "name": "confidence/reward_tail_100",
+      "passed": true
+    },
+    {
+      "name": "confidence/transition_tail_100",
+      "passed": true
+    },
+    {
+      "name": "confidence/reward_tail_1000",
+      "passed": true
+    },
+    {
+      "name": "confidence/transition_tail_1000",
+      "passed": true
+    },
+    {
+      "name": "confidence/reward_tail_10000",
+      "passed": true
+    },
+    {
+      "name": "confidence/transition_tail_10000",
+      "passed": true
+    },
+    {
+      "name": "confidence/reward_tail_100000",
+      "passed": true
+    },
+    {
+      "name": "confidence/transition_tail_100000",
+      "passed": true
+    },
+    {
+      "name": "confidence/reward_tail_1000000",
+      "passed": true
+    },
+    {
+      "name": "confidence/transition_tail_1000000",
+      "passed": true
+    },
+    {
+      "name": "shared_model/constant_difference_3/10",
+      "passed": true
+    },
+    {
+      "name": "shared_model/constant_difference_1/2",
+      "passed": true
+    },
+    {
+      "name": "shared_model/constant_difference_7/10",
+      "passed": true
+    },
+    {
+      "name": "shared_model/independent_interval_inconclusive",
+      "passed": true
+    }
+  ],
+  "checks_total": 66,
+  "checks_passed": 66
+}

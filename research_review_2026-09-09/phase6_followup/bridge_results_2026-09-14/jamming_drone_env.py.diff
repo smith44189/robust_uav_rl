@@ -1,0 +1,29 @@
+--- C:\Minsuk\robust_uav_rl\research_review_2026-09-09\phase6_followup\before\jamming_drone_env.py
++++ C:\Minsuk\robust_uav_rl\experiments\phase6_fourarm_full_s1_20260911\source\robust_uav_rl\envs\jamming_drone_env.py
+@@ -47,6 +47,7 @@
+ """
+ 
+ import numpy as np
++from robust_uav_rl.action_constraints import integrate_velocity_numpy
+ import pybullet as p          # 쿼터니언→회전행렬 (기체 좌표계 바이어스)
+ from collections import deque  # 프레임 스태킹용 고정 길이 큐
+ 
+@@ -758,14 +759,10 @@
+         액터 출력이 이미 [−pull_rate, pull_rate] 범위이므로 1)은 대각선 방향
+         요청에서만 걸리고, 2)는 경계에 닿았을 때만 걸린다.
+         """
+-        md = np.asarray(mu_dot_raw, dtype=np.float32)
+-        n  = float(np.linalg.norm(md))
+-        if n > self._pull_rate:
+-            md = md * (self._pull_rate / n)
+-        mu = self._mu + md * self._ctrl_dt
+-        if self._mu_clip:            # mu_clip=False 면 크기 상한 없음 (rate 만 남음)
+-            mu = np.clip(mu, -self._mu_max_vec, self._mu_max_vec)
+-        return mu.astype(np.float32)
++        _, mu = integrate_velocity_numpy(
++            self._mu, mu_dot_raw, self._ctrl_dt, self._pull_rate,
++            self._mu_max_vec if self._mu_clip else None)
++        return mu
+ 
+     # ------------------------------------------------------------------ #
+     # 센서 모델과 μ 추정기 (sensor_noise_p > 0 일 때만 동작)

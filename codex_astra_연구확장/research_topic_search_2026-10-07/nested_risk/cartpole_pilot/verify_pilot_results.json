@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "checks": 8121,
+  "run": "run_02",
+  "max_weight_difference": 0.0,
+  "max_preclip_gradient_norm": 3.482839584350586,
+  "clipped_batches": 0,
+  "source_sha256": {
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_\uc5f0\uad6c\ud655\uc7a5\\research_topic_search_2026-10-07\\nested_risk\\cartpole_pilot\\protocol.json": "9ee79052573cd54c096c4a3d16ecc7e25e298fd7dca263684cdc298669bb062d",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_\uc5f0\uad6c\ud655\uc7a5\\research_topic_search_2026-10-07\\nested_risk\\cartpole_pilot\\cartpole_train.py": "818f086e991033a132097c834746de8258d770c745929002dadacf82c5b846a3"
+  },
+  "artifact_manifest_sha256": "4cc3716b4881a0b6957a59e791082de4a35d2c6749b3aebb97dcefc6fd1b0dd0",
+  "verifier_sha256": "0ab73c10c9518c23e1559c57a7a4b8619b4ffbbbf7ac138cd703e9085a414c88",
+  "review": [
+    "Full undiscounted return times full alive-trajectory score, normalized by fixed horizon, is an ordinary valid unselected score estimator.",
+    "Baseline uses previous batches only; weights computed without autograd; held-out return does not enter its own cross-fit mask.",
+    "Fixed k and fixed k*M denominator; stable task-index ties are explicit.",
+    "Adam and gradient clipping do not inherit an unbiased-update theorem from the pre-optimizer score estimator.",
+    "Equal episodes and updates are verified; actual environment live steps differ and are separately reported.",
+    "Initial networks, task streams and initial evaluation returns match within each seed. Predrawn full-horizon action uniforms make RNG consumption independent of survival.",
+    "Final metric is a finite-replication plug-in task CVaR, with observed near-ceiling results. It is not an exact risk certificate or evidence that correction improves learning.",
+    "The interrupted run_01 is preserved with an engineering correction record; the verified complete analysis is run_02 only."
+  ]
+}

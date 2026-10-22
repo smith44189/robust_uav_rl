@@ -1,0 +1,1042 @@
+{
+  "status": "completed",
+  "protocol_fixed_utc": "2026-10-04T10:13:01.152207+00:00",
+  "protocol": {
+    "dt": 0.05,
+    "horizon_s": 20.0,
+    "query_steps": [
+      0,
+      20,
+      100,
+      400
+    ],
+    "initial_position_bounds": [
+      -4.0,
+      4.0
+    ],
+    "initial_velocity_bounds": [
+      -0.5,
+      0.5
+    ],
+    "constant_position_bias_bounds": [
+      -0.5,
+      0.5
+    ],
+    "constant_velocity_bias_bounds": [
+      -0.02,
+      0.02
+    ],
+    "acceleration_process_bounds": [
+      -0.1,
+      0.1
+    ],
+    "velocity_measurement_noise_bounds": [
+      -0.05,
+      0.05
+    ],
+    "position_measurement_noise": 0.0,
+    "dynamic_position_bias_bounds": [
+      -0.5,
+      0.5
+    ],
+    "dynamic_position_bias_initial": 0.0,
+    "dynamic_bias_rate_limit": 0.1,
+    "total_position_bias_limit": 1.0,
+    "control": "u[k]=0.15*sin(k*dt), known nonadaptive common input",
+    "settings": [
+      "constant_bias__prior_only",
+      "constant_bias__exact_initial_position",
+      "dynamic_bias__prior_only",
+      "dynamic_bias__exact_initial_position"
+    ],
+    "queries": "For each prefix 0..k, independently minimize/maximize p[k] and v[k]. Future observations and future dynamics are absent.",
+    "extra_anchor_information": "Only exact_initial_position settings additionally receive true p[0]=2. This is extra information, not a better algorithm.",
+    "data_seed": 26100442,
+    "true_initial_state": [
+      2.0,
+      0.05
+    ],
+    "true_bp": 0.2,
+    "true_bv": 0.01,
+    "true_dynamic_bias": "0.1*sin(0.2*t) in dynamic setting; zero otherwise",
+    "true_process": "iid Uniform[-.08,.08] acceleration per interval",
+    "true_velocity_noise": "iid Uniform[-.04,.04], within the preregistered larger feasible bounds",
+    "interpretation": "Finite deterministic feasibility intervals for one synthetic trajectory. No probabilistic coverage, minimax learning, or novelty claim."
+  },
+  "protocol_sha256": "a8a84094e5c4effebea21f64cfb358e237872a129652dc95e653ad207e3900bf",
+  "source_sha256": "7e27b608a8a617499cae155d81bb5d910222e345ec9ccf5dd6fe2b4f49edb40f",
+  "completed_utc": "2026-10-04T10:13:01.540528+00:00",
+  "elapsed_seconds": 0.38789300015196204,
+  "results": [
+    {
+      "setting": "constant_bias__prior_only",
+      "queries": [
+        {
+          "query_step": 0,
+          "query_time_s": 0.0,
+          "observations_used": 1,
+          "future_observations_used": 0,
+          "extra_exact_initial_anchor": false,
+          "lp_variables": 4,
+          "intervals": {
+            "position": {
+              "minimum": 1.7000000000000002,
+              "maximum": 2.7,
+              "width": 1.0,
+              "truth": 2.0,
+              "contains_truth": true
+            },
+            "velocity": {
+              "minimum": -0.029121339681305338,
+              "maximum": 0.11087866031869467,
+              "width": 0.14,
+              "truth": 0.05,
+              "contains_truth": true
+            }
+          },
+          "lp_diagnostics": [
+            {
+              "coordinate": "position",
+              "side": "minimum",
+              "solver_status": 0,
+              "iterations": 0,
+              "max_equality_residual": 0.0,
+              "max_inequality_violation": 0.0
+            },
+            {
+              "coordinate": "position",
+              "side": "maximum",
+              "solver_status": 0,
+              "iterations": 0,
+              "max_equality_residual": 0.0,
+              "max_inequality_violation": 0.0
+            },
+            {
+              "coordinate": "velocity",
+              "side": "minimum",
+              "solver_status": 0,
+              "iterations": 0,
+              "max_equality_residual": 0.0,
+              "max_inequality_violation": 0.0
+            },
+            {
+              "coordinate": "velocity",
+              "side": "maximum",
+              "solver_status": 0,
+              "iterations": 0,
+              "max_equality_residual": 0.0,
+              "max_inequality_violation": 0.0
+            }
+          ]
+        },
+        {
+          "query_step": 20,
+          "query_time_s": 1.0,
+          "observations_used": 21,
+          "future_observations_used": 0,
+          "extra_exact_initial_anchor": false,
+          "lp_variables": 64,
+          "intervals": {
+            "position": {
+              "minimum": 1.770314490687689,
+              "maximum": 2.770314490687689,
+              "width": 1.0,
+              "truth": 2.070314490687689,
+              "contains_truth": true
+            },
+            "velocity": {
+              "minimum": 0.11034570092444242,
+              "maximum": 0.11171951803570454,
+              "width": 0.001373817111262124,
+              "truth": 0.11117346482968503,
+              "contains_truth": true
+            }
+          },
+          "lp_diagnostics": [
+            {
+              "coordinate": "position",
+              "side": "minimum",
+              "solver_status": 0,
+              "iterations": 0,
+              "max_equality_residual": 1.8114307796801565e-16,
+              "max_inequality_violation": 0.0
+            },
+            {
+              "coordinate": "position",
+              "side": "maximum",
+              "solver_status": 0,
+              "iterations": 0,
+              "max_equality_residual": 2.939136564336642e-16,
+              "max_inequality_violation": 0.0
+            },
+            {
+              "coordinate": "velocity",
+              "side": "minimum",
+              "solver_status": 0,
+              "iterations": 0,
+              "max_equality_residual": 3.737312651193314e-16,
+              "max_inequality_violation": 0.0
+            },
+            {
+              "coordinate": "velocity",
+              "side": "maximum",
+              "solver_status": 0,
+              "iterations": 0,
+              "max_equality_residual": 2.939136564336642e-16,
+              "max_inequality_violation": 0.0
+            }
+          ]
+        },
+        {
+          "query_step": 100,
+          "query_time_s": 5.0,
+          "observations_used": 101,
+          "future_observations_used": 0,
+          "extra_exact_initial_anchor": false,
+          "lp_variables": 304,
+          "intervals": {
+            "position": {
+              "minimum": 2.9142538912950844,
+              "maximum": 3.9142538912950844,
+              "width": 1.0,
+              "truth": 3.214253891295084,
+              "contains_truth": true
+            },
+            "velocity": {
+              "minimum": 0.19273790956842937,
+              "maximum": 0.19389718235589895,
+              "width": 0.0011592727874695785,
+              "truth": 0.19335112915004898,
+              "contains_truth": true
+            }
+          },
+          "lp_diagnostics": [
+            {
+              "coordinate": "position",
+              "side": "minimum",
+              "solver_status": 0,
+              "iterations": 0,
+              "max_equality_residual": 3.3095271315120023e-16,
+              "max_inequality_violation": 0.0
+            },
+            {
+              "coordinate": "position",
+              "side": "maximum",
+              "solver_status": 0,
+              "iterations": 0,
+              "max_equality_residual": 3.3095271315120023e-16,
+              "max_inequality_violation": 0.0
+            },
+            {
+              "coordinate": "velocity",
+              "side": "minimum",
+              "solver_status": 0,
+              "iterations": 0,
+              "max_equality_residual": 4.2652513465579744e-16,
+              "max_inequality_violation": 0.0
+            },
+            {
+              "coordinate": "velocity",
+              "side": "maximum",
+              "solver_status": 0,
+              "iterations": 0,
+              "max_equality_residual": 3.3095271315120023e-16,
+              "max_inequality_violation": 0.0
+            }
+          ]
+        },
+        {
+          "query_step": 400,
+          "query_time_s": 20.0,
+          "observations_used": 401,
+          "future_observations_used": 0,
+          "extra_exact_initial_anchor": false,
+          "lp_variables": 1204,
+          "intervals": {
+            "position": {
+              "minimum": 5.594658801514268,
+              "maximum": 6.594658801514268,
+              "width": 1.0,
+              "truth": 5.894658801514268,
+              "contains_truth": true
+            },
+            "velocity": {
+              "minimum": 0.12775065914616693,
+              "maximum": 0.12875926402450205,
+              "width": 0.0010086048783351231,
+              "truth": 0.12825434970862326,
+              "contains_truth": true
+            }
+          },
+          "lp_diagnostics": [
+            {
+              "coordinate": "position",
+              "side": "minimum",
+              "solver_status": 0,
+              "iterations": 0,
+              "max_equality_residual": 8.584441751197103e-16,
+              "max_inequality_violation": 0.0
+            },
+            {
+              "coordinate": "position",
+              "side": "maximum",
+              "solver_status": 0,
+              "iterations": 0,
+              "max_equality_residual": 8.584441751197103e-16,
+              "max_inequality_violation": 0.0
+            },
+            {
+              "coordinate": "velocity",
+              "side": "minimum",
+              "solver_status": 0,
+              "iterations": 0,
+              "max_equality_residual": 8.584441751197103e-16,
+              "max_inequality_violation": 0.0
+            },
+            {
+              "coordinate": "velocity",
+              "side": "maximum",
+              "solver_status": 0,
+              "iterations": 1,
+              "max_equality_residual": 8.69421722116126e-16,
+              "max_inequality_violation": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "setting": "constant_bias__exact_initial_position",
+      "queries": [
+        {
+          "query_step": 0,
+          "query_time_s": 0.0,
+          "observations_used": 1,
+          "future_observations_used": 0,
+          "extra_exact_initial_anchor": true,
+          "lp_variables": 4,
+          "intervals": {
+            "position": {
+              "minimum": 2.0,
+              "maximum": 2.0,
+              "width": 0.0,
+              "truth": 2.0,
+              "contains_truth": true
+            },
+            "velocity": {
+              "minimum": -0.029121339681305338,
+              "maximum": 0.11087866031869467,
+              "width": 0.14,
+              "truth": 0.05,
+              "contains_truth": true
+            }
+          },
+          "lp_diagnostics": [
+            {
+              "coordinate": "position",
+              "side": "minimum",
+              "solver_status": 0,
+              "iterations": 0,
+              "max_equality_residual": 0.0,
+              "max_inequality_violation": 0.0
+            },
+            {
+              "coordinate": "position",
+              "side": "maximum",
+              "solver_status": 0,
+              "iterations": 0,
+              "max_equality_residual": 0.0,
+              "max_inequality_violation": 0.0
+            },
+            {
+              "coordinate": "velocity",
+              "side": "minimum",
+              "solver_status": 0,
+              "iterations": 0,
+              "max_equality_residual": 0.0,
+              "max_inequality_violation": 0.0
+            },
+            {
+              "coordinate": "velocity",
+              "side": "maximum",
+              "solver_status": 0,
+              "iterations": 0,
+              "max_equality_residual": 0.0,
+              "max_inequality_violation": 0.0
+            }
+          ]
+        },
+        {
+          "query_step": 20,
+          "query_time_s": 1.0,
+          "observations_used": 21,
+          "future_observations_used": 0,
+          "extra_exact_initial_anchor": true,
+          "lp_variables": 64,
+          "intervals": {
+            "position": {
+              "minimum": 2.070314490687689,
+              "maximum": 2.070314490687689,
+              "width": 0.0,
+              "truth": 2.070314490687689,
+              "contains_truth": true
+            },
+            "velocity": {
+              "minimum": 0.11034570092443617,
+              "maximum": 0.1117195180357004,
+              "width": 0.0013738171112642333,
+              "truth": 0.11117346482968503,
+              "contains_truth": true
+            }
+          },
+          "lp_diagnostics": [
+            {
+              "coordinate": "position",
+              "side": "minimum",
+              "solver_status": 0,
+              "iterations": 0,
+              "max_equality_residual": 2.939136564336642e-16,
+              "max_inequality_violation": 0.0
+            },
+            {
+              "coordinate": "position",
+              "side": "maximum",
+              "solver_status": 0,
+              "iterations": 0,
+              "max_equality_residual": 2.939136564336642e-16,
+              "max_inequality_violation": 0.0
+            },
+            {
+              "coordinate": "velocity",
+              "side": "minimum",
+              "solver_status": 0,
+              "iterations": 0,
+              "max_equality_residual": 3.737312651193314e-16,
+              "max_inequality_violation": 0.0
+            },
+            {
+              "coordinate": "velocity",
+              "side": "maximum",
+              "solver_status": 0,
+              "iterations": 0,
+              "max_equality_residual": 2.939136564336642e-16,
+              "max_inequality_violation": 0.0
+            }
+          ]
+        },
+        {
+          "query_step": 100,
+          "query_time_s": 5.0,
+          "observations_used": 101,
+          "future_observations_used": 0,
+          "extra_exact_initial_anchor": true,
+          "lp_variables": 304,
+          "intervals": {
+            "position": {
+              "minimum": 3.214253891295084,
+              "maximum": 3.214253891295084,
+              "width": 0.0,
+              "truth": 3.214253891295084,
+              "contains_truth": true
+            },
+            "velocity": {
+              "minimum": 0.19273790956842313,
+              "maximum": 0.1938971823558977,
+              "width": 0.0011592727874745745,
+              "truth": 0.19335112915004898,
+              "contains_truth": true
+            }
+          },
+          "lp_diagnostics": [
+            {
+              "coordinate": "position",
+              "side": "minimum",
+              "solver_status": 0,
+              "iterations": 0,
+              "max_equality_residual": 3.3095271315120023e-16,
+              "max_inequality_violation": 0.0
+            },
+            {
+              "coordinate": "position",
+              "side": "maximum",
+              "solver_status": 0,
+              "iterations": 0,
+              "max_equality_residual": 3.3095271315120023e-16,
+              "max_inequality_violation": 0.0
+            },
+            {
+              "coordinate": "velocity",
+              "side": "minimum",
+              "solver_status": 0,
+              "iterations": 0,
+              "max_equality_residual": 4.2652513465579744e-16,
+              "max_inequality_violation": 0.0
+            },
+            {
+              "coordinate": "velocity",
+              "side": "maximum",
+              "solver_status": 0,
+              "iterations": 0,
+              "max_equality_residual": 3.3095271315120023e-16,
+              "max_inequality_violation": 0.0
+            }
+          ]
+        },
+        {
+          "query_step": 400,
+          "query_time_s": 20.0,
+          "observations_used": 401,
+          "future_observations_used": 0,
+          "extra_exact_initial_anchor": true,
+          "lp_variables": 1204,
+          "intervals": {
+            "position": {
+              "minimum": 5.894658801514268,
+              "maximum": 5.894658801514268,
+              "width": 0.0,
+              "truth": 5.894658801514268,
+              "contains_truth": true
+            },
+            "velocity": {
+              "minimum": 0.1277506591461715,
+              "maximum": 0.12875926402450924,
+              "width": 0.0010086048783377322,
+              "truth": 0.12825434970862326,
+              "contains_truth": true
+            }
+          },
+          "lp_diagnostics": [
+            {
+              "coordinate": "position",
+              "side": "minimum",
+              "solver_status": 0,
+              "iterations": 0,
+              "max_equality_residual": 8.584441751197103e-16,
+              "max_inequality_violation": 0.0
+            },
+            {
+              "coordinate": "position",
+              "side": "maximum",
+              "solver_status": 0,
+              "iterations": 0,
+              "max_equality_residual": 8.584441751197103e-16,
+              "max_inequality_violation": 0.0
+            },
+            {
+              "coordinate": "velocity",
+              "side": "minimum",
+              "solver_status": 0,
+              "iterations": 0,
+              "max_equality_residual": 8.584441751197103e-16,
+              "max_inequality_violation": 0.0
+            },
+            {
+              "coordinate": "velocity",
+              "side": "maximum",
+              "solver_status": 0,
+              "iterations": 1,
+              "max_equality_residual": 8.3295187153914485e-16,
+              "max_inequality_violation": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "setting": "dynamic_bias__prior_only",
+      "queries": [
+        {
+          "query_step": 0,
+          "query_time_s": 0.0,
+          "observations_used": 1,
+          "future_observations_used": 0,
+          "extra_exact_initial_anchor": false,
+          "lp_variables": 5,
+          "intervals": {
+            "position": {
+              "minimum": 1.7000000000000002,
+              "maximum": 2.7,
+              "width": 1.0,
+              "truth": 2.0,
+              "contains_truth": true
+            },
+            "velocity": {
+              "minimum": -0.029121339681305338,
+              "maximum": 0.11087866031869467,
+              "width": 0.14,
+              "truth": 0.05,
+              "contains_truth": true
+            }
+          },
+          "lp_diagnostics": [
+            {
+              "coordinate": "position",
+              "side": "minimum",
+              "solver_status": 0,
+              "iterations": 0,
+              "max_equality_residual": 0.0,
+              "max_inequality_violation": 0.0
+            },
+            {
+              "coordinate": "position",
+              "side": "maximum",
+              "solver_status": 0,
+              "iterations": 0,
+              "max_equality_residual": 0.0,
+              "max_inequality_violation": 0.0
+            },
+            {
+              "coordinate": "velocity",
+              "side": "minimum",
+              "solver_status": 0,
+              "iterations": 0,
+              "max_equality_residual": 0.0,
+              "max_inequality_violation": 0.0
+            },
+            {
+              "coordinate": "velocity",
+              "side": "maximum",
+              "solver_status": 0,
+              "iterations": 0,
+              "max_equality_residual": 0.0,
+              "max_inequality_violation": 0.0
+            }
+          ]
+        },
+        {
+          "query_step": 20,
+          "query_time_s": 1.0,
+          "observations_used": 21,
+          "future_observations_used": 0,
+          "extra_exact_initial_anchor": false,
+          "lp_variables": 85,
+          "intervals": {
+            "position": {
+              "minimum": 1.7346740301453631,
+              "maximum": 2.8196697175388645,
+              "width": 1.0849956873935014,
+              "truth": 2.070314490687689,
+              "contains_truth": true
+            },
+            "velocity": {
+              "minimum": 0.07263332809883806,
+              "maximum": 0.17131050547262733,
+              "width": 0.09867717737378927,
+              "truth": 0.11117346482968503,
+              "contains_truth": true
+            }
+          },
+          "lp_diagnostics": [
+            {
+              "coordinate": "position",
+              "side": "minimum",
+              "solver_status": 0,
+              "iterations": 32,
+              "max_equality_residual": 4.440892098500626e-16,
+              "max_inequality_violation": 0.0
+            },
+            {
+              "coordinate": "position",
+              "side": "maximum",
+              "solver_status": 0,
+              "iterations": 25,
+              "max_equality_residual": 4.142855085679728e-16,
+              "max_inequality_violation": 0.0
+            },
+            {
+              "coordinate": "velocity",
+              "side": "minimum",
+              "solver_status": 0,
+              "iterations": 25,
+              "max_equality_residual": 3.4488471106763896e-16,
+              "max_inequality_violation": 0.0
+            },
+            {
+              "coordinate": "velocity",
+              "side": "maximum",
+              "solver_status": 0,
+              "iterations": 29,
+              "max_equality_residual": 4.142855085679728e-16,
+              "max_inequality_violation": 0.0
+            }
+          ]
+        },
+        {
+          "query_step": 100,
+          "query_time_s": 5.0,
+          "observations_used": 101,
+          "future_observations_used": 0,
+          "extra_exact_initial_anchor": false,
+          "lp_variables": 405,
+          "intervals": {
+            "position": {
+              "minimum": 2.7194186072397435,
+              "maximum": 4.1825510568391255,
+              "width": 1.463132449599382,
+              "truth": 3.214253891295084,
+              "contains_truth": true
+            },
+            "velocity": {
+              "minimum": 0.15542901481640645,
+              "maximum": 0.2674221909866969,
+              "width": 0.11199317617029045,
+              "truth": 0.19335112915004898,
+              "contains_truth": true
+            }
+          },
+          "lp_diagnostics": [
+            {
+              "coordinate": "position",
+              "side": "minimum",
+              "solver_status": 0,
+              "iterations": 139,
+              "max_equality_residual": 4.440892098500626e-16,
+              "max_inequality_violation": 0.0
+            },
+            {
+              "coordinate": "position",
+              "side": "maximum",
+              "solver_status": 0,
+              "iterations": 154,
+              "max_equality_residual": 7.010451247291272e-16,
+              "max_inequality_violation": 2.7755575615628914e-17
+            },
+            {
+              "coordinate": "velocity",
+              "side": "minimum",
+              "solver_status": 0,
+              "iterations": 148,
+              "max_equality_residual": 4.198030811863873e-16,
+              "max_inequality_violation": 0.0
+            },
+            {
+              "coordinate": "velocity",
+              "side": "maximum",
+              "solver_status": 0,
+              "iterations": 161,
+              "max_equality_residual": 7.010451247291272e-16,
+              "max_inequality_violation": 2.7755575615628914e-17
+            }
+          ]
+        },
+        {
+          "query_step": 400,
+          "query_time_s": 20.0,
+          "observations_used": 401,
+          "future_observations_used": 0,
+          "extra_exact_initial_anchor": false,
+          "lp_variables": 1605,
+          "intervals": {
+            "position": {
+              "minimum": 5.0189785519834755,
+              "maximum": 7.0189785519834755,
+              "width": 2.0,
+              "truth": 5.894658801514268,
+              "contains_truth": true
+            },
+            "velocity": {
+              "minimum": 0.09203078971095885,
+              "maximum": 0.18423838655035193,
+              "width": 0.09220759683939309,
+              "truth": 0.12825434970862326,
+              "contains_truth": true
+            }
+          },
+          "lp_diagnostics": [
+            {
+              "coordinate": "position",
+              "side": "minimum",
+              "solver_status": 0,
+              "iterations": 581,
+              "max_equality_residual": 1.2132916199503185e-13,
+              "max_inequality_violation": 0.0
+            },
+            {
+              "coordinate": "position",
+              "side": "maximum",
+              "solver_status": 0,
+              "iterations": 557,
+              "max_equality_residual": 8.657679607948499e-15,
+              "max_inequality_violation": 0.0
+            },
+            {
+              "coordinate": "velocity",
+              "side": "minimum",
+              "solver_status": 0,
+              "iterations": 559,
+              "max_equality_residual": 8.853052839430386e-16,
+              "max_inequality_violation": 0.0
+            },
+            {
+              "coordinate": "velocity",
+              "side": "maximum",
+              "solver_status": 0,
+              "iterations": 559,
+              "max_equality_residual": 7.254505156317759e-15,
+              "max_inequality_violation": 2.7755575615628914e-17
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "setting": "dynamic_bias__exact_initial_position",
+      "queries": [
+        {
+          "query_step": 0,
+          "query_time_s": 0.0,
+          "observations_used": 1,
+          "future_observations_used": 0,
+          "extra_exact_initial_anchor": true,
+          "lp_variables": 5,
+          "intervals": {
+            "position": {
+              "minimum": 2.0,
+              "maximum": 2.0,
+              "width": 0.0,
+              "truth": 2.0,
+              "contains_truth": true
+            },
+            "velocity": {
+              "minimum": -0.029121339681305338,
+              "maximum": 0.11087866031869467,
+              "width": 0.14,
+              "truth": 0.05,
+              "contains_truth": true
+            }
+          },
+          "lp_diagnostics": [
+            {
+              "coordinate": "position",
+              "side": "minimum",
+              "solver_status": 0,
+              "iterations": 0,
+              "max_equality_residual": 0.0,
+              "max_inequality_violation": 0.0
+            },
+            {
+              "coordinate": "position",
+              "side": "maximum",
+              "solver_status": 0,
+              "iterations": 0,
+              "max_equality_residual": 0.0,
+              "max_inequality_violation": 0.0
+            },
+            {
+              "coordinate": "velocity",
+              "side": "minimum",
+              "solver_status": 0,
+              "iterations": 0,
+              "max_equality_residual": 0.0,
+              "max_inequality_violation": 0.0
+            },
+            {
+              "coordinate": "velocity",
+              "side": "maximum",
+              "solver_status": 0,
+              "iterations": 0,
+              "max_equality_residual": 0.0,
+              "max_inequality_violation": 0.0
+            }
+          ]
+        },
+        {
+          "query_step": 20,
+          "query_time_s": 1.0,
+          "observations_used": 21,
+          "future_observations_used": 0,
+          "extra_exact_initial_anchor": true,
+          "lp_variables": 85,
+          "intervals": {
+            "position": {
+              "minimum": 2.0346740301453625,
+              "maximum": 2.1196697175388644,
+              "width": 0.08499568739350183,
+              "truth": 2.070314490687689,
+              "contains_truth": true
+            },
+            "velocity": {
+              "minimum": 0.07263332809883806,
+              "maximum": 0.17131050547262733,
+              "width": 0.09867717737378927,
+              "truth": 0.11117346482968503,
+              "contains_truth": true
+            }
+          },
+          "lp_diagnostics": [
+            {
+              "coordinate": "position",
+              "side": "minimum",
+              "solver_status": 0,
+              "iterations": 34,
+              "max_equality_residual": 3.234446131067381e-16,
+              "max_inequality_violation": 0.0
+            },
+            {
+              "coordinate": "position",
+              "side": "maximum",
+              "solver_status": 0,
+              "iterations": 34,
+              "max_equality_residual": 4.142855085679728e-16,
+              "max_inequality_violation": 0.0
+            },
+            {
+              "coordinate": "velocity",
+              "side": "minimum",
+              "solver_status": 0,
+              "iterations": 28,
+              "max_equality_residual": 3.4488471106763896e-16,
+              "max_inequality_violation": 0.0
+            },
+            {
+              "coordinate": "velocity",
+              "side": "maximum",
+              "solver_status": 0,
+              "iterations": 32,
+              "max_equality_residual": 4.142855085679728e-16,
+              "max_inequality_violation": 0.0
+            }
+          ]
+        },
+        {
+          "query_step": 100,
+          "query_time_s": 5.0,
+          "observations_used": 101,
+          "future_observations_used": 0,
+          "extra_exact_initial_anchor": true,
+          "lp_variables": 405,
+          "intervals": {
+            "position": {
+              "minimum": 3.0194186072397424,
+              "maximum": 3.4825510568391276,
+              "width": 0.46313244959938515,
+              "truth": 3.214253891295084,
+              "contains_truth": true
+            },
+            "velocity": {
+              "minimum": 0.15542901481640645,
+              "maximum": 0.2674221909866969,
+              "width": 0.11199317617029045,
+              "truth": 0.19335112915004898,
+              "contains_truth": true
+            }
+          },
+          "lp_diagnostics": [
+            {
+              "coordinate": "position",
+              "side": "minimum",
+              "solver_status": 0,
+              "iterations": 144,
+              "max_equality_residual": 4.4031483103709745e-16,
+              "max_inequality_violation": 0.0
+            },
+            {
+              "coordinate": "position",
+              "side": "maximum",
+              "solver_status": 0,
+              "iterations": 146,
+              "max_equality_residual": 4.142855085679728e-16,
+              "max_inequality_violation": 2.7755575615628914e-17
+            },
+            {
+              "coordinate": "velocity",
+              "side": "minimum",
+              "solver_status": 0,
+              "iterations": 149,
+              "max_equality_residual": 4.198030811863873e-16,
+              "max_inequality_violation": 0.0
+            },
+            {
+              "coordinate": "velocity",
+              "side": "maximum",
+              "solver_status": 0,
+              "iterations": 161,
+              "max_equality_residual": 4.142855085679728e-16,
+              "max_inequality_violation": 2.7755575615628914e-17
+            }
+          ]
+        },
+        {
+          "query_step": 400,
+          "query_time_s": 20.0,
+          "observations_used": 401,
+          "future_observations_used": 0,
+          "extra_exact_initial_anchor": true,
+          "lp_variables": 1605,
+          "intervals": {
+            "position": {
+              "minimum": 5.318978551983475,
+              "maximum": 6.318978551983475,
+              "width": 1.0,
+              "truth": 5.894658801514268,
+              "contains_truth": true
+            },
+            "velocity": {
+              "minimum": 0.09203078971095885,
+              "maximum": 0.18423838655035193,
+              "width": 0.09220759683939309,
+              "truth": 0.12825434970862326,
+              "contains_truth": true
+            }
+          },
+          "lp_diagnostics": [
+            {
+              "coordinate": "position",
+              "side": "minimum",
+              "solver_status": 0,
+              "iterations": 586,
+              "max_equality_residual": 1.229944965319696e-13,
+              "max_inequality_violation": 0.0
+            },
+            {
+              "coordinate": "position",
+              "side": "maximum",
+              "solver_status": 0,
+              "iterations": 566,
+              "max_equality_residual": 2.5999168096202396e-15,
+              "max_inequality_violation": 1.3877787807814457e-17
+            },
+            {
+              "coordinate": "velocity",
+              "side": "minimum",
+              "solver_status": 0,
+              "iterations": 553,
+              "max_equality_residual": 8.881784197001252e-16,
+              "max_inequality_violation": 0.0
+            },
+            {
+              "coordinate": "velocity",
+              "side": "maximum",
+              "solver_status": 0,
+              "iterations": 563,
+              "max_equality_residual": 4.534458745986125e-15,
+              "max_inequality_violation": 2.7755575615628914e-17
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "velocity_ambiguity_witness": {
+    "verified_feasible_with_same_observations_and_inputs": true,
+    "same_exact_initial_position": true,
+    "velocity_separation": 0.01,
+    "terminal_position_separation": 0.2,
+    "alternate_dynamic_max_abs": 0.27568024953079284,
+    "interpretation": "Even an exact trajectory-feasibility solver cannot uniquely identify this dynamic-spoof/velocity-bias case. This is a constructive ambiguity, not a KF optimization failure."
+  },
+  "checks": {
+    "all_64_LPs_optimal": true,
+    "all_16_query_intervals_contain_synthetic_truth": true,
+    "constant_bias_prior_only_position_width_1m": true,
+    "constant_bias_exact_anchor_position_width_0": true
+  },
+  "limitations": [
+    "Bounded-noise experiment differs from main Gaussian benchmark; no cross-benchmark performance ranking.",
+    "One synthetic trajectory per bias model, not a statistical coverage or success-rate experiment.",
+    "Offline prefix inference with a known nonadaptive input; no closed-loop controller was designed or evaluated.",
+    "Exact initial anchor gives additional information. Interval improvement is not an algorithmic advantage.",
+    "Interval width is identification uncertainty, not actual error or expected control cost.",
+    "Classical set-membership linear feasibility and observability; no new RL method or novelty claim."
+  ]
+}

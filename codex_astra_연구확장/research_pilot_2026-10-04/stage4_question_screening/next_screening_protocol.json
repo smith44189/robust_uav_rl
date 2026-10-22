@@ -1,0 +1,64 @@
+{
+  "status": "proposed_future_experiment_not_executed",
+  "date": "2026-10-04",
+  "candidate": "C: task-dependent trusted querying with hidden remaining corruption budget",
+  "maximum_scope": "At most two weeks of feasibility screening before any three-month commitment; CPU exact models first",
+  "novelty_status": "Unconfirmed. Active measuring, intermittent authentication, budgeted corruption, verified bandits, and belief augmentation already exist.",
+  "research_question": "Does information about past corruption expenditure support a useful, scalable decision rule beyond classical joint state-budget inference and short robust lookahead?",
+  "finite_model_contract": {
+    "physical_state": "Small finite controlled Markov chain with fresh process uncertainty after an exact common initial state",
+    "corruption": "Known total bound C. In the initial finite model the clean cheap observation equals the finite state label, and the attacker may replace it by any label in that same finite alphabet. A changed label consumes one unit when committed even if a subsequent query reveals the truth. An unchanged label costs zero. Cannot change physical transitions or trusted observations.",
+    "queries": "At most B exact current-state queries, including during any eventual learning episodes; B is a hard cap",
+    "order": ["Physical state exists", "Attacker commits cheap observation using current physical state and public past history", "Defender receives cheap observation", "Defender chooses query using its private randomness", "If queried, exact current state arrives", "Defender chooses control", "Environment transitions"],
+    "attacker_visibility": "Knows policies, state, and past public queries/actions; does not observe current query realization before committing corruption",
+    "defender_visibility": "Past cheap sensors, own controls, queried states, time, and remaining query count; does not receive true state, true budget remaining, or dense true-state evaluation cost",
+    "cost": "Task loss evaluated from true state offline; equal query cap across candidate policies; any additional query price must be separately declared before results",
+    "minimax_objective": "Infimum over causal randomized defender policies of supremum over causal budget-feasible attacker policies of expected cumulative task loss. Expectation includes the fixed stochastic process transitions and both policies' randomization. Nature is not additionally adversarial over the process-noise support.",
+    "exact_solution_warning": "Use full-history extensive form on tiny games unless a sufficient information-state reduction is proved. A support-only set-membership robust controller is a baseline, not automatically the exact solution of the stochastic game.",
+    "reward_leakage": "Specify which feedback is observed and when; physical-state costs must not silently reveal state during the episode",
+    "knowledge": "Known dynamics for exact/classical baselines in first phase; do not call this an RL learning experiment",
+    "important_distinction": "The two-anchor calibration probe and the query-price finite example have different models and cannot be pooled as algorithm performance evidence"
+  },
+  "mandatory_baselines": [
+    "Exact full-history or joint state-budget minimax solution for tiny instances",
+    "Set-membership joint physical-state and remaining-attack-budget filter with short robust lookahead",
+    "Periodic query schedule with validation-tuned phase",
+    "Random query schedule respecting the same hard cap",
+    "Residual/uncertainty-triggered querying",
+    "Query-only controller ignoring cheap attacked observations",
+    "Calibration/augmented-state filtering wherever the assumed noise model permits it"
+  ],
+  "phase_1_days_1_to_3": [
+    "Freeze a finite model, information ordering, feedback, query/corruption budgets, and validation/test instances before comparison",
+    "Implement exact enumeration/LP or dynamic programming with demonstrably sufficient information state",
+    "Verify same physical-state belief but different residual-budget knowledge can affect decisions; the present tiny example is a sanity check, not a contribution",
+    "Determine whether exact budget-aware inference and short lookahead already solve the intended mechanism at practical inference cost"
+  ],
+  "phase_2_days_4_to_7_if_needed": [
+    "Compare strong classical policies at identical information and query constraints on more than one task consequence structure",
+    "Use exact worst-case attacks on small instances, then independent adaptive attacks; count all attack search and policy selection cost",
+    "Record exact regret on solvable instances, task loss versus query cap, inference compute, and sensitivity to attack/query visibility",
+    "Separate model mismatch, state-estimation accuracy, and measurement scheduling value; do not deliberately degrade baselines"
+  ],
+  "phase_3_days_8_to_14_only_if_gap_survives": [
+    "State a precise theorem target or scalable algorithmic mechanism that exceeds prior belief augmentation and verification-bandit results",
+    "Before any learning, fix its role: amortizing known-model planning OR estimating unknown dynamics. Do not silently change both. Count teacher/planner compute if amortizing.",
+    "Only then run small learned query policies with a fixed control law before joint control/query learning",
+    "Use multiple independent training seeds and held-out dynamics/attack patterns; environment seeds alone do not establish training reproducibility"
+  ],
+  "promotion_requirements_all": [
+    "An explicitly justified distinction from nearest papers beyond combining known ingredients",
+    "A structural result or computational/statistical benefit not recovered by simply restoring omitted state to a weak baseline",
+    "With matched information/query budgets: reproducibly lower task loss at comparable total computation, OR a defensible computational reduction at comparable task loss/guarantee level. Include training/teacher cost as well as inference cost.",
+    "Worst-case evidence on exact tiny models plus independent stronger attack checks where exact evaluation is unavailable"
+  ],
+  "stop_conditions": [
+    "One or two early queries plus classical calibration solve the target setting",
+    "Budget-aware classical lookahead matches the benefit at comparable total computation, leaving neither performance nor computational advantage",
+    "The entire claimed gain comes from withholding history or bias/budget information from the comparator",
+    "The proposed theory is only standard belief-state augmentation or an assumed approximate-oracle error bound",
+    "No defensible distinct contribution can be stated at the two-week review"
+  ],
+  "compute_policy": "No four-GPU training launched or scheduled. Stage3's predeclared 5-percent investment gate is unchanged. Extra target-noise training is not part of this experiment.",
+  "interpretation": "These are research investment criteria, not preregistered statistical significance thresholds. Exact experimental grids and practical effect thresholds must be frozen before new outcome-based selection."
+}

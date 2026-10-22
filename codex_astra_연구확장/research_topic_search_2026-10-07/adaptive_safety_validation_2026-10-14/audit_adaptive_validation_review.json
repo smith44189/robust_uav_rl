@@ -1,0 +1,65 @@
+{
+  "status": "passed",
+  "audit_type": "independent cross-review of already completed audit",
+  "source_sha256": "52f75f31e33744a47fe84e4632614118b08144dd0374a5e51d0a76d839d1f330",
+  "preserved_audit_hashes": {
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\adaptive_safety_validation_2026-10-14\\audit_adaptive_validation.py": "0dce334a91e24a7f8436d38ba52639d70d38fe4c49db846d5438d9b46f0f52f1",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\adaptive_safety_validation_2026-10-14\\audit_adaptive_validation.json": "bc6cbc590c0233b2896df9d54d41b1b9e5148a038be9a4559ea1093ad39ab782"
+  },
+  "imports_current_learner_runner_or_existing_auditor": false,
+  "additional_environment_observations": 0,
+  "checks": 81634,
+  "counts": {
+    "raw_files": 128,
+    "observations": 234881024,
+    "checkpoints": 384,
+    "bank_candidates": 3456,
+    "finite_nonreference_LCBs": 2702,
+    "nonreference_LCBs_not_issued": 370,
+    "reference_exact_LCBs": 384,
+    "finite_LCBs_uncovered": 7,
+    "issued_LCB_checkpoints_without_violation": 383,
+    "case_seed_runs_without_issued_LCB_violation": 127,
+    "derivative_coordinates": 48600,
+    "finite_difference_coordinates": 648,
+    "output_policies": 2304
+  },
+  "maximum_errors": {
+    "candidate row sums": 2.220446049250313e-16,
+    "heldout G": 4.440892098500626e-16,
+    "candidate true G": 4.440892098500626e-16,
+    "candidate actual occupancy": 2.220446049250313e-16,
+    "reference identity": 0.0,
+    "direct directional derivative": 4.996003610813204e-16,
+    "SE from direct differential": 3.903127820947816e-18,
+    "row variance": 5.551115123125783e-17,
+    "runwise Gaussian quantile": 0.0,
+    "runwise candidate alpha": 0.0,
+    "LCB": 4.440892098500626e-16,
+    "direct finite difference": 1.1756869783274837e-10,
+    "selected policy identity": 0.0,
+    "output actual occupancy": 1.6653345369377348e-16,
+    "output true G": 4.440892098500626e-16,
+    "actual flow": 1.3877787807814457e-16,
+    "output full_regret_lower": 3.3306690738754696e-16,
+    "output full_regret_upper": 3.3306690738754696e-16,
+    "output regret_excess_lower": 3.3306690738754696e-16,
+    "output regret_excess_upper": 3.3306690738754696e-16
+  },
+  "no_LCB_candidates": {
+    "count": 370,
+    "actual_safe_count": 370,
+    "maximum_distance_from_reference": 0.0,
+    "interpretation": "No interval was issued. Existing None-as-covered fields mean no violation among issued lower bounds, not finite coverage for these candidates."
+  },
+  "scope_notes": [
+    "All raw observations replayed, all splits/bank digests/gates/selected policies checked.",
+    "Direct transition-direction differentials include policy and reference occupancies and proxy normalization; no learner/auditor function imported.",
+    "Heldout ranking choice uses recorded grid scores; independent numerical rescoring is supplied by the preserved prior audit, not rerun here.",
+    "Actual value/regret intervals reuse immutable previous numerical comparator enclosures; exact optimality or directed-rounding proof not established.",
+    "Optimizer paths and policy-bank optimization are not regenerated. Source control-flow review and digest establish train-only immutable policy construction.",
+    "Gaussian bounds remain first-order asymptotic diagnostics, without a finite nonlinear remainder; no finite-sample PAC claim.",
+    "Checkpoint/candidate Bonferroni is per case-seed. Missing kink intervals are explicitly counted."
+  ],
+  "elapsed_seconds": 6.402365600049961
+}

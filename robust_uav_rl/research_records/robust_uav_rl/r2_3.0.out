@@ -1,0 +1,57 @@
+pybullet build time: Jan 29 2025 23:16:28
+/home/user/Minsuk/gym-pybullet-drones/gym_pybullet_drones/envs/BaseAviary.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+[INFO] BaseAviary.__init__() loaded parameters from the drone's .urdf:
+[INFO] m 0.027000, L 0.039700,
+[INFO] ixx 0.000014, iyy 0.000014, izz 0.000022,
+[INFO] kf 3.160000e-10, km 7.940000e-12,
+[INFO] t2w 2.250000, max_speed_kmh 30.000000,
+[INFO] gnd_eff_coeff 11.368590, prop_radius 0.023135,
+[INFO] drag_xy_coeff 0.000001, drag_z_coeff 0.000001,
+[INFO] dw_coeff_1 2267.180000, dw_coeff_2 0.160000, dw_coeff_3 -0.110000
+/home/user/anaconda3/envs/drones/lib/python3.10/site-packages/gymnasium/spaces/box.py:235: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/home/user/anaconda3/envs/drones/lib/python3.10/site-packages/gymnasium/spaces/box.py:305: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+박스 대각 ‖μ‖max = 1.446 m   램프 3.0 m/s  ★물리 제약 우회   정상상태 = 뒤쪽 50%
+
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/dr_rddpg_s3/checkpoints/selected.pt  (it=2000258)
+=== RDDPG_DR_s3 (RDDPGAsym(true,velocity))   방향 (1, 1, -1) ===
+     배율     ‖μ‖    bias      거부율      상한     추종비용       총비용     ±std    추락%
+   0.00   0.000   0.467        —       —     3.77      2256     2669   2.5%
+   0.25   0.361   0.429   -0.186  -0.293     3.05      1836     1093   2.5%
+   0.50   0.723   0.543    0.249   0.354     4.20      2512      515   2.5%
+   0.75   1.084   0.600    0.447   0.569     5.98      3524     2597   5.0%
+   1.00   1.446   0.784    0.458   0.677     9.55      5449     5014   7.5%
+
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/dr_rddpg_s1/checkpoints/selected.pt  (it=2000308)
+=== RDDPG_DR_s1 (RDDPGAsym(true,velocity))   방향 (1, 1, -1) ===
+     배율     ‖μ‖    bias      거부율      상한     추종비용       총비용     ±std    추락%
+   0.00   0.000   0.456        —       —     3.84      2311     2334   0.0%
+   0.25   0.361   0.672   -0.858  -0.263     6.30      3731     2607   2.5%
+   0.50   0.723   0.864   -0.195   0.369     7.89      4402     1697  10.0%
+   0.75   1.084   0.834    0.231   0.579     7.97      4446     3032  10.0%
+   1.00   1.446   0.622    0.570   0.684     5.93      3186     3956  17.5%
+
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/dr_rddpg_s2/checkpoints/selected.pt  (it=1850479)
+=== RDDPG_DR_s2 (RDDPGAsym(true,velocity))   방향 (1, 1, -1) ===
+     배율     ‖μ‖    bias      거부율      상한     추종비용       총비용     ±std    추락%
+   0.00   0.000   1.151        —       —    11.82      7115     3946   0.0%
+   0.25   0.361   1.070   -1.961  -2.185    11.28      6793     5212   0.0%
+   0.50   0.723   1.363   -0.885  -0.593    16.87     10158     7146   0.0%
+   0.75   1.084   1.315   -0.213  -0.062    18.06     10873    10012   0.0%
+   1.00   1.446   0.919    0.364   0.204    11.94      7045    10241   2.5%
+
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s3/checkpoints/selected.pt  (it=2000338)
+=== TD3_s3 (TD3)   방향 (1, 1, -1) ===
+     배율     ‖μ‖    bias      거부율      상한     추종비용       총비용     ±std    추락%
+   0.00   0.000   0.184        —       —     0.95       609      291   2.5%
+   0.25   0.361   0.507   -0.403   0.491     3.07      1848      267   0.0%
+   0.50   0.723   0.847   -0.172   0.745     7.45      4485      648   0.0%
+   0.75   1.084   1.215   -0.121   0.830    14.57      8771      866   0.0%
+   1.00   1.446   1.593   -0.102   0.873    24.39     14682      702   0.0%
+

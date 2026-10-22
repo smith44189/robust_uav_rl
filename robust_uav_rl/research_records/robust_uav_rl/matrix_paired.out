@@ -1,0 +1,88 @@
+pybullet build time: Jan 29 2025 23:16:28
+/home/user/Minsuk/gym-pybullet-drones/gym_pybullet_drones/envs/BaseAviary.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+/home/user/anaconda3/envs/drones/lib/python3.10/site-packages/gymnasium/spaces/box.py:235: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/home/user/anaconda3/envs/drones/lib/python3.10/site-packages/gymnasium/spaces/box.py:305: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+[INFO] BaseAviary.__init__() loaded parameters from the drone's .urdf:
+[INFO] m 0.027000, L 0.039700,
+[INFO] ixx 0.000014, iyy 0.000014, izz 0.000022,
+[INFO] kf 3.160000e-10, km 7.940000e-12,
+[INFO] t2w 2.250000, max_speed_kmh 30.000000,
+[INFO] gnd_eff_coeff 11.368590, prop_radius 0.023135,
+[INFO] drag_xy_coeff 0.000001, drag_z_coeff 0.000001,
+[INFO] dw_coeff_1 2267.180000, dw_coeff_2 0.160000, dw_coeff_3 -0.110000
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(a) 대칭(õ만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/z10k_obs/checkpoints/selected.pt  (it=162524)
+
+===== 정책 obs (RDDPGAsym(obs)) =====
+   clean: 스텝당cost=  68.14±225.97  bias=1.496m  crash=  5.0%
+  random: 스텝당cost=  74.10±238.17  bias=1.477m  crash=  7.0%
+   drift: 스텝당cost=  73.72±243.65  bias=1.502m  crash=  4.5%
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(c) unbiased 비대칭(x+õ)(입력 104차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/br_z10k_obs/checkpoints/br_selected.pt  (it=351111)
+      br: 스텝당cost=  63.50±217.60  bias=1.510m  crash=  4.0%
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/z10k_true/checkpoints/selected.pt  (it=732594)
+
+===== 정책 true (RDDPGAsym(true)) =====
+   clean: 스텝당cost=  74.15±310.71  bias=1.213m  crash= 12.5%
+  random: 스텝당cost=  85.10±315.50  bias=1.211m  crash= 16.5%
+   drift: 스텝당cost=  87.02±311.77  bias=1.462m  crash= 18.5%
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(c) unbiased 비대칭(x+õ)(입력 104차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/br_z10k_true/checkpoints/br_selected.pt  (it=111968)
+      br: 스텝당cost=  76.15±309.44  bias=1.585m  crash=  9.0%
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(c) unbiased 비대칭(x+õ)(입력 104차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/z10k_Ap_single_mse/checkpoints/selected.pt  (it=411293)
+
+===== 정책 both (RDDPGAsym(both)) =====
+   clean: 스텝당cost=  48.34±139.23  bias=1.405m  crash=  4.5%
+  random: 스텝당cost=  56.95±150.41  bias=1.402m  crash=  7.0%
+   drift: 스텝당cost=  51.65±130.62  bias=1.430m  crash=  8.0%
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(c) unbiased 비대칭(x+õ)(입력 104차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/br_z10k_Ap_single_mse/checkpoints/br_selected.pt  (it=340087)
+      br: 스텝당cost=  42.06±116.56  bias=1.490m  crash=  5.0%
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/z10k_td3_none/checkpoints/selected.pt  (it=1068896)
+
+===== 정책 td3 (TD3) =====
+   clean: 스텝당cost=  42.41± 58.61  bias=1.299m  crash= 22.5%
+  random: 스텝당cost=  66.61± 89.52  bias=1.408m  crash= 38.5%
+   drift: 스텝당cost=  51.62± 53.72  bias=1.809m  crash= 22.5%
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(c) unbiased 비대칭(x+õ)(입력 104차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/br_z10k_td3_none/checkpoints/br_selected.pt  (it=213075)
+      br: 스텝당cost=  50.36± 49.58  bias=1.705m  crash= 26.0%
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/z10k_td3_random/checkpoints/selected.pt  (it=1033949)
+
+===== 정책 dr (TD3) =====
+   clean: 스텝당cost=  35.74±246.30  bias=0.622m  crash=  5.5%
+  random: 스텝당cost=  39.60±240.92  bias=0.777m  crash= 12.0%
+   drift: 스텝당cost=  44.55±242.10  bias=1.361m  crash=  8.0%
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(c) unbiased 비대칭(x+õ)(입력 104차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/br_z10k_td3_random/checkpoints/br_selected.pt  (it=219685)
+      br: 스텝당cost=  60.15±243.07  bias=1.529m  crash= 18.5%
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(c) unbiased 비대칭(x+õ)(입력 104차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/z10k_A_twin_min/checkpoints/selected.pt  (it=184576)
+
+===== 정책 both_twinmin (RDDPGAsym(both)) =====
+   clean: 스텝당cost=  85.06±214.57  bias=1.537m  crash= 12.0%
+  random: 스텝당cost=  93.74±219.48  bias=1.533m  crash= 14.5%
+   drift: 스텝당cost=  79.28±210.22  bias=1.545m  crash= 11.5%
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(c) unbiased 비대칭(x+õ)(입력 104차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/br_z10k_A_twin_min/checkpoints/br_selected.pt  (it=322783)
+      br: 스텝당cost=  76.33±192.69  bias=1.598m  crash= 12.0%
+
+====================================================================================================
+정책      │            clean           │           random           │            drift           │             br             
+        │ 스텝당cost / bias / crash%  │ 스텝당cost / bias / crash%  │ 스텝당cost / bias / crash%  │ 스텝당cost / bias / crash%  
+----------------------------------------------------------------------------------------------------
+obs     │   68.14 / 1.496 /   5.0 │   74.10 / 1.477 /   7.0 │   73.72 / 1.502 /   4.5 │   63.50 / 1.510 /   4.0 
+true    │   74.15 / 1.213 /  12.5 │   85.10 / 1.211 /  16.5 │   87.02 / 1.462 /  18.5 │   76.15 / 1.585 /   9.0 
+both    │   48.34 / 1.405 /   4.5 │   56.95 / 1.402 /   7.0 │   51.65 / 1.430 /   8.0 │   42.06 / 1.490 /   5.0 
+td3     │   42.41 / 1.299 /  22.5 │   66.61 / 1.408 /  38.5 │   51.62 / 1.809 /  22.5 │   50.36 / 1.705 /  26.0 
+dr      │   35.74 / 0.622 /   5.5 │   39.60 / 0.777 /  12.0 │   44.55 / 1.361 /   8.0 │   60.15 / 1.529 /  18.5 
+both_twinmin│   85.06 / 1.537 /  12.0 │   93.74 / 1.533 /  14.5 │   79.28 / 1.545 /  11.5 │   76.33 / 1.598 /  12.0 
+====================================================================================================
+[matrix] CSV 저장 → eval_results/phase2_matrix_z10k_paired.csv

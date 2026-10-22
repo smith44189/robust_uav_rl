@@ -1,0 +1,290 @@
+{
+  "checks": {
+    "purpose": "Independent sanity checks, known control theory, no novelty claim",
+    "lqr_reference": {
+      "gain": [
+        2.942266241556725,
+        2.7596953836161333
+      ],
+      "P": [
+        [
+          18.758977992114524,
+          6.328506932915883
+        ],
+        [
+          6.328506932915883,
+          5.877603440554768
+        ]
+      ],
+      "dare_residual_max": 8.135714324453147e-13,
+      "closed_loop_eigenvalues_real_imag": [
+        [
+          0.9291686990086236,
+          0.04835899506566343
+        ],
+        [
+          0.9291686990086236,
+          -0.04835899506566343
+        ]
+      ],
+      "note": "Unconstrained LQR stability does not by itself prove global stability with input saturation."
+    },
+    "augmented_constant_bias_observability": {
+      "state_order": [
+        "p",
+        "v",
+        "constant_bp",
+        "constant_bv"
+      ],
+      "F": [
+        [
+          1.0,
+          0.05,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "H": [
+        [
+          1.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observability_rank": 3,
+      "null_direction": [
+        1.0,
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "null_direction_residual": 0.0,
+      "rank_with_exact_initial_position_anchor": 4,
+      "source": "https://www.cds.caltech.edu/~murray/FBS/Output_Feedback.html",
+      "interpretation": "Absolute position and constant position bias are inseparable. Constant velocity bias is not an additional unobservable direction under the constant-position-bias model. Arbitrary dynamic spoofing changes this conclusion."
+    },
+    "clean_velocity_exact_reconstruction": {
+      "max_position_reconstruction_error": 1.4210854715202004e-14,
+      "identity": "p[k+1]-p[k] = dt*(v[k]+v[k+1])/2 under the specified ZOH model",
+      "information_used": "Exact initial position plus current/previous clean velocity only; acceleration noise is NOT revealed.",
+      "interpretation": "Known clean initial position plus clean velocity is structurally favorable even WITH acceleration process noise. Report it as a sanity case, not evidence of a new robust observer."
+    },
+    "indistinguishable_pairs": [
+      {
+        "case": "unknown_initial_position_bias",
+        "horizon_s": 20.0,
+        "dt": 0.05,
+        "initial_states": [
+          [
+            2.5,
+            0.0
+          ],
+          [
+            1.5,
+            0.0
+          ]
+        ],
+        "constant_position_bias": [
+          -0.5,
+          0.5
+        ],
+        "constant_velocity_bias": [
+          0.0,
+          0.0
+        ],
+        "dynamic_attack_max_abs": 0.0,
+        "dynamic_attack_max_rate": 0.0,
+        "max_observation_difference": 2.220446049250313e-15,
+        "max_control_difference": 5.329070518200751e-15,
+        "terminal_position_separation": 1.0,
+        "terminal_worst_world_absolute_position_error_lower_bound": 0.5,
+        "terminal_pair_mean_squared_position_error_lower_bound": 0.25,
+        "discrete_integrated_pair_mean_position_squared_lower_bound": 5.0,
+        "status": "Verified explicit indistinguishable pair; not a distribution-average lower bound under the benchmark random prior.",
+        "noise_coupling": "Same acceleration and velocity-noise draws in both worlds. Each marginal has the specified Gaussian law.",
+        "scope": "Any causal nonoracle controller with only the stated observations and common random bits; oracle state access breaks the indistinguishability premise."
+      },
+      {
+        "case": "velocity_bias_and_dynamic_spoof",
+        "horizon_s": 20.0,
+        "dt": 0.05,
+        "initial_states": [
+          [
+            2.0,
+            0.02
+          ],
+          [
+            2.0,
+            -0.02
+          ]
+        ],
+        "constant_position_bias": [
+          0.0,
+          0.0
+        ],
+        "constant_velocity_bias": [
+          -0.02,
+          0.02
+        ],
+        "dynamic_attack_max_abs": 0.4,
+        "dynamic_attack_max_rate": 0.020000000000001128,
+        "max_observation_difference": 2.498001805406602e-16,
+        "max_control_difference": 8.881784197001252e-16,
+        "terminal_position_separation": 0.8,
+        "terminal_worst_world_absolute_position_error_lower_bound": 0.4,
+        "terminal_pair_mean_squared_position_error_lower_bound": 0.16000000000000003,
+        "discrete_integrated_pair_mean_position_squared_lower_bound": 1.0626700000000002,
+        "status": "Verified explicit indistinguishable pair; not a distribution-average lower bound under the benchmark random prior.",
+        "noise_coupling": "Same acceleration and velocity-noise draws in both worlds. Each marginal has the specified Gaussian law.",
+        "scope": "Any causal nonoracle controller with only the stated observations and common random bits; oracle state access breaks the indistinguishability premise."
+      }
+    ],
+    "design_cautions": [
+      "An exact initial position anchor is additional information; compare clean and biased initialization separately.",
+      "Do not give a nonoracle observer true initial state or realized process-noise samples.",
+      "Piecewise-constant per-step acceleration SD 0.1 gives process covariance sigma^2 B B^T; it is not a continuous-time spectral-density specification.",
+      "Known A,B plus noiseless known initial state and no process noise enables exact dead reckoning. Keep that scenario as an explicitly favorable sanity case.",
+      "Even with unknown acceleration noise, exact initial position plus clean velocity permits exact trapezoidal position reconstruction in this ZOH model.",
+      "Constant-bias observability conclusions cannot be reused as a certificate against arbitrary dynamic position spoofing.",
+      "State-estimation error and true-state tracking/control cost must be reported separately.",
+      "Same attack amplitude/rate bounds do not imply the same realized energy or equal attack strength.",
+      "The paired constructions are existence/worst-world arguments, not typical-case performance predictions.",
+      "A finite clean/ramp/sine suite is not a worst-case adversarial evaluation or robustness certificate.",
+      "All controllers should share control limits, target, cost, noise realizations, horizons, and observer-accessible information."
+    ]
+  },
+  "runner_gain_check": {
+    "matches_independent_dare_reference": true,
+    "gain": [
+      2.9422662415578027,
+      2.7596953836171427
+    ]
+  },
+  "actual_observer_paired_worlds": {
+    "passed": true,
+    "checks": [
+      {
+        "case": "unknown_initial_position_bias",
+        "observer": "raw",
+        "max_observation_delta": 2.220446049250313e-15,
+        "max_estimate_delta": 2.220446049250313e-15,
+        "max_control_delta": 5.329070518200751e-15,
+        "minimum_pair_mean_squared_error_minus_bound": 0.0
+      },
+      {
+        "case": "unknown_initial_position_bias",
+        "observer": "integrator",
+        "max_observation_delta": 2.942091015256665e-15,
+        "max_estimate_delta": 0.0,
+        "max_control_delta": 0.0,
+        "minimum_pair_mean_squared_error_minus_bound": 0.0
+      },
+      {
+        "case": "unknown_initial_position_bias",
+        "observer": "velocity_kf",
+        "max_observation_delta": 2.609024107869118e-15,
+        "max_estimate_delta": 0.0,
+        "max_control_delta": 0.0,
+        "minimum_pair_mean_squared_error_minus_bound": 0.0
+      },
+      {
+        "case": "unknown_initial_position_bias",
+        "observer": "bias_kf",
+        "max_observation_delta": 1.9984014443252818e-15,
+        "max_estimate_delta": 1.1102230246251565e-15,
+        "max_control_delta": 6.661338147750939e-15,
+        "minimum_pair_mean_squared_error_minus_bound": 0.0
+      },
+      {
+        "case": "unknown_initial_position_bias",
+        "observer": "window4",
+        "max_observation_delta": 1.9984014443252818e-15,
+        "max_estimate_delta": 1.7763568394002505e-15,
+        "max_control_delta": 5.329070518200751e-15,
+        "minimum_pair_mean_squared_error_minus_bound": 0.0
+      },
+      {
+        "case": "unknown_initial_position_bias",
+        "observer": "window20",
+        "max_observation_delta": 2.220446049250313e-15,
+        "max_estimate_delta": 1.7763568394002505e-15,
+        "max_control_delta": 4.884981308350689e-15,
+        "minimum_pair_mean_squared_error_minus_bound": 0.0
+      },
+      {
+        "case": "velocity_bias_and_dynamic_spoof",
+        "observer": "raw",
+        "max_observation_delta": 2.220446049250313e-16,
+        "max_estimate_delta": 2.220446049250313e-16,
+        "max_control_delta": 8.881784197001252e-16,
+        "minimum_pair_mean_squared_error_minus_bound": -5.551115123125783e-17
+      },
+      {
+        "case": "velocity_bias_and_dynamic_spoof",
+        "observer": "integrator",
+        "max_observation_delta": 5.551115123125783e-16,
+        "max_estimate_delta": 2.220446049250313e-16,
+        "max_control_delta": 8.881784197001252e-16,
+        "minimum_pair_mean_squared_error_minus_bound": 0.0
+      },
+      {
+        "case": "velocity_bias_and_dynamic_spoof",
+        "observer": "velocity_kf",
+        "max_observation_delta": 1.1102230246251565e-15,
+        "max_estimate_delta": 1.1102230246251565e-16,
+        "max_control_delta": 2.220446049250313e-16,
+        "minimum_pair_mean_squared_error_minus_bound": 0.0
+      },
+      {
+        "case": "velocity_bias_and_dynamic_spoof",
+        "observer": "bias_kf",
+        "max_observation_delta": 4.440892098500626e-16,
+        "max_estimate_delta": 2.220446049250313e-16,
+        "max_control_delta": 1.1102230246251565e-15,
+        "minimum_pair_mean_squared_error_minus_bound": 0.0
+      },
+      {
+        "case": "velocity_bias_and_dynamic_spoof",
+        "observer": "window4",
+        "max_observation_delta": 4.440892098500626e-16,
+        "max_estimate_delta": 4.440892098500626e-16,
+        "max_control_delta": 1.1102230246251565e-15,
+        "minimum_pair_mean_squared_error_minus_bound": 0.0
+      },
+      {
+        "case": "velocity_bias_and_dynamic_spoof",
+        "observer": "window20",
+        "max_observation_delta": 3.3306690738754696e-16,
+        "max_estimate_delta": 8.881784197001252e-16,
+        "max_control_delta": 3.1086244689504383e-15,
+        "minimum_pair_mean_squared_error_minus_bound": 0.0
+      }
+    ],
+    "note": "Actual observers received only y and previous u; the two hidden worlds remain indistinguishable under their own closed-loop controls."
+  }
+}

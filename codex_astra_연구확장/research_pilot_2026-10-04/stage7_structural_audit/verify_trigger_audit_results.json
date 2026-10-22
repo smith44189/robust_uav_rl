@@ -1,0 +1,1322 @@
+{
+  "status": "passed",
+  "created_utc": "2026-10-04T15:37:14.200381+00:00",
+  "absolute_tolerance": 1e-07,
+  "checks": 114995,
+  "maximum_observed_numerical_difference": 9.992007221626409e-16,
+  "maximum_errors_by_check": {
+    "Independent chance-weighted terminal payoff matrix": 2.220446049250313e-16,
+    "Defender realization constraints": 0.0,
+    "Defender root flow": 0.0,
+    "Attacker realization constraints": 0.0,
+    "Attacker root flow": 0.0,
+    "Weighted strategy and latent probability nonnegativity": 0.0,
+    "Latent type probability simplex": 2.220446049250313e-16,
+    "Aggregate original realization": 0.0,
+    "Saved latent type probabilities": 0.0,
+    "Independent per-type weighted flow": 3.3306690738754696e-16,
+    "Independent per-type current-observation query restriction": 0.0,
+    "Expanded ordering includes separate type weights": 0.0,
+    "Independent primal weighted flow": 3.3306690738754696e-16,
+    "Independent shared attacker flow": 2.220446049250313e-16,
+    "Shared attacker nonnegativity": 0.0,
+    "Independent primal inequality violation": 3.252606517456513e-17,
+    "Independent dual inequality violation": 2.220446049250313e-16,
+    "Independent trigger-class saddle gap": 1.942890293094024e-16,
+    "Saved trigger-class optimum": 0.0,
+    "Saved trigger-class lower certificate": 0.0,
+    "Expanded saddle payoff": 5.551115123125783e-17,
+    "Original-game payoff preserves private-mixture aggregate": 2.7755575615628914e-17,
+    "Aggregate original-game feasibility": 3.3306690738754696e-16,
+    "Behavioral probability normalization": 6.661338147750939e-16,
+    "Matrix-free original-game full-state attacker best response": 5.551115123125783e-17,
+    "Every latent trigger spends its one query by the final stage": 0.0,
+    "Producer aggregate BR feasibility": 0.0,
+    "Producer aggregate BR is independently optimal": 5.551115123125783e-17,
+    "Reported aggregate BR value": 5.551115123125783e-17,
+    "Fixed-schedule branch weighted flow": 5.551115123125783e-16,
+    "Fixed-schedule branch embeds into a trigger type": 0.0,
+    "Embedding preserves entire fixed-mixture realization": 0.0,
+    "Simple-query optimized control keeps full-game flow": 9.992007221626409e-16,
+    "Stage6 query rule embeds into a single trigger type": 0.0,
+    "Full-game reference preserved": 0.0,
+    "Private fixed-mixture reference preserved": 0.0,
+    "Reported restricted-class excess": 0.0,
+    "Reported relative restricted-class excess": 0.0
+  },
+  "elapsed_seconds": 0.634780399966985,
+  "run_status": {
+    "status": "completed",
+    "total_cases": 13,
+    "counts": {
+      "completed": 13,
+      "censored": 0,
+      "failed": 0
+    },
+    "elapsed_seconds": 572.8466756998096,
+    "completed_utc": "2026-10-04T15:36:27.519470+00:00",
+    "sources_unchanged": true,
+    "all_attempted_cases_reported": true
+  },
+  "counts": {
+    "completed": 13,
+    "censored": 0,
+    "failed": 0
+  },
+  "artifact_files": 71,
+  "parent_artifact_files": 181,
+  "completed_case_certificates": [
+    {
+      "case_id": "h3_p10_uniform_c1_b1",
+      "spec": {
+        "horizon": 3,
+        "p": 0.1,
+        "weights": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "attack_budget": 1,
+        "query_budget": 1,
+        "control_cost": 0.05,
+        "initial_support": null,
+        "initial_observation": null
+      },
+      "construction": {
+        "terminal_paths": 1024,
+        "chance_nodes": 161,
+        "defender_infos": 456,
+        "attacker_infos": 322,
+        "payoff_nonzeros": 1008
+      },
+      "value": 0.20075999345840245,
+      "lower": 0.20075999345840248,
+      "full_history_optimum": 0.2007599934584025,
+      "private_fixed_mixture": 0.20138396624472577,
+      "excess_over_full": -5.551115123125783e-17,
+      "equal_full": true,
+      "independent_best_response": 0.20075999345840245,
+      "recursive_stats": {
+        "cached_subproblems": 109,
+        "node_visits": 109,
+        "expected_queries_under_chosen_worst_response": 1.0,
+        "expected_attacks_under_chosen_worst_response": 0.010000000000000002,
+        "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+      },
+      "containment_witnesses": {
+        "private_fixed_schedule_embedding": [
+          {
+            "schedule": [
+              0
+            ],
+            "type_id": 15,
+            "weight": -0.0
+          },
+          {
+            "schedule": [
+              1
+            ],
+            "type_id": 3,
+            "weight": 0.9198312236286921
+          },
+          {
+            "schedule": [
+              2
+            ],
+            "type_id": 0,
+            "weight": 0.08016877637130795
+          }
+        ],
+        "alarm_type": 5,
+        "late_alarm_type": 1,
+        "note": "All controls are preserved; only zero-reach query choices can differ. No memoryless restriction was imposed on control."
+      },
+      "structural_inequality_checks": [
+        {
+          "current_y1": 0,
+          "R0": 1.0,
+          "R1": 0.9205429525967805,
+          "Q0": 0.9116650702053594,
+          "Q1": 0.9116650702053594,
+          "inequality_left_sides": [
+            1.0,
+            0.9205429525967805
+          ]
+        },
+        {
+          "current_y1": 1,
+          "R0": 1.0,
+          "R1": 0.9205429525967805,
+          "Q0": 0.9205429525967805,
+          "Q1": 0.9205429525967805,
+          "inequality_left_sides": [
+            1.0,
+            0.9205429525967805
+          ]
+        }
+      ],
+      "interpretation": "Type-conditioned control retains full history. Aggregate behavior can depend on observable history through type posteriors. Equality here is not general representational equivalence."
+    },
+    {
+      "case_id": "h3_p10_delayed_c1_b1",
+      "spec": {
+        "horizon": 3,
+        "p": 0.1,
+        "weights": [
+          0.2,
+          0.2,
+          1.0
+        ],
+        "attack_budget": 1,
+        "query_budget": 1,
+        "control_cost": 0.05,
+        "initial_support": null,
+        "initial_observation": null
+      },
+      "construction": {
+        "terminal_paths": 1024,
+        "chance_nodes": 161,
+        "defender_infos": 456,
+        "attacker_infos": 322,
+        "payoff_nonzeros": 1008
+      },
+      "value": 0.05879047619047619,
+      "lower": 0.0587904761904762,
+      "full_history_optimum": 0.0587904761904762,
+      "private_fixed_mixture": 0.06820000000000001,
+      "excess_over_full": -6.938893903907228e-18,
+      "equal_full": true,
+      "independent_best_response": 0.058790476190476226,
+      "recursive_stats": {
+        "cached_subproblems": 84,
+        "node_visits": 84,
+        "expected_queries_under_chosen_worst_response": 1.0,
+        "expected_attacks_under_chosen_worst_response": 0.9446716102222111,
+        "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+      },
+      "containment_witnesses": {
+        "private_fixed_schedule_embedding": [
+          {
+            "schedule": [
+              0
+            ],
+            "type_id": 15,
+            "weight": -0.0
+          },
+          {
+            "schedule": [
+              1
+            ],
+            "type_id": 3,
+            "weight": -0.0
+          },
+          {
+            "schedule": [
+              2
+            ],
+            "type_id": 0,
+            "weight": 1.0
+          }
+        ],
+        "alarm_type": 5,
+        "late_alarm_type": 1,
+        "note": "All controls are preserved; only zero-reach query choices can differ. No memoryless restriction was imposed on control."
+      },
+      "structural_inequality_checks": [
+        {
+          "current_y1": 0,
+          "R0": 0.9999999999999999,
+          "R1": 0.4963512246912348,
+          "Q0": 0.0,
+          "Q1": 0.0,
+          "inequality_left_sides": [
+            0.9999999999999999,
+            0.4963512246912348
+          ]
+        },
+        {
+          "current_y1": 1,
+          "R0": 0.9999999999999999,
+          "R1": 0.4963512246912348,
+          "Q0": 0.9999999999999999,
+          "Q1": 0.4963512246912348,
+          "inequality_left_sides": [
+            0.4963512246912348,
+            0.9999999999999999
+          ]
+        }
+      ],
+      "interpretation": "Type-conditioned control retains full history. Aggregate behavior can depend on observable history through type posteriors. Equality here is not general representational equivalence."
+    },
+    {
+      "case_id": "h3_p25_uniform_c1_b1",
+      "spec": {
+        "horizon": 3,
+        "p": 0.25,
+        "weights": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "attack_budget": 1,
+        "query_budget": 1,
+        "control_cost": 0.05,
+        "initial_support": null,
+        "initial_observation": null
+      },
+      "construction": {
+        "terminal_paths": 1024,
+        "chance_nodes": 161,
+        "defender_infos": 456,
+        "attacker_infos": 322,
+        "payoff_nonzeros": 1008
+      },
+      "value": 0.46688988095238093,
+      "lower": 0.466889880952381,
+      "full_history_optimum": 0.46688988095238093,
+      "private_fixed_mixture": 0.47577380952380954,
+      "excess_over_full": 0.0,
+      "equal_full": true,
+      "independent_best_response": 0.466889880952381,
+      "recursive_stats": {
+        "cached_subproblems": 58,
+        "node_visits": 58,
+        "expected_queries_under_chosen_worst_response": 1.0,
+        "expected_attacks_under_chosen_worst_response": 0.24078407224958948,
+        "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+      },
+      "containment_witnesses": {
+        "private_fixed_schedule_embedding": [
+          {
+            "schedule": [
+              0
+            ],
+            "type_id": 15,
+            "weight": -0.0
+          },
+          {
+            "schedule": [
+              1
+            ],
+            "type_id": 3,
+            "weight": 0.8190476190476191
+          },
+          {
+            "schedule": [
+              2
+            ],
+            "type_id": 0,
+            "weight": 0.18095238095238086
+          }
+        ],
+        "alarm_type": 5,
+        "late_alarm_type": 1,
+        "note": "All controls are preserved; only zero-reach query choices can differ. No memoryless restriction was imposed on control."
+      },
+      "structural_inequality_checks": [
+        {
+          "current_y1": 0,
+          "R0": 1.0,
+          "R1": 0.0,
+          "Q0": 0.0,
+          "Q1": 0.0,
+          "inequality_left_sides": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "current_y1": 1,
+          "R0": 1.0,
+          "R1": 0.0,
+          "Q0": 1.0,
+          "Q1": 0.0,
+          "inequality_left_sides": [
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "interpretation": "Type-conditioned control retains full history. Aggregate behavior can depend on observable history through type posteriors. Equality here is not general representational equivalence."
+    },
+    {
+      "case_id": "h3_p25_delayed_c1_b1",
+      "spec": {
+        "horizon": 3,
+        "p": 0.25,
+        "weights": [
+          0.2,
+          0.2,
+          1.0
+        ],
+        "attack_budget": 1,
+        "query_budget": 1,
+        "control_cost": 0.05,
+        "initial_support": null,
+        "initial_observation": null
+      },
+      "construction": {
+        "terminal_paths": 1024,
+        "chance_nodes": 161,
+        "defender_infos": 456,
+        "attacker_infos": 322,
+        "payoff_nonzeros": 1008
+      },
+      "value": 0.146875,
+      "lower": 0.1468749999999998,
+      "full_history_optimum": 0.14687499999999937,
+      "private_fixed_mixture": 0.146875,
+      "excess_over_full": 6.38378239159465e-16,
+      "equal_full": true,
+      "independent_best_response": 0.146875,
+      "recursive_stats": {
+        "cached_subproblems": 41,
+        "node_visits": 41,
+        "expected_queries_under_chosen_worst_response": 1.0,
+        "expected_attacks_under_chosen_worst_response": 0.0,
+        "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+      },
+      "containment_witnesses": {
+        "private_fixed_schedule_embedding": [
+          {
+            "schedule": [
+              0
+            ],
+            "type_id": 15,
+            "weight": -0.0
+          },
+          {
+            "schedule": [
+              1
+            ],
+            "type_id": 3,
+            "weight": -0.0
+          },
+          {
+            "schedule": [
+              2
+            ],
+            "type_id": 0,
+            "weight": 1.0
+          }
+        ],
+        "alarm_type": 5,
+        "late_alarm_type": 1,
+        "note": "All controls are preserved; only zero-reach query choices can differ. No memoryless restriction was imposed on control."
+      },
+      "structural_inequality_checks": [
+        {
+          "current_y1": 0,
+          "R0": 1.0,
+          "R1": 1.0,
+          "Q0": 0.0,
+          "Q1": 0.0,
+          "inequality_left_sides": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "current_y1": 1,
+          "R0": 1.0,
+          "R1": 1.0,
+          "Q0": 0.0,
+          "Q1": 0.0,
+          "inequality_left_sides": [
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "interpretation": "Type-conditioned control retains full history. Aggregate behavior can depend on observable history through type posteriors. Equality here is not general representational equivalence."
+    },
+    {
+      "case_id": "h3_p05_early10_c1_b1",
+      "spec": {
+        "horizon": 3,
+        "p": 0.05,
+        "weights": [
+          0.1,
+          0.1,
+          1.0
+        ],
+        "attack_budget": 1,
+        "query_budget": 1,
+        "control_cost": 0.05,
+        "initial_support": null,
+        "initial_observation": null
+      },
+      "construction": {
+        "terminal_paths": 1024,
+        "chance_nodes": 161,
+        "defender_infos": 456,
+        "attacker_infos": 322,
+        "payoff_nonzeros": 1008
+      },
+      "value": 0.018911309523809525,
+      "lower": 0.018911309523809528,
+      "full_history_optimum": 0.018911309523809525,
+      "private_fixed_mixture": 0.021275,
+      "excess_over_full": 0.0,
+      "equal_full": true,
+      "independent_best_response": 0.018911309523809545,
+      "recursive_stats": {
+        "cached_subproblems": 87,
+        "node_visits": 87,
+        "expected_queries_under_chosen_worst_response": 1.0,
+        "expected_attacks_under_chosen_worst_response": 0.9734490224441601,
+        "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+      },
+      "containment_witnesses": {
+        "private_fixed_schedule_embedding": [
+          {
+            "schedule": [
+              0
+            ],
+            "type_id": 15,
+            "weight": -0.0
+          },
+          {
+            "schedule": [
+              1
+            ],
+            "type_id": 3,
+            "weight": -0.0
+          },
+          {
+            "schedule": [
+              2
+            ],
+            "type_id": 0,
+            "weight": 1.0
+          }
+        ],
+        "alarm_type": 5,
+        "late_alarm_type": 1,
+        "note": "All controls are preserved; only zero-reach query choices can differ. No memoryless restriction was imposed on control."
+      },
+      "structural_inequality_checks": [
+        {
+          "current_y1": 0,
+          "R0": 1.0,
+          "R1": 0.4936636304033716,
+          "Q0": 0.0,
+          "Q1": 0.0,
+          "inequality_left_sides": [
+            1.0,
+            0.4936636304033716
+          ]
+        },
+        {
+          "current_y1": 1,
+          "R0": 1.0,
+          "R1": 0.4936636304033716,
+          "Q0": 1.0,
+          "Q1": 0.4936636304033716,
+          "inequality_left_sides": [
+            0.4936636304033716,
+            1.0
+          ]
+        }
+      ],
+      "interpretation": "Type-conditioned control retains full history. Aggregate behavior can depend on observable history through type posteriors. Equality here is not general representational equivalence."
+    },
+    {
+      "case_id": "h3_p05_early20_c1_b1",
+      "spec": {
+        "horizon": 3,
+        "p": 0.05,
+        "weights": [
+          0.2,
+          0.2,
+          1.0
+        ],
+        "attack_budget": 1,
+        "query_budget": 1,
+        "control_cost": 0.05,
+        "initial_support": null,
+        "initial_observation": null
+      },
+      "construction": {
+        "terminal_paths": 1024,
+        "chance_nodes": 161,
+        "defender_infos": 456,
+        "attacker_infos": 322,
+        "payoff_nonzeros": 1008
+      },
+      "value": 0.028435119047619046,
+      "lower": 0.028435119047619046,
+      "full_history_optimum": 0.02843511904761905,
+      "private_fixed_mixture": 0.035775,
+      "excess_over_full": -3.469446951953614e-18,
+      "equal_full": true,
+      "independent_best_response": 0.028435119047619067,
+      "recursive_stats": {
+        "cached_subproblems": 84,
+        "node_visits": 84,
+        "expected_queries_under_chosen_worst_response": 1.0,
+        "expected_attacks_under_chosen_worst_response": 0.9735196067569417,
+        "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+      },
+      "containment_witnesses": {
+        "private_fixed_schedule_embedding": [
+          {
+            "schedule": [
+              0
+            ],
+            "type_id": 15,
+            "weight": -0.0
+          },
+          {
+            "schedule": [
+              1
+            ],
+            "type_id": 3,
+            "weight": -0.0
+          },
+          {
+            "schedule": [
+              2
+            ],
+            "type_id": 0,
+            "weight": 1.0
+          }
+        ],
+        "alarm_type": 5,
+        "late_alarm_type": 1,
+        "note": "All controls are preserved; only zero-reach query choices can differ. No memoryless restriction was imposed on control."
+      },
+      "structural_inequality_checks": [
+        {
+          "current_y1": 0,
+          "R0": 1.0,
+          "R1": 0.4951496159356156,
+          "Q0": 0.0,
+          "Q1": 0.0,
+          "inequality_left_sides": [
+            1.0,
+            0.4951496159356156
+          ]
+        },
+        {
+          "current_y1": 1,
+          "R0": 1.0,
+          "R1": 0.4951496159356156,
+          "Q0": 1.0,
+          "Q1": 0.4951496159356156,
+          "inequality_left_sides": [
+            0.4951496159356156,
+            1.0
+          ]
+        }
+      ],
+      "interpretation": "Type-conditioned control retains full history. Aggregate behavior can depend on observable history through type posteriors. Equality here is not general representational equivalence."
+    },
+    {
+      "case_id": "h3_p05_early50_c1_b1",
+      "spec": {
+        "horizon": 3,
+        "p": 0.05,
+        "weights": [
+          0.5,
+          0.5,
+          1.0
+        ],
+        "attack_budget": 1,
+        "query_budget": 1,
+        "control_cost": 0.05,
+        "initial_support": null,
+        "initial_observation": null
+      },
+      "construction": {
+        "terminal_paths": 1024,
+        "chance_nodes": 161,
+        "defender_infos": 456,
+        "attacker_infos": 322,
+        "payoff_nonzeros": 1008
+      },
+      "value": 0.05700654761904761,
+      "lower": 0.05700654761904762,
+      "full_history_optimum": 0.05700654761904762,
+      "private_fixed_mixture": 0.07623832684824902,
+      "excess_over_full": -1.3877787807814457e-17,
+      "equal_full": true,
+      "independent_best_response": 0.057006547619047616,
+      "recursive_stats": {
+        "cached_subproblems": 75,
+        "node_visits": 75,
+        "expected_queries_under_chosen_worst_response": 1.0,
+        "expected_attacks_under_chosen_worst_response": 0.0975,
+        "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+      },
+      "containment_witnesses": {
+        "private_fixed_schedule_embedding": [
+          {
+            "schedule": [
+              0
+            ],
+            "type_id": 15,
+            "weight": -0.0
+          },
+          {
+            "schedule": [
+              1
+            ],
+            "type_id": 3,
+            "weight": 0.9260700389105059
+          },
+          {
+            "schedule": [
+              2
+            ],
+            "type_id": 0,
+            "weight": 0.07392996108949412
+          }
+        ],
+        "alarm_type": 5,
+        "late_alarm_type": 1,
+        "note": "All controls are preserved; only zero-reach query choices can differ. No memoryless restriction was imposed on control."
+      },
+      "structural_inequality_checks": [
+        {
+          "current_y1": 0,
+          "R0": 1.0,
+          "R1": 0.4481960472211166,
+          "Q0": 0.0,
+          "Q1": 0.0,
+          "inequality_left_sides": [
+            1.0,
+            0.4481960472211166
+          ]
+        },
+        {
+          "current_y1": 1,
+          "R0": 1.0,
+          "R1": 0.4481960472211166,
+          "Q0": 1.0,
+          "Q1": 0.4481960472211166,
+          "inequality_left_sides": [
+            0.4481960472211166,
+            1.0
+          ]
+        }
+      ],
+      "interpretation": "Type-conditioned control retains full history. Aggregate behavior can depend on observable history through type posteriors. Equality here is not general representational equivalence."
+    },
+    {
+      "case_id": "h3_p15_early10_c1_b1",
+      "spec": {
+        "horizon": 3,
+        "p": 0.15,
+        "weights": [
+          0.1,
+          0.1,
+          1.0
+        ],
+        "attack_budget": 1,
+        "query_budget": 1,
+        "control_cost": 0.05,
+        "initial_support": null,
+        "initial_observation": null
+      },
+      "construction": {
+        "terminal_paths": 1024,
+        "chance_nodes": 161,
+        "defender_infos": 456,
+        "attacker_infos": 322,
+        "payoff_nonzeros": 1008
+      },
+      "value": 0.056925,
+      "lower": 0.05692500000000001,
+      "full_history_optimum": 0.056925,
+      "private_fixed_mixture": 0.05692500000000001,
+      "excess_over_full": 0.0,
+      "equal_full": true,
+      "independent_best_response": 0.056925,
+      "recursive_stats": {
+        "cached_subproblems": 41,
+        "node_visits": 41,
+        "expected_queries_under_chosen_worst_response": 1.0,
+        "expected_attacks_under_chosen_worst_response": 0.0,
+        "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+      },
+      "containment_witnesses": {
+        "private_fixed_schedule_embedding": [
+          {
+            "schedule": [
+              0
+            ],
+            "type_id": 15,
+            "weight": -0.0
+          },
+          {
+            "schedule": [
+              1
+            ],
+            "type_id": 3,
+            "weight": -0.0
+          },
+          {
+            "schedule": [
+              2
+            ],
+            "type_id": 0,
+            "weight": 1.0
+          }
+        ],
+        "alarm_type": 5,
+        "late_alarm_type": 1,
+        "note": "All controls are preserved; only zero-reach query choices can differ. No memoryless restriction was imposed on control."
+      },
+      "structural_inequality_checks": [
+        {
+          "current_y1": 0,
+          "R0": 1.0,
+          "R1": 1.0,
+          "Q0": 0.0,
+          "Q1": 0.0,
+          "inequality_left_sides": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "current_y1": 1,
+          "R0": 1.0,
+          "R1": 1.0,
+          "Q0": 0.0,
+          "Q1": 0.0,
+          "inequality_left_sides": [
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "interpretation": "Type-conditioned control retains full history. Aggregate behavior can depend on observable history through type posteriors. Equality here is not general representational equivalence."
+    },
+    {
+      "case_id": "h3_p15_early20_c1_b1",
+      "spec": {
+        "horizon": 3,
+        "p": 0.15,
+        "weights": [
+          0.2,
+          0.2,
+          1.0
+        ],
+        "attack_budget": 1,
+        "query_budget": 1,
+        "control_cost": 0.05,
+        "initial_support": null,
+        "initial_observation": null
+      },
+      "construction": {
+        "terminal_paths": 1024,
+        "chance_nodes": 161,
+        "defender_infos": 456,
+        "attacker_infos": 322,
+        "payoff_nonzeros": 1008
+      },
+      "value": 0.09114107142857145,
+      "lower": 0.09114107142857143,
+      "full_history_optimum": 0.09114107142857143,
+      "private_fixed_mixture": 0.09742500000000001,
+      "excess_over_full": 1.3877787807814457e-17,
+      "equal_full": true,
+      "independent_best_response": 0.09114107142857145,
+      "recursive_stats": {
+        "cached_subproblems": 84,
+        "node_visits": 84,
+        "expected_queries_under_chosen_worst_response": 1.0,
+        "expected_attacks_under_chosen_worst_response": 0.9174769565960356,
+        "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+      },
+      "containment_witnesses": {
+        "private_fixed_schedule_embedding": [
+          {
+            "schedule": [
+              0
+            ],
+            "type_id": 15,
+            "weight": -0.0
+          },
+          {
+            "schedule": [
+              1
+            ],
+            "type_id": 3,
+            "weight": -0.0
+          },
+          {
+            "schedule": [
+              2
+            ],
+            "type_id": 0,
+            "weight": 1.0
+          }
+        ],
+        "alarm_type": 5,
+        "late_alarm_type": 1,
+        "note": "All controls are preserved; only zero-reach query choices can differ. No memoryless restriction was imposed on control."
+      },
+      "structural_inequality_checks": [
+        {
+          "current_y1": 0,
+          "R0": 1.0,
+          "R1": 0.5292310321257692,
+          "Q0": 0.0,
+          "Q1": 0.0,
+          "inequality_left_sides": [
+            1.0,
+            0.5292310321257692
+          ]
+        },
+        {
+          "current_y1": 1,
+          "R0": 1.0,
+          "R1": 0.5292310321257692,
+          "Q0": 1.0,
+          "Q1": 0.5292310321257692,
+          "inequality_left_sides": [
+            0.5292310321257692,
+            1.0
+          ]
+        }
+      ],
+      "interpretation": "Type-conditioned control retains full history. Aggregate behavior can depend on observable history through type posteriors. Equality here is not general representational equivalence."
+    },
+    {
+      "case_id": "h3_p15_early50_c1_b1",
+      "spec": {
+        "horizon": 3,
+        "p": 0.15,
+        "weights": [
+          0.5,
+          0.5,
+          1.0
+        ],
+        "attack_budget": 1,
+        "query_budget": 1,
+        "control_cost": 0.05,
+        "initial_support": null,
+        "initial_observation": null
+      },
+      "construction": {
+        "terminal_paths": 1024,
+        "chance_nodes": 161,
+        "defender_infos": 456,
+        "attacker_infos": 322,
+        "payoff_nonzeros": 1008
+      },
+      "value": 0.1682839285714286,
+      "lower": 0.1682839285714286,
+      "full_history_optimum": 0.16828392857142854,
+      "private_fixed_mixture": 0.20983762886597943,
+      "excess_over_full": 5.551115123125783e-17,
+      "equal_full": true,
+      "independent_best_response": 0.1682839285714286,
+      "recursive_stats": {
+        "cached_subproblems": 84,
+        "node_visits": 84,
+        "expected_queries_under_chosen_worst_response": 1.0,
+        "expected_attacks_under_chosen_worst_response": 0.9099491664459839,
+        "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+      },
+      "containment_witnesses": {
+        "private_fixed_schedule_embedding": [
+          {
+            "schedule": [
+              0
+            ],
+            "type_id": 15,
+            "weight": -0.0
+          },
+          {
+            "schedule": [
+              1
+            ],
+            "type_id": 3,
+            "weight": 0.8041237113402062
+          },
+          {
+            "schedule": [
+              2
+            ],
+            "type_id": 0,
+            "weight": 0.19587628865979378
+          }
+        ],
+        "alarm_type": 5,
+        "late_alarm_type": 1,
+        "note": "All controls are preserved; only zero-reach query choices can differ. No memoryless restriction was imposed on control."
+      },
+      "structural_inequality_checks": [
+        {
+          "current_y1": 0,
+          "R0": 0.9999999999999999,
+          "R1": 0.4260695170411719,
+          "Q0": 0.0,
+          "Q1": 0.0,
+          "inequality_left_sides": [
+            0.9999999999999999,
+            0.4260695170411719
+          ]
+        },
+        {
+          "current_y1": 1,
+          "R0": 0.9999999999999999,
+          "R1": 0.4260695170411719,
+          "Q0": 0.9999999999999999,
+          "Q1": 0.4260695170411719,
+          "inequality_left_sides": [
+            0.4260695170411719,
+            0.9999999999999999
+          ]
+        }
+      ],
+      "interpretation": "Type-conditioned control retains full history. Aggregate behavior can depend on observable history through type posteriors. Equality here is not general representational equivalence."
+    },
+    {
+      "case_id": "h3_p35_early10_c1_b1",
+      "spec": {
+        "horizon": 3,
+        "p": 0.35,
+        "weights": [
+          0.1,
+          0.1,
+          1.0
+        ],
+        "attack_budget": 1,
+        "query_budget": 1,
+        "control_cost": 0.05,
+        "initial_support": null,
+        "initial_observation": null
+      },
+      "construction": {
+        "terminal_paths": 1024,
+        "chance_nodes": 161,
+        "defender_infos": 456,
+        "attacker_infos": 322,
+        "payoff_nonzeros": 1008
+      },
+      "value": 0.104825,
+      "lower": 0.10482499999999999,
+      "full_history_optimum": 0.104825,
+      "private_fixed_mixture": 0.10482499999999999,
+      "excess_over_full": 0.0,
+      "equal_full": true,
+      "independent_best_response": 0.104825,
+      "recursive_stats": {
+        "cached_subproblems": 41,
+        "node_visits": 41,
+        "expected_queries_under_chosen_worst_response": 1.0,
+        "expected_attacks_under_chosen_worst_response": 0.0,
+        "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+      },
+      "containment_witnesses": {
+        "private_fixed_schedule_embedding": [
+          {
+            "schedule": [
+              0
+            ],
+            "type_id": 15,
+            "weight": -0.0
+          },
+          {
+            "schedule": [
+              1
+            ],
+            "type_id": 3,
+            "weight": -0.0
+          },
+          {
+            "schedule": [
+              2
+            ],
+            "type_id": 0,
+            "weight": 1.0
+          }
+        ],
+        "alarm_type": 5,
+        "late_alarm_type": 1,
+        "note": "All controls are preserved; only zero-reach query choices can differ. No memoryless restriction was imposed on control."
+      },
+      "structural_inequality_checks": [
+        {
+          "current_y1": 0,
+          "R0": 1.0000000000000002,
+          "R1": 1.0000000000000002,
+          "Q0": 0.0,
+          "Q1": 0.0,
+          "inequality_left_sides": [
+            1.0000000000000002,
+            1.0000000000000002
+          ]
+        },
+        {
+          "current_y1": 1,
+          "R0": 1.0000000000000002,
+          "R1": 1.0000000000000002,
+          "Q0": 0.0,
+          "Q1": 0.0,
+          "inequality_left_sides": [
+            1.0000000000000002,
+            1.0000000000000002
+          ]
+        }
+      ],
+      "interpretation": "Type-conditioned control retains full history. Aggregate behavior can depend on observable history through type posteriors. Equality here is not general representational equivalence."
+    },
+    {
+      "case_id": "h3_p35_early20_c1_b1",
+      "spec": {
+        "horizon": 3,
+        "p": 0.35,
+        "weights": [
+          0.2,
+          0.2,
+          1.0
+        ],
+        "attack_budget": 1,
+        "query_budget": 1,
+        "control_cost": 0.05,
+        "initial_support": null,
+        "initial_observation": null
+      },
+      "construction": {
+        "terminal_paths": 1024,
+        "chance_nodes": 161,
+        "defender_infos": 456,
+        "attacker_infos": 322,
+        "payoff_nonzeros": 1008
+      },
+      "value": 0.185325,
+      "lower": 0.18532500000000002,
+      "full_history_optimum": 0.18532500000000002,
+      "private_fixed_mixture": 0.185325,
+      "excess_over_full": -2.7755575615628914e-17,
+      "equal_full": true,
+      "independent_best_response": 0.185325,
+      "recursive_stats": {
+        "cached_subproblems": 41,
+        "node_visits": 41,
+        "expected_queries_under_chosen_worst_response": 1.0,
+        "expected_attacks_under_chosen_worst_response": 0.0,
+        "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+      },
+      "containment_witnesses": {
+        "private_fixed_schedule_embedding": [
+          {
+            "schedule": [
+              0
+            ],
+            "type_id": 15,
+            "weight": -0.0
+          },
+          {
+            "schedule": [
+              1
+            ],
+            "type_id": 3,
+            "weight": -0.0
+          },
+          {
+            "schedule": [
+              2
+            ],
+            "type_id": 0,
+            "weight": 1.0
+          }
+        ],
+        "alarm_type": 5,
+        "late_alarm_type": 1,
+        "note": "All controls are preserved; only zero-reach query choices can differ. No memoryless restriction was imposed on control."
+      },
+      "structural_inequality_checks": [
+        {
+          "current_y1": 0,
+          "R0": 1.0,
+          "R1": 1.0,
+          "Q0": 0.0,
+          "Q1": 0.0,
+          "inequality_left_sides": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "current_y1": 1,
+          "R0": 1.0,
+          "R1": 1.0,
+          "Q0": 0.0,
+          "Q1": 0.0,
+          "inequality_left_sides": [
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "interpretation": "Type-conditioned control retains full history. Aggregate behavior can depend on observable history through type posteriors. Equality here is not general representational equivalence."
+    },
+    {
+      "case_id": "h3_p35_early50_c1_b1",
+      "spec": {
+        "horizon": 3,
+        "p": 0.35,
+        "weights": [
+          0.5,
+          0.5,
+          1.0
+        ],
+        "attack_budget": 1,
+        "query_budget": 1,
+        "control_cost": 0.05,
+        "initial_support": null,
+        "initial_observation": null
+      },
+      "construction": {
+        "terminal_paths": 1024,
+        "chance_nodes": 161,
+        "defender_infos": 456,
+        "attacker_infos": 322,
+        "payoff_nonzeros": 1008
+      },
+      "value": 0.3819958333333333,
+      "lower": 0.38199583333333326,
+      "full_history_optimum": 0.3819958333333333,
+      "private_fixed_mixture": 0.4242484727915763,
+      "excess_over_full": 0.0,
+      "equal_full": true,
+      "independent_best_response": 0.3819958333333333,
+      "recursive_stats": {
+        "cached_subproblems": 58,
+        "node_visits": 58,
+        "expected_queries_under_chosen_worst_response": 1.0,
+        "expected_attacks_under_chosen_worst_response": 0.22749999999999998,
+        "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+      },
+      "containment_witnesses": {
+        "private_fixed_schedule_embedding": [
+          {
+            "schedule": [
+              0
+            ],
+            "type_id": 15,
+            "weight": -0.0
+          },
+          {
+            "schedule": [
+              1
+            ],
+            "type_id": 3,
+            "weight": 0.5830721003134797
+          },
+          {
+            "schedule": [
+              2
+            ],
+            "type_id": 0,
+            "weight": 0.41692789968652033
+          }
+        ],
+        "alarm_type": 5,
+        "late_alarm_type": 1,
+        "note": "All controls are preserved; only zero-reach query choices can differ. No memoryless restriction was imposed on control."
+      },
+      "structural_inequality_checks": [
+        {
+          "current_y1": 0,
+          "R0": 1.0,
+          "R1": 0.0,
+          "Q0": 0.0,
+          "Q1": 0.0,
+          "inequality_left_sides": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "current_y1": 1,
+          "R0": 1.0,
+          "R1": 0.0,
+          "Q0": 1.0,
+          "Q1": 0.0,
+          "inequality_left_sides": [
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "interpretation": "Type-conditioned control retains full history. Aggregate behavior can depend on observable history through type posteriors. Equality here is not general representational equivalence."
+    }
+  ],
+  "censored_cases": [],
+  "failed_cases": [],
+  "completed_cases_equal_to_full": 13,
+  "deductions_from_existing_stage6_subclasses": {
+    "alarm_optimal_equals_full": [
+      "h3_p05_early10_c1_b1",
+      "h3_p05_early20_c1_b1",
+      "h3_p05_early50_c1_b1",
+      "h3_p10_delayed_c1_b1",
+      "h3_p15_early20_c1_b1",
+      "h3_p15_early50_c1_b1",
+      "h3_p25_uniform_c1_b1",
+      "h3_p35_early50_c1_b1"
+    ],
+    "private_fixed_mixture_equals_full": [
+      "h3_p15_early10_c1_b1",
+      "h3_p25_delayed_c1_b1",
+      "h3_p35_early10_c1_b1",
+      "h3_p35_early20_c1_b1"
+    ],
+    "intersection": [],
+    "union": [
+      "h3_p05_early10_c1_b1",
+      "h3_p05_early20_c1_b1",
+      "h3_p05_early50_c1_b1",
+      "h3_p10_delayed_c1_b1",
+      "h3_p15_early10_c1_b1",
+      "h3_p15_early20_c1_b1",
+      "h3_p15_early50_c1_b1",
+      "h3_p25_delayed_c1_b1",
+      "h3_p25_uniform_c1_b1",
+      "h3_p35_early10_c1_b1",
+      "h3_p35_early20_c1_b1",
+      "h3_p35_early50_c1_b1"
+    ],
+    "not_already_value_matched_by_these_two_subclasses": [
+      "h3_p10_uniform_c1_b1"
+    ],
+    "source": "Already verified Stage6 values, with the same absolute1e-7 tolerance. Both subclasses embed into the declared trigger mixture, so their matched values already bracket the larger class. These are not thirteen independent discoveries from Stage7."
+  },
+  "structural_certificate_sha256": "78268715c3a0ae1abcd0f61d6e74895eb68e46e947d98cb56d858313358b658d",
+  "frozen_source_hashes": {
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_pilot_2026-10-04\\stage7_structural_audit\\trigger_mixture.py": "e680b303c9f7b8caca73462043559bc4aac6479f3e6bf65ee7a4f802515d149f",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_pilot_2026-10-04\\stage7_structural_audit\\run_trigger_audit.py": "10484511c2245a766b2aa842635bbd20a2938301cc483d41b8cdf63f0fb561c7",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_pilot_2026-10-04\\stage7_structural_audit\\protocol.json": "39ad714f90db34bb86d22992c30f302fe02f67320eefaabcb5a40a8323207feb",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_pilot_2026-10-04\\stage5_exact_query_game\\game.py": "a15ef2fe37ca67cb45a8ee7232d803ca4a11777a340b1ec0be04e001309a1811",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_pilot_2026-10-04\\stage6_policy_mechanism\\run_01\\protocol.json": "b27648531e884f44119cf535e22754ee8b95c2a5bdd7042f7da049ebfbffbe94",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_pilot_2026-10-04\\stage6_policy_mechanism\\run_01\\source_manifest.json": "5bb6ee7dab32dd27b337c06e7f5f74675d6745f9c84d180b302269d6f04f7141",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_pilot_2026-10-04\\stage6_policy_mechanism\\run_01\\case_manifest.json": "d199c404a35a04a2f901edc7e7a0cdecc12a8586c3a9df0f9fb73d2cd451f00a",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_pilot_2026-10-04\\stage6_policy_mechanism\\run_01\\results.json": "245706ec34c754b07df73c731a65a3c9c343181635e21dcbc6ab99288cf10018",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_pilot_2026-10-04\\stage6_policy_mechanism\\run_01\\status.json": "2a8b339f9d7cb724c59c86a08c4a23aea1e18b713104a3fd4f39cd0fd47dbf35",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_pilot_2026-10-04\\stage6_policy_mechanism\\run_01\\cases\\h3_p10_uniform_c1_b1\\result.json": "2885fbb0961398cc887f52cbbb39bed3240373581d8590b3e880c8f6c7088e41",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_pilot_2026-10-04\\stage6_policy_mechanism\\run_01\\cases\\h3_p10_delayed_c1_b1\\result.json": "4386dac5e67966273da1d82051c5b8953512757283e9acc1244004aac7a45aee",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_pilot_2026-10-04\\stage6_policy_mechanism\\run_01\\cases\\h3_p25_uniform_c1_b1\\result.json": "7d6775073f5f8d7d39ffbdcd4069c8b131536a9343e80fc6956604f6789818ff",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_pilot_2026-10-04\\stage6_policy_mechanism\\run_01\\cases\\h3_p25_delayed_c1_b1\\result.json": "ba290dd8ee77ee86b425b0818e088b6831e28db62edf1443c795e21931f429d3",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_pilot_2026-10-04\\stage6_policy_mechanism\\run_01\\cases\\h3_p05_early10_c1_b1\\result.json": "89a0b206ac8d5f2646875a73faf8911591313d789836a74596c0015f3c9e3e0e",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_pilot_2026-10-04\\stage6_policy_mechanism\\run_01\\cases\\h3_p05_early20_c1_b1\\result.json": "f2aa663a9f1ebd7fbb7cb3011f2cc230b218f67e2a4333f935111f184cc70c6c",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_pilot_2026-10-04\\stage6_policy_mechanism\\run_01\\cases\\h3_p05_early50_c1_b1\\result.json": "c395a14515332e43cb54fccb9d571ef6b9d4a02fd98b1c5ea9094671039c6f7f",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_pilot_2026-10-04\\stage6_policy_mechanism\\run_01\\cases\\h3_p15_early10_c1_b1\\result.json": "15faa14d1a25cce0265918dfdbc5db571a806f9afd46e59ea5e86a442626f7ce",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_pilot_2026-10-04\\stage6_policy_mechanism\\run_01\\cases\\h3_p15_early20_c1_b1\\result.json": "e49ee02b46cf4668d1c82b728c896c590dec439cc277b158bb0527c421ccea1c",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_pilot_2026-10-04\\stage6_policy_mechanism\\run_01\\cases\\h3_p15_early50_c1_b1\\result.json": "bb59217d6e1df57084b0f2ef2b7f7409a4d7b91b83d816a7332ec7adc17f69eb",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_pilot_2026-10-04\\stage6_policy_mechanism\\run_01\\cases\\h3_p35_early10_c1_b1\\result.json": "c4a98b9d4799c3ff3eacc4973c9be12eee292749e2de28ba481a80ad89194414",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_pilot_2026-10-04\\stage6_policy_mechanism\\run_01\\cases\\h3_p35_early20_c1_b1\\result.json": "86808b9a7b1e1f8a2ad3bdfd75f1f421600b1769538e08df27b3e1ed10c895fb",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_pilot_2026-10-04\\stage6_policy_mechanism\\run_01\\cases\\h3_p35_early50_c1_b1\\result.json": "0d4d996046c63c72aa2782a9c07fe332ed6c96d942225ca2c94cfcb93fee73b3"
+  },
+  "verifier_sha256": "6867e09f3f672bf81431855729c7aa44b23d4e8e7cc5982488757747b5152d3f",
+  "scope": "Original full-history stochastic game, independently rebuilt sixteen-trigger convex-hull constraints, shared uninformed attacker, full-history type-conditioned controls. No producer mixture-construction function called.",
+  "interpretation": "Representational strictness is separately certified; neither equality nor a gap on this finite cost grid proves a general minimal sufficient statistic or learning necessity.",
+  "query_usage_caveat": "Expected counts are conditional on the verifier-selected maximizing attacker; tied maximizing responses can differ."
+}

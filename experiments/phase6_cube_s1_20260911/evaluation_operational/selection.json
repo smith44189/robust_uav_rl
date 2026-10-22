@@ -1,0 +1,75 @@
+{
+  "experiment": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_cube_s1_20260911",
+  "evaluation_env_overrides": {
+    "mu_max_xy": 1.0,
+    "mu_max_z": 1.0,
+    "pull_rate": 1.0
+  },
+  "validation_seeds": [
+    1020000,
+    1020001,
+    1020002,
+    1020003,
+    1020004,
+    1020005,
+    1020006,
+    1020007,
+    1020008,
+    1020009
+  ],
+  "selection_rule": "highest mean mission success, lowest (termination OR no-takeoff) rate, lowest J_user, earliest update",
+  "reselected_from": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_cube_s1_20260911\\evaluation\\selection.json",
+  "runs": [
+    {
+      "run": "rddpg30_s1",
+      "arm": "rddpg30",
+      "seed": 1,
+      "training_status": "completed",
+      "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_cube_s1_20260911\\runs\\rddpg30_s1\\checkpoints\\rddpg_asym_final.pt",
+      "checkpoint_sha256": "f3425a84c674a372bc6ccd0f5d54a52c8d707845571a9f7f6ad3763e2b87b7d6",
+      "score": [
+        -0.075,
+        0.05,
+        19616.96860609678,
+        2000000
+      ],
+      "candidate_count": 21,
+      "validation_operational_failure": 0.05,
+      "validation_clean_success": 0.3
+    },
+    {
+      "run": "rarl30_s1",
+      "arm": "rarl30",
+      "seed": 1,
+      "training_status": "completed",
+      "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_cube_s1_20260911\\runs\\rarl30_s1\\checkpoints\\rddpg_asym_s1800k.pt",
+      "checkpoint_sha256": "3209121cae42e3d30617be0a82e82638a90ae29f4af276a6fba4c1d5b3e82aad",
+      "score": [
+        -0.075,
+        0.025,
+        21096.090500820545,
+        1800000
+      ],
+      "candidate_count": 21,
+      "validation_operational_failure": 0.025,
+      "validation_clean_success": 0.3
+    },
+    {
+      "run": "dr30_sq_s1",
+      "arm": "dr30_sq",
+      "seed": 1,
+      "training_status": "completed",
+      "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_cube_s1_20260911\\runs\\dr30_sq_s1\\checkpoints\\td3_s1600k.pt",
+      "checkpoint_sha256": "dea16f28d4279db4ce6364990f2aa4beed4815302fb26a6b01f5e8f7a9fbc9c5",
+      "score": [
+        -0.0,
+        0.0,
+        27266.59620007566,
+        1600000
+      ],
+      "candidate_count": 21,
+      "validation_operational_failure": 0.0,
+      "validation_clean_success": 0.0
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "date": "2026-10-13",
+  "decision": "No distinct finite-data learning contribution is established yet. A standard tabular plug-in guarantee is a required baseline, not sufficient novelty.",
+  "scope": "Read-only theory design audit. No new experiment, training, or policy-response generation.",
+  "access_and_target": {
+    "most_tractable_start": "Finite discounted MDP, known initial distribution and discount, known bounded raw proxy reward, independent generative next-state samples for every state-action row, fixed stationary policy class, globally solved estimated-model occupancy programs.",
+    "fixed_declared_reference": "A known full-support distribution q over state-action pairs can define the reward-correlation geometry without being an occupancy. This is mathematically legitimate but changes the interpretation from correlation under a reference policy's visitation distribution to correlation under the declared calibration measure. This choice must be explicit.",
+    "reference_policy_occupancy": "If q=mu_P^pi_ref, q changes with unknown P. Full-support actions do not ensure full state-action support; reachability and initial-state support matter. A known q_min>0 or a policy-class-relative coverage assumption requires justification.",
+    "correlation_knowledge": "The target correlation interval is an external modeling assumption. Proxy rewards and transition samples alone cannot identify correlation with an unobserved true reward. A change from q to estimated q changes the correlation convention and cannot be silently treated as the same calibrated statement.",
+    "global_policy_class": "The policy selected by the data is covered by a uniform confidence event for all transition rows and all policies. Concentration for one fixed policy does not suffice. A finite policy menu theorem must retain that restriction; a neural optimizer's small gradient is not a global optimization certificate."
+  },
+  "standard_corollary_to_use_as_a_baseline": {
+    "assumptions": "q is known and fixed, min_i q_i>=q_min>0; the proxy has been standardized under q; sup_sa ||P_hat(.|s,a)-P(.|s,a)||_1<=epsilon_P. True and estimated models use the same stationary policy class and q geometry. All returns are normalized discounted returns.",
+    "uniform_occupancy_error": "sup_pi ||mu_P^pi-mu_Phat^pi||_1 <= gamma*epsilon_P/(1-gamma).",
+    "sharp_elementary_lipschitz_step": "For u_q,r(mu)=r*x_q(mu)-sqrt(1-r^2)*y_q(mu), r in [0,1], |u_q,r(mu)-u_q,r(nu)| <= ||diag(q)^(-1/2)(mu-nu)||_2 <= ||mu-nu||_1/sqrt(q_min). The coefficient need not be sqrt(2): the proxy direction and orthogonal projection are orthogonal, and the scalarization weight vector has unit norm.",
+    "uniform_utility_error": "e=gamma*epsilon_P/((1-gamma)*sqrt(q_min)) bounds the utility error simultaneously for every r and policy. A common true-reward scale multiplies this error if unnormalized reward units are used.",
+    "plug_in_regret_bound": "If the estimated-model endpoint-regret objective is globally solved to additive epsilon_opt using exact estimated endpoint benchmark values, the true continuum-regret suboptimality is at most 4*e+kappa*epsilon_opt, where kappa=sec((acos(r_lo)-acos(r_hi))/2).",
+    "proof_of_last_step": "Each optimal benchmark utility differs by at most e, so each policy's continuum regret differs by at most 2e and the optimum continuum regret differs by at most 2e. Apply the endpoint approximation lemma inside the estimated model, then transfer its selected policy and optimum to the true model. This yields 4e outside kappa.",
+    "endpoint_benchmark_approximation": "If each estimated-model endpoint optimum value is approximated with a certified symmetric error at most zeta, replace epsilon_opt by epsilon_opt+2*zeta. This benchmark error is distinct from transition/reference estimation.",
+    "novelty_assessment": "This is a direct combination of uniform model perturbation, the norm representation, and the endpoint approximation lemma. It should not be presented as a substantive new learning theorem. Sharing x,y estimates already handles a continuum of r without a correlation-grid sample penalty."
+  },
+  "additional_reference_uncertainty": {
+    "what_must_be_controlled_jointly": [
+      "Changes in the policy occupancy mu_P^pi and in the reference occupancy q_P.",
+      "The raw proxy mean and variance under q_P; variance must be bounded away from zero for normalization to be stable.",
+      "The q-dependent weighted norm and orthogonal projector, rather than treating chi-square divergence and squared proxy expectation as independently estimated positive terms.",
+      "Coverage or relative-probability error for coordinates receiving mass from the policy class. Absolute probability error alone is inadequate near zero reference mass."
+    ],
+    "measure_level_instability": "Let q_epsilon=(epsilon,(1-epsilon)/2,(1-epsilon)/2), raw proxy=(0,1,-1), and mu=(1,0,0). Then x=0 and y=sqrt(1/epsilon-1). Replacing epsilon by 2epsilon changes q by L1 distance 2epsilon but changes y by order epsilon^(-1/2). This is a reference-measure instability example, not an MDP learning lower bound.",
+    "near_zero_y": "The square-root scalar identity alone suggests an avoidable singular derivative. The norm-of-projection representation remains Lipschitz in mu for fixed q. The real instability is moving q or vanishing proxy variance, not merely y=0.",
+    "independence": "Independent reference/calibration samples simplify conditioning but are not mathematically necessary when one constructs a joint confidence event uniform over the relevant models and policies. Independent samples by themselves do not solve missing coverage or calibration drift."
+  },
+  "smallest_falsifiable_next_theorem_target": {
+    "question": "Can learning the robust-regret decision with shared uncertain reference geometry provably require less data than uniformly estimating every policy's robust value, under an explicitly measurable relative-coverage condition, with a matching statistical obstruction?",
+    "minimum_success_standard": "An explicit error/sample-complexity rate whose dependence on coverage, dimension, or the policy class is strictly better than the plug-in uniform bound in a declared nontrivial regime, together with an implementable estimator and a lower-bound or separation instance. A confidence-set supremum written as a definition is not the result.",
+    "honest_status": "No proof route meeting this standard is currently established. Replacing q_min by a familiar concentrability coefficient or appending a simulation lemma may still be a routine corollary of prior work. This is a short theorem-screening question, not yet a selected research topic.",
+    "early_work": "First derive the standard bound above and the joint-reference perturbation bound, inspect the original paper's occupancy-estimation assumptions, and test whether the proposed improvement survives the shared-statistics baseline on paper. Do not launch neural training to compensate for a missing theorem.",
+    "stop_gate": "If within several days the only result is endpoint reduction plus standard uniform estimation, or the improvement comes solely from comparing against independently estimated correlation-grid points, close this learning extension. Same-hidden-reward evaluation hardness concerns a different objective and does not fill the missing positive learning contribution."
+  },
+  "prior_files_modified": [],
+  "actual_policy_responses_generated": 0,
+  "training_performed": false,
+  "novelty_established": false
+}

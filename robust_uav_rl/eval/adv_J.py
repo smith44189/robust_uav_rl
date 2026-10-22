@@ -50,6 +50,8 @@ from robust_uav_rl.envs import JammingDroneEnv
 from robust_uav_rl.eval.evaluation_matrix import (
     load_policy, load_br_attacker, parse_kv)
 from robust_uav_rl.eval.meta import ckpt_label, env_desc, print_header
+from robust_uav_rl.train_phase2 import (add_env_sensor_args,  # noqa: E402
+                                        env_sensor_kwargs)
 
 
 def measure(env, act_fn, adv_fn, n_episodes, seed, gamma, tail_frac):
@@ -101,6 +103,9 @@ def main(args):
     grid = parse_kv(args.grid_max) if args.grid_max else {}
     target = np.array([0.0, 0.0, 1.0], dtype=np.float32)
     env = JammingDroneEnv(target_pos=target, gui=False,
+          # ★환경 센서·상자 인자는 학습과 같은 단일 출처에서 온다.
+          #   없으면 52차원 기본 환경이 만들어져 68차원 정책과 맞지 않는다.
+          **env_sensor_kwargs(args),
                           episode_len_sec=args.episode_len, zeta=args.zeta,
                           randomize_target=not args.fixed_target,
                           mu_max_xy=args.mu_max_xy, mu_max_z=args.mu_max_z,
@@ -163,4 +168,5 @@ if __name__ == "__main__":
     p.add_argument("--mu_max_z",    type=float, default=None)
     p.add_argument("--zeta",        type=float, default=None)
     p.add_argument("--fixed_target", action="store_true")
+    add_env_sensor_args(p)
     main(p.parse_args())

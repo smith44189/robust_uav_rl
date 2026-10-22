@@ -1,0 +1,142 @@
+{
+  "date": "2026-10-07",
+  "stage": "stage9_sampled_certificate_audit",
+  "author_role": "Primary-literature audit; no experiment implementation or result-dependent method selection",
+  "protocol": "protocol.json (status_at_creation=frozen_before_outcomes), read before this audit was written",
+  "evidence_scope": "Eight primary sources. The indicated model, algorithm and theorem sections were inspected; this is not a claim that every appendix proof was independently verified. No paper implementation or benchmark was reproduced.",
+  "decision": {
+    "current": "Proceed only with the frozen standard-certificate feasibility audit; do not promote the broad sampled/inexact-adversary idea to a new-method paper yet.",
+    "established_prior_art": "Sampled two-timescale policy gradients in nonconcave tabular Markov games, approximate best-response policy optimization, model-based statistical/optimization error separation, observable policy optimality certificates, and off-policy exploitability estimation already exist under explicit assumptions.",
+    "precise_conditional_claim": "A possible future contribution would need a specified, computable valid best-response upper bound or certification decision that improves certification sample requirements over appropriate existing methods under the same access/coverage assumptions, and demonstrably improves robust outer learning at matched total data. No such improvement or new algorithm has been established here.",
+    "standdown_condition": "If the only deliverable is a standard confidence set plus Bellman comparison or a known certificate used to stop inner learning, retain the diagnostic artifact and stand down the novelty claim. A loose baseline is not evidence that all certificates are necessarily loose."
+  },
+  "sources": [
+    {
+      "id": "daskalakis_foster_golowich_2020",
+      "title": "Independent Policy Gradient Methods for Competitive Reinforcement Learning",
+      "authors": "Constantinos Daskalakis, Dylan J. Foster, Noah Golowich",
+      "venue_year": "NeurIPS 2020",
+      "primary_url": "https://proceedings.neurips.cc/paper/2020/file/3b2acfe2e38102074656ed938abf4ac3-Paper.pdf",
+      "inspected": "Sections 2–4, Assumption 1, Equations 3–4, Theorems 1–2 and minimax mismatch definition.",
+      "assumptions": "Finite observed states/actions, bounded rewards, episodic random termination with a positive uniform stopping probability; direct simplex policies with explicit uniform exploration and finite mismatch. The abstract optimization result requires two-sided gradient domination and an unbiased bounded-variance stochastic gradient oracle.",
+      "established": "Independent projected REINFORCE with separated time scales has a polynomial sample convergence guarantee for expected average individual worst-case value. The inner Markov-policy objective need not be concave.",
+      "limitation": "The theorem is not an observed, per-iterate best-response confidence certificate. Its accuracy-dependent parameter scaling does not validate arbitrary constant learning-rate ratios or every finite run.",
+      "implication": "Neither sampled two-timescale learning nor bypassing generic strong concavity through Markov-game structure is itself a new research claim."
+    },
+    {
+      "id": "agarwal_kakade_lee_mahajan_2021",
+      "title": "On the Theory of Policy Gradient Methods: Optimality, Approximation, and Distribution Shift",
+      "authors": "Alekh Agarwal, Sham M. Kakade, Jason D. Lee, Gaurav Mahajan",
+      "venue_year": "JMLR 2021, volume 22",
+      "primary_url": "https://jmlr.org/papers/volume22/19-736/19-736.pdf",
+      "inspected": "Lemma 4 and surrounding direct-policy discussion; distribution-shift and coverage qualifications.",
+      "assumptions": "Discounted MDP, direct policy coordinates, normalized occupancy d and suitable optimization start distribution mu. A fixed Markov defender induces such an attacker MDP.",
+      "verified_formula": "V*(rho)-V^pi(rho) <= ||d_rho^pi*/d_mu^pi||_infinity * max_pi_bar <pi_bar-pi, grad_pi V^pi(mu)> <= (1/(1-gamma))*||d_rho^pi*/mu||_infinity*G.",
+      "limitation": "An unknown optimal-policy occupancy ratio is not an observable certificate. This is a feasible-direction gap in direct policy space, not a generic neural-parameter gradient norm.",
+      "implication": "Under known full-support mu, the conservative factor 1/((1-gamma)*min_s mu(s)) and a valid gradient confidence bound give a routine certificate, not a new theorem."
+    },
+    {
+      "id": "abe_kaneko_2021",
+      "title": "Off-Policy Exploitability-Evaluation in Two-Player Zero-Sum Markov Games",
+      "authors": "Kenshi Abe, Yusuke Kaneko",
+      "venue_year": "AAMAS 2021",
+      "primary_url": "https://ifaamas.org/Proceedings/aamas2021/pdfs/p78.pdf",
+      "extended_url": "https://arxiv.org/pdf/2007.02141",
+      "inspected": "Official paper Sections 3–6, Assumptions 1–3 and Theorems 4–7; corresponding preprint context.",
+      "assumptions": "Finite-horizon observed-state games, historical behavior-profile trajectories, bounded importance ratios/rewards, policy-class entropy control, cross-fitted nuisance estimates and stated consistency rates.",
+      "established": "Doubly robust/double-RL value estimates support class-relative exploitability estimation and policy selection with high-probability bounds for sufficiently large sample sizes.",
+      "limitation": "The policy class must contain all relevant responses for global exploitability. The asymptotic threshold and nuisance assumptions are not a ready-to-use finite-n anytime confidence sequence. An evaluated attack pool alone does not upper-bound unrestricted best-response value.",
+      "implication": "Empirical exploitability confidence already has direct precedent; distinguish policy-class optimization error from statistical estimation error."
+    },
+    {
+      "id": "zhang_kakade_basar_yang_2020",
+      "title": "Model-Based Multi-Agent RL in Zero-Sum Markov Games with Near-Optimal Sample Complexity",
+      "authors": "Kaiqing Zhang, Sham M. Kakade, Tamer Başar, Lin F. Yang",
+      "venue_year": "NeurIPS 2020",
+      "primary_url": "https://proceedings.neurips.cc/paper/2020/file/0cc6ee01c82fc49c28706e0918f57e2d-Paper.pdf",
+      "inspected": "Section 3, Theorem 3.2, Corollary 3.3 and Theorem 3.5; generative sampling and planning-oracle definitions.",
+      "assumptions": "Discounted tabular zero-sum games with generative access to arbitrary joint state-action rows and a planning oracle with explicit optimization error. Strongest policy bounds require additional smooth-oracle conditions.",
+      "established": "Empirical-model planning yields finite-sample value/policy guarantees while separating sampling and planning error.",
+      "limitation": "A generative model is stronger than the replay/trajectory access available in many UAV settings. Do not transfer its guarantee without that access.",
+      "implication": "Uniform model sampling and statistical-versus-solver error decomposition are established baselines for Stage9, not novelty."
+    },
+    {
+      "id": "zhao_tian_lee_du_2022",
+      "title": "Provably Efficient Policy Optimization for Two-Player Zero-Sum Markov Games",
+      "authors": "Yulai Zhao, Yuandong Tian, Jason Lee, Simon Du",
+      "venue_year": "AISTATS 2022, PMLR 151",
+      "primary_url": "https://proceedings.mlr.press/v151/zhao22b/zhao22b.pdf",
+      "metadata_url": "https://proceedings.mlr.press/v151/zhao22b.html",
+      "inspected": "Sampling-oracle definition, Algorithms 3–4 and Theorem 3.",
+      "assumptions": "Discounted games, simulator restart from a specified distribution, bounded log-linear features/parameters, concentrability and approximation conditions, and stated exploration/action-probability lower bounds.",
+      "established": "Sample-based natural-policy-gradient components perform greedy improvement and approximate fixed-defender best responses. Guarantees separately track inner iterations, sample sizes, approximation error and outer iteration error.",
+      "limitation": "This is not a guarantee for unrestricted neural policies or an unobserved, poorly covered replay distribution.",
+      "implication": "Finite-sample approximate best responses and outer error propagation already have explicit Markov-game analyses."
+    },
+    {
+      "id": "chen_zhang_mazumdar_ozdaglar_wierman_2026",
+      "title": "Decentralized Best-Response-Based Learning in Two-Player Zero-Sum Stochastic Games: A Finite-Sample Analysis",
+      "authors": "Zaiwei Chen, Kaiqing Zhang, Eric Mazumdar, Asuman Ozdaglar, Adam Wierman",
+      "venue_year": "arXiv preprint 2409.01447, version 3, 2026-06-25; first version 2024",
+      "primary_url": "https://arxiv.org/pdf/2409.01447v3",
+      "metadata_url": "https://arxiv.org/abs/2409.01447",
+      "inspected": "Version 3 abstract, Algorithms 3–4, Assumption 3.2, Theorems 3.4–3.5 and Lemma 4.7.",
+      "assumptions": "Payoff-based independent learning with explicit exploration/smoothing and time-scale conditions. Assumption 3.2 requires every deterministic stationary policy pair to induce an irreducible, aperiodic chain.",
+      "established": "Finite-sample analysis handles best-response-based learning with coupled, nonstationary Markovian samples.",
+      "limitation": "Do not label this version as journal-accepted or use its superseded first-version title. Its mixing/exploration assumptions do not supply an unrestricted neural best-response confidence certificate.",
+      "implication": "Payoff-only sampling and changing Markov distributions do not, by themselves, identify an uncovered theoretical topic."
+    },
+    {
+      "id": "howard_ramdas_mcauliffe_sekhon_2021",
+      "title": "Time-uniform, nonparametric, nonasymptotic confidence sequences",
+      "authors": "Steven R. Howard, Aaditya Ramdas, Jon McAuliffe, Jasjeet Sekhon",
+      "venue_year": "Annals of Statistics 2021, 49(2):1055–1080",
+      "primary_url": "https://arxiv.org/pdf/1810.08240",
+      "metadata_url": "https://arxiv.org/abs/1810.08240",
+      "inspected": "Introduction, Equation 1 and Section 2 conditional-mean/martingale setup; inspected arXiv version 9 from 2022.",
+      "assumptions": "Stated conditional moment-generating-function or bounded/sub-Gaussian increment conditions; estimand and filtration must match the data process.",
+      "established": "Time-uniform confidence sequences support repeated inspection and optional stopping under their conditions.",
+      "limitation": "Repeated fixed-n intervals are not automatically valid. With changing policies, a generic conditional-mean confidence sequence does not automatically estimate the current policy's counterfactual best-response gap.",
+      "implication": "The Stage9 union bound over five declared checkpoints is sufficient for those checkpoints. It is not an arbitrary-time guarantee, and adding a standard confidence sequence would not itself be new."
+    },
+    {
+      "id": "dann_li_wei_brunskill_2019",
+      "title": "Policy Certificates: Towards Accountable Reinforcement Learning",
+      "authors": "Christoph Dann, Lihong Li, Wei Wei, Emma Brunskill",
+      "venue_year": "ICML 2019, PMLR 97:1507–1516",
+      "primary_url": "https://proceedings.mlr.press/v97/dann19a/dann19a.pdf",
+      "metadata_url": "https://proceedings.mlr.press/v97/dann19a.html",
+      "inspected": "Sections 2–4.1, Definition 1, Algorithm 1 and Theorem 4.",
+      "assumptions": "Finite episodic MDPs with bounded rewards and observed states; tabular ORLC and a separately treated linear-context extension. Policies and certificates can depend on earlier samples.",
+      "established": "IPOC requires simultaneous high-probability return/suboptimality certificates and shrinking-width guarantees. Optimistic optimal-value bounds and pessimistic current-policy bounds computed from an empirical model yield observable certificates for data-dependent policies.",
+      "limitation": "The result concerns expected return, not the realized next trajectory's reward. Stage9 discounted fixed-policy Bellman comparison is not a reproduction of ORLC or its sample-complexity result.",
+      "implication": "A fixed defender induces an attacker MDP, so merely attaching a statistical suboptimality certificate or stopping on it has especially direct prior art."
+    }
+  ],
+  "standard_derivations_not_new_contributions": {
+    "fixed_defender_reduction": "For a fixed Markov defender x, average reward and transition over x(s); the attacker is a discounted MDP maximization problem.",
+    "gradient_confidence_lift": "If simultaneously ||ghat_s-g_s||_infinity <= e_s in direct policy blocks, then G <= Ghat + 2*sum_s e_s because each simplex block difference has L1 norm at most 2. Combine only with a valid known occupancy/coverage factor. This is an elementary consequence of Lemma 4, not a new result claimed by that paper.",
+    "bellman_comparison": "For any critic v and fixed defender x, if L(s,b)<=T_b v(s)<=U(s,b), let alpha=max_s(max_b U(s,b)-v(s)) and beta=min_s(sum_b y(s,b)L(s,b)-v(s)). Then V_x^* <= v+alpha/(1-gamma) and V_xy >= v+beta/(1-gamma), so the attacker's initial-distribution gap is <=(alpha-beta)/(1-gamma). Stage9 uses normalized values and clips at their maximum possible gap 2.",
+    "data_dependent_critic": "A confidence event uniform over all reward/transition coordinates controls backups for any critic computed from the same model samples. No separate union bound over critics is required for this model-set argument.",
+    "coverage_failure": "Observed policy-evaluation residuals or local gradients do not rule out a better response through poorly covered states/actions. A lower bound from the strongest evaluated attacker is not an upper bound on unrestricted best-response value."
+  },
+  "protocol_review": {
+    "appropriate_scope": "The frozen 16 policy-pair, four-game check measures validity, power and conservatism of a standard certificate under a deliberately strong sampling oracle.",
+    "confidence_family": "Delta=0.05 applies separately within each replicate to all four games, 12 rows per game, five checkpoints and all model coordinates. It does not assert 95% simultaneous coverage across all 30 replicates.",
+    "stopping_scope": "Stopping at one of the five predeclared sample sizes is covered by their union bound. Additional times require a new valid allocation or time-uniform construction.",
+    "statistical_access": "Joint-row generative coverage is explicit. Binomial/multinomial sufficient-statistic draws simulate the distribution of sampled model data; they are not a record of physically executed environment steps.",
+    "positive_control": "Exact best responses test whether a valid certificate can recognize zero optimization error; they are evaluation controls, not a proposed learned inner oracle.",
+    "interpretation_limits": [
+      "Empirical calibration on 30 replicates is not a proof of the confidence theorem.",
+      "Failure to accept at 120000 joint transition samples per game is a failure relative to the declared screen budget, not a sample-complexity impossibility result.",
+      "A tighter certificate than coordinate Hoeffding must still be compared with relevant model-based, variance-adaptive or policy-certificate methods before a novelty claim.",
+      "A fixed-defender certificate does not alone guarantee a safe or improving outer defender update when the defender changes.",
+      "No new algorithm, neural policy guarantee, UAV transfer, rollout-efficiency gain, or publication readiness follows from this audit."
+    ]
+  },
+  "minimum_evidence_before_paper_promotion": [
+    "A precise new claim beyond the eight sources, with sampling access, policy class, coverage/mixing, and all error terms stated.",
+    "A mathematically valid computable certificate or decision rule; confidence must remain valid under the actual data dependence and stopping procedure.",
+    "A demonstrated advantage over appropriate existing certificates/optimization baselines at matched total training plus certification data, followed by robust outer-learning benefit rather than only a small diagnostic model."
+  ]
+}

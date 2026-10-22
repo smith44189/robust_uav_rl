@@ -1,0 +1,102 @@
+{
+  "audit_date": "2026-10-13",
+  "branch": "RL exploration and representation under nuisance observations",
+  "status": "reserve_question_only_not_selected_3_month_topic",
+  "recommendation_ko": "일반적인 nuisance 제거, inverse dynamics 보강, empowerment 불변성은 주력 후보로 추천하지 않는다. 제한된 행동 개입으로 nuisance에 의존하는 기존 로그의 표현을 교정하는 좁은 질문만 조건부 예비 후보로 남긴다. 현재 새로운 알고리즘 또는 정리는 확보되지 않았다.",
+  "candidate": {
+    "title_ko": "배경 잡음에 반응한 학습 로그를 소량의 무작위 행동 개입으로 교정할 수 있는가?",
+    "question": "Given a large logged dataset collected by a policy that depends on exogenous nuisance observations, can a small budget of explicitly randomized action bursts recover a control-sufficient invariant representation more efficiently than discarding the logs, ordinary importance weighting, or collecting the same number of uniformly random transitions?",
+    "why_not_old_closed_paths": "The object is learning a reusable state abstraction from biased behavior data. It is not adding memory/trusted sensors to a known-model POMDP, attack optimization, CVaR estimation, or unbiased rollout stopping.",
+    "model_to_freeze": [
+      "Start with a finite, deterministic-endogenous Ex-BMDP with action-independent Markov exogenous dynamics and a block observation map; do not simultaneously claim stochastic latent dynamics, POMDPs, and unseen observation support.",
+      "Historical behavior may depend on both endogenous and exogenous components. Its action propensities are logged and have a specified positive support floor.",
+      "An additional interaction budget permits randomized action bursts from naturally visited states, with no free reset to latent states and no state or nuisance labels available to the algorithm.",
+      "Evaluation changes nuisance dynamics within declared observation support and measures downstream control. Arbitrary unseen rendering shifts require additional assumptions and are excluded."
+    ],
+    "nearest_difference_not_novelty_claim": "ACRO/ACDF theory relies on an exogenous-free behavior policy. MISL jointly learns interaction and representations, but its invariance theorem selects exact minimal optimal policies and representations. A budgeted repair problem for already-collected nuisance-dependent behavior data is a different access model. This audit did not establish that this access model, its intervention allocation, or a solution is absent from all prior work.",
+    "algorithm_hypothesis_not_implemented": "Maintain candidate state distinctions from the logged data and request short randomized action bursts where candidate abstractions disagree about an intervention-conditioned transition. Reuse the logs with declared propensity correction. The important work would be an intervention-selection or representation-identification guarantee beyond straightforward importance weighting and existing active automata/state discovery; changing the inverse loss alone is insufficient.",
+    "theorem_target_not_proved": "Under a stated finite hypothesis class, support floor, reachable witness condition, and transition-separation margin, characterize the additional randomized-action budget needed to distinguish control-inequivalent candidate abstractions. Any claimed advantage must be compared with equal-budget uniform interventions and ordinary trajectory/marginalized importance weighting, not merely uncorrected inverse dynamics. An upper/lower bound on a carefully specified subclass could be a feasible target; a general polynomial theorem for stochastic rich-observation RL is not a 3-month commitment.",
+    "important_prior_math": [
+      "For one-step transitions, dividing the behavior inverse posterior by the behavior propensity and renormalizing gives the uniform-action inverse posterior under overlap. This is Bayes/importance weighting, not a new method.",
+      "For a multi-step endpoint, correcting only the first action need not remove dependence introduced by later nuisance-dependent actions. Full action-window reweighting is a known baseline, not a new contribution.",
+      "ACDF already analyzes witness distance and multi-step inverse failures. A delayed-distinction counterexample by itself does not establish novelty.",
+      "A representation can predict behavior actions accurately while preserving nuisance shortcuts. Training loss or Euclidean embedding variance alone is not a control-sufficiency criterion."
+    ],
+    "three_month_assessment": "Low confidence as a primary topic today. A small finite-model identification theorem plus one reproducible visual-control test could fit the hardware and time, but only after the first two weeks produce an actual distinction from simple corrections. No remote GPU access was assumed or used."
+  },
+  "core_primary_sources": [
+    {
+      "title": "Learning to Perceive the World Through Control: Empowerment-Based Representation Learning",
+      "authors": ["Mahsa Bastankhah", "Sophie Broderick", "Benjamin Eysenbach"],
+      "status": "ICML 2026, verified on the authors' project page; arXiv v1 submitted 2026-05-28",
+      "urls": ["https://arxiv.org/html/2605.30656v1", "https://arxiv.org/abs/2605.30656", "https://mahsa-bastankhah.github.io/MISL/"],
+      "read_scope": "Sections 3-5, Appendix E/G assumptions and proof passages, official project/code availability text",
+      "exact_scope": "Theorem 5.4 establishes existence of an empowerment-optimal nuisance-invariant skill distribution, not invariance of every optimum. Corollary 5.6 additionally assumes irreducible nuisance dynamics, exact posterior-minimal representations (Definition 4.1), and policy minimality (Definition 5.5). Proposition 5.7 already shows that forward/backward representations can omit control-relevant information; Proposition 5.8 gives sufficiency under deterministic dynamics and an n-step connectivity condition. The analysis adopts the exact empowerment optimum and a Bayes-optimal discriminator.",
+      "overlap": "Learning invariant representations through online exploration, avoiding an assumed invariant offline behavior policy, and failure of control sufficiency are already addressed. Generic empowerment plus an information bottleneck is not an adequate new claim.",
+      "remaining_unverified_question": "Finite-budget repair of a specific nuisance-dependent logged behavior distribution is not a theorem established by the passages inspected; this observation is not a proof of an open problem.",
+      "code_feasibility": "Official page says empowerment representations were trained with METRA and directs readers to the authors for details. A complete paper-specific runnable release was not verified; do not promise a full reproduction."
+    },
+    {
+      "title": "Learning a Fast Mixing Exogenous Block MDP using a Single Trajectory",
+      "authors": ["Alexander Levine", "Peter Stone", "Amy Zhang"],
+      "status": "ICLR 2025, verified on the proceedings PDF",
+      "urls": ["https://proceedings.iclr.cc/paper_files/paper/2025/file/97b73904e88cc1dc0a3485595eda3753-Paper-Conference.pdf", "https://github.com/midi-lab/steel"],
+      "read_scope": "Sections 1-4 and Theorem 1, official repository landing page",
+      "exact_scope": "STEEL learns the endogenous transition graph up to a permutation and a stationary-nuisance-distribution accurate encoder from one continuous trajectory. Assumptions include deterministic endogenous transitions, bounded communicating diameter, a known nuisance mixing-time upper bound, a known bound on endogenous state count, block observations, a realizable finite classifier class, and a suitable classification oracle. Theorem 1's sample bound is polynomial in endogenous state size, logarithmic in hypothesis count, and at worst linear in the supplied nuisance mixing bound; it does not explicitly scale with nuisance state count.",
+      "overlap": "No-reset exploration with correlated nuisance and nuisance-size-independent representation learning are already the paper's contribution.",
+      "remaining_unverified_question": "Removing the known mixing bound or allowing stochastic latent transitions is not a small guaranteed extension. Neither is proposed as the current 3-month topic.",
+      "code_feasibility": "Official repository exists and identifies the paper. Source execution, dependencies, and numerical reproduction were not performed in this audit."
+    },
+    {
+      "title": "Multistep Inverse Is Not All You Need",
+      "status": "arXiv 2403.11940; inspected v1. Final venue/version not verified in this audit",
+      "urls": ["https://arxiv.org/html/2403.11940v1", "https://arxiv.org/abs/2403.11940"],
+      "read_scope": "Main algorithm discussion, Appendix B assumptions, Theorem D.1 and witness-distance discussion",
+      "exact_scope": "ACDF supplements multistep inverse learning with latent forward dynamics. Correctness is population/asymptotic, with finite observations, deterministic endogenous dynamics, bounded diameter, recurrence/coverage conditions, and behavior that depends only on endogenous state. Theorem D.1 bounds a finite witness distance by 2D^2+D and identifies infinite witness distances with distinct cyclic classes. Existing inverse-dynamics failure examples and the remedy via forward dynamics must be treated as prior work.",
+      "overlap": "Adding a forward prediction loss, demonstrating single-step/multistep aliasing, or introducing delayed distinguishing paths is not independently new.",
+      "remaining_unverified_question": "The nuisance-dependent behavior plus scarce active repair access model changes an explicit assumption; a useful improvement over reweighting remains to be shown."
+    },
+    {
+      "title": "Principled Offline RL in the Presence of Rich Exogenous Information",
+      "alias": "ACRO; an earlier version used the Agent-Controller Representations title",
+      "status": "arXiv 2211.00164 primary PDF inspected; final venue not independently verified here",
+      "urls": ["https://arxiv.org/pdf/2211.00164", "https://arxiv.org/abs/2211.00164"],
+      "read_scope": "Model definition and Appendix B invariance proof/Eq. (5), behavior-cloning special case",
+      "exact_scope": "For an exogenous-free behavior policy, the multistep action posterior given two observations equals the posterior given their endogenous states. This is the nuisance cancellation used by ACRO. The Appendix also shows equivalence to behavior cloning for a fixed deterministic exogenous-free policy. Empirical use beyond the theorem's behavior assumption must not be mistaken for a theorem covering arbitrary nuisance-dependent collectors.",
+      "overlap": "Multi-step inverse dynamics for distractor-robust offline representations is established. A new project must isolate the extra interaction budget or a new statistical guarantee.",
+      "remaining_unverified_question": "Whether a budgeted repair algorithm can outperform existing importance weighting and uniform fresh collection is unresolved by this audit, not established as novel."
+    }
+  ],
+  "other_read_boundaries_not_candidate_claims": [
+    {
+      "title": "Dual Goal Representations",
+      "url": "https://arxiv.org/abs/2510.06714",
+      "scope": "ICLR 2026 verified by arXiv comments and indexed primary PDF. Theorem statements were available through primary indexed text; direct OpenReview access presented a browser challenge and was not bypassed. Goal-representation sufficiency/invariance is not offered as a new idea."
+    },
+    {
+      "title": "Learning in Markov Decision Processes with Exogenous Dynamics",
+      "url": "https://arxiv.org/html/2603.02862v1",
+      "scope": "2026 preprint, Definition 1/Assumption 1 and algorithms inspected. Fully observed factorization and known endogenous dynamics enable exogenous-aware learning; it is not a theorem for recovering hidden nuisance-invariant representations."
+    }
+  ],
+  "two_week_falsification_if_root_keeps_reserve": {
+    "purpose": "Decide whether a substantive identification/allocation problem survives; not another broad benchmark grid and not a promise of a publishable topic.",
+    "days_1_3": "Freeze a finite hypothesis class and 2-3 small Ex-BMDP families with known evaluation-only latent labels. Vary collector dependence on nuisance while holding reachable latent support fixed. Exactly enumerate posterior objectives and abstraction equivalence to separate coverage failure from nuisance shortcuts. Include deterministic collector impossibility as an explicit excluded no-overlap case.",
+    "days_4_7": "Compare uncorrected ACRO/ACDF, one-step propensity correction, full-window importance weighting, a feasible marginalized-weight alternative, equal-budget uniform random bursts, and candidate-directed bursts. Charge every added action and all discarded samples; methods do not access latent labels. If no implementable nontrivial directed rule emerges by day 7, stop.",
+    "days_8_14": "Only after a finite-model separation: one compact rendered control family, fixed nuisance-shift support, frozen tuning, fresh confirmation seeds. Use downstream reward/goal transfer and partition-control sufficiency, plus intervention-count curves. One GPU is sufficient for this gate; do not commit all four GPUs.",
+    "primary_success_gate": "Produce both a nontrivial theorem statement/proof route beyond Bayes correction and an independently confirmed interaction-efficiency gain over equal-budget random collection and corrected ACDF. Any practical margin and uncertainty rule must be frozen before confirmation; none has been selected or tested in this audit.",
+    "kill_criteria": [
+      "The candidate reduces to ordinary propensity correction plus the existing ACDF theorem, with no new statistical or access-model consequence.",
+      "Equal-budget uniformly random additional data resolves the failure as efficiently as the proposed selection rule.",
+      "The benefit requires privileged endogenous labels, free latent-state resets, unmatched nuisance coverage, or excluding the best corrected baseline.",
+      "The proposed finite-model result is only a previously known inverse-dynamics witness/aliasing counterexample.",
+      "The only remaining theorem requires general stochastic rich-observation sample efficiency, a new POMDP identifiability result, or an unjustified noise-free policy oracle.",
+      "No novel theorem target and deployable rule survive by day 7; do not expand into repeated toy variants."
+    ]
+  },
+  "honesty_limits": [
+    "No experiments, training, remote GPU calls, or old-file edits were performed.",
+    "Search did not prove absence of prior work. Nearby active system-identification, causal representation, and marginalized importance-weighting results require a focused follow-up only if this reserve candidate is retained.",
+    "This branch does not currently justify selecting a 3-month main project. The generic direction is rejected; the narrow active-repair question is optional and lower priority than a candidate with a demonstrated theorem or mechanism."
+  ]
+}

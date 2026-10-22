@@ -1,0 +1,130 @@
+{
+  "audit_date": "2026-10-13",
+  "status": "retain_coherent_topic_with_precise_boundary_scope",
+  "scope": "Unknown-transition correlated-proxy safe-regret learning: exact-safety boundary nonlearnability and safety-slack tradeoff. Narrow follow-up to literature_safe_regret.json; no prior files modified.",
+  "verdict": {
+    "message": "This is a more coherent learning-theory package than a claim of generic projection estimation or adaptive sampling. The proposed concrete MDP realizes a discontinuity in the safe optimizer's regret, while ordinary finite-sample indistinguishability explains why exact safety plus near-optimality cannot both be guaranteed at that boundary.",
+    "novelty_boundary": "The general impossibility principle, safety margins, and allowing approximate safety are prior ideas. The potentially new content is the exact correlated-proxy construction, its link to the dynamics-conditioned critical correlation, and a sharp price-versus-slack calculation. Absence of a directly matching theorem in this limited audit is not a proof of novelty.",
+    "recommendation": "Develop the threshold, constrained-regret price, and learning-boundary theorem as one main question. Keep rare-action diagnostic separation as supporting evidence, not a replacement for a positive learning result.",
+    "publication_caveat": "A defensible three-month research topic, not a completed top-conference contribution or acceptance forecast."
+  },
+  "proposed_theorem_review": {
+    "model_as_reported": {
+      "initial_state": "A root state with one action, followed by two absorbing contexts; one context has two actions and the other one.",
+      "transition": "Root reaches first context with unknown Bernoulli probability p.",
+      "reference_occupancy": "q=(1-gamma, gamma*p/2, gamma*p/2, gamma*(1-p))",
+      "raw_proxy": "(0,-1,+1,+1)",
+      "controllable_fraction": "c^2=p/[1-gamma*(1-p)^2]",
+      "parameters": "gamma=0.8, p0=0.5, l=sqrt(0.375), h=0.9"
+    },
+    "expected_conclusion": "At p0 the nonnegative feasible occupancy ray is safe and achieves zero robust-value regret. For p<p0 sufficiently near p0, only the reference is exactly safe, and its regret tends to a positive constant.",
+    "finite_stopping_argument": [
+      "Fix a regret tolerance xi strictly below the reference regret at p0 and delta<1/2.",
+      "For every p<p0 sufficiently near p0, exact safety implies probability of outputting a nonreference policy is at most delta.",
+      "For each deterministic finite n, the probability of the event {tau<=n and output nonreference} is continuous in p under the Bernoulli sampling model, including internal algorithm randomization.",
+      "Taking p upward to p0 gives the same delta bound at p0 for every n. Taking n to infinity gives probability of a finite nonreference output at most delta.",
+      "Near-optimality with probability at least 1-delta at p0, combined with almost-sure finite termination there, requires a nonreference output with probability at least 1-delta: contradiction."
+    ],
+    "proof_scope": "The finite-prefix proof is appropriate even if expected stopping time is infinite; an asymptotic expected-sample lower bound alone does not establish this stronger fixed-delta assertion.",
+    "required_guards": [
+      "State whether safety and near-optimality are separate probability guarantees or one joint guarantee. Use compatible delta bookkeeping.",
+      "The reference POLICY must be fixed and known even though its occupancy q(p) varies with p. Reference/nonreference is then a parameter-independent measurable output event.",
+      "For the chosen family, prove that equality of occupancy with the reference implies the same action distribution on every reachable multi-action state; differences on irrelevant states must not be counted as unsafe.",
+      "Specify deployment safety, not necessarily safety of exploratory queries. If unrestricted generative transition queries are allowed, the impossibility is stronger than a failure caused by unsafe exploration.",
+      "Use robust-value regret throughout, with the same unrestricted B_r benchmark. Do not replace it by same-realized-reward regret.",
+      "The statement is an impossibility at a critical model included in the model class, not impossibility of learning away from that model or with a margin.",
+      "Fix positive xi smaller than the discontinuity. Exact optimizer recovery is not needed for the contradiction.",
+      "The family and c formula were supplied by root/hinf; this file gives an independent logic/scope review, not a replacement for their algebraic verification."
+    ]
+  },
+  "slack_review": {
+    "one_dimensional_setup": "For t in [0,R], F_l(t)=-A*t with A>0, F_h(t)=B*t with B>0, and unrestricted benchmarks V_l=0,V_h=R*B.",
+    "exact_formula": "min_{0<=t<=R, A*t<=eta} max(A*t, B*(R-t)) = max(R*A*B/(A+B), R*B-B*eta/A).",
+    "derivation": "The unconstrained minimizer is t*=R*B/(A+B); with the cap t<=eta/A the optimizer is min(t*,eta/A). The displayed formula follows directly.",
+    "critical_limit": "For fixed eta>0 the value tends to zero as A tends to zero from above, removing this family's jump. At A=0 use the direct limit/definition rather than divide by zero.",
+    "prior_overlap": "Approximate safety as a statistical relaxation is already explicit in BESIDE and SafeBAI. The formula and its tie to this reward model are the specific result, not the general principle.",
+    "generalization_guard": "A continuous one-dimensional price curve is not by itself a general finite-sample theorem. A positive theorem must state observation access, confidence events, normalization floors, output safety tolerance, and the benchmark whose regret is approximated.",
+    "positive_route": "Because F_r(q)=0, a constraint F_r>=-eta gives the reference a strict eta margin. Standard robust optimization/concentration can then support a bicriteria guarantee; any claimed sharper dependence or computation gain must be proved separately."
+  },
+  "nearest_primary_sources": [
+    {
+      "id": "DEGENNE_KOOLEN_2019",
+      "title": "Pure Exploration with Multiple Correct Answers",
+      "authors": "Remy Degenne; Wouter M. Koolen",
+      "venue": "NeurIPS 2019",
+      "urls": [
+        "https://papers.neurips.cc/paper_files/paper/2019/file/60cb558c40e4f18479664069d9642d5a-Paper.pdf"
+      ],
+      "inspected": "Section 2 model, Theorem 1, discussion of oracle answers and alternatives.",
+      "theorem": "For finite answer sets and exponential-family/sub-Gaussian observations, Theorem 1 gives liminf E_mu[tau_delta]/log(1/delta)>=1/D(mu), where D optimizes experimental weights and a correct answer against models invalidating that answer.",
+      "exact_overlap": "Arbitrarily close alternatives requiring a different answer have zero information separation. The general information-theoretic obstacle is known.",
+      "distinction": "Our proposed correlated-proxy MDP must establish the discontinuity that produces those alternatives. Its continuous policy output can be coarsened to reference/nonreference for the impossibility; the full continuous optimization problem is not literally the paper's finite-answer algorithm.",
+      "caution": "Cite this as the general principle. Use the explicit finite-prefix proof for fixed-delta almost-sure finite-stopping impossibility."
+    },
+    {
+      "id": "BESIDE_NEURIPS2022",
+      "title": "Active Learning with Safety Constraints",
+      "authors": "Romain Camilleri; Andrew Wagenmaker; Jamie Morgenstern; Lalit Jain; Kevin Jamieson",
+      "venue": "NeurIPS 2022",
+      "urls": [
+        "https://papers.nips.cc/paper_files/paper/2022/file/d6929af3791b2cec21c136b573aa87f2-Paper-Conference.pdf",
+        "https://arxiv.org/html/2206.11183"
+      ],
+      "inspected": "Definition 1/1.1, Theorem 1; arXiv Appendix A Theorem 2 and Lemma A.1.",
+      "theorem": "Theorem 1 returns an epsilon-optimal arm whose safety gap is at least -epsilon. The complexity trades off demonstrating that candidates are unsafe or suboptimal. The oracle lower bound includes alternatives making the optimal arm unsafe and a term involving its safety margin.",
+      "exact_overlap": "Approximate safety, safety-gap-dependent estimation, and the zero-margin difficulty already have direct safe-identification precedents.",
+      "distinction": "The model has finitely many known feature vectors and unknown linear reward/safety parameters observed with noise. It does not directly supply the correlated-reward occupancy threshold, continuous-policy safe-regret jump, or its exact slack curve.",
+      "caution": "Do not cite BESIDE as an exact-safety boundary guarantee; its main finite-sample theorem allows safety violation epsilon."
+    },
+    {
+      "id": "SAFEBAI_AISTATS2022",
+      "title": "Best Arm Identification with Safety Constraints",
+      "authors": "Zhenlin Wang; Andrew Wagenmaker; Kevin Jamieson",
+      "venue": "AISTATS 2022, PMLR 151",
+      "urls": [
+        "https://proceedings.mlr.press/v151/wang22h/wang22h.pdf"
+      ],
+      "inspected": "Problem formulation, monotone-model assumptions, Theorem 3 and Corollary 2.",
+      "theorem": "Studies dose-dependent reward and safety with known safe starting doses. In the monotone setting, Theorem 3 identifies the best option while observations may use safety threshold gamma+epsilon_safe. Its bounds depend on response regularity, optimality gaps and the safety tolerance.",
+      "overlap": "Safe learning can need margins or permitted slack; the statistical importance of safety tolerance is established.",
+      "distinction": "Here the learner chooses doses and must control exploration safety. Our proposed lower bound concerns the final deployed policy and can hold even with unrestricted generative data. These are not interchangeable safety requirements."
+    },
+    {
+      "id": "GANGRADE_COLT2024",
+      "title": "Safe Linear Bandits over Unknown Polytopes",
+      "authors": "Aditya Gangrade; Tianrui Chen; Venkatesh Saligrama",
+      "venue": "COLT 2024, PMLR 247:1755-1795",
+      "urls": [
+        "https://proceedings.mlr.press/v247/gangrade24a.html",
+        "https://proceedings.mlr.press/v247/gangrade24a/gangrade24a.pdf"
+      ],
+      "inspected": "Introduction and Section 2 assumptions; discussion of strict-safe baseline margins and finite-precision safety.",
+      "result": "Analyzes online efficacy regret and positive safety violations for unknown linear constraints. It highlights that a known baseline with zero safety margin does not support standard pessimistic-optimistic exploration guarantees, and that finite safety precision changes the attainable tradeoff.",
+      "overlap": "Zero-margin obstruction and relaxing exact safety are established beyond bandit identification.",
+      "distinction": "The result is about cumulative online performance and safety costs, not fixed-confidence final-policy identification for correlated reward uncertainty. It should contextualize the boundary theorem rather than be asserted to solve its exact MDP construction."
+    }
+  ],
+  "rare_action_supporting_result": {
+    "endorsed_scope": "Under a matched generative sampling model, infeasibility diagnosis can avoid the 1/epsilon sample cost required for all-policy robust-utility absolute accuracy in the proposed two-state family.",
+    "restrictions": [
+      "This is negative feasibility diagnosis, not positive safe-policy learning.",
+      "Confirm state-occupancy and reward-variance floors and the projection matrix's smallest relevant singular value remain bounded independently of epsilon.",
+      "The value-estimation lower bound exploits the absolute robust utility's sensitivity for rare-action policies; it does not lower-bound best-policy identification.",
+      "Do not extend the separation to a fixed chi-square trust region or relative utility accuracy without a new argument.",
+      "Use the same structural knowledge and data access in both upper and lower results.",
+      "For reference-policy logs instead of generative sampling, a maximum-row transition confidence bound can reintroduce inverse rare-action cost."
+    ]
+  },
+  "topic_decision": {
+    "exact_question": "When is safe optimization under correlated reward proxies feasible and statistically learnable, and how much regret does an explicit safety tolerance buy?",
+    "coherent_core": [
+      "Sharp dynamics-conditioned feasibility threshold",
+      "Exact constrained-regret price and a real-MDP sharp construction",
+      "Critical-model impossibility and a clearly scoped margin/slack positive guarantee"
+    ],
+    "role_of_known_tools": "Projection perturbation, confidence sets, change of measure and safe best-arm ideas are credited tools. Reusing them does not automatically invalidate a new exact structural result.",
+    "minimum_next_output": "A single consistent theorem package with assumptions and proof, plus a small independently checked unknown-MDP demonstration of the predicted transition and tolerance tradeoff.",
+    "not_required_for_validity": "Beating every optimizer after giving it the newly derived structural theorem; inventing a new concentration inequality; running large GPU experiments before the theorem is stable.",
+    "remaining_risk": "The completed package may still be judged too elementary for the target venues. The appropriate test is whether the exact structural and statistical conclusions add something substantive beyond the cited theorems, not whether every proof ingredient is new."
+  }
+}

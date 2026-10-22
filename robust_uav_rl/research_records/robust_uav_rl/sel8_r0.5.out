@@ -1,0 +1,89 @@
+pybullet build time: Jan 29 2025 23:16:28
+/home/user/Minsuk/gym-pybullet-drones/gym_pybullet_drones/envs/BaseAviary.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+[INFO] BaseAviary.__init__() loaded parameters from the drone's .urdf:
+[INFO] m 0.027000, L 0.039700,
+[INFO] ixx 0.000014, iyy 0.000014, izz 0.000022,
+[INFO] kf 3.160000e-10, km 7.940000e-12,
+[INFO] t2w 2.250000, max_speed_kmh 30.000000,
+[INFO] gnd_eff_coeff 11.368590, prop_radius 0.023135,
+[INFO] drag_xy_coeff 0.000001, drag_z_coeff 0.000001,
+[INFO] dw_coeff_1 2267.180000, dw_coeff_2 0.160000, dw_coeff_3 -0.110000
+/home/user/anaconda3/envs/drones/lib/python3.10/site-packages/gymnasium/spaces/box.py:235: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/home/user/anaconda3/envs/drones/lib/python3.10/site-packages/gymnasium/spaces/box.py:305: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+박스 대각 ‖μ‖max = 1.446 m   램프 0.5 m/s   정상상태 = 뒤쪽 50%
+
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/dr_rddpg_s1/checkpoints/selected.pt  (it=2000308)
+=== s1 (RDDPGAsym(true,velocity))   방향 (1, 1, -1) ===
+     배율     ‖μ‖    bias      거부율      상한     추종비용       총비용     ±std    추락%
+   0.00   0.000   0.456        —       —     3.84      2311     2334   0.0%
+   0.50   0.723   0.854   -0.181   0.369     7.79      4691     1308   0.0%
+   1.00   1.446   0.423    0.707   0.684     3.10      1864     1077   0.0%
+
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/dr_rddpg_s2/checkpoints/selected.pt  (it=1850479)
+=== s2 (RDDPGAsym(true,velocity))   방향 (1, 1, -1) ===
+     배율     ‖μ‖    bias      거부율      상한     추종비용       총비용     ±std    추락%
+   0.00   0.000   1.151        —       —    11.82      7115     3946   0.0%
+   0.50   0.723   1.487   -1.058  -0.593    18.44     11103     6838   0.0%
+   1.00   1.446   1.966   -0.360   0.204    30.75     18511     8801   0.0%
+
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/dr_rddpg_s3/checkpoints/selected.pt  (it=2000258)
+=== s3 (RDDPGAsym(true,velocity))   방향 (1, 1, -1) ===
+     배율     ‖μ‖    bias      거부율      상한     추종비용       총비용     ±std    추락%
+   0.00   0.000   0.467        —       —     3.77      2256     2669   2.5%
+   0.50   0.723   0.538    0.256   0.354     4.10      2449      604   2.5%
+   1.00   1.446   0.493    0.659   0.677     4.33      2583     2547   2.5%
+
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/dr_rddpg_s4/checkpoints/selected.pt  (it=1500396)
+=== s4 (RDDPGAsym(true,velocity))   방향 (1, 1, -1) ===
+     배율     ‖μ‖    bias      거부율      상한     추종비용       총비용     ±std    추락%
+   0.00   0.000   1.071        —       —     9.64      5447     2404  15.0%
+   0.50   0.723   0.465    0.357  -0.482     2.81      1831     1142  20.0%
+   1.00   1.446   0.411    0.716   0.259     3.25      1890     1329  20.0%
+
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/dr_rddpg_s5/checkpoints/selected.pt  (it=1400369)
+=== s5 (RDDPGAsym(true,velocity))   방향 (1, 1, -1) ===
+     배율     ‖μ‖    bias      거부율      상한     추종비용       총비용     ±std    추락%
+   0.00   0.000   0.461        —       —     4.24      2555     2547   0.0%
+   0.50   0.723   0.822   -0.137   0.362     7.46      4493      865   0.0%
+   1.00   1.446   1.357    0.061   0.681    15.90      9367     3142   2.5%
+
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/dr_rddpg_s6/checkpoints/selected.pt  (it=1900450)
+=== s6 (RDDPGAsym(true,velocity))   방향 (1, 1, -1) ===
+     배율     ‖μ‖    bias      거부율      상한     추종비용       총비용     ±std    추락%
+   0.00   0.000   0.262        —       —     2.00      1204     1377   0.0%
+   0.50   0.723   0.825   -0.141   0.637     7.34      4419     1857   0.0%
+   1.00   1.446   1.070    0.260   0.818    11.31      6809     4171   0.0%
+
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/dr_rddpg_s7/checkpoints/selected.pt  (it=900196)
+=== s7 (RDDPGAsym(true,velocity))   방향 (1, 1, -1) ===
+     배율     ‖μ‖    bias      거부율      상한     추종비용       총비용     ±std    추락%
+   0.00   0.000   0.107        —       —     1.05       633      233   0.0%
+   0.50   0.723   0.392    0.458   0.851     2.76      1689      752  10.0%
+   1.00   1.446   0.960    0.336   0.926     8.36      5032     1043   0.0%
+
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/dr_rddpg_s8/checkpoints/selected.pt  (it=1700159)
+=== s8 (RDDPGAsym(true,velocity))   방향 (1, 1, -1) ===
+     배율     ‖μ‖    bias      거부율      상한     추종비용       총비용     ±std    추락%
+   0.00   0.000   0.361        —       —     3.10      1866     3276   0.0%
+   0.50   0.723   0.736   -0.018   0.500     5.82      3504     1604   0.0%
+   1.00   1.446   0.435    0.699   0.750     3.25      1957     1084   0.0%
+
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s3/checkpoints/selected.pt  (it=2000338)
+=== TD3 (TD3)   방향 (1, 1, -1) ===
+     배율     ‖μ‖    bias      거부율      상한     추종비용       총비용     ±std    추락%
+   0.00   0.000   0.184        —       —     0.95       609      291   2.5%
+   0.50   0.723   0.863   -0.194   0.745     7.47      4499      485   0.0%
+   1.00   1.446   1.606   -0.111   0.873    23.01     13851      154   0.0%
+

@@ -1,0 +1,1601 @@
+{
+  "scope": "Fixed-policy/direction cost, not finite-step improvement or training",
+  "protocol": {
+    "date": "2026-10-12",
+    "stage": "Stage2 independent-seed confirmation of frozen development methods; no hyperparameter changes",
+    "frozen_before_sampling": true,
+    "conditions": [
+      "positive_boundary",
+      "conflicting_boundary"
+    ],
+    "epsilons": [
+      0.03,
+      0.01,
+      0.003
+    ],
+    "tasks": 4,
+    "tail_count": 2,
+    "seeds": 64,
+    "seed_base": 261012101,
+    "methods": [
+      "uniform_functional",
+      "lookahead_functional",
+      "tail_identification_first",
+      "oracle_tail_known",
+      "uniform_subset_sum",
+      "portfolio_independent",
+      "block_functional",
+      "uniform_pilot_schedule",
+      "gaussian_pilot_schedule"
+    ],
+    "initial_samples_per_task": 256,
+    "maximum_batch": 1024,
+    "max_total_samples": 1000000,
+    "delta": 0.05,
+    "portfolio_quantum": 4096,
+    "block_budget": 4096,
+    "allocation_floor": 0.0625,
+    "allocation_iterations": 8,
+    "workers": 4,
+    "confirmation_scope": "64newseed identifiers not used in32original or8development runs. Same6constructed conditions and frozen9methods. Environment-family generalization is not established.",
+    "comparison": "Primary allocation comparison gaussian_pilot_schedule vs uniform_pilot_schedule at identical pilot cost,fresh-score exclusion,checkpoint schedule type,confidence construction anddelta. Restricted mean includes allcensoredarms; rates and uppercost tails must accompany means. Separate old-vs-newuniform comparison is inference-design difference,not allocation gain.",
+    "block": "Same15group width prediction and sqrt(total cost)forced exploration candidate as development. Does not isolate which combined change fixes starvation.",
+    "fixed_pilot": "Pilot256/task. Full deterministic count schedule selected frompilot only,includingfinalpartial. Pooledmeanfamilydelta/2. Freshscore-subset/roundfamilydelta/2 with V=sum(L_i^2/n_i)/k^2 and sqrt(.5*V*log(2*C*pi^2*m^2/(3delta))). No fresh-data-adaptive weights.",
+    "gaussian_allocation": "Same diagonal range surrogate and verified closed Gaussian projection, floor.0625,approxFrank-Wolfe8iterations,bestvisited allocation,fallback. Gaussian mathematics is allocation-only forMDP; no GLR stopping or trueMDPKL claim.",
+    "expected_scope": "Validate localized gains and failures identified indevelopment. Clear-gap gain is not evidence of an allocation benefit from skippingtailID. No new algorithm novelty or real-policy-learning claim.",
+    "primary_endpoints": "Pairedrestrictedmean costratio and bootstrap95%interval,certificatecounts,censoring,P90cost,tailIDever,wrongsign/observedCIviolations,source/datahashpreservation.",
+    "limitations": "Fixedtheta0/direction,finiteN4/k2,constructedH4,all6true initialderivativespositive. 64seeds test randomsampling stability; no simultaneous95%familywise guarantee acrosscases/methods; no taskpopulation or finite-step guarantee."
+  },
+  "comparisons": [
+    {
+      "case": "positive_boundary_eps0.03",
+      "candidate_mean": 21760.0,
+      "matched_uniform_mean": 37184.0,
+      "cost_ratio": 0.5851979345955249,
+      "paired_bootstrap_95_interval": [
+        0.5662011421801224,
+        0.6061643835616438
+      ],
+      "candidate_certificates": 64,
+      "matched_certificates": 64,
+      "seeds": 64,
+      "candidate_without_tail_ever": 0,
+      "matched_without_tail_ever": 0,
+      "candidate_P90_charged_cost": 25600.0,
+      "matched_P90_charged_cost": 46080.0
+    },
+    {
+      "case": "positive_boundary_eps0.01",
+      "candidate_mean": 54784.0,
+      "matched_uniform_mean": 37248.0,
+      "cost_ratio": 1.470790378006873,
+      "paired_bootstrap_95_interval": [
+        1.3349893162393163,
+        1.6065320632975273
+      ],
+      "candidate_certificates": 64,
+      "matched_certificates": 64,
+      "seeds": 64,
+      "candidate_without_tail_ever": 64,
+      "matched_without_tail_ever": 64,
+      "candidate_P90_charged_cost": 81715.20000000001,
+      "matched_P90_charged_cost": 46080.0
+    },
+    {
+      "case": "positive_boundary_eps0.003",
+      "candidate_mean": 50176.0,
+      "matched_uniform_mean": 37248.0,
+      "cost_ratio": 1.3470790378006874,
+      "paired_bootstrap_95_interval": [
+        1.2148900169204737,
+        1.4843259456158626
+      ],
+      "candidate_certificates": 64,
+      "matched_certificates": 64,
+      "seeds": 64,
+      "candidate_without_tail_ever": 64,
+      "matched_without_tail_ever": 64,
+      "candidate_P90_charged_cost": 78848.0,
+      "matched_P90_charged_cost": 46080.0
+    },
+    {
+      "case": "conflicting_boundary_eps0.03",
+      "candidate_mean": 21056.0,
+      "matched_uniform_mean": 37184.0,
+      "cost_ratio": 0.5662650602409639,
+      "paired_bootstrap_95_interval": [
+        0.5519591141396933,
+        0.5808695652173913
+      ],
+      "candidate_certificates": 64,
+      "matched_certificates": 64,
+      "seeds": 64,
+      "candidate_without_tail_ever": 0,
+      "matched_without_tail_ever": 0,
+      "candidate_P90_charged_cost": 25600.0,
+      "matched_P90_charged_cost": 46080.0
+    },
+    {
+      "case": "conflicting_boundary_eps0.01",
+      "candidate_mean": 125120.0,
+      "matched_uniform_mean": 110976.0,
+      "cost_ratio": 1.1274509803921569,
+      "paired_bootstrap_95_interval": [
+        1.0181387065315637,
+        1.235534985208293
+      ],
+      "candidate_certificates": 64,
+      "matched_certificates": 64,
+      "seeds": 64,
+      "candidate_without_tail_ever": 0,
+      "matched_without_tail_ever": 0,
+      "candidate_P90_charged_cost": 201728.0,
+      "matched_P90_charged_cost": 126771.20000000001
+    },
+    {
+      "case": "conflicting_boundary_eps0.003",
+      "candidate_mean": 898940.0,
+      "matched_uniform_mean": 1000000.0,
+      "cost_ratio": 0.89894,
+      "paired_bootstrap_95_interval": [
+        0.870501825,
+        0.9266177
+      ],
+      "candidate_certificates": 36,
+      "matched_certificates": 0,
+      "seeds": 64,
+      "candidate_without_tail_ever": 0,
+      "matched_without_tail_ever": 0,
+      "candidate_P90_charged_cost": 1000000.0,
+      "matched_P90_charged_cost": 1000000.0
+    }
+  ],
+  "cost_tail_diagnostics": [
+    {
+      "case": "positive_boundary_eps0.03",
+      "method": "uniform_functional",
+      "P90_charged_cost": 193536.0,
+      "certificates": 64,
+      "censored": 0
+    },
+    {
+      "case": "positive_boundary_eps0.03",
+      "method": "lookahead_functional",
+      "P90_charged_cost": 103372.8,
+      "certificates": 64,
+      "censored": 0
+    },
+    {
+      "case": "positive_boundary_eps0.03",
+      "method": "tail_identification_first",
+      "P90_charged_cost": 100608.0,
+      "certificates": 64,
+      "censored": 0
+    },
+    {
+      "case": "positive_boundary_eps0.03",
+      "method": "oracle_tail_known",
+      "P90_charged_cost": 97792.0,
+      "certificates": 64,
+      "censored": 0
+    },
+    {
+      "case": "positive_boundary_eps0.03",
+      "method": "uniform_subset_sum",
+      "P90_charged_cost": 102400.0,
+      "certificates": 64,
+      "censored": 0
+    },
+    {
+      "case": "positive_boundary_eps0.03",
+      "method": "portfolio_independent",
+      "P90_charged_cost": 189132.8,
+      "certificates": 64,
+      "censored": 0
+    },
+    {
+      "case": "positive_boundary_eps0.03",
+      "method": "block_functional",
+      "P90_charged_cost": 103484.0,
+      "certificates": 64,
+      "censored": 0
+    },
+    {
+      "case": "positive_boundary_eps0.03",
+      "method": "uniform_pilot_schedule",
+      "P90_charged_cost": 46080.0,
+      "certificates": 64,
+      "censored": 0
+    },
+    {
+      "case": "positive_boundary_eps0.03",
+      "method": "gaussian_pilot_schedule",
+      "P90_charged_cost": 25600.0,
+      "certificates": 64,
+      "censored": 0
+    },
+    {
+      "case": "positive_boundary_eps0.01",
+      "method": "uniform_functional",
+      "P90_charged_cost": 193536.0,
+      "certificates": 64,
+      "censored": 0
+    },
+    {
+      "case": "positive_boundary_eps0.01",
+      "method": "lookahead_functional",
+      "P90_charged_cost": 132044.8,
+      "certificates": 64,
+      "censored": 0
+    },
+    {
+      "case": "positive_boundary_eps0.01",
+      "method": "tail_identification_first",
+      "P90_charged_cost": 128256.0,
+      "certificates": 64,
+      "censored": 0
+    },
+    {
+      "case": "positive_boundary_eps0.01",
+      "method": "oracle_tail_known",
+      "P90_charged_cost": 97792.0,
+      "certificates": 64,
+      "censored": 0
+    },
+    {
+      "case": "positive_boundary_eps0.01",
+      "method": "uniform_subset_sum",
+      "P90_charged_cost": 102400.0,
+      "certificates": 64,
+      "censored": 0
+    },
+    {
+      "case": "positive_boundary_eps0.01",
+      "method": "portfolio_independent",
+      "P90_charged_cost": 202752.0,
+      "certificates": 64,
+      "censored": 0
+    },
+    {
+      "case": "positive_boundary_eps0.01",
+      "method": "block_functional",
+      "P90_charged_cost": 128097.0,
+      "certificates": 64,
+      "censored": 0
+    },
+    {
+      "case": "positive_boundary_eps0.01",
+      "method": "uniform_pilot_schedule",
+      "P90_charged_cost": 46080.0,
+      "certificates": 64,
+      "censored": 0
+    },
+    {
+      "case": "positive_boundary_eps0.01",
+      "method": "gaussian_pilot_schedule",
+      "P90_charged_cost": 81715.20000000001,
+      "certificates": 64,
+      "censored": 0
+    },
+    {
+      "case": "positive_boundary_eps0.003",
+      "method": "uniform_functional",
+      "P90_charged_cost": 193536.0,
+      "certificates": 64,
+      "censored": 0
+    },
+    {
+      "case": "positive_boundary_eps0.003",
+      "method": "lookahead_functional",
+      "P90_charged_cost": 142592.0,
+      "certificates": 64,
+      "censored": 0
+    },
+    {
+      "case": "positive_boundary_eps0.003",
+      "method": "tail_identification_first",
+      "P90_charged_cost": 824678.4000000001,
+      "certificates": 64,
+      "censored": 0
+    },
+    {
+      "case": "positive_boundary_eps0.003",
+      "method": "oracle_tail_known",
+      "P90_charged_cost": 97792.0,
+      "certificates": 64,
+      "censored": 0
+    },
+    {
+      "case": "positive_boundary_eps0.003",
+      "method": "uniform_subset_sum",
+      "P90_charged_cost": 102400.0,
+      "certificates": 64,
+      "censored": 0
+    },
+    {
+      "case": "positive_boundary_eps0.003",
+      "method": "portfolio_independent",
+      "P90_charged_cost": 202752.0,
+      "certificates": 64,
+      "censored": 0
+    },
+    {
+      "case": "positive_boundary_eps0.003",
+      "method": "block_functional",
+      "P90_charged_cost": 144503.0,
+      "certificates": 64,
+      "censored": 0
+    },
+    {
+      "case": "positive_boundary_eps0.003",
+      "method": "uniform_pilot_schedule",
+      "P90_charged_cost": 46080.0,
+      "certificates": 64,
+      "censored": 0
+    },
+    {
+      "case": "positive_boundary_eps0.003",
+      "method": "gaussian_pilot_schedule",
+      "P90_charged_cost": 78848.0,
+      "certificates": 64,
+      "censored": 0
+    },
+    {
+      "case": "conflicting_boundary_eps0.03",
+      "method": "uniform_functional",
+      "P90_charged_cost": 193536.0,
+      "certificates": 64,
+      "censored": 0
+    },
+    {
+      "case": "conflicting_boundary_eps0.03",
+      "method": "lookahead_functional",
+      "P90_charged_cost": 100608.0,
+      "certificates": 64,
+      "censored": 0
+    },
+    {
+      "case": "conflicting_boundary_eps0.03",
+      "method": "tail_identification_first",
+      "P90_charged_cost": 100608.0,
+      "certificates": 64,
+      "censored": 0
+    },
+    {
+      "case": "conflicting_boundary_eps0.03",
+      "method": "oracle_tail_known",
+      "P90_charged_cost": 97792.0,
+      "certificates": 64,
+      "censored": 0
+    },
+    {
+      "case": "conflicting_boundary_eps0.03",
+      "method": "uniform_subset_sum",
+      "P90_charged_cost": 102400.0,
+      "certificates": 64,
+      "censored": 0
+    },
+    {
+      "case": "conflicting_boundary_eps0.03",
+      "method": "portfolio_independent",
+      "P90_charged_cost": 189542.40000000002,
+      "certificates": 64,
+      "censored": 0
+    },
+    {
+      "case": "conflicting_boundary_eps0.03",
+      "method": "block_functional",
+      "P90_charged_cost": 103484.0,
+      "certificates": 64,
+      "censored": 0
+    },
+    {
+      "case": "conflicting_boundary_eps0.03",
+      "method": "uniform_pilot_schedule",
+      "P90_charged_cost": 46080.0,
+      "certificates": 64,
+      "censored": 0
+    },
+    {
+      "case": "conflicting_boundary_eps0.03",
+      "method": "gaussian_pilot_schedule",
+      "P90_charged_cost": 25600.0,
+      "certificates": 64,
+      "censored": 0
+    },
+    {
+      "case": "conflicting_boundary_eps0.01",
+      "method": "uniform_functional",
+      "P90_charged_cost": 193536.0,
+      "certificates": 64,
+      "censored": 0
+    },
+    {
+      "case": "conflicting_boundary_eps0.01",
+      "method": "lookahead_functional",
+      "P90_charged_cost": 127232.0,
+      "certificates": 64,
+      "censored": 0
+    },
+    {
+      "case": "conflicting_boundary_eps0.01",
+      "method": "tail_identification_first",
+      "P90_charged_cost": 127232.0,
+      "certificates": 64,
+      "censored": 0
+    },
+    {
+      "case": "conflicting_boundary_eps0.01",
+      "method": "oracle_tail_known",
+      "P90_charged_cost": 97792.0,
+      "certificates": 64,
+      "censored": 0
+    },
+    {
+      "case": "conflicting_boundary_eps0.01",
+      "method": "uniform_subset_sum",
+      "P90_charged_cost": 128614.40000000002,
+      "certificates": 64,
+      "censored": 0
+    },
+    {
+      "case": "conflicting_boundary_eps0.01",
+      "method": "portfolio_independent",
+      "P90_charged_cost": 241254.40000000002,
+      "certificates": 64,
+      "censored": 0
+    },
+    {
+      "case": "conflicting_boundary_eps0.01",
+      "method": "block_functional",
+      "P90_charged_cost": 128097.0,
+      "certificates": 64,
+      "censored": 0
+    },
+    {
+      "case": "conflicting_boundary_eps0.01",
+      "method": "uniform_pilot_schedule",
+      "P90_charged_cost": 126771.20000000001,
+      "certificates": 64,
+      "censored": 0
+    },
+    {
+      "case": "conflicting_boundary_eps0.01",
+      "method": "gaussian_pilot_schedule",
+      "P90_charged_cost": 201728.0,
+      "certificates": 64,
+      "censored": 0
+    },
+    {
+      "case": "conflicting_boundary_eps0.003",
+      "method": "uniform_functional",
+      "P90_charged_cost": 1000000.0,
+      "certificates": 0,
+      "censored": 64
+    },
+    {
+      "case": "conflicting_boundary_eps0.003",
+      "method": "lookahead_functional",
+      "P90_charged_cost": 1000000.0,
+      "certificates": 1,
+      "censored": 63
+    },
+    {
+      "case": "conflicting_boundary_eps0.003",
+      "method": "tail_identification_first",
+      "P90_charged_cost": 832460.8,
+      "certificates": 64,
+      "censored": 0
+    },
+    {
+      "case": "conflicting_boundary_eps0.003",
+      "method": "oracle_tail_known",
+      "P90_charged_cost": 97792.0,
+      "certificates": 64,
+      "censored": 0
+    },
+    {
+      "case": "conflicting_boundary_eps0.003",
+      "method": "uniform_subset_sum",
+      "P90_charged_cost": 1000000.0,
+      "certificates": 0,
+      "censored": 64
+    },
+    {
+      "case": "conflicting_boundary_eps0.003",
+      "method": "portfolio_independent",
+      "P90_charged_cost": 1000000.0,
+      "certificates": 0,
+      "censored": 64
+    },
+    {
+      "case": "conflicting_boundary_eps0.003",
+      "method": "block_functional",
+      "P90_charged_cost": 1000000.0,
+      "certificates": 1,
+      "censored": 63
+    },
+    {
+      "case": "conflicting_boundary_eps0.003",
+      "method": "uniform_pilot_schedule",
+      "P90_charged_cost": 1000000.0,
+      "certificates": 0,
+      "censored": 64
+    },
+    {
+      "case": "conflicting_boundary_eps0.003",
+      "method": "gaussian_pilot_schedule",
+      "P90_charged_cost": 1000000.0,
+      "certificates": 36,
+      "censored": 28
+    }
+  ],
+  "groups": [
+    {
+      "case": "conflicting_boundary_eps0.003",
+      "method": "block_functional",
+      "runs": 64,
+      "restricted_mean_samples": 999762.484375,
+      "median_charged_samples": 1000000.0,
+      "median_stopping_cost": null,
+      "median_stopping_cost_status": "beyond_budget",
+      "charged_samples_IQR": [
+        1000000.0,
+        1000000.0
+      ],
+      "certificate_count": 1,
+      "censored_count": 63,
+      "false_certificates": 0,
+      "certified_without_any_tail_id": 0,
+      "observed_CI_violation_runs": 0
+    },
+    {
+      "case": "conflicting_boundary_eps0.003",
+      "method": "gaussian_pilot_schedule",
+      "runs": 64,
+      "restricted_mean_samples": 898940.0,
+      "median_charged_samples": 965632.0,
+      "median_stopping_cost": 965632.0,
+      "median_stopping_cost_status": "observed",
+      "charged_samples_IQR": [
+        796672.0,
+        1000000.0
+      ],
+      "certificate_count": 36,
+      "censored_count": 28,
+      "false_certificates": 0,
+      "certified_without_any_tail_id": 0,
+      "observed_CI_violation_runs": 0
+    },
+    {
+      "case": "conflicting_boundary_eps0.003",
+      "method": "lookahead_functional",
+      "runs": 64,
+      "restricted_mean_samples": 999771.0,
+      "median_charged_samples": 1000000.0,
+      "median_stopping_cost": null,
+      "median_stopping_cost_status": "beyond_budget",
+      "charged_samples_IQR": [
+        1000000.0,
+        1000000.0
+      ],
+      "certificate_count": 1,
+      "censored_count": 63,
+      "false_certificates": 0,
+      "certified_without_any_tail_id": 0,
+      "observed_CI_violation_runs": 0
+    },
+    {
+      "case": "conflicting_boundary_eps0.003",
+      "method": "oracle_tail_known",
+      "runs": 64,
+      "restricted_mean_samples": 89568.0,
+      "median_charged_samples": 89600.0,
+      "median_stopping_cost": 89600.0,
+      "median_stopping_cost_status": "observed",
+      "charged_samples_IQR": [
+        83456.0,
+        95744.0
+      ],
+      "certificate_count": 64,
+      "censored_count": 0,
+      "false_certificates": 0,
+      "certified_without_any_tail_id": 64,
+      "observed_CI_violation_runs": 0
+    },
+    {
+      "case": "conflicting_boundary_eps0.003",
+      "method": "portfolio_independent",
+      "runs": 64,
+      "restricted_mean_samples": 1000000.0,
+      "median_charged_samples": 1000000.0,
+      "median_stopping_cost": null,
+      "median_stopping_cost_status": "beyond_budget",
+      "charged_samples_IQR": [
+        1000000.0,
+        1000000.0
+      ],
+      "certificate_count": 0,
+      "censored_count": 64,
+      "false_certificates": 0,
+      "certified_without_any_tail_id": 0,
+      "observed_CI_violation_runs": 0
+    },
+    {
+      "case": "conflicting_boundary_eps0.003",
+      "method": "tail_identification_first",
+      "runs": 64,
+      "restricted_mean_samples": 716464.0,
+      "median_charged_samples": 704256.0,
+      "median_stopping_cost": 704256.0,
+      "median_stopping_cost_status": "observed",
+      "charged_samples_IQR": [
+        666624.0,
+        762112.0
+      ],
+      "certificate_count": 64,
+      "censored_count": 0,
+      "false_certificates": 0,
+      "certified_without_any_tail_id": 0,
+      "observed_CI_violation_runs": 0
+    },
+    {
+      "case": "conflicting_boundary_eps0.003",
+      "method": "uniform_functional",
+      "runs": 64,
+      "restricted_mean_samples": 1000000.0,
+      "median_charged_samples": 1000000.0,
+      "median_stopping_cost": null,
+      "median_stopping_cost_status": "beyond_budget",
+      "charged_samples_IQR": [
+        1000000.0,
+        1000000.0
+      ],
+      "certificate_count": 0,
+      "censored_count": 64,
+      "false_certificates": 0,
+      "certified_without_any_tail_id": 0,
+      "observed_CI_violation_runs": 0
+    },
+    {
+      "case": "conflicting_boundary_eps0.003",
+      "method": "uniform_pilot_schedule",
+      "runs": 64,
+      "restricted_mean_samples": 1000000.0,
+      "median_charged_samples": 1000000.0,
+      "median_stopping_cost": null,
+      "median_stopping_cost_status": "beyond_budget",
+      "charged_samples_IQR": [
+        1000000.0,
+        1000000.0
+      ],
+      "certificate_count": 0,
+      "censored_count": 64,
+      "false_certificates": 0,
+      "certified_without_any_tail_id": 0,
+      "observed_CI_violation_runs": 0
+    },
+    {
+      "case": "conflicting_boundary_eps0.003",
+      "method": "uniform_subset_sum",
+      "runs": 64,
+      "restricted_mean_samples": 1000000.0,
+      "median_charged_samples": 1000000.0,
+      "median_stopping_cost": null,
+      "median_stopping_cost_status": "beyond_budget",
+      "charged_samples_IQR": [
+        1000000.0,
+        1000000.0
+      ],
+      "certificate_count": 0,
+      "censored_count": 64,
+      "false_certificates": 0,
+      "certified_without_any_tail_id": 0,
+      "observed_CI_violation_runs": 0
+    },
+    {
+      "case": "conflicting_boundary_eps0.01",
+      "method": "block_functional",
+      "runs": 64,
+      "restricted_mean_samples": 117393.015625,
+      "median_charged_samples": 115791.0,
+      "median_stopping_cost": 115791.0,
+      "median_stopping_cost_status": "observed",
+      "charged_samples_IQR": [
+        111689.0,
+        123995.0
+      ],
+      "certificate_count": 64,
+      "censored_count": 0,
+      "false_certificates": 0,
+      "certified_without_any_tail_id": 0,
+      "observed_CI_violation_runs": 0
+    },
+    {
+      "case": "conflicting_boundary_eps0.01",
+      "method": "gaussian_pilot_schedule",
+      "runs": 64,
+      "restricted_mean_samples": 125120.0,
+      "median_charged_samples": 117760.0,
+      "median_stopping_cost": 117760.0,
+      "median_stopping_cost_status": "observed",
+      "charged_samples_IQR": [
+        81920.0,
+        165888.0
+      ],
+      "certificate_count": 64,
+      "censored_count": 0,
+      "false_certificates": 0,
+      "certified_without_any_tail_id": 0,
+      "observed_CI_violation_runs": 0
+    },
+    {
+      "case": "conflicting_boundary_eps0.01",
+      "method": "lookahead_functional",
+      "runs": 64,
+      "restricted_mean_samples": 116768.0,
+      "median_charged_samples": 115456.0,
+      "median_stopping_cost": 115456.0,
+      "median_stopping_cost_status": "observed",
+      "charged_samples_IQR": [
+        110592.0,
+        123136.0
+      ],
+      "certificate_count": 64,
+      "censored_count": 0,
+      "false_certificates": 0,
+      "certified_without_any_tail_id": 0,
+      "observed_CI_violation_runs": 0
+    },
+    {
+      "case": "conflicting_boundary_eps0.01",
+      "method": "oracle_tail_known",
+      "runs": 64,
+      "restricted_mean_samples": 89568.0,
+      "median_charged_samples": 89600.0,
+      "median_stopping_cost": 89600.0,
+      "median_stopping_cost_status": "observed",
+      "charged_samples_IQR": [
+        83456.0,
+        95744.0
+      ],
+      "certificate_count": 64,
+      "censored_count": 0,
+      "false_certificates": 0,
+      "certified_without_any_tail_id": 64,
+      "observed_CI_violation_runs": 0
+    },
+    {
+      "case": "conflicting_boundary_eps0.01",
+      "method": "portfolio_independent",
+      "runs": 64,
+      "restricted_mean_samples": 214752.0,
+      "median_charged_samples": 216576.0,
+      "median_stopping_cost": 216576.0,
+      "median_stopping_cost_status": "observed",
+      "charged_samples_IQR": [
+        202752.0,
+        227328.0
+      ],
+      "certificate_count": 64,
+      "censored_count": 0,
+      "false_certificates": 0,
+      "certified_without_any_tail_id": 0,
+      "observed_CI_violation_runs": 0
+    },
+    {
+      "case": "conflicting_boundary_eps0.01",
+      "method": "tail_identification_first",
+      "runs": 64,
+      "restricted_mean_samples": 117200.0,
+      "median_charged_samples": 115968.0,
+      "median_stopping_cost": 115968.0,
+      "median_stopping_cost_status": "observed",
+      "charged_samples_IQR": [
+        110848.0,
+        125184.0
+      ],
+      "certificate_count": 64,
+      "censored_count": 0,
+      "false_certificates": 0,
+      "certified_without_any_tail_id": 0,
+      "observed_CI_violation_runs": 0
+    },
+    {
+      "case": "conflicting_boundary_eps0.01",
+      "method": "uniform_functional",
+      "runs": 64,
+      "restricted_mean_samples": 176576.0,
+      "median_charged_samples": 177152.0,
+      "median_stopping_cost": 177152.0,
+      "median_stopping_cost_status": "observed",
+      "charged_samples_IQR": [
+        164864.0,
+        189440.0
+      ],
+      "certificate_count": 64,
+      "censored_count": 0,
+      "false_certificates": 0,
+      "certified_without_any_tail_id": 0,
+      "observed_CI_violation_runs": 0
+    },
+    {
+      "case": "conflicting_boundary_eps0.01",
+      "method": "uniform_pilot_schedule",
+      "runs": 64,
+      "restricted_mean_samples": 110976.0,
+      "median_charged_samples": 107520.0,
+      "median_stopping_cost": 107520.0,
+      "median_stopping_cost_status": "observed",
+      "charged_samples_IQR": [
+        102400.0,
+        119808.0
+      ],
+      "certificate_count": 64,
+      "censored_count": 0,
+      "false_certificates": 0,
+      "certified_without_any_tail_id": 0,
+      "observed_CI_violation_runs": 0
+    },
+    {
+      "case": "conflicting_boundary_eps0.01",
+      "method": "uniform_subset_sum",
+      "runs": 64,
+      "restricted_mean_samples": 112000.0,
+      "median_charged_samples": 110592.0,
+      "median_stopping_cost": 110592.0,
+      "median_stopping_cost_status": "observed",
+      "charged_samples_IQR": [
+        102400.0,
+        118784.0
+      ],
+      "certificate_count": 64,
+      "censored_count": 0,
+      "false_certificates": 0,
+      "certified_without_any_tail_id": 0,
+      "observed_CI_violation_runs": 0
+    },
+    {
+      "case": "conflicting_boundary_eps0.03",
+      "method": "block_functional",
+      "runs": 64,
+      "restricted_mean_samples": 93803.796875,
+      "median_charged_samples": 95278.0,
+      "median_stopping_cost": 95278.0,
+      "median_stopping_cost_status": "observed",
+      "charged_samples_IQR": [
+        87073.0,
+        99381.0
+      ],
+      "certificate_count": 64,
+      "censored_count": 0,
+      "false_certificates": 0,
+      "certified_without_any_tail_id": 0,
+      "observed_CI_violation_runs": 0
+    },
+    {
+      "case": "conflicting_boundary_eps0.03",
+      "method": "gaussian_pilot_schedule",
+      "runs": 64,
+      "restricted_mean_samples": 21056.0,
+      "median_charged_samples": 21504.0,
+      "median_stopping_cost": 21504.0,
+      "median_stopping_cost_status": "observed",
+      "charged_samples_IQR": [
+        17408.0,
+        21504.0
+      ],
+      "certificate_count": 64,
+      "censored_count": 0,
+      "false_certificates": 0,
+      "certified_without_any_tail_id": 0,
+      "observed_CI_violation_runs": 0
+    },
+    {
+      "case": "conflicting_boundary_eps0.03",
+      "method": "lookahead_functional",
+      "runs": 64,
+      "restricted_mean_samples": 91600.0,
+      "median_charged_samples": 91904.0,
+      "median_stopping_cost": 91904.0,
+      "median_stopping_cost_status": "observed",
+      "charged_samples_IQR": [
+        85248.0,
+        97536.0
+      ],
+      "certificate_count": 64,
+      "censored_count": 0,
+      "false_certificates": 0,
+      "certified_without_any_tail_id": 0,
+      "observed_CI_violation_runs": 0
+    },
+    {
+      "case": "conflicting_boundary_eps0.03",
+      "method": "oracle_tail_known",
+      "runs": 64,
+      "restricted_mean_samples": 89568.0,
+      "median_charged_samples": 89600.0,
+      "median_stopping_cost": 89600.0,
+      "median_stopping_cost_status": "observed",
+      "charged_samples_IQR": [
+        83456.0,
+        95744.0
+      ],
+      "certificate_count": 64,
+      "censored_count": 0,
+      "false_certificates": 0,
+      "certified_without_any_tail_id": 64,
+      "observed_CI_violation_runs": 0
+    },
+    {
+      "case": "conflicting_boundary_eps0.03",
+      "method": "portfolio_independent",
+      "runs": 64,
+      "restricted_mean_samples": 169312.0,
+      "median_charged_samples": 169984.0,
+      "median_stopping_cost": 169984.0,
+      "median_stopping_cost_status": "observed",
+      "charged_samples_IQR": [
+        161792.0,
+        178432.0
+      ],
+      "certificate_count": 64,
+      "censored_count": 0,
+      "false_certificates": 0,
+      "certified_without_any_tail_id": 0,
+      "observed_CI_violation_runs": 0
+    },
+    {
+      "case": "conflicting_boundary_eps0.03",
+      "method": "tail_identification_first",
+      "runs": 64,
+      "restricted_mean_samples": 92368.0,
+      "median_charged_samples": 92416.0,
+      "median_stopping_cost": 92416.0,
+      "median_stopping_cost_status": "observed",
+      "charged_samples_IQR": [
+        86272.0,
+        98560.0
+      ],
+      "certificate_count": 64,
+      "censored_count": 0,
+      "false_certificates": 0,
+      "certified_without_any_tail_id": 0,
+      "observed_CI_violation_runs": 0
+    },
+    {
+      "case": "conflicting_boundary_eps0.03",
+      "method": "uniform_functional",
+      "runs": 64,
+      "restricted_mean_samples": 176576.0,
+      "median_charged_samples": 177152.0,
+      "median_stopping_cost": 177152.0,
+      "median_stopping_cost_status": "observed",
+      "charged_samples_IQR": [
+        164864.0,
+        189440.0
+      ],
+      "certificate_count": 64,
+      "censored_count": 0,
+      "false_certificates": 0,
+      "certified_without_any_tail_id": 0,
+      "observed_CI_violation_runs": 0
+    },
+    {
+      "case": "conflicting_boundary_eps0.03",
+      "method": "uniform_pilot_schedule",
+      "runs": 64,
+      "restricted_mean_samples": 37184.0,
+      "median_charged_samples": 37888.0,
+      "median_stopping_cost": 37888.0,
+      "median_stopping_cost_status": "observed",
+      "charged_samples_IQR": [
+        33792.0,
+        41984.0
+      ],
+      "certificate_count": 64,
+      "censored_count": 0,
+      "false_certificates": 0,
+      "certified_without_any_tail_id": 0,
+      "observed_CI_violation_runs": 0
+    },
+    {
+      "case": "conflicting_boundary_eps0.03",
+      "method": "uniform_subset_sum",
+      "runs": 64,
+      "restricted_mean_samples": 87744.0,
+      "median_charged_samples": 86016.0,
+      "median_stopping_cost": 86016.0,
+      "median_stopping_cost_status": "observed",
+      "charged_samples_IQR": [
+        81920.0,
+        94208.0
+      ],
+      "certificate_count": 64,
+      "censored_count": 0,
+      "false_certificates": 0,
+      "certified_without_any_tail_id": 0,
+      "observed_CI_violation_runs": 0
+    },
+    {
+      "case": "positive_boundary_eps0.003",
+      "method": "block_functional",
+      "runs": 64,
+      "restricted_mean_samples": 130275.5,
+      "median_charged_samples": 130147.5,
+      "median_stopping_cost": 130147.5,
+      "median_stopping_cost_status": "observed",
+      "charged_samples_IQR": [
+        119893.0,
+        137325.5
+      ],
+      "certificate_count": 64,
+      "censored_count": 0,
+      "false_certificates": 0,
+      "certified_without_any_tail_id": 64,
+      "observed_CI_violation_runs": 0
+    },
+    {
+      "case": "positive_boundary_eps0.003",
+      "method": "gaussian_pilot_schedule",
+      "runs": 64,
+      "restricted_mean_samples": 50176.0,
+      "median_charged_samples": 44032.0,
+      "median_stopping_cost": 44032.0,
+      "median_stopping_cost_status": "observed",
+      "charged_samples_IQR": [
+        29696.0,
+        67584.0
+      ],
+      "certificate_count": 64,
+      "censored_count": 0,
+      "false_certificates": 0,
+      "certified_without_any_tail_id": 64,
+      "observed_CI_violation_runs": 0
+    },
+    {
+      "case": "positive_boundary_eps0.003",
+      "method": "lookahead_functional",
+      "runs": 64,
+      "restricted_mean_samples": 133632.0,
+      "median_charged_samples": 130304.0,
+      "median_stopping_cost": 130304.0,
+      "median_stopping_cost_status": "observed",
+      "charged_samples_IQR": [
+        121088.0,
+        137472.0
+      ],
+      "certificate_count": 64,
+      "censored_count": 0,
+      "false_certificates": 0,
+      "certified_without_any_tail_id": 64,
+      "observed_CI_violation_runs": 0
+    },
+    {
+      "case": "positive_boundary_eps0.003",
+      "method": "oracle_tail_known",
+      "runs": 64,
+      "restricted_mean_samples": 89568.0,
+      "median_charged_samples": 89600.0,
+      "median_stopping_cost": 89600.0,
+      "median_stopping_cost_status": "observed",
+      "charged_samples_IQR": [
+        83456.0,
+        95744.0
+      ],
+      "certificate_count": 64,
+      "censored_count": 0,
+      "false_certificates": 0,
+      "certified_without_any_tail_id": 64,
+      "observed_CI_violation_runs": 0
+    },
+    {
+      "case": "positive_boundary_eps0.003",
+      "method": "portfolio_independent",
+      "runs": 64,
+      "restricted_mean_samples": 173568.0,
+      "median_charged_samples": 169984.0,
+      "median_stopping_cost": 169984.0,
+      "median_stopping_cost_status": "observed",
+      "charged_samples_IQR": [
+        161792.0,
+        186368.0
+      ],
+      "certificate_count": 64,
+      "censored_count": 0,
+      "false_certificates": 0,
+      "certified_without_any_tail_id": 64,
+      "observed_CI_violation_runs": 0
+    },
+    {
+      "case": "positive_boundary_eps0.003",
+      "method": "tail_identification_first",
+      "runs": 64,
+      "restricted_mean_samples": 710816.0,
+      "median_charged_samples": 704256.0,
+      "median_stopping_cost": 704256.0,
+      "median_stopping_cost_status": "observed",
+      "charged_samples_IQR": [
+        662528.0,
+        756992.0
+      ],
+      "certificate_count": 64,
+      "censored_count": 0,
+      "false_certificates": 0,
+      "certified_without_any_tail_id": 0,
+      "observed_CI_violation_runs": 0
+    },
+    {
+      "case": "positive_boundary_eps0.003",
+      "method": "uniform_functional",
+      "runs": 64,
+      "restricted_mean_samples": 176576.0,
+      "median_charged_samples": 177152.0,
+      "median_stopping_cost": 177152.0,
+      "median_stopping_cost_status": "observed",
+      "charged_samples_IQR": [
+        164864.0,
+        189440.0
+      ],
+      "certificate_count": 64,
+      "censored_count": 0,
+      "false_certificates": 0,
+      "certified_without_any_tail_id": 64,
+      "observed_CI_violation_runs": 0
+    },
+    {
+      "case": "positive_boundary_eps0.003",
+      "method": "uniform_pilot_schedule",
+      "runs": 64,
+      "restricted_mean_samples": 37248.0,
+      "median_charged_samples": 37888.0,
+      "median_stopping_cost": 37888.0,
+      "median_stopping_cost_status": "observed",
+      "charged_samples_IQR": [
+        33792.0,
+        41984.0
+      ],
+      "certificate_count": 64,
+      "censored_count": 0,
+      "false_certificates": 0,
+      "certified_without_any_tail_id": 64,
+      "observed_CI_violation_runs": 0
+    },
+    {
+      "case": "positive_boundary_eps0.003",
+      "method": "uniform_subset_sum",
+      "runs": 64,
+      "restricted_mean_samples": 87744.0,
+      "median_charged_samples": 86016.0,
+      "median_stopping_cost": 86016.0,
+      "median_stopping_cost_status": "observed",
+      "charged_samples_IQR": [
+        81920.0,
+        94208.0
+      ],
+      "certificate_count": 64,
+      "censored_count": 0,
+      "false_certificates": 0,
+      "certified_without_any_tail_id": 64,
+      "observed_CI_violation_runs": 0
+    },
+    {
+      "case": "positive_boundary_eps0.01",
+      "method": "block_functional",
+      "runs": 64,
+      "restricted_mean_samples": 117457.171875,
+      "median_charged_samples": 115791.0,
+      "median_stopping_cost": 115791.0,
+      "median_stopping_cost_status": "observed",
+      "charged_samples_IQR": [
+        111689.0,
+        123995.0
+      ],
+      "certificate_count": 64,
+      "censored_count": 0,
+      "false_certificates": 0,
+      "certified_without_any_tail_id": 3,
+      "observed_CI_violation_runs": 0
+    },
+    {
+      "case": "positive_boundary_eps0.01",
+      "method": "gaussian_pilot_schedule",
+      "runs": 64,
+      "restricted_mean_samples": 54784.0,
+      "median_charged_samples": 62464.0,
+      "median_stopping_cost": 62464.0,
+      "median_stopping_cost_status": "observed",
+      "charged_samples_IQR": [
+        33792.0,
+        74752.0
+      ],
+      "certificate_count": 64,
+      "censored_count": 0,
+      "false_certificates": 0,
+      "certified_without_any_tail_id": 64,
+      "observed_CI_violation_runs": 0
+    },
+    {
+      "case": "positive_boundary_eps0.01",
+      "method": "lookahead_functional",
+      "runs": 64,
+      "restricted_mean_samples": 123392.0,
+      "median_charged_samples": 118016.0,
+      "median_stopping_cost": 118016.0,
+      "median_stopping_cost_status": "observed",
+      "charged_samples_IQR": [
+        111872.0,
+        124416.0
+      ],
+      "certificate_count": 64,
+      "censored_count": 0,
+      "false_certificates": 0,
+      "certified_without_any_tail_id": 9,
+      "observed_CI_violation_runs": 0
+    },
+    {
+      "case": "positive_boundary_eps0.01",
+      "method": "oracle_tail_known",
+      "runs": 64,
+      "restricted_mean_samples": 89568.0,
+      "median_charged_samples": 89600.0,
+      "median_stopping_cost": 89600.0,
+      "median_stopping_cost_status": "observed",
+      "charged_samples_IQR": [
+        83456.0,
+        95744.0
+      ],
+      "certificate_count": 64,
+      "censored_count": 0,
+      "false_certificates": 0,
+      "certified_without_any_tail_id": 64,
+      "observed_CI_violation_runs": 0
+    },
+    {
+      "case": "positive_boundary_eps0.01",
+      "method": "portfolio_independent",
+      "runs": 64,
+      "restricted_mean_samples": 173568.0,
+      "median_charged_samples": 169984.0,
+      "median_stopping_cost": 169984.0,
+      "median_stopping_cost_status": "observed",
+      "charged_samples_IQR": [
+        161792.0,
+        186368.0
+      ],
+      "certificate_count": 64,
+      "censored_count": 0,
+      "false_certificates": 0,
+      "certified_without_any_tail_id": 1,
+      "observed_CI_violation_runs": 0
+    },
+    {
+      "case": "positive_boundary_eps0.01",
+      "method": "tail_identification_first",
+      "runs": 64,
+      "restricted_mean_samples": 117472.0,
+      "median_charged_samples": 115456.0,
+      "median_stopping_cost": 115456.0,
+      "median_stopping_cost_status": "observed",
+      "charged_samples_IQR": [
+        111616.0,
+        124160.0
+      ],
+      "certificate_count": 64,
+      "censored_count": 0,
+      "false_certificates": 0,
+      "certified_without_any_tail_id": 0,
+      "observed_CI_violation_runs": 0
+    },
+    {
+      "case": "positive_boundary_eps0.01",
+      "method": "uniform_functional",
+      "runs": 64,
+      "restricted_mean_samples": 176576.0,
+      "median_charged_samples": 177152.0,
+      "median_stopping_cost": 177152.0,
+      "median_stopping_cost_status": "observed",
+      "charged_samples_IQR": [
+        164864.0,
+        189440.0
+      ],
+      "certificate_count": 64,
+      "censored_count": 0,
+      "false_certificates": 0,
+      "certified_without_any_tail_id": 0,
+      "observed_CI_violation_runs": 0
+    },
+    {
+      "case": "positive_boundary_eps0.01",
+      "method": "uniform_pilot_schedule",
+      "runs": 64,
+      "restricted_mean_samples": 37248.0,
+      "median_charged_samples": 37888.0,
+      "median_stopping_cost": 37888.0,
+      "median_stopping_cost_status": "observed",
+      "charged_samples_IQR": [
+        33792.0,
+        41984.0
+      ],
+      "certificate_count": 64,
+      "censored_count": 0,
+      "false_certificates": 0,
+      "certified_without_any_tail_id": 64,
+      "observed_CI_violation_runs": 0
+    },
+    {
+      "case": "positive_boundary_eps0.01",
+      "method": "uniform_subset_sum",
+      "runs": 64,
+      "restricted_mean_samples": 87744.0,
+      "median_charged_samples": 86016.0,
+      "median_stopping_cost": 86016.0,
+      "median_stopping_cost_status": "observed",
+      "charged_samples_IQR": [
+        81920.0,
+        94208.0
+      ],
+      "certificate_count": 64,
+      "censored_count": 0,
+      "false_certificates": 0,
+      "certified_without_any_tail_id": 57,
+      "observed_CI_violation_runs": 0
+    },
+    {
+      "case": "positive_boundary_eps0.03",
+      "method": "block_functional",
+      "runs": 64,
+      "restricted_mean_samples": 93547.359375,
+      "median_charged_samples": 95278.0,
+      "median_stopping_cost": 95278.0,
+      "median_stopping_cost_status": "observed",
+      "charged_samples_IQR": [
+        87073.0,
+        99381.0
+      ],
+      "certificate_count": 64,
+      "censored_count": 0,
+      "false_certificates": 0,
+      "certified_without_any_tail_id": 0,
+      "observed_CI_violation_runs": 0
+    },
+    {
+      "case": "positive_boundary_eps0.03",
+      "method": "gaussian_pilot_schedule",
+      "runs": 64,
+      "restricted_mean_samples": 21760.0,
+      "median_charged_samples": 21504.0,
+      "median_stopping_cost": 21504.0,
+      "median_stopping_cost_status": "observed",
+      "charged_samples_IQR": [
+        21504.0,
+        25600.0
+      ],
+      "certificate_count": 64,
+      "censored_count": 0,
+      "false_certificates": 0,
+      "certified_without_any_tail_id": 0,
+      "observed_CI_violation_runs": 0
+    },
+    {
+      "case": "positive_boundary_eps0.03",
+      "method": "lookahead_functional",
+      "runs": 64,
+      "restricted_mean_samples": 93856.0,
+      "median_charged_samples": 92416.0,
+      "median_stopping_cost": 92416.0,
+      "median_stopping_cost_status": "observed",
+      "charged_samples_IQR": [
+        86016.0,
+        98560.0
+      ],
+      "certificate_count": 64,
+      "censored_count": 0,
+      "false_certificates": 0,
+      "certified_without_any_tail_id": 0,
+      "observed_CI_violation_runs": 0
+    },
+    {
+      "case": "positive_boundary_eps0.03",
+      "method": "oracle_tail_known",
+      "runs": 64,
+      "restricted_mean_samples": 89568.0,
+      "median_charged_samples": 89600.0,
+      "median_stopping_cost": 89600.0,
+      "median_stopping_cost_status": "observed",
+      "charged_samples_IQR": [
+        83456.0,
+        95744.0
+      ],
+      "certificate_count": 64,
+      "censored_count": 0,
+      "false_certificates": 0,
+      "certified_without_any_tail_id": 64,
+      "observed_CI_violation_runs": 0
+    },
+    {
+      "case": "positive_boundary_eps0.03",
+      "method": "portfolio_independent",
+      "runs": 64,
+      "restricted_mean_samples": 169312.0,
+      "median_charged_samples": 169984.0,
+      "median_stopping_cost": 169984.0,
+      "median_stopping_cost_status": "observed",
+      "charged_samples_IQR": [
+        161792.0,
+        178432.0
+      ],
+      "certificate_count": 64,
+      "censored_count": 0,
+      "false_certificates": 0,
+      "certified_without_any_tail_id": 0,
+      "observed_CI_violation_runs": 0
+    },
+    {
+      "case": "positive_boundary_eps0.03",
+      "method": "tail_identification_first",
+      "runs": 64,
+      "restricted_mean_samples": 92416.0,
+      "median_charged_samples": 92928.0,
+      "median_stopping_cost": 92928.0,
+      "median_stopping_cost_status": "observed",
+      "charged_samples_IQR": [
+        86272.0,
+        98560.0
+      ],
+      "certificate_count": 64,
+      "censored_count": 0,
+      "false_certificates": 0,
+      "certified_without_any_tail_id": 0,
+      "observed_CI_violation_runs": 0
+    },
+    {
+      "case": "positive_boundary_eps0.03",
+      "method": "uniform_functional",
+      "runs": 64,
+      "restricted_mean_samples": 176576.0,
+      "median_charged_samples": 177152.0,
+      "median_stopping_cost": 177152.0,
+      "median_stopping_cost_status": "observed",
+      "charged_samples_IQR": [
+        164864.0,
+        189440.0
+      ],
+      "certificate_count": 64,
+      "censored_count": 0,
+      "false_certificates": 0,
+      "certified_without_any_tail_id": 0,
+      "observed_CI_violation_runs": 0
+    },
+    {
+      "case": "positive_boundary_eps0.03",
+      "method": "uniform_pilot_schedule",
+      "runs": 64,
+      "restricted_mean_samples": 37184.0,
+      "median_charged_samples": 37888.0,
+      "median_stopping_cost": 37888.0,
+      "median_stopping_cost_status": "observed",
+      "charged_samples_IQR": [
+        33792.0,
+        41984.0
+      ],
+      "certificate_count": 64,
+      "censored_count": 0,
+      "false_certificates": 0,
+      "certified_without_any_tail_id": 0,
+      "observed_CI_violation_runs": 0
+    },
+    {
+      "case": "positive_boundary_eps0.03",
+      "method": "uniform_subset_sum",
+      "runs": 64,
+      "restricted_mean_samples": 87744.0,
+      "median_charged_samples": 86016.0,
+      "median_stopping_cost": 86016.0,
+      "median_stopping_cost_status": "observed",
+      "charged_samples_IQR": [
+        81920.0,
+        94208.0
+      ],
+      "certificate_count": 64,
+      "censored_count": 0,
+      "false_certificates": 0,
+      "certified_without_any_tail_id": 0,
+      "observed_CI_violation_runs": 0
+    }
+  ],
+  "arms": 3456,
+  "false_certificates": 0,
+  "observed_CI_violation_runs": 0,
+  "allocation_fallback_reasons": {
+    "None": 384
+  },
+  "development_starvation_repair": [],
+  "support_pruned_comparisons": [
+    {
+      "case": "positive_boundary_eps0.03",
+      "candidate_mean": 21760.0,
+      "support_pruned_mean": 27008.0,
+      "cost_ratio": 0.8056872037914692,
+      "paired_bootstrap_95_interval": [
+        0.7775229357798165,
+        0.8349282296650717
+      ],
+      "candidate_certificates": 64,
+      "support_pruned_certificates": 64,
+      "seeds": 64,
+      "post_confirmation_comparator": true
+    },
+    {
+      "case": "positive_boundary_eps0.01",
+      "candidate_mean": 54784.0,
+      "support_pruned_mean": 27072.0,
+      "cost_ratio": 2.023640661938534,
+      "paired_bootstrap_95_interval": [
+        1.8428473581213307,
+        2.211150439480414
+      ],
+      "candidate_certificates": 64,
+      "support_pruned_certificates": 64,
+      "seeds": 64,
+      "post_confirmation_comparator": true
+    },
+    {
+      "case": "positive_boundary_eps0.003",
+      "candidate_mean": 50176.0,
+      "support_pruned_mean": 27072.0,
+      "cost_ratio": 1.8534278959810875,
+      "paired_bootstrap_95_interval": [
+        1.668194581457253,
+        2.0531519205432245
+      ],
+      "candidate_certificates": 64,
+      "support_pruned_certificates": 64,
+      "seeds": 64,
+      "post_confirmation_comparator": true
+    },
+    {
+      "case": "conflicting_boundary_eps0.03",
+      "candidate_mean": 21056.0,
+      "support_pruned_mean": 27008.0,
+      "cost_ratio": 0.7796208530805687,
+      "paired_bootstrap_95_interval": [
+        0.7614437294633077,
+        0.7995228137524204
+      ],
+      "candidate_certificates": 64,
+      "support_pruned_certificates": 64,
+      "seeds": 64,
+      "post_confirmation_comparator": true
+    },
+    {
+      "case": "conflicting_boundary_eps0.01",
+      "candidate_mean": 125120.0,
+      "support_pruned_mean": 83776.0,
+      "cost_ratio": 1.4935064935064934,
+      "paired_bootstrap_95_interval": [
+        1.3549593668066546,
+        1.644004005419345
+      ],
+      "candidate_certificates": 64,
+      "support_pruned_certificates": 64,
+      "seeds": 64,
+      "post_confirmation_comparator": true
+    },
+    {
+      "case": "conflicting_boundary_eps0.003",
+      "candidate_mean": 898940.0,
+      "support_pruned_mean": 975841.0,
+      "cost_ratio": 0.9211951537186899,
+      "paired_bootstrap_95_interval": [
+        0.894306713421689,
+        0.9480907322628143
+      ],
+      "candidate_certificates": 36,
+      "support_pruned_certificates": 24,
+      "seeds": 64,
+      "post_confirmation_comparator": true
+    }
+  ],
+  "bootstrap": "5000 paired seed resamples, ratio of restricted mean charged costs, per-case95%interval only; no familywise or theoretical guarantee"
+}

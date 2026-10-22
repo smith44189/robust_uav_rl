@@ -1,0 +1,23 @@
+{
+  "date": "2026-10-07",
+  "purpose": "First diagnostic of boundary-residual correction, before deciding whether it is a novel or useful research topic.",
+  "target": "Lower-half CVaR of task conditional means at fixed Bernoulli-logit policy theta=0. Context x,v iid uniform[-1,1]; R=x+4g(x,v)(A-.5)+sigma*epsilon; g=.2+.8v+.4x. epsilon Rademacher. Exact task mean x and target gradient0.",
+  "scope": "Contextual bandit, fixed policy, correctly specified linear nuisance models. No RL learning or benchmark reproduction; quantifies bias/variance mechanism only.",
+  "tail_fraction": 0.5,
+  "gradient_coefficients": [0.2, 0.4, 0.8],
+  "reward_noise_sigma": 0.3,
+  "replications": 2,
+  "training_tasks": [128, 512, 2048],
+  "evaluation_tasks": 1024,
+  "independent_datasets": 512,
+  "seed_base": 772140,
+  "bandwidths": [0.05, 0.1, 0.2, 0.4],
+  "kernel": "Epanechnikov, fixed widths; report all widths, no best-width selection.",
+  "nuisance_fits": "Independent training tasks, ordinary least squares on [1,x,v] for mean return and zero-baseline LR gradient. Same training data allowed for the two fits; both independent of evaluation observations.",
+  "estimators": ["hard_model_selection", "soft_model_selection", "soft_boundary_corrected", "true_mean_selection_oracle"],
+  "quantile": "Hard: exact bottom512 mask. Soft: solve mean integrated-kernel weight=.5 on evaluation contexts only, no evaluation returns. kappa is kernel-weighted predicted gradient at boundary.",
+  "correction": "kappa + mean[w*(H-kappa)-K*(ghat-kappa)*(R-muhat)]/alpha. Here R,H are within-task rollout averages on independent evaluation observations.",
+  "endpoint": "Bias, batch variance and MSE against exact hard task CVaR gradient. Also MSE against smoothed target (hard target + .4*h^2/10) for separating smoothing and estimation errors.",
+  "controls": "Same nuisance/evaluation data across all methods; no privileged mean/gradient in fitted estimator. True means and gradients used only evaluation/oracle. Report cost of nuisance data in budget.",
+  "perturbation": "Analytic family muhat=x+epsilon*v and exact ghat at eps .05,.1,.2,.4: hard plug-in bias=-.8eps/3+.4eps^2/6; corrected hard limit bias=-.4eps^2/6. Smooth target adds .4h^2/10 when eps+h<1. Independent verification needed."
+}

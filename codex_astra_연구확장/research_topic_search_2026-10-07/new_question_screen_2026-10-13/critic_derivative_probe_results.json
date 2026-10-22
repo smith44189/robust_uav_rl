@@ -1,0 +1,54 @@
+{
+  "status": "passed",
+  "checks": 20,
+  "model": "one-state discounted two-action MDP, reward a, sigmoid policy",
+  "gamma": 0.9,
+  "theta_evaluated": 0.0,
+  "construction": "Qhat=Q-epsilon*sin(4*theta/epsilon)",
+  "scope": "Analytic mechanism screen only; no learned critic, new theorem, or finite-sample performance claim.",
+  "does_not_contradict": "Functional Critic Theorem 3.2 explicitly retains gradient bias b(theta).",
+  "novelty_implication": "This example alone cannot support a new algorithm claim; occupancy-corrected PG handles it and gradient Bellman critics already exist.",
+  "rows": [
+    {
+      "epsilon": 0.1,
+      "uniform_value_error_upper_bound": 0.1,
+      "uniform_bellman_residual_upper_bound": 0.009999999999999998,
+      "true_policy_gradient_at_zero": 2.5000000000000004,
+      "functional_critic_gradient_at_zero": -1.4999999999999996,
+      "correct_occupancy_policy_gradient_at_zero": 2.5000000000000004,
+      "differentiated_residual_at_zero": -0.3999999999999999,
+      "interpretation": "Derivative error persists; correct classical PG already cancels this action-constant perturbation."
+    },
+    {
+      "epsilon": 0.01,
+      "uniform_value_error_upper_bound": 0.01,
+      "uniform_bellman_residual_upper_bound": 0.0009999999999999998,
+      "true_policy_gradient_at_zero": 2.5000000000000004,
+      "functional_critic_gradient_at_zero": -1.4999999999999996,
+      "correct_occupancy_policy_gradient_at_zero": 2.5000000000000004,
+      "differentiated_residual_at_zero": -0.3999999999999999,
+      "interpretation": "Derivative error persists; correct classical PG already cancels this action-constant perturbation."
+    },
+    {
+      "epsilon": 0.001,
+      "uniform_value_error_upper_bound": 0.001,
+      "uniform_bellman_residual_upper_bound": 9.999999999999998e-05,
+      "true_policy_gradient_at_zero": 2.5000000000000004,
+      "functional_critic_gradient_at_zero": -1.4999999999999996,
+      "correct_occupancy_policy_gradient_at_zero": 2.5000000000000004,
+      "differentiated_residual_at_zero": -0.3999999999999999,
+      "interpretation": "Derivative error persists; correct classical PG already cancels this action-constant perturbation."
+    },
+    {
+      "epsilon": 0.0001,
+      "uniform_value_error_upper_bound": 0.0001,
+      "uniform_bellman_residual_upper_bound": 9.999999999999997e-06,
+      "true_policy_gradient_at_zero": 2.5000000000000004,
+      "functional_critic_gradient_at_zero": -1.4999999999999996,
+      "correct_occupancy_policy_gradient_at_zero": 2.5000000000000004,
+      "differentiated_residual_at_zero": -0.3999999999999999,
+      "interpretation": "Derivative error persists; correct classical PG already cancels this action-constant perturbation."
+    }
+  ],
+  "source_sha256": "8422399a307ff7abe51058a8cabd869c05dcd3f2c87c118570b4a47522c23748"
+}

@@ -1,0 +1,20 @@
+{
+  "date": "2026-10-05",
+  "raw_files_immutable": true,
+  "model_timing": "Both agents observe state and sample actions simultaneously; attacker knows defender policy but does not see the defender's current action draw before acting.",
+  "normalization": "Stored state value already uses reward (1-gamma)*R. Consequently Shapley residual/(1-gamma) bounds normalized value error.",
+  "mean_preiterate_exploitability": "Mean_t max_y J(x_t,y) minus game value; each PRE-update policy is revealed to the responding attacker. Not exploitability of a hidden mixture or mean stationary policy.",
+  "projected_gradient_difference_norm": {
+    "legacy_name_is_imprecise": true,
+    "actual_definition": "L2 norm over states of [(gx_approx[s,0]-gx_approx[s,1])-(gx_exact[s,0]-gx_exact[s,1])]",
+    "correct_label": "simplex-coordinate gradient difference norm",
+    "not": "Difference of projected-gradient mappings or clipped policy updates",
+    "relation": "For two-action rows, the ambient Euclidean tangent-gradient difference norm equals this value divided by sqrt(2).",
+    "effect": "Diagnostic label only; this quantity never affects learning, stopping, metrics, or the decision."
+  },
+  "approx_step_risk_delta": "Worst-case-risk change for ONE hypothetical standard projected defender-gradient step using the checkpoint attacker. Matches next actual defender step only for simultaneous GDA checkpoints before the budget endpoint; not the actual EG or alternating update.",
+  "exact_step_risk_delta": "Same policy, same step size and projection, but using one deterministic exact BR selected by enumeration order. Other tied BR choices can yield different finite steps.",
+  "lag_only_harm": "approx_step_risk_delta>1e-10 AND exact_step_risk_delta<=1e-10. A paired counterfactual witness, not a statistical estimate, nor proof that every remaining failure is attacker lag.",
+  "diagnostic_comparison_limit": "Different methods visit different policies. Do not rank actual learning stability by the raw count of these hypothetical proposals.",
+  "cost": "A training joint-gradient call computes both players' gradients with two dense linear solves. Alternating discards the unused gradient. Equal calls does not mean equal one-sided optimized cost, rollout samples, projections, or wall time. Matrix inner gradients can be cached. Evaluation-only solves are excluded and cannot change training."
+}

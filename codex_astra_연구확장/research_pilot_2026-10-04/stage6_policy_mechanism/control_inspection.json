@@ -1,0 +1,203 @@
+{
+  "status": "completed",
+  "created_utc": "2026-10-04T15:11:42.579487+00:00",
+  "audit_type": "Read-only saved-profile inspection; no solver call, no training, no fitting",
+  "exact_case_directory": "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_pilot_2026-10-04\\stage6_policy_mechanism\\run_01\\cases\\h3_p10_delayed_c1_b1",
+  "case_id": "h3_p10_delayed_c1_b1",
+  "spec": {
+    "horizon": 3,
+    "p": 0.1,
+    "weights": [
+      0.2,
+      0.2,
+      1.0
+    ],
+    "attack_budget": 1,
+    "query_budget": 1,
+    "control_cost": 0.05,
+    "initial_support": null,
+    "initial_observation": null
+  },
+  "source_sha256": {
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_pilot_2026-10-04\\stage6_policy_mechanism\\inspect_control.py": "8fdfc13bf4573be47d4514c6f695d7350f1a8d4bc2dd59a6d100af0e3b8407d8",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_pilot_2026-10-04\\stage6_policy_mechanism\\rules.py": "f00c98a08e4c6f9ffb59ec6c7128b479acd509a294f44de35f9cc793aa0098a6",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_pilot_2026-10-04\\stage6_policy_mechanism\\protocol.json": "b27648531e884f44119cf535e22754ee8b95c2a5bdd7042f7da049ebfbffbe94",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_pilot_2026-10-04\\stage5_exact_query_game\\game.py": "a15ef2fe37ca67cb45a8ee7232d803ca4a11777a340b1ec0be04e001309a1811",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_pilot_2026-10-04\\stage6_policy_mechanism\\run_01\\cases\\h3_p10_delayed_c1_b1\\result.json": "4386dac5e67966273da1d82051c5b8953512757283e9acc1244004aac7a45aee",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_pilot_2026-10-04\\stage6_policy_mechanism\\run_01\\cases\\h3_p10_delayed_c1_b1\\alarm__optimal_control.npz": "20b160ca308fe7e1293ae6de81f56f5b281728851d3f3fef25a7d7f25e17fc5d",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_pilot_2026-10-04\\stage6_policy_mechanism\\run_01\\cases\\h3_p10_delayed_c1_b1\\alarm__simple_certificate_control.npz": "e45f9888e8ef4229a5f36e0d516593641bd43193d2db0b635d38bccfc212e3b2"
+  },
+  "sources_unchanged": true,
+  "declared_simple_controller": "Query by the frozen alarm rule; exact queried x gives u=x. Without a current query, use u=cheap y only if previous query mismatches certify all C attacks consumed, otherwise u=0.",
+  "thresholds": {
+    "numerical": 1e-09,
+    "zero_own_parent": 1e-12,
+    "deviation_detection": 1e-09,
+    "positive_joint_reach": "strictly positive; no path-probability pruning"
+  },
+  "source_simple_controller_matches_saved_realization": true,
+  "simple_controller_realization_maximum_difference": 0.0,
+  "saved_profile_checks": {
+    "direct_tree_value": 0.0587904761904762,
+    "matrix_pair_value": 0.058790476190476205,
+    "recorded_pair_value": 0.058790476190476205,
+    "maximum_payoff_difference": 6.938893903907228e-18,
+    "terminal_probability": 0.9999999999999998,
+    "positive_probability_terminal_paths": 14,
+    "control_node_probability_by_stage": {
+      "0": 1.0,
+      "1": 1.0,
+      "2": 1.0
+    }
+  },
+  "full_optimal_value": 0.05879047619047621,
+  "simple_certificate_value": 0.059650000000000016,
+  "simple_minus_optimal": 0.0008595238095238031,
+  "positive_own_control_information_sets": 26,
+  "number_of_behavior_deviations": 3,
+  "deviations": [
+    {
+      "information_set_id": 64,
+      "t": 2,
+      "observable_history": [
+        {
+          "cheap_y": 0,
+          "query": 0,
+          "exact_answer_if_queried": null,
+          "control": 0
+        },
+        {
+          "cheap_y": 1,
+          "query": 1,
+          "exact_answer_if_queried": 1,
+          "control": 1
+        }
+      ],
+      "current_cheap_y": 1,
+      "current_query": 0,
+      "current_exact_answer_if_queried": null,
+      "remaining_own_queries": 0,
+      "past_attacks_certified_by_queries": 0,
+      "own_parent_sequence": 116,
+      "own_parent_realization": 1.0,
+      "optimal_control_probabilities": {
+        "0": 0.8994708994708995,
+        "1": 0.10052910052910052
+      },
+      "simple_certificate_control_probabilities": {
+        "0": 1.0,
+        "1": 0.0
+      },
+      "small_fraction_approximation_u1": "19/189",
+      "fraction_is_only_a_numerical_description_not_an_exact_certificate": true,
+      "joint_reach_under_saved_profile": 0.017142857142857144,
+      "positive_joint_reach": true,
+      "evaluation_only_conditional_information": {
+        "true_state_one_probability": 0.525,
+        "state_remaining_attack_budget_joint_posterior": [
+          {
+            "true_state": 0,
+            "actual_remaining_attack_budget": 0,
+            "joint_reach_mass": 0.008142857142857143,
+            "conditional_probability": 0.475
+          },
+          {
+            "true_state": 1,
+            "actual_remaining_attack_budget": 0,
+            "joint_reach_mass": 0.009000000000000001,
+            "conditional_probability": 0.525
+          }
+        ],
+        "instantaneous_expected_cost_u0": 0.525,
+        "instantaneous_expected_cost_u1": 0.525,
+        "absolute_cost_difference": 0.0,
+        "instantaneous_is_terminal_cost": true,
+        "interpretation": "Computed after the run under the saved attacker/defender pair. Not supplied to the defender; not an adversary-independent posterior."
+      }
+    },
+    {
+      "information_set_id": 398,
+      "t": 2,
+      "observable_history": [
+        {
+          "cheap_y": 1,
+          "query": 1,
+          "exact_answer_if_queried": 1,
+          "control": 1
+        },
+        {
+          "cheap_y": 0,
+          "query": 0,
+          "exact_answer_if_queried": null,
+          "control": 0
+        }
+      ],
+      "current_cheap_y": 0,
+      "current_query": 0,
+      "current_exact_answer_if_queried": null,
+      "remaining_own_queries": 0,
+      "past_attacks_certified_by_queries": 0,
+      "own_parent_sequence": 680,
+      "own_parent_realization": 1.0,
+      "optimal_control_probabilities": {
+        "0": 0.9219226785364351,
+        "1": 0.07807732146356494
+      },
+      "simple_certificate_control_probabilities": {
+        "0": 1.0,
+        "1": 0.0
+      },
+      "small_fraction_approximation_u1": "2789/35721",
+      "fraction_is_only_a_numerical_description_not_an_exact_certificate": true,
+      "joint_reach_under_saved_profile": 0.0,
+      "positive_joint_reach": false,
+      "evaluation_only_conditional_information": null
+    },
+    {
+      "information_set_id": 410,
+      "t": 2,
+      "observable_history": [
+        {
+          "cheap_y": 1,
+          "query": 1,
+          "exact_answer_if_queried": 1,
+          "control": 1
+        },
+        {
+          "cheap_y": 1,
+          "query": 0,
+          "exact_answer_if_queried": null,
+          "control": 0
+        }
+      ],
+      "current_cheap_y": 1,
+      "current_query": 0,
+      "current_exact_answer_if_queried": null,
+      "remaining_own_queries": 0,
+      "past_attacks_certified_by_queries": 0,
+      "own_parent_sequence": 698,
+      "own_parent_realization": 1.0,
+      "optimal_control_probabilities": {
+        "0": 0.0,
+        "1": 1.0
+      },
+      "simple_certificate_control_probabilities": {
+        "0": 1.0,
+        "1": 0.0
+      },
+      "small_fraction_approximation_u1": "1",
+      "fraction_is_only_a_numerical_description_not_an_exact_certificate": true,
+      "joint_reach_under_saved_profile": 0.0,
+      "positive_joint_reach": false,
+      "evaluation_only_conditional_information": null
+    }
+  ],
+  "interpretation": [
+    "Own realization reach is not joint reach under a particular attacker. Both are shown; zero-joint-reach deviations are off-profile responses only.",
+    "The actual state and residual attack-budget posterior are evaluator-only quantities, never defender inputs.",
+    "At a saved-profile tie, changing the immediate control may leave loss unchanged against that same attacker; the minimax effect concerns the attacker being allowed to best-respond again.",
+    "The saved optimal controller is one LP optimum, not a unique policy or proof of an independently isolated causal memory mechanism.",
+    "A query certifies the current state, not every subsequent state after fresh process noise and possible sensor corruption.",
+    "All optimal/simple worst-case values are copied from prior validated LP/BR results. This audit itself computes only the saved joint profile and does not solve another LP."
+  ]
+}

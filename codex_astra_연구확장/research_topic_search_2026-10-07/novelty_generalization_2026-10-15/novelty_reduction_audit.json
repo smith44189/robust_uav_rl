@@ -1,0 +1,147 @@
+﻿{
+    "reviewer":  "/root/literature",
+    "date":  "2026-10-15",
+    "status":  "scoped_reduction_audit_completed_publication_novelty_unconfirmed",
+    "cutoff":  "2026-10-15",
+    "owned_outputs":  [
+                          "novelty_reduction_audit.md",
+                          "novelty_reduction_audit.json"
+                      ],
+    "scope":  "Four additional primary sources beyond the preceding three-paper ledger; actual relevant definitions/theorems read. No experiments or changes to frozen artifacts. This is not an exhaustive systematic review.",
+    "inputs":  [
+                   {
+                       "relative_path":  "../joint_regime_varying_q_2026-10-14/anisotropic_transfer.md",
+                       "sha256":  "bbdd995ac83ad3da249d412c9b39eeb9a36ff60c829be4d881f272447cb8ef3c"
+                   },
+                   {
+                       "relative_path":  "../joint_regime_varying_q_2026-10-14/reference_anchor_rate_map.md",
+                       "sha256":  "1f47ac05478670432c49bce53986a5cbabb5b4e3efb3d1e091ced30a241baf05"
+                   },
+                   {
+                       "relative_path":  "../joint_regime_varying_q_2026-10-14/literature_joint_regime.json",
+                       "sha256":  "c137b817f5adb67bd0a50597d2ec3cf756a75a00c8f4c737fc17b442d0eacb4b"
+                   }
+               ],
+    "sources":  [
+                    {
+                        "id":  "bonnans_ramirez_2005",
+                        "title":  "Perturbation analysis of second-order cone programming problems",
+                        "authors":  "J. Frederic Bonnans; Hector Ramirez C.",
+                        "publication":  "Mathematical Programming 104, 205-227; published 2005-07-14",
+                        "urls":  [
+                                     "https://link.springer.com/article/10.1007/s10107-005-0613-4",
+                                     "https://www.researchgate.net/publication/220589225_Perturbation_analysis_of_second-order_cone_programming_problems"
+                                 ],
+                        "access":  "Publisher metadata; original full manuscript uploaded by coauthor Hector Ramirez Cabrera on 2015-02-02, accessible without bypass.",
+                        "read":  "Definitions 16,22,23; Theorems 24,29,30 and adjacent proof.",
+                        "theorem":  "Thm30: nonlinear SOCP KKT strong regularity iff nondegeneracy and positive Lagrangian-plus-cone-curvature quadratic form on span(critical cone).",
+                        "direct_reduction_conditions":  "C2 data, finite conic reformulation, nondegeneracy, strong second-order condition; eta-dependent constants and comparator regularity must be established.",
+                        "verdict":  "Directly threatens local sensitivity novelty; does not automatically supply the existing non-strongly-regular class-uniform bound."
+                    },
+                    {
+                        "id":  "camilleri_etal_2022_beside",
+                        "title":  "Active Learning with Safety Constraints",
+                        "authors":  "Romain Camilleri; Andrew Wagenmaker; Jamie Morgenstern; Lalit Jain; Kevin Jamieson",
+                        "publication":  "NeurIPS 2022; exact online publication day not asserted",
+                        "urls":  [
+                                     "https://proceedings.neurips.cc/paper_files/paper/2022/file/d6929af3791b2cec21c136b573aa87f2-Paper-Conference.pdf",
+                                     "https://proceedings.neurips.cc/paper_files/paper/2022/file/d6929af3791b2cec21c136b573aa87f2-Supplemental-Conference.pdf"
+                                 ],
+                        "access":  "Official main paper and supplement.",
+                        "read":  "Section1.1; Thm1; Cor2; supplement Thm14; query-safety scope.",
+                        "theorem":  "Finite known linear measurement/decision vectors; unknown linear reward/constraint parameters; subGaussian observations. PAC output is epsilon-optimal versus original safe optimum and epsilon-relaxed-safe; experimental-design complexity depends jointly on safety and optimality gaps.",
+                        "direct_reduction_conditions":  "Need valid linear features/observation oracle, finite policy approximation, nonlinear remainder and same-eta comparator repair.",
+                        "verdict":  "Safe/optimal identification and gap-sensitive allocation are established; ordinary transition samples do not directly instantiate this linear oracle."
+                    },
+                    {
+                        "id":  "chen_etal_2024",
+                        "title":  "Robust Reinforcement Learning with General Utility",
+                        "authors":  "Ziyi Chen; Yan Wen; Zhengmian Hu; Heng Huang",
+                        "publication":  "NeurIPS 2024; official 55-page proceedings PDF; exact online day not asserted",
+                        "urls":  [
+                                     "https://proceedings.neurips.cc/paper_files/paper/2024/file/1533b2d13d0e0078fd193ec78ac3f8a5-Paper-Conference.pdf"
+                                 ],
+                        "access":  "Official full paper.",
+                        "read":  "Proposition1; Assumptions1-8; Theorems2-3; Algorithm2; Lemma3.",
+                        "theorem":  "Thm2 gives sampled stationarity under smooth bounded-score/utility assumptions. Thm3 gives global O(1/K) optimization plus solve error under additional rectangular polyhedral ambiguity and policy-path assumptions. Indicator constraint representation alone fails smoothness.",
+                        "direct_reduction_conditions":  "Match utility dependence, model uncertainty geometry, smoothness and path assumptions; supply finite-confidence same-eta transfer separately.",
+                        "verdict":  "Known-model robust nonlinear utility optimization is not itself new; current model-dependent regret/normalization is not the displayed fixed-utility specialization."
+                    },
+                    {
+                        "id":  "liu_wu_summa_zheng_2026",
+                        "title":  "Robust General Utility for Reinforcement Learning",
+                        "authors":  "Zixuan Liu; Fangzheng Wu; Brian Summa; Zizhan Zheng",
+                        "publication":  "arXiv:2608.03562v1, 2026-08-04; only v1 listed at check; venue acceptance not verified",
+                        "urls":  [
+                                     "https://arxiv.org/abs/2608.03562",
+                                     "https://arxiv.org/html/2608.03562v1"
+                                 ],
+                        "access":  "Primary arXiv HTML and version history.",
+                        "read":  "Proposition2; Assumptions1-6; Proposition5; Theorem2; B.8/Algorithm5/Theorem5.",
+                        "theorem":  "Thm2: averaged projected-gradient norm controlled by optimization, sampling and inner-residual errors under smoothness/strong inner concavity. Thm5: exact known occupancy-polytope saddle gap O(K^-1/2).",
+                        "direct_reduction_conditions":  "Hard safety/norm and model-varying utility need justified reformulation; known polytope optimization does not itself estimate transition-dependent q or same-eta optimum.",
+                        "verdict":  "Do not claim only stationarity exists; utility-ambiguity formulation is established, but inspected results do not imply the proposed eta-dependent PAC theorem."
+                    }
+                ],
+    "original_proxy_acknowledgement":  {
+                                           "source":  "https://arxiv.org/html/2604.12086v1",
+                                           "facts":  [
+                                                         "Theorem3 has finite-sample occupancy-ratio guarantees under explicit assumptions.",
+                                                         "Theorem4 has policy-gradient stationarity guarantees.",
+                                                         "The paper is not globally restricted to known reference occupancy.",
+                                                         "AppendixI robust-value-regret is distinct from fixed-r utility optimization."
+                                                     ],
+                                           "provenance":  "Previously inspected official ICLR2026 full paper and v1, recorded in immutable input ledger."
+                                       },
+    "explicit_reductions":  [
+                                {
+                                    "id":  "fixed_model_socp",
+                                    "classification":  "standard_reformulation_with_endpoint_gate",
+                                    "expression":  "sqrt(1-r^2)*norm((I-vvT)z) \u003c= r*vT*z+eta; regret epigraph replaces eta by t-V_r(P).",
+                                    "remaining_gate":  "Continuum-to-endpoint reduction must be proved for optimal Pareto policies; arbitrary candidate regret cannot be evaluated from endpoints without a separate condition."
+                                },
+                                {
+                                    "id":  "generic_curved_boundary",
+                                    "classification":  "reviewer_independent_mathematical_example_not_attributed_to_a_paper",
+                                    "problem":  "max x\u003e=0 subject to x^2+theta\u003c=eta; theta in [0,eta/2]; observe Bernoulli(1/2+theta).",
+                                    "solution":  "xstar=sqrt(eta-theta); derivative magnitude=1/(2*sqrt(eta-theta)).",
+                                    "hard_pair":  "theta1=0, theta2=4*epsilon*sqrt(eta), eta\u003c=1/4, epsilon\u003c=sqrt(eta)/8; success intervals disjoint and per-sample KL=O(eta*epsilon^2).",
+                                    "consequence":  "Standard information inequality yields Omega(log(1/delta)/(eta*epsilon^2)); confidence-upper-endpoint plug-in matches this regime. Exponent is not an RL-specific mechanism."
+                                },
+                                {
+                                    "id":  "abstract_anchor_repair",
+                                    "classification":  "standard_convex_mixing_argument",
+                                    "assumptions":  "Convex occupancy sets/regret, concave safety, bidirectional actual-policy safety transfer d, regret transfer 2*deltaF, b-safe anchor with near-safe gap M; global feasible nominal solve.",
+                                    "bound":  "excess \u003c= 4*deltaF + xi + [2*d/(eta+d-b)]*M(eta+d), with beta=eta-d and d\u003c=eta-b.",
+                                    "current_specialization":  "d=O(sqrt(eta+b)*eg+eg^2+en), M=O(sqrt(eta+b)+b), b\u003c=rho*eta yields en/sqrt(eta).",
+                                    "remaining_gate":  "Establish these particular d,M uniformly over the claimed varying-q model class; generic repair is not the novel part."
+                                }
+                            ],
+    "judgment":  {
+                     "direct_complete_corollary_established":  false,
+                     "publication_novelty_established":  false,
+                     "standalone_claims_not_supported":  [
+                                                             "New generic inverse-square/curvature exponent",
+                                                             "New confidence-set/anchor-mixing algorithm",
+                                                             "New general robust-utility formulation",
+                                                             "Actual deployment or varying q alone establishes novelty",
+                                                             "Additional multidimensional toy success proves a research contribution"
+                                                         ],
+                     "remaining_precise_candidate":  "A non-strongly-regular, class-uniform correlated-proxy geometry-to-statistics characterization, including changing q, real stationary-policy deployment and SAME eta-safe full comparator.",
+                     "closure_condition":  "If both d and M follow from an existing theorem with a short verified substitution and public constants, classify the result as a problem-specific specialization; do not rescue it by adding more toy success counts.",
+                     "continuation_condition":  "Prove and compare the exact class-uniform modulus and certified inference/computation assumptions; novelty remains conditional rather than selected."
+                 },
+    "access_limits":  [
+                          "Bonnans-Ramirez publisher full text is subscription-only; used coauthor-uploaded original manuscript, not secondary summaries.",
+                          "A 1996 INRIA version of Bonnans-Cominetti-Shapiro was found with fragmented OCR; it is not used as an asserted theorem-level reduction here.",
+                          "No claim of complete literature coverage or proof of absence."
+                      ],
+    "verification":  "JSON parsed successfully; all three frozen input hashes match. New reduction proof hash matches its checker metadata. No simulations, raw-data replay or source-paper proofs independently rerun.",
+    "reduction_followup":  {
+                               "path":  "reduction_theorem.md",
+                               "sha256":  "4781929139755bed54aa291a1ab3d134089baaf476346a48b292cc80d1d4a12c",
+                               "status":  "independent_algebra_and_scope_review_passed",
+                               "result":  "The fixed-model Pareto optimizer endpoint gate is now proved; arbitrary deployed-policy endpoint evaluation remains invalid in general."
+                           },
+    "markdown_sha256":  "0e78b68ff464f9eaef08b568f6d9a5549041b556ffabb87517dfd76200b30dbd"
+}

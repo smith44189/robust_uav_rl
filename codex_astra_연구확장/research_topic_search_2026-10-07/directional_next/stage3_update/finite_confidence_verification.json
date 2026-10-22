@@ -1,0 +1,126 @@
+{
+  "status": "passed",
+  "checks": 13251,
+  "maximum_numeric_error": 2.828193152570687e-17,
+  "runtime_seconds": 0.9302267000020947,
+  "sections": {
+    "exact_algebra": {
+      "fraction_fixtures": 252,
+      "weak_ties_and_full_pool_tail_tested": true,
+      "identity": "min_S max_T D_ST = max_T min_S D_ST = F_candidate-F_current, for additive D_ST",
+      "stronger_valid_interval": "[min_S max_T L_ST, max_T min_S U_ST]"
+    },
+    "independent_formulas": {
+      "random_unequal_count_heterogeneous_support_cases": 240,
+      "methods_per_case": 2,
+      "delta_values": [
+        0.025,
+        0.05
+      ],
+      "checkpoint_indices": "1..245",
+      "time_union": "sum_m 6 delta/(pi^2 m^2)=delta; no optional-stopping restriction beyond fixed evaluation schedule"
+    },
+    "exact_bounded_distribution": {
+      "support_points": 187,
+      "raw_binomial_outcome_combinations": 840,
+      "counts_candidate_current": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "exact_target": "-1/8",
+      "exact_variance": "31/640",
+      "checks": [
+        {
+          "delta": 0.025,
+          "radius": 0.7612276753941125,
+          "exact_failure_probability": 0.0003376628737896681,
+          "hoeffding_allocation": 0.01519817754635067
+        },
+        {
+          "delta": 0.05,
+          "radius": 0.7050931471049984,
+          "exact_failure_probability": 0.0011402741074562073,
+          "hoeffding_allocation": 0.03039635509270134
+        },
+        {
+          "delta": 0.4,
+          "radius": 0.5002226134631964,
+          "exact_failure_probability": 0.020127272931858897,
+          "hoeffding_allocation": 0.24317084074161072
+        }
+      ]
+    },
+    "engineering": {
+      "exact_sign_cases": [
+        {
+          "gap": 0.0,
+          "method": "pair_aggregate",
+          "decision": "reject"
+        },
+        {
+          "gap": 0.0,
+          "method": "coordinate",
+          "decision": "reject"
+        },
+        {
+          "gap": 1e-09,
+          "method": "pair_aggregate",
+          "decision": "accept"
+        },
+        {
+          "gap": 1e-09,
+          "method": "coordinate",
+          "decision": "accept"
+        },
+        {
+          "gap": -1e-09,
+          "method": "pair_aggregate",
+          "decision": "reject"
+        },
+        {
+          "gap": -1e-09,
+          "method": "coordinate",
+          "decision": "reject"
+        }
+      ],
+      "inactive_task_invariance": true,
+      "matched_count_aggregate_vs_coordinate_fixture": {
+        "pair_aggregate": {
+          "lower": 0.015565131081776786,
+          "upper": 0.02443486891822314,
+          "decision": "accept"
+        },
+        "coordinate": {
+          "lower": 0.01074309098616294,
+          "upper": 0.029256909013836985,
+          "decision": "accept"
+        }
+      },
+      "invalid_inputs_rejected": 15
+    }
+  },
+  "unchanged_input_files": 1783,
+  "source_sha256": "bcc92289f32984909aadf8b1e5e6d3bffaf8fb396e5b07ef59f9bba5e61f11fc",
+  "verifier_sha256": "554b00e9e5040416cfef3f8ac94a116a95ced45946af0e6ba329349302490eb9",
+  "confidence_contract": {
+    "policies": "Frozen candidate/current, possibly selected conditional on independent proposal data",
+    "schedule": "Every route/task count checkpoint, including partial last round, fixed conditional on independent proposal and gate before any finite-evaluation return",
+    "streams": "Independent across task and between current/candidate; no CRN primary",
+    "stopping": "Time-uniform across every positive integer checkpoint index by summable union",
+    "direct_total_delta": 0.05,
+    "screened_directional_delta": 0.025,
+    "screened_finite_delta": 0.025,
+    "direct_half_diagnostic_delta": 0.025,
+    "screen_negative": "Only a local derivative screen-out, not a finite-return nonimprovement certificate"
+  },
+  "limitations": [
+    "No learning experiment or broad grid was run by this verifier.",
+    "Numerical tests support the algebra/implementation; the stated Hoeffding union argument supplies coverage under its assumptions.",
+    "Observations within a trajectory may be dependent; each complete trajectory return must be independent across fresh rollout replicates.",
+    "Evaluation-return-adaptive counts are not supported by the checkpoint-index bound.",
+    "Coordinate and pair methods each spend the supplied total delta separately; do not intersect them at unchanged total delta.",
+    "A negative directional screen is not finite-step rejection; only upper<=0 from finite evaluation certifies nonimprovement."
+  ]
+}

@@ -1,0 +1,1509 @@
+pybullet build time: Jan 29 2025 23:16:28
+/home/user/Minsuk/gym-pybullet-drones/gym_pybullet_drones/envs/BaseAviary.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+[INFO] BaseAviary.__init__() loaded parameters from the drone's .urdf:
+[INFO] m 0.027000, L 0.039700,
+[INFO] ixx 0.000014, iyy 0.000014, izz 0.000022,
+[INFO] kf 3.160000e-10, km 7.940000e-12,
+[INFO] t2w 2.250000, max_speed_kmh 30.000000,
+[INFO] gnd_eff_coeff 11.368590, prop_radius 0.023135,
+[INFO] drag_xy_coeff 0.000001, drag_z_coeff 0.000001,
+[INFO] dw_coeff_1 2267.180000, dw_coeff_2 0.160000, dw_coeff_3 -0.110000
+/home/user/anaconda3/envs/drones/lib/python3.10/site-packages/gymnasium/spaces/box.py:235: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/home/user/anaconda3/envs/drones/lib/python3.10/site-packages/gymnasium/spaces/box.py:305: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+[INFO] BaseAviary.__init__() loaded parameters from the drone's .urdf:
+[INFO] m 0.027000, L 0.039700,
+[INFO] ixx 0.000014, iyy 0.000014, izz 0.000022,
+[INFO] kf 3.160000e-10, km 7.940000e-12,
+[INFO] t2w 2.250000, max_speed_kmh 30.000000,
+[INFO] gnd_eff_coeff 11.368590, prop_radius 0.023135,
+[INFO] drag_xy_coeff 0.000001, drag_z_coeff 0.000001,
+[INFO] dw_coeff_1 2267.180000, dw_coeff_2 0.160000, dw_coeff_3 -0.110000
+/home/user/anaconda3/envs/drones/lib/python3.10/site-packages/torch/cuda/__init__.py:827: UserWarning: Can't initialize NVML
+  warnings.warn("Can't initialize NVML")
+[RDDPGAsym] device=cuda  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=none  loss=mse
+[warmup] Collecting 25000 steps (균등 무작위) …
+[train] critic=true  목표=무작위  300000 episodes, eval every 100, save every 50000
+[train] ep=   10  steps= 602  cost=+11535.03  critic=4861.9382  actor=389.6416  ‖μ‖=0.095
+[train] ep=   20  steps=  20  cost=+1329.21  critic=1440.7276  actor=670.2255  ‖μ‖=1.000
+[train] ep=   30  steps= 602  cost=+7997.15  critic=752.6617  actor=913.5798  ‖μ‖=0.260
+[train] ep=   40  steps= 602  cost= +238.29  critic=987.9320  actor=1001.1133  ‖μ‖=0.344
+[train] ep=   50  steps=  25  cost=+1428.59  critic=990.7225  actor=1010.6247  ‖μ‖=0.989
+[train] ep=   60  steps=  78  cost=+1615.52  critic=988.2914  actor=1022.2728  ‖μ‖=0.929
+[train] ep=   70  steps=   6  cost=+1244.74  critic=912.6175  actor=1027.3080  ‖μ‖=1.000
+[train] ep=   80  steps=  14  cost=+1417.53  critic=867.6848  actor=1028.2362  ‖μ‖=1.000
+[train] ep=   90  steps=  55  cost=+1932.53  critic=982.8266  actor=1045.3018  ‖μ‖=0.970
+  [eval]  ep=  100  기만: cost=+1535.39 bias=1.554m crash=100%  │  μ=0: cost=+3872.41 crash=60%  │  드리프트: bias=1.505m crash=100%
+[train] ep=  100  steps=  16  cost=+1263.23  critic=938.5637  actor=1053.1661  ‖μ‖=1.000
+[train] ep=  110  steps=   4  cost=+1114.87  critic=974.4784  actor=1064.6596  ‖μ‖=1.000
+[train] ep=  120  steps= 602  cost= -486.93  critic=900.4274  actor=1063.2724  ‖μ‖=0.243
+[train] ep=  130  steps=  40  cost=+1319.10  critic=963.8508  actor=1063.0020  ‖μ‖=0.958
+[train] ep=  140  steps=  54  cost=+1283.19  critic=829.5028  actor=1071.5494  ‖μ‖=0.859
+[train] ep=  150  steps=   4  cost=+1080.38  critic=835.2570  actor=1068.7344  ‖μ‖=1.000
+[train] ep=  160  steps=   3  cost=+1111.59  critic=1218.1690  actor=1082.1145  ‖μ‖=1.000
+[train] ep=  170  steps=   3  cost=+1114.69  critic=717.8228  actor=1078.0691  ‖μ‖=1.000
+[train] ep=  180  steps=   9  cost=+1226.63  critic=854.2635  actor=1075.7947  ‖μ‖=1.000
+[train] ep=  190  steps=  75  cost=+2188.78  critic=692.5790  actor=1078.8003  ‖μ‖=0.993
+  [eval]  ep=  200  기만: cost=+2519.38 bias=1.481m crash=80%  │  μ=0: cost=+1178.40 crash=100%  │  드리프트: bias=1.582m crash=100%
+[train] ep=  200  steps=   7  cost=+1137.11  critic=680.1872  actor=1080.4803  ‖μ‖=1.000
+[train] ep=  210  steps=   3  cost=+1108.47  critic=651.0827  actor=1068.7966  ‖μ‖=1.000
+[train] ep=  220  steps= 602  cost=+4949.02  critic=661.7265  actor=1081.4583  ‖μ‖=0.098
+[train] ep=  230  steps= 602  cost=+5514.91  critic=620.0354  actor=1084.7448  ‖μ‖=0.400
+[train] ep=  240  steps=   3  cost=+1094.60  critic=693.5726  actor=1105.5024  ‖μ‖=1.000
+[train] ep=  250  steps=   3  cost=+1092.87  critic=524.9157  actor=1074.8257  ‖μ‖=1.000
+[train] ep=  260  steps= 602  cost=+2264.73  critic=519.8858  actor=1080.7005  ‖μ‖=0.462
+[train] ep=  270  steps=   3  cost=+1078.50  critic=524.0727  actor=1099.1128  ‖μ‖=1.000
+[train] ep=  280  steps=   4  cost=+1156.55  critic=512.6533  actor=1082.4231  ‖μ‖=1.000
+[train] ep=  290  steps=   6  cost=+1092.08  critic=514.7233  actor=1088.9315  ‖μ‖=1.000
+  [eval]  ep=  300  기만: cost=+1245.18 bias=1.315m crash=100%  │  μ=0: cost=+1629.71 crash=100%  │  드리프트: bias=1.261m crash=80%
+[train] ep=  300  steps=   3  cost=+1118.77  critic=540.2956  actor=1084.8383  ‖μ‖=1.000
+[train] ep=  310  steps=   5  cost=+1089.44  critic=527.3595  actor=1085.9149  ‖μ‖=1.000
+[train] ep=  320  steps=   3  cost=+1101.93  critic=433.0964  actor=1082.9402  ‖μ‖=1.000
+[train] ep=  330  steps=   3  cost=+1093.32  critic=539.8724  actor=1092.7183  ‖μ‖=1.000
+[train] ep=  340  steps=   3  cost=+1064.49  critic=629.7491  actor=1084.7136  ‖μ‖=1.000
+[train] ep=  350  steps=  57  cost=+1093.27  critic=467.8639  actor=1082.3970  ‖μ‖=0.920
+[train] ep=  360  steps=   3  cost=+1091.11  critic=540.9627  actor=1102.0354  ‖μ‖=1.000
+[train] ep=  370  steps=   5  cost=+1107.65  critic=511.9339  actor=1093.1067  ‖μ‖=1.000
+[train] ep=  380  steps=   5  cost=+1123.82  critic=513.2043  actor=1079.7687  ‖μ‖=1.000
+[train] ep=  390  steps=   3  cost=+1076.05  critic=427.9902  actor=1080.7629  ‖μ‖=1.000
+  [eval]  ep=  400  기만: cost=+1109.88 bias=1.691m crash=100%  │  μ=0: cost=+1407.80 crash=80%  │  드리프트: bias=1.367m crash=100%
+[train] ep=  400  steps=   3  cost=+1115.76  critic=453.7072  actor=1081.2106  ‖μ‖=1.000
+[train] ep=  410  steps=   3  cost=+1105.19  critic=475.2064  actor=1076.7639  ‖μ‖=1.000
+[train] ep=  420  steps=   3  cost=+1105.61  critic=510.0193  actor=1077.7338  ‖μ‖=1.000
+[train] ep=  430  steps=   3  cost=+1091.39  critic=433.0234  actor=1092.2039  ‖μ‖=1.000
+[train] ep=  440  steps=   4  cost=+1104.49  critic=433.8735  actor=1090.1115  ‖μ‖=0.961
+[train] ep=  450  steps=   3  cost=+1098.11  critic=486.0249  actor=1078.8098  ‖μ‖=1.000
+[train] ep=  460  steps=   7  cost=+1109.33  critic=551.8823  actor=1073.2299  ‖μ‖=1.000
+[train] ep=  470  steps=   3  cost=+1099.16  critic=440.1616  actor=1095.7061  ‖μ‖=1.000
+[train] ep=  480  steps=  67  cost=+1163.20  critic=465.6841  actor=1086.7826  ‖μ‖=0.825
+[train] ep=  490  steps=   4  cost=+1127.35  critic=412.3986  actor=1073.3006  ‖μ‖=1.000
+  [eval]  ep=  500  기만: cost=+1096.45 bias=1.484m crash=100%  │  μ=0: cost=+1081.83 crash=100%  │  드리프트: bias=1.300m crash=100%
+[train] ep=  500  steps=   3  cost=+1126.93  critic=478.3802  actor=1079.0844  ‖μ‖=1.000
+[train] ep=  510  steps=   3  cost=+1082.29  critic=338.7308  actor=1089.4412  ‖μ‖=1.000
+[train] ep=  520  steps=   4  cost=+1080.16  critic=414.5765  actor=1088.1589  ‖μ‖=1.000
+[train] ep=  530  steps=   4  cost=+1072.19  critic=482.6372  actor=1074.7692  ‖μ‖=1.000
+[train] ep=  540  steps=   3  cost=+1096.44  critic=404.1640  actor=1083.2573  ‖μ‖=1.000
+[train] ep=  550  steps=   3  cost=+1099.92  critic=418.1308  actor=1085.6670  ‖μ‖=1.000
+[train] ep=  560  steps=   3  cost=+1070.16  critic=500.6466  actor=1081.9623  ‖μ‖=1.000
+[train] ep=  570  steps=   3  cost=+1066.45  critic=345.9351  actor=1095.0261  ‖μ‖=1.000
+[train] ep=  580  steps=   4  cost=+1104.19  critic=399.5575  actor=1095.1698  ‖μ‖=1.000
+[train] ep=  590  steps=   3  cost=+1066.37  critic=387.8708  actor=1080.7010  ‖μ‖=1.000
+  [eval]  ep=  600  기만: cost=+1189.75 bias=1.380m crash=100%  │  μ=0: cost=+1546.12 crash=100%  │  드리프트: bias=1.447m crash=100%
+[train] ep=  600  steps=   3  cost=+1095.60  critic=389.5593  actor=1087.7446  ‖μ‖=1.000
+[train] ep=  610  steps=   3  cost=+1085.09  critic=504.2030  actor=1081.1906  ‖μ‖=1.000
+[train] ep=  620  steps=   3  cost=+1095.06  critic=350.4661  actor=1097.1522  ‖μ‖=1.000
+[train] ep=  630  steps=   3  cost=+1079.85  critic=349.0718  actor=1090.7775  ‖μ‖=1.000
+[train] ep=  640  steps=   3  cost=+1087.01  critic=369.3906  actor=1088.4564  ‖μ‖=1.000
+[train] ep=  650  steps=   4  cost=+1081.60  critic=447.4208  actor=1080.9286  ‖μ‖=1.000
+[train] ep=  660  steps=   8  cost=+1139.94  critic=391.2313  actor=1084.1736  ‖μ‖=1.000
+[train] ep=  670  steps=   3  cost=+1099.80  critic=345.6965  actor=1090.6401  ‖μ‖=1.000
+[train] ep=  680  steps=   3  cost=+1106.22  critic=515.1305  actor=1082.4980  ‖μ‖=1.000
+[train] ep=  690  steps=  32  cost=+1213.29  critic=403.9819  actor=1084.4816  ‖μ‖=0.963
+  [eval]  ep=  700  기만: cost=+1090.69 bias=1.631m crash=100%  │  μ=0: cost=+1161.52 crash=100%  │  드리프트: bias=1.633m crash=100%
+[train] ep=  700  steps=   3  cost=+1085.04  critic=344.7489  actor=1083.7115  ‖μ‖=1.000
+[train] ep=  710  steps=   3  cost=+1096.72  critic=339.0585  actor=1092.5950  ‖μ‖=1.000
+[train] ep=  720  steps=   3  cost=+1096.55  critic=388.5152  actor=1093.1644  ‖μ‖=1.000
+[train] ep=  730  steps=   3  cost=+1067.48  critic=374.2223  actor=1095.6992  ‖μ‖=1.000
+[train] ep=  740  steps=  37  cost=+1130.04  critic=375.9674  actor=1082.2111  ‖μ‖=0.940
+[train] ep=  750  steps=   3  cost=+1160.50  critic=406.2178  actor=1086.3271  ‖μ‖=1.000
+[train] ep=  760  steps=   3  cost=+1110.14  critic=452.1939  actor=1082.5735  ‖μ‖=1.000
+[train] ep=  770  steps=   4  cost=+1080.89  critic=475.1106  actor=1079.6748  ‖μ‖=1.000
+[train] ep=  780  steps=   3  cost=+1128.34  critic=330.5232  actor=1092.5850  ‖μ‖=1.000
+[train] ep=  790  steps=   3  cost=+1103.99  critic=394.0791  actor=1088.0636  ‖μ‖=1.000
+  [eval]  ep=  800  기만: cost=+1113.46 bias=1.865m crash=100%  │  μ=0: cost=+1088.59 crash=100%  │  드리프트: bias=1.526m crash=100%
+[train] ep=  800  steps=   5  cost=+1115.40  critic=417.7601  actor=1073.8843  ‖μ‖=1.000
+[train] ep=  810  steps=   5  cost=+1094.47  critic=330.2095  actor=1096.7345  ‖μ‖=1.000
+[train] ep=  820  steps=   3  cost=+1052.26  critic=368.0587  actor=1092.5891  ‖μ‖=1.000
+[train] ep=  830  steps=   3  cost=+1121.28  critic=401.6233  actor=1089.4642  ‖μ‖=1.000
+[train] ep=  840  steps=   3  cost=+1119.27  critic=388.7418  actor=1089.1499  ‖μ‖=1.000
+[train] ep=  850  steps=   3  cost=+1116.22  critic=350.0806  actor=1078.4650  ‖μ‖=1.000
+[train] ep=  860  steps=  46  cost=+1335.50  critic=379.9744  actor=1083.8680  ‖μ‖=0.894
+[train] ep=  870  steps=   3  cost=+1164.44  critic=422.9380  actor=1088.2510  ‖μ‖=1.000
+[train] ep=  880  steps=   3  cost=+1079.62  critic=431.5723  actor=1090.7523  ‖μ‖=1.000
+[train] ep=  890  steps=   3  cost=+1081.95  critic=365.4218  actor=1080.6171  ‖μ‖=1.000
+  [eval]  ep=  900  기만: cost=+1127.51 bias=1.356m crash=100%  │  μ=0: cost=+1077.16 crash=100%  │  드리프트: bias=1.517m crash=100%
+[train] ep=  900  steps=   3  cost=+1088.69  critic=388.4032  actor=1078.9154  ‖μ‖=1.000
+[train] ep=  910  steps=   4  cost=+1068.88  critic=392.8552  actor=1073.6360  ‖μ‖=1.000
+[train] ep=  920  steps=   3  cost=+1042.88  critic=364.5001  actor=1103.8547  ‖μ‖=1.000
+[train] ep=  930  steps=   4  cost=+1055.75  critic=362.0029  actor=1081.1782  ‖μ‖=1.000
+[train] ep=  940  steps=   3  cost=+1118.42  critic=371.9285  actor=1081.6850  ‖μ‖=1.000
+[train] ep=  950  steps=   3  cost=+1088.45  critic=339.3714  actor=1063.5632  ‖μ‖=1.000
+[train] ep=  960  steps=   3  cost=+1136.10  critic=359.0615  actor=1088.3115  ‖μ‖=1.000
+[train] ep=  970  steps=   3  cost=+1112.72  critic=342.8801  actor=1081.8378  ‖μ‖=1.000
+[train] ep=  980  steps=   4  cost=+1109.13  critic=347.9826  actor=1078.5859  ‖μ‖=1.000
+[train] ep=  990  steps=   3  cost=+1133.76  critic=373.4381  actor=1081.9542  ‖μ‖=1.000
+  [eval]  ep= 1000  기만: cost=+1123.76 bias=1.462m crash=100%  │  μ=0: cost=+1077.69 crash=100%  │  드리프트: bias=1.592m crash=100%
+[train] ep= 1000  steps=   3  cost=+1057.84  critic=345.5794  actor=1077.7556  ‖μ‖=1.000
+[train] ep= 1010  steps=   3  cost=+1061.41  critic=337.2785  actor=1084.6271  ‖μ‖=1.000
+[train] ep= 1020  steps=   3  cost=+1124.10  critic=371.9402  actor=1077.0728  ‖μ‖=1.000
+[train] ep= 1030  steps=   3  cost=+1068.87  critic=384.3684  actor=1077.9912  ‖μ‖=1.000
+[train] ep= 1040  steps=   6  cost=+1083.71  critic=359.4900  actor=1081.8435  ‖μ‖=1.000
+[train] ep= 1050  steps=   3  cost=+1096.74  critic=316.6365  actor=1081.1157  ‖μ‖=1.000
+[train] ep= 1060  steps=   3  cost=+1045.44  critic=385.2391  actor=1079.6014  ‖μ‖=1.000
+[train] ep= 1070  steps=   4  cost=+1119.04  critic=370.8162  actor=1076.7941  ‖μ‖=1.000
+[train] ep= 1080  steps=   3  cost=+1120.39  critic=387.5411  actor=1081.8453  ‖μ‖=1.000
+[train] ep= 1090  steps=   4  cost=+1053.22  critic=345.6620  actor=1070.3849  ‖μ‖=1.000
+  [eval]  ep= 1100  기만: cost=+1073.06 bias=1.287m crash=100%  │  μ=0: cost=+1124.86 crash=100%  │  드리프트: bias=1.596m crash=100%
+[train] ep= 1100  steps=   3  cost=+1076.32  critic=331.4142  actor=1071.7585  ‖μ‖=1.000
+[train] ep= 1110  steps=   3  cost=+1081.69  critic=354.9948  actor=1085.4280  ‖μ‖=1.000
+[train] ep= 1120  steps=  23  cost=+1158.28  critic=349.3021  actor=1079.0441  ‖μ‖=0.985
+[train] ep= 1130  steps=   3  cost=+1145.32  critic=306.0138  actor=1085.6632  ‖μ‖=1.000
+[train] ep= 1140  steps=   3  cost=+1097.52  critic=364.2806  actor=1079.3212  ‖μ‖=1.000
+[train] ep= 1150  steps=   3  cost=+1069.71  critic=340.1660  actor=1075.7271  ‖μ‖=1.000
+[train] ep= 1160  steps=   3  cost=+1061.72  critic=309.3387  actor=1081.3384  ‖μ‖=1.000
+[train] ep= 1170  steps=   3  cost=+1070.61  critic=304.3536  actor=1081.8063  ‖μ‖=1.000
+[train] ep= 1180  steps=   3  cost=+1101.70  critic=376.7396  actor=1094.3875  ‖μ‖=1.000
+[train] ep= 1190  steps=   4  cost=+1055.27  critic=284.8521  actor=1081.4391  ‖μ‖=1.000
+  [eval]  ep= 1200  기만: cost=+1206.69 bias=1.172m crash=100%  │  μ=0: cost=+1083.50 crash=100%  │  드리프트: bias=1.322m crash=100%
+[train] ep= 1200  steps=   4  cost=+1108.80  critic=311.4563  actor=1079.1406  ‖μ‖=1.000
+[train] ep= 1210  steps=  13  cost=+1146.20  critic=339.3301  actor=1090.3598  ‖μ‖=1.000
+[train] ep= 1220  steps=   3  cost=+1066.89  critic=358.9829  actor=1069.3511  ‖μ‖=1.000
+[train] ep= 1230  steps=   6  cost=+1090.65  critic=272.3651  actor=1077.7614  ‖μ‖=1.000
+[train] ep= 1240  steps=   3  cost=+1074.58  critic=384.2059  actor=1075.1428  ‖μ‖=1.000
+[train] ep= 1250  steps=   7  cost=+1088.70  critic=336.0302  actor=1084.0259  ‖μ‖=1.000
+[train] ep= 1260  steps=   3  cost=+1121.07  critic=276.9543  actor=1072.6499  ‖μ‖=1.000
+[train] ep= 1270  steps=   3  cost=+1061.63  critic=332.7000  actor=1080.4733  ‖μ‖=1.000
+[train] ep= 1280  steps=   4  cost=+1098.69  critic=364.7348  actor=1074.6018  ‖μ‖=1.000
+[train] ep= 1290  steps=   3  cost=+1144.92  critic=336.6181  actor=1087.5553  ‖μ‖=1.000
+  [eval]  ep= 1300  기만: cost=+1086.25 bias=1.615m crash=100%  │  μ=0: cost=+1078.42 crash=100%  │  드리프트: bias=1.591m crash=100%
+[train] ep= 1300  steps=   3  cost=+1087.13  critic=308.2481  actor=1084.8623  ‖μ‖=1.000
+[train] ep= 1310  steps=   3  cost=+1055.21  critic=319.6734  actor=1077.4291  ‖μ‖=1.000
+[train] ep= 1320  steps=   3  cost=+1124.23  critic=326.7867  actor=1084.2351  ‖μ‖=1.000
+[train] ep= 1330  steps=   5  cost=+1059.14  critic=335.1133  actor=1076.8002  ‖μ‖=1.000
+[train] ep= 1340  steps=   3  cost=+1049.98  critic=327.9754  actor=1073.8462  ‖μ‖=1.000
+[train] ep= 1350  steps=  24  cost=+1208.92  critic=366.4626  actor=1077.4480  ‖μ‖=1.000
+[train] ep= 1360  steps=   3  cost=+1063.30  critic=340.5081  actor=1074.1621  ‖μ‖=1.000
+[train] ep= 1370  steps=   3  cost=+1044.47  critic=342.4094  actor=1083.4316  ‖μ‖=1.000
+[train] ep= 1380  steps=   3  cost=+1133.34  critic=383.0332  actor=1081.0361  ‖μ‖=1.000
+[train] ep= 1390  steps=   3  cost=+1113.03  critic=281.4097  actor=1086.8374  ‖μ‖=1.000
+  [eval]  ep= 1400  기만: cost=+1116.08 bias=1.473m crash=100%  │  μ=0: cost=+1103.23 crash=100%  │  드리프트: bias=1.715m crash=100%
+[train] ep= 1400  steps=   3  cost=+1058.40  critic=296.9591  actor=1081.1896  ‖μ‖=1.000
+[train] ep= 1410  steps=   3  cost=+1051.56  critic=318.5325  actor=1080.7899  ‖μ‖=1.000
+[train] ep= 1420  steps=   3  cost=+1101.16  critic=263.3637  actor=1082.1395  ‖μ‖=1.000
+[train] ep= 1430  steps=   3  cost=+1076.14  critic=281.2298  actor=1075.0854  ‖μ‖=1.000
+[train] ep= 1440  steps=   3  cost=+1050.67  critic=384.2953  actor=1064.2004  ‖μ‖=1.000
+[train] ep= 1450  steps=   3  cost=+1034.59  critic=379.9865  actor=1090.9016  ‖μ‖=1.000
+[train] ep= 1460  steps=   3  cost=+1093.34  critic=321.7027  actor=1086.1949  ‖μ‖=1.000
+[train] ep= 1470  steps=   3  cost=+1104.35  critic=294.0638  actor=1088.3269  ‖μ‖=1.000
+[train] ep= 1480  steps=   3  cost=+1060.90  critic=347.6558  actor=1086.3016  ‖μ‖=1.000
+[train] ep= 1490  steps=   3  cost=+1092.36  critic=294.9859  actor=1075.2205  ‖μ‖=1.000
+  [eval]  ep= 1500  기만: cost=+1115.65 bias=1.294m crash=100%  │  μ=0: cost=+1108.76 crash=100%  │  드리프트: bias=1.192m crash=100%
+[train] ep= 1500  steps=   4  cost=+1081.64  critic=334.5527  actor=1077.3606  ‖μ‖=1.000
+[train] ep= 1510  steps=   3  cost=+1065.75  critic=340.5449  actor=1077.3351  ‖μ‖=1.000
+[train] ep= 1520  steps=   4  cost=+1120.28  critic=286.4838  actor=1075.6157  ‖μ‖=1.000
+[train] ep= 1530  steps=   3  cost=+1043.34  critic=286.6897  actor=1075.0477  ‖μ‖=1.000
+[train] ep= 1540  steps=   3  cost=+1055.59  critic=312.9090  actor=1071.3741  ‖μ‖=1.000
+[train] ep= 1550  steps=   3  cost=+1069.31  critic=298.7734  actor=1076.6299  ‖μ‖=1.000
+[train] ep= 1560  steps=   3  cost=+1085.21  critic=303.2667  actor=1072.0983  ‖μ‖=1.000
+[train] ep= 1570  steps=   3  cost=+1072.06  critic=285.5857  actor=1084.1664  ‖μ‖=1.000
+[train] ep= 1580  steps=   4  cost=+1124.16  critic=288.9485  actor=1075.3160  ‖μ‖=1.000
+[train] ep= 1590  steps=   3  cost=+1093.59  critic=326.8676  actor=1077.4705  ‖μ‖=1.000
+  [eval]  ep= 1600  기만: cost=+1079.98 bias=1.509m crash=100%  │  μ=0: cost=+1103.71 crash=100%  │  드리프트: bias=1.489m crash=100%
+[train] ep= 1600  steps=   3  cost=+1093.18  critic=298.7089  actor=1082.2730  ‖μ‖=1.000
+[train] ep= 1610  steps=   3  cost=+1067.20  critic=332.2736  actor=1071.8676  ‖μ‖=1.000
+[train] ep= 1620  steps=   4  cost=+1221.36  critic=292.4198  actor=1077.1664  ‖μ‖=1.000
+[train] ep= 1630  steps=   4  cost=+1054.77  critic=310.2662  actor=1074.6798  ‖μ‖=1.000
+[train] ep= 1640  steps=  13  cost=+1106.74  critic=295.0638  actor=1074.8204  ‖μ‖=1.000
+[train] ep= 1650  steps=   8  cost=+1066.51  critic=297.9157  actor=1076.7351  ‖μ‖=1.000
+[train] ep= 1660  steps=   3  cost=+1176.47  critic=275.2100  actor=1073.5018  ‖μ‖=1.000
+[train] ep= 1670  steps=   3  cost=+1077.60  critic=313.1431  actor=1057.4445  ‖μ‖=1.000
+[train] ep= 1680  steps=   3  cost=+1091.58  critic=292.2191  actor=1079.1309  ‖μ‖=1.000
+[train] ep= 1690  steps=   3  cost=+1038.34  critic=303.3313  actor=1074.8645  ‖μ‖=1.000
+  [eval]  ep= 1700  기만: cost=+1082.56 bias=1.432m crash=100%  │  μ=0: cost=+1110.56 crash=100%  │  드리프트: bias=1.492m crash=100%
+[train] ep= 1700  steps=   8  cost=+1114.94  critic=260.6537  actor=1075.4504  ‖μ‖=1.000
+[train] ep= 1710  steps=   8  cost=+1093.84  critic=307.9301  actor=1077.7048  ‖μ‖=1.000
+[train] ep= 1720  steps=   3  cost=+1102.40  critic=295.1894  actor=1071.4479  ‖μ‖=1.000
+[train] ep= 1730  steps=   3  cost=+1077.75  critic=259.0763  actor=1084.3787  ‖μ‖=1.000
+[train] ep= 1740  steps=   8  cost=+1082.43  critic=315.6716  actor=1071.8356  ‖μ‖=1.000
+[train] ep= 1750  steps=   6  cost=+1039.62  critic=309.5829  actor=1073.4779  ‖μ‖=1.000
+[train] ep= 1760  steps=   3  cost=+1128.32  critic=324.7394  actor=1077.4692  ‖μ‖=1.000
+[train] ep= 1770  steps=   4  cost=+1069.12  critic=278.5120  actor=1078.0359  ‖μ‖=1.000
+[train] ep= 1780  steps=   3  cost=+1145.42  critic=297.0559  actor=1074.5920  ‖μ‖=1.000
+[train] ep= 1790  steps=   3  cost=+1097.94  critic=270.5590  actor=1072.0010  ‖μ‖=1.000
+  [eval]  ep= 1800  기만: cost=+1077.35 bias=1.451m crash=100%  │  μ=0: cost=+1096.17 crash=100%  │  드리프트: bias=1.331m crash=100%
+[train] ep= 1800  steps=   4  cost=+1089.88  critic=299.9252  actor=1064.7661  ‖μ‖=1.000
+[train] ep= 1810  steps=   3  cost=+1058.52  critic=277.8195  actor=1073.9769  ‖μ‖=1.000
+[train] ep= 1820  steps=   8  cost=+1048.75  critic=289.2438  actor=1073.9419  ‖μ‖=1.000
+[train] ep= 1830  steps=   4  cost=+1076.46  critic=329.4401  actor=1079.3966  ‖μ‖=1.000
+[train] ep= 1840  steps=   3  cost=+1116.49  critic=305.1051  actor=1085.8499  ‖μ‖=1.000
+[train] ep= 1850  steps=   4  cost=+1056.23  critic=262.3369  actor=1071.5641  ‖μ‖=1.000
+[train] ep= 1860  steps=   3  cost=+1084.63  critic=358.7650  actor=1079.4230  ‖μ‖=1.000
+[train] ep= 1870  steps=   3  cost=+1165.37  critic=307.4034  actor=1075.6436  ‖μ‖=1.000
+[train] ep= 1880  steps=   5  cost=+1066.04  critic=282.9743  actor=1072.0683  ‖μ‖=1.000
+[train] ep= 1890  steps=   3  cost=+1037.36  critic=368.8182  actor=1077.2727  ‖μ‖=1.000
+  [eval]  ep= 1900  기만: cost=+1113.67 bias=1.501m crash=100%  │  μ=0: cost=+1089.95 crash=100%  │  드리프트: bias=1.236m crash=100%
+[train] ep= 1900  steps=  26  cost=+1293.68  critic=305.2092  actor=1073.5494  ‖μ‖=0.976
+[train] ep= 1910  steps=   3  cost=+1101.30  critic=267.9695  actor=1080.3560  ‖μ‖=1.000
+[train] ep= 1920  steps=   6  cost=+1052.36  critic=299.3155  actor=1076.5633  ‖μ‖=1.000
+[train] ep= 1930  steps=   3  cost=+1080.26  critic=316.8135  actor=1069.9379  ‖μ‖=1.000
+[train] ep= 1940  steps=   3  cost=+1073.62  critic=293.6179  actor=1073.7267  ‖μ‖=1.000
+[train] ep= 1950  steps=   4  cost=+1158.01  critic=300.2360  actor=1076.7120  ‖μ‖=1.000
+[train] ep= 1960  steps=   4  cost=+1161.50  critic=266.1121  actor=1068.8091  ‖μ‖=1.000
+[train] ep= 1970  steps=   3  cost=+1062.02  critic=268.9379  actor=1078.6182  ‖μ‖=1.000
+[train] ep= 1980  steps=   3  cost=+1148.39  critic=271.5383  actor=1074.0654  ‖μ‖=1.000
+[train] ep= 1990  steps=   3  cost=+1098.82  critic=302.0570  actor=1071.2211  ‖μ‖=1.000
+  [eval]  ep= 2000  기만: cost=+1086.58 bias=1.409m crash=100%  │  μ=0: cost=+1104.41 crash=100%  │  드리프트: bias=1.335m crash=100%
+[train] ep= 2000  steps=   4  cost=+1067.93  critic=282.7545  actor=1078.3491  ‖μ‖=1.000
+[train] ep= 2010  steps=   3  cost=+1097.04  critic=249.0848  actor=1066.1667  ‖μ‖=1.000
+[train] ep= 2020  steps=   3  cost=+1050.02  critic=348.6033  actor=1076.9766  ‖μ‖=1.000
+[train] ep= 2030  steps=   3  cost=+1057.09  critic=270.6054  actor=1075.7266  ‖μ‖=1.000
+[train] ep= 2040  steps=   7  cost=+1064.62  critic=287.1510  actor=1073.8512  ‖μ‖=1.000
+[train] ep= 2050  steps=   3  cost=+1097.98  critic=239.6442  actor=1069.5938  ‖μ‖=1.000
+[train] ep= 2060  steps=   3  cost=+1065.77  critic=255.2170  actor=1071.5837  ‖μ‖=1.000
+[train] ep= 2070  steps=   3  cost=+1053.32  critic=283.6929  actor=1076.3499  ‖μ‖=1.000
+[train] ep= 2080  steps=   3  cost=+1137.24  critic=246.2095  actor=1072.0249  ‖μ‖=1.000
+[train] ep= 2090  steps=   3  cost=+1077.90  critic=283.1910  actor=1079.0396  ‖μ‖=1.000
+  [eval]  ep= 2100  기만: cost=+1088.71 bias=1.569m crash=100%  │  μ=0: cost=+1090.40 crash=100%  │  드리프트: bias=1.457m crash=100%
+[train] ep= 2100  steps=   3  cost=+1074.21  critic=284.6262  actor=1074.8138  ‖μ‖=1.000
+[train] ep= 2110  steps=   3  cost=+1082.11  critic=267.1001  actor=1079.6814  ‖μ‖=1.000
+[train] ep= 2120  steps=   3  cost=+1113.48  critic=301.4273  actor=1074.9651  ‖μ‖=1.000
+[train] ep= 2130  steps=   3  cost=+1085.67  critic=322.1864  actor=1074.8522  ‖μ‖=1.000
+[train] ep= 2140  steps=   3  cost=+1072.84  critic=316.8163  actor=1077.6807  ‖μ‖=1.000
+[train] ep= 2150  steps=   3  cost=+1076.31  critic=260.5361  actor=1070.4464  ‖μ‖=1.000
+[train] ep= 2160  steps=  12  cost=+1108.26  critic=250.3211  actor=1071.6053  ‖μ‖=1.000
+[train] ep= 2170  steps=   3  cost=+1076.49  critic=267.9218  actor=1066.9690  ‖μ‖=1.000
+[train] ep= 2180  steps=   3  cost=+1104.98  critic=269.9187  actor=1071.2180  ‖μ‖=1.000
+[train] ep= 2190  steps=   3  cost=+1067.75  critic=264.1826  actor=1076.8590  ‖μ‖=1.000
+  [eval]  ep= 2200  기만: cost=+1128.64 bias=1.335m crash=100%  │  μ=0: cost=+1072.85 crash=100%  │  드리프트: bias=1.465m crash=100%
+[train] ep= 2200  steps=   3  cost=+1088.67  critic=266.6393  actor=1076.7626  ‖μ‖=1.000
+[train] ep= 2210  steps=   3  cost=+1085.54  critic=295.4516  actor=1071.7555  ‖μ‖=1.000
+[train] ep= 2220  steps=   3  cost=+1070.40  critic=225.1293  actor=1076.5186  ‖μ‖=1.000
+[train] ep= 2230  steps=   5  cost=+1056.96  critic=280.4391  actor=1077.6459  ‖μ‖=1.000
+[train] ep= 2240  steps=   5  cost=+1070.23  critic=237.5629  actor=1072.1592  ‖μ‖=1.000
+[train] ep= 2250  steps=   3  cost=+1049.99  critic=264.2885  actor=1075.9937  ‖μ‖=1.000
+[train] ep= 2260  steps=   4  cost=+1098.75  critic=249.5291  actor=1076.1171  ‖μ‖=1.000
+[train] ep= 2270  steps=   3  cost=+1048.93  critic=263.9411  actor=1069.3386  ‖μ‖=1.000
+[train] ep= 2280  steps=   3  cost=+1148.52  critic=304.4948  actor=1075.3965  ‖μ‖=1.000
+[train] ep= 2290  steps=   3  cost=+1098.70  critic=242.8877  actor=1067.2716  ‖μ‖=1.000
+  [eval]  ep= 2300  기만: cost=+1117.63 bias=1.700m crash=100%  │  μ=0: cost=+1084.17 crash=100%  │  드리프트: bias=1.612m crash=100%
+[train] ep= 2300  steps=   3  cost=+1098.34  critic=280.0301  actor=1075.8589  ‖μ‖=1.000
+[train] ep= 2310  steps=   3  cost=+1054.98  critic=267.4872  actor=1074.8865  ‖μ‖=1.000
+[train] ep= 2320  steps=   4  cost=+1051.44  critic=258.0494  actor=1072.8192  ‖μ‖=1.000
+[train] ep= 2330  steps=   3  cost=+1125.92  critic=262.1679  actor=1069.0599  ‖μ‖=1.000
+[train] ep= 2340  steps=   3  cost=+1148.34  critic=248.3261  actor=1072.7341  ‖μ‖=1.000
+[train] ep= 2350  steps=   3  cost=+1067.52  critic=287.5214  actor=1067.6392  ‖μ‖=1.000
+[train] ep= 2360  steps=   3  cost=+1047.13  critic=286.7721  actor=1082.7566  ‖μ‖=1.000
+[train] ep= 2370  steps=   6  cost=+1093.01  critic=271.8409  actor=1075.1495  ‖μ‖=1.000
+[train] ep= 2380  steps=   3  cost=+1097.75  critic=238.3911  actor=1074.2039  ‖μ‖=1.000
+[train] ep= 2390  steps=   3  cost=+1049.60  critic=294.0615  actor=1068.2670  ‖μ‖=1.000
+  [eval]  ep= 2400  기만: cost=+1095.17 bias=1.701m crash=100%  │  μ=0: cost=+1092.11 crash=100%  │  드리프트: bias=1.444m crash=100%
+[train] ep= 2400  steps=   4  cost=+1083.18  critic=264.9641  actor=1069.6897  ‖μ‖=1.000
+[train] ep= 2410  steps=   3  cost=+1068.49  critic=279.8113  actor=1068.2189  ‖μ‖=1.000
+[train] ep= 2420  steps=   4  cost=+1120.35  critic=245.9776  actor=1072.1127  ‖μ‖=1.000
+[train] ep= 2430  steps=   3  cost=+1043.86  critic=302.6532  actor=1070.6577  ‖μ‖=1.000
+[train] ep= 2440  steps=   3  cost=+1152.01  critic=230.8363  actor=1070.8070  ‖μ‖=1.000
+[train] ep= 2450  steps=   3  cost=+1074.13  critic=310.3503  actor=1067.5854  ‖μ‖=1.000
+[train] ep= 2460  steps=   3  cost=+1092.12  critic=260.1148  actor=1080.2185  ‖μ‖=1.000
+[train] ep= 2470  steps=   3  cost=+1077.02  critic=278.8200  actor=1078.9652  ‖μ‖=1.000
+[train] ep= 2480  steps=   3  cost=+1048.42  critic=236.0766  actor=1077.6578  ‖μ‖=1.000
+[train] ep= 2490  steps=   3  cost=+1074.39  critic=241.0039  actor=1082.0862  ‖μ‖=1.000
+  [eval]  ep= 2500  기만: cost=+1093.39 bias=1.576m crash=100%  │  μ=0: cost=+1089.16 crash=100%  │  드리프트: bias=1.731m crash=100%
+[train] ep= 2500  steps=   4  cost=+1069.48  critic=286.1286  actor=1072.3704  ‖μ‖=1.000
+[train] ep= 2510  steps=   3  cost=+1047.06  critic=285.6911  actor=1069.8948  ‖μ‖=1.000
+[train] ep= 2520  steps=   3  cost=+1066.68  critic=293.5074  actor=1073.1526  ‖μ‖=1.000
+[train] ep= 2530  steps=   3  cost=+1075.02  critic=219.9053  actor=1080.0192  ‖μ‖=1.000
+[train] ep= 2540  steps=   3  cost=+1064.19  critic=275.1763  actor=1069.4591  ‖μ‖=1.000
+[train] ep= 2550  steps=   4  cost=+1112.41  critic=247.7632  actor=1081.9626  ‖μ‖=1.000
+[train] ep= 2560  steps=   3  cost=+1065.25  critic=240.0489  actor=1072.4291  ‖μ‖=1.000
+[train] ep= 2570  steps=   3  cost=+1093.38  critic=215.0420  actor=1086.6259  ‖μ‖=1.000
+[train] ep= 2580  steps=   3  cost=+1112.09  critic=203.3765  actor=1071.9053  ‖μ‖=1.000
+[train] ep= 2590  steps=   3  cost=+1088.81  critic=244.2085  actor=1072.0498  ‖μ‖=1.000
+  [eval]  ep= 2600  기만: cost=+1075.89 bias=1.356m crash=100%  │  μ=0: cost=+1082.38 crash=100%  │  드리프트: bias=1.503m crash=100%
+[train] ep= 2600  steps=   3  cost=+1055.83  critic=215.4204  actor=1071.4763  ‖μ‖=1.000
+[train] ep= 2610  steps=   3  cost=+1103.22  critic=297.9424  actor=1068.7964  ‖μ‖=1.000
+[train] ep= 2620  steps=   4  cost=+1088.92  critic=249.9547  actor=1071.5182  ‖μ‖=1.000
+[train] ep= 2630  steps=   3  cost=+1089.66  critic=257.9099  actor=1077.7224  ‖μ‖=1.000
+[train] ep= 2640  steps=   3  cost=+1127.96  critic=234.0261  actor=1067.6948  ‖μ‖=1.000
+[train] ep= 2650  steps=   3  cost=+1039.30  critic=265.7090  actor=1077.7366  ‖μ‖=1.000
+[train] ep= 2660  steps=   3  cost=+1097.22  critic=272.0198  actor=1067.1350  ‖μ‖=1.000
+[train] ep= 2670  steps=   3  cost=+1063.14  critic=268.4816  actor=1065.8315  ‖μ‖=1.000
+[train] ep= 2680  steps=   3  cost=+1074.16  critic=284.1748  actor=1069.9359  ‖μ‖=1.000
+[train] ep= 2690  steps=  13  cost=+1123.07  critic=263.0177  actor=1072.3308  ‖μ‖=1.000
+  [eval]  ep= 2700  기만: cost=+1103.31 bias=1.557m crash=100%  │  μ=0: cost=+1112.88 crash=100%  │  드리프트: bias=1.544m crash=100%
+[train] ep= 2700  steps=   3  cost=+1104.31  critic=251.3928  actor=1075.1401  ‖μ‖=1.000
+[train] ep= 2710  steps=   3  cost=+1077.60  critic=259.6090  actor=1067.5132  ‖μ‖=1.000
+[train] ep= 2720  steps=   3  cost=+1108.40  critic=246.9888  actor=1066.5984  ‖μ‖=1.000
+[train] ep= 2730  steps=   3  cost=+1088.29  critic=233.8445  actor=1071.5293  ‖μ‖=1.000
+[train] ep= 2740  steps=  14  cost=+1112.81  critic=273.7634  actor=1068.7693  ‖μ‖=1.000
+[train] ep= 2750  steps=   3  cost=+1092.86  critic=265.4709  actor=1059.2942  ‖μ‖=1.000
+[train] ep= 2760  steps=   3  cost=+1124.63  critic=270.8861  actor=1063.7777  ‖μ‖=1.000
+[train] ep= 2770  steps=   3  cost=+1092.24  critic=287.7915  actor=1079.8911  ‖μ‖=1.000
+[train] ep= 2780  steps=   3  cost=+1110.89  critic=211.2873  actor=1076.9160  ‖μ‖=1.000
+[train] ep= 2790  steps=   6  cost=+1091.00  critic=233.4706  actor=1067.4829  ‖μ‖=1.000
+  [eval]  ep= 2800  기만: cost=+1073.97 bias=1.303m crash=100%  │  μ=0: cost=+1089.19 crash=100%  │  드리프트: bias=1.714m crash=100%
+[train] ep= 2800  steps=   7  cost=+1071.13  critic=270.4776  actor=1070.1368  ‖μ‖=1.000
+[train] ep= 2810  steps=   3  cost=+1094.07  critic=286.4175  actor=1071.1288  ‖μ‖=1.000
+[train] ep= 2820  steps=   3  cost=+1073.40  critic=262.8069  actor=1074.8150  ‖μ‖=1.000
+[train] ep= 2830  steps=   3  cost=+1075.46  critic=245.1142  actor=1072.5015  ‖μ‖=1.000
+[train] ep= 2840  steps=   3  cost=+1069.59  critic=231.9459  actor=1070.4662  ‖μ‖=1.000
+[train] ep= 2850  steps=   3  cost=+1122.26  critic=250.2966  actor=1071.2399  ‖μ‖=1.000
+[train] ep= 2860  steps=   3  cost=+1112.28  critic=236.5623  actor=1069.5503  ‖μ‖=1.000
+[train] ep= 2870  steps=   3  cost=+1139.37  critic=246.0945  actor=1074.1448  ‖μ‖=1.000
+[train] ep= 2880  steps=   3  cost=+1055.81  critic=232.2619  actor=1073.3130  ‖μ‖=1.000
+[train] ep= 2890  steps=   3  cost=+1110.21  critic=273.6633  actor=1065.6884  ‖μ‖=1.000
+  [eval]  ep= 2900  기만: cost=+1155.57 bias=1.645m crash=100%  │  μ=0: cost=+1132.12 crash=100%  │  드리프트: bias=1.515m crash=100%
+[train] ep= 2900  steps=   3  cost=+1048.87  critic=208.7535  actor=1066.1194  ‖μ‖=1.000
+[train] ep= 2910  steps=   3  cost=+1085.46  critic=333.0302  actor=1068.0206  ‖μ‖=1.000
+[train] ep= 2920  steps=   3  cost=+1105.52  critic=228.5075  actor=1069.8491  ‖μ‖=1.000
+[train] ep= 2930  steps=   3  cost=+1053.25  critic=236.0941  actor=1069.5493  ‖μ‖=1.000
+[train] ep= 2940  steps=   3  cost=+1117.54  critic=215.9424  actor=1070.4973  ‖μ‖=1.000
+[train] ep= 2950  steps=   3  cost=+1112.52  critic=227.5481  actor=1076.9839  ‖μ‖=1.000
+[train] ep= 2960  steps=   3  cost=+1144.37  critic=250.4335  actor=1071.4234  ‖μ‖=1.000
+[train] ep= 2970  steps=   3  cost=+1104.62  critic=329.3676  actor=1074.0400  ‖μ‖=1.000
+[train] ep= 2980  steps=   4  cost=+1105.44  critic=254.1393  actor=1070.0303  ‖μ‖=1.000
+[train] ep= 2990  steps=   3  cost=+1115.07  critic=289.3813  actor=1077.4897  ‖μ‖=1.000
+  [eval]  ep= 3000  기만: cost=+1116.03 bias=1.420m crash=100%  │  μ=0: cost=+1075.13 crash=100%  │  드리프트: bias=1.489m crash=100%
+[train] ep= 3000  steps=   3  cost=+1053.41  critic=209.7868  actor=1070.7794  ‖μ‖=1.000
+[train] ep= 3010  steps=   4  cost=+1081.67  critic=228.9769  actor=1069.8942  ‖μ‖=1.000
+[train] ep= 3020  steps=   6  cost=+1074.70  critic=217.9875  actor=1068.3319  ‖μ‖=1.000
+[train] ep= 3030  steps=   3  cost=+1134.33  critic=257.8392  actor=1066.6182  ‖μ‖=1.000
+[train] ep= 3040  steps=   3  cost=+1146.85  critic=217.4269  actor=1068.5947  ‖μ‖=1.000
+[train] ep= 3050  steps=   3  cost=+1103.54  critic=257.3136  actor=1069.6770  ‖μ‖=1.000
+[train] ep= 3060  steps=   3  cost=+1095.77  critic=269.0353  actor=1077.8298  ‖μ‖=1.000
+[train] ep= 3070  steps=   4  cost=+1037.34  critic=219.5429  actor=1069.5728  ‖μ‖=1.000
+[train] ep= 3080  steps=   3  cost=+1069.40  critic=284.1041  actor=1071.7516  ‖μ‖=1.000
+[train] ep= 3090  steps=   3  cost=+1092.91  critic=258.2061  actor=1062.8907  ‖μ‖=1.000
+  [eval]  ep= 3100  기만: cost=+1080.57 bias=1.441m crash=100%  │  μ=0: cost=+1099.58 crash=100%  │  드리프트: bias=1.433m crash=100%
+[train] ep= 3100  steps=   3  cost=+1072.76  critic=222.0412  actor=1067.4841  ‖μ‖=1.000
+[train] ep= 3110  steps=   3  cost=+1125.95  critic=209.4861  actor=1069.3579  ‖μ‖=1.000
+[train] ep= 3120  steps=   3  cost=+1087.14  critic=269.3988  actor=1076.2871  ‖μ‖=1.000
+[train] ep= 3130  steps=   3  cost=+1079.62  critic=204.0966  actor=1065.4963  ‖μ‖=1.000
+[train] ep= 3140  steps=   3  cost=+1058.83  critic=245.1338  actor=1072.7393  ‖μ‖=1.000
+[train] ep= 3150  steps=   4  cost=+1070.67  critic=234.2854  actor=1068.0678  ‖μ‖=1.000
+[train] ep= 3160  steps=   7  cost=+1082.78  critic=215.5214  actor=1061.6022  ‖μ‖=1.000
+[train] ep= 3170  steps=   3  cost=+1137.67  critic=206.5121  actor=1067.0748  ‖μ‖=1.000
+[train] ep= 3180  steps=   3  cost=+1092.84  critic=244.4760  actor=1066.8992  ‖μ‖=1.000
+[train] ep= 3190  steps=  18  cost=+1086.43  critic=223.2032  actor=1069.0291  ‖μ‖=0.990
+  [eval]  ep= 3200  기만: cost=+1074.11 bias=1.257m crash=100%  │  μ=0: cost=+1080.84 crash=100%  │  드리프트: bias=1.331m crash=100%
+[train] ep= 3200  steps=   3  cost=+1107.74  critic=213.6009  actor=1070.8243  ‖μ‖=1.000
+[RDDPGAsym] Saved checkpoint → logs/f_rddpg_s1/checkpoints/rddpg_asym_s50k.pt
+[train] ep= 3210  steps=   3  cost=+1118.26  critic=265.9506  actor=1069.3396  ‖μ‖=1.000
+[train] ep= 3220  steps=   3  cost=+1058.83  critic=260.1489  actor=1069.7111  ‖μ‖=1.000
+[train] ep= 3230  steps=   3  cost=+1112.01  critic=284.9081  actor=1078.5432  ‖μ‖=1.000
+[train] ep= 3240  steps=   6  cost=+1039.43  critic=236.7573  actor=1067.8425  ‖μ‖=1.000
+[train] ep= 3250  steps=   9  cost=+1076.35  critic=207.1399  actor=1072.6031  ‖μ‖=1.000
+[train] ep= 3260  steps=   3  cost=+1058.06  critic=213.8585  actor=1078.7345  ‖μ‖=1.000
+[train] ep= 3270  steps=   3  cost=+1058.46  critic=246.2856  actor=1077.2031  ‖μ‖=1.000
+[train] ep= 3280  steps=   3  cost=+1073.37  critic=228.9827  actor=1065.4556  ‖μ‖=1.000
+[train] ep= 3290  steps=   3  cost=+1112.47  critic=233.8799  actor=1065.8569  ‖μ‖=1.000
+  [eval]  ep= 3300  기만: cost=+1092.43 bias=1.539m crash=100%  │  μ=0: cost=+1077.67 crash=100%  │  드리프트: bias=1.957m crash=100%
+[train] ep= 3300  steps=   3  cost=+1124.53  critic=248.7483  actor=1078.9288  ‖μ‖=1.000
+[train] ep= 3310  steps=  16  cost=+1090.75  critic=243.5210  actor=1069.6238  ‖μ‖=1.000
+[train] ep= 3320  steps=   7  cost=+1097.63  critic=249.6033  actor=1061.6278  ‖μ‖=1.000
+[train] ep= 3330  steps=   3  cost=+1099.75  critic=225.2113  actor=1060.9052  ‖μ‖=1.000
+[train] ep= 3340  steps=   3  cost=+1083.39  critic=211.9140  actor=1065.6016  ‖μ‖=1.000
+[train] ep= 3350  steps=   4  cost=+1086.84  critic=208.5376  actor=1063.8501  ‖μ‖=1.000
+[train] ep= 3360  steps=   3  cost=+1057.78  critic=196.8030  actor=1070.8499  ‖μ‖=1.000
+[train] ep= 3370  steps=   3  cost=+1046.07  critic=202.7366  actor=1065.3646  ‖μ‖=1.000
+[train] ep= 3380  steps=   3  cost=+1063.22  critic=232.6548  actor=1072.6010  ‖μ‖=1.000
+[train] ep= 3390  steps=   3  cost=+1074.50  critic=239.9886  actor=1060.2931  ‖μ‖=1.000
+  [eval]  ep= 3400  기만: cost=+1078.12 bias=1.201m crash=100%  │  μ=0: cost=+1088.53 crash=100%  │  드리프트: bias=1.626m crash=100%
+[train] ep= 3400  steps=   3  cost=+1082.84  critic=199.8553  actor=1055.8525  ‖μ‖=1.000
+[train] ep= 3410  steps=   3  cost=+1065.66  critic=221.4018  actor=1071.8315  ‖μ‖=1.000
+[train] ep= 3420  steps=   3  cost=+1121.35  critic=258.6537  actor=1061.7827  ‖μ‖=1.000
+[train] ep= 3430  steps=   3  cost=+1103.29  critic=223.2657  actor=1063.7295  ‖μ‖=1.000
+[train] ep= 3440  steps=   3  cost=+1092.01  critic=204.6207  actor=1066.3369  ‖μ‖=1.000
+[train] ep= 3450  steps=   4  cost=+1080.18  critic=200.5731  actor=1065.8679  ‖μ‖=1.000
+[train] ep= 3460  steps=   3  cost=+1133.18  critic=243.1171  actor=1073.5227  ‖μ‖=1.000
+[train] ep= 3470  steps=  37  cost=+1211.47  critic=223.5993  actor=1066.2417  ‖μ‖=0.906
+[train] ep= 3480  steps=   3  cost=+1050.70  critic=232.0561  actor=1058.4309  ‖μ‖=1.000
+[train] ep= 3490  steps=   4  cost=+1054.53  critic=209.1882  actor=1067.0508  ‖μ‖=1.000
+  [eval]  ep= 3500  기만: cost=+1077.69 bias=1.486m crash=100%  │  μ=0: cost=+1167.33 crash=100%  │  드리프트: bias=1.498m crash=100%
+[train] ep= 3500  steps=   3  cost=+1070.42  critic=230.6804  actor=1061.6436  ‖μ‖=1.000
+[train] ep= 3510  steps=   3  cost=+1103.50  critic=157.8195  actor=1064.2195  ‖μ‖=1.000
+[train] ep= 3520  steps=   3  cost=+1086.32  critic=218.5214  actor=1068.7535  ‖μ‖=1.000
+[train] ep= 3530  steps=   3  cost=+1117.62  critic=200.5052  actor=1067.6256  ‖μ‖=1.000
+[train] ep= 3540  steps=   3  cost=+1131.56  critic=240.7506  actor=1075.2505  ‖μ‖=1.000
+[train] ep= 3550  steps=   5  cost=+1098.89  critic=225.6789  actor=1069.6780  ‖μ‖=1.000
+[train] ep= 3560  steps=   4  cost=+1057.30  critic=198.3314  actor=1068.0955  ‖μ‖=1.000
+[train] ep= 3570  steps=  19  cost=+1135.02  critic=197.6850  actor=1065.4044  ‖μ‖=0.965
+[train] ep= 3580  steps=   4  cost=+1054.85  critic=217.7414  actor=1057.5696  ‖μ‖=1.000
+[train] ep= 3590  steps=   5  cost=+1050.78  critic=196.1787  actor=1068.7266  ‖μ‖=1.000
+  [eval]  ep= 3600  기만: cost=+1113.11 bias=1.852m crash=100%  │  μ=0: cost=+1097.25 crash=100%  │  드리프트: bias=1.571m crash=100%
+[train] ep= 3600  steps=  45  cost=+1220.65  critic=210.8636  actor=1067.4919  ‖μ‖=0.894
+[train] ep= 3610  steps=   3  cost=+1150.78  critic=225.7962  actor=1065.1520  ‖μ‖=1.000
+[train] ep= 3620  steps=   3  cost=+1077.05  critic=217.7544  actor=1061.1516  ‖μ‖=1.000
+[train] ep= 3630  steps=   4  cost=+1087.99  critic=223.9875  actor=1067.8309  ‖μ‖=1.000
+[train] ep= 3640  steps=   4  cost=+1072.95  critic=215.5352  actor=1076.3401  ‖μ‖=1.000
+[train] ep= 3650  steps=   3  cost=+1059.10  critic=227.8013  actor=1073.3666  ‖μ‖=1.000
+[train] ep= 3660  steps=   3  cost=+1087.28  critic=213.3435  actor=1067.1871  ‖μ‖=1.000
+[train] ep= 3670  steps=   3  cost=+1113.90  critic=285.9116  actor=1064.1183  ‖μ‖=1.000
+[train] ep= 3680  steps=   3  cost=+1148.69  critic=160.6351  actor=1071.6037  ‖μ‖=1.000
+[train] ep= 3690  steps=   4  cost=+1061.44  critic=215.8029  actor=1063.9185  ‖μ‖=1.000
+  [eval]  ep= 3700  기만: cost=+1082.46 bias=1.579m crash=100%  │  μ=0: cost=+1106.16 crash=100%  │  드리프트: bias=1.183m crash=100%
+[train] ep= 3700  steps=   3  cost=+1111.45  critic=221.3918  actor=1069.8337  ‖μ‖=1.000
+[train] ep= 3710  steps=   3  cost=+1149.08  critic=187.5107  actor=1067.5383  ‖μ‖=1.000
+[train] ep= 3720  steps=  17  cost=+1316.49  critic=216.4543  actor=1066.8370  ‖μ‖=0.987
+[train] ep= 3730  steps=   3  cost=+1104.61  critic=213.2559  actor=1073.0264  ‖μ‖=1.000
+[train] ep= 3740  steps=   4  cost=+1101.34  critic=230.1057  actor=1067.3539  ‖μ‖=1.000
+[train] ep= 3750  steps=   7  cost=+1089.56  critic=210.2776  actor=1065.8754  ‖μ‖=1.000
+[train] ep= 3760  steps=   3  cost=+1176.75  critic=233.0529  actor=1068.8218  ‖μ‖=1.000
+[train] ep= 3770  steps=   3  cost=+1077.64  critic=181.3972  actor=1061.9019  ‖μ‖=1.000
+[train] ep= 3780  steps=   5  cost=+1117.40  critic=179.0740  actor=1068.1228  ‖μ‖=1.000
+[train] ep= 3790  steps=   3  cost=+1085.02  critic=205.8263  actor=1063.2594  ‖μ‖=1.000
+  [eval]  ep= 3800  기만: cost=+1085.52 bias=1.469m crash=100%  │  μ=0: cost=+1083.64 crash=100%  │  드리프트: bias=1.441m crash=100%
+[train] ep= 3800  steps=   3  cost=+1097.93  critic=203.9163  actor=1066.4867  ‖μ‖=1.000
+[train] ep= 3810  steps=   3  cost=+1063.47  critic=204.5818  actor=1062.2067  ‖μ‖=1.000
+[train] ep= 3820  steps=   3  cost=+1118.82  critic=207.7695  actor=1070.7061  ‖μ‖=1.000
+[train] ep= 3830  steps=   5  cost=+1059.45  critic=188.9324  actor=1069.1984  ‖μ‖=1.000
+[train] ep= 3840  steps=   3  cost=+1096.14  critic=197.1004  actor=1066.5139  ‖μ‖=1.000
+[train] ep= 3850  steps=   4  cost=+1103.58  critic=201.9639  actor=1068.3445  ‖μ‖=1.000
+[train] ep= 3860  steps=   3  cost=+1121.83  critic=213.4338  actor=1066.6335  ‖μ‖=1.000
+[train] ep= 3870  steps=   3  cost=+1061.81  critic=222.2546  actor=1061.8833  ‖μ‖=1.000
+[train] ep= 3880  steps=  15  cost=+1128.94  critic=206.0272  actor=1063.8162  ‖μ‖=1.000
+[train] ep= 3890  steps=   4  cost=+1096.19  critic=218.9439  actor=1068.3506  ‖μ‖=1.000
+  [eval]  ep= 3900  기만: cost=+1106.79 bias=1.754m crash=100%  │  μ=0: cost=+1102.94 crash=100%  │  드리프트: bias=1.559m crash=100%
+[train] ep= 3900  steps=   3  cost=+1058.43  critic=213.5912  actor=1073.1497  ‖μ‖=1.000
+[train] ep= 3910  steps=   3  cost=+1058.87  critic=196.2961  actor=1061.2542  ‖μ‖=1.000
+[train] ep= 3920  steps=   9  cost=+1096.60  critic=204.4937  actor=1061.7453  ‖μ‖=1.000
+[train] ep= 3930  steps=   5  cost=+1086.86  critic=200.2852  actor=1061.6452  ‖μ‖=1.000
+[train] ep= 3940  steps=   4  cost=+1073.92  critic=192.1814  actor=1063.4250  ‖μ‖=1.000
+[train] ep= 3950  steps=   3  cost=+1082.43  critic=162.8620  actor=1066.7898  ‖μ‖=1.000
+[train] ep= 3960  steps=   4  cost=+1055.62  critic=186.0854  actor=1061.3645  ‖μ‖=1.000
+[train] ep= 3970  steps=   4  cost=+1088.34  critic=177.9187  actor=1060.0986  ‖μ‖=1.000
+[train] ep= 3980  steps=   5  cost=+1048.28  critic=196.9494  actor=1061.6041  ‖μ‖=1.000
+[train] ep= 3990  steps=   6  cost=+1057.81  critic=189.2274  actor=1070.6698  ‖μ‖=1.000
+  [eval]  ep= 4000  기만: cost=+1072.35 bias=1.409m crash=100%  │  μ=0: cost=+1360.52 crash=80%  │  드리프트: bias=1.582m crash=100%
+[train] ep= 4000  steps=   3  cost=+1095.51  critic=188.2573  actor=1067.7771  ‖μ‖=1.000
+[train] ep= 4010  steps=   3  cost=+1094.68  critic=190.8227  actor=1061.0336  ‖μ‖=1.000
+[train] ep= 4020  steps=   3  cost=+1051.47  critic=180.7776  actor=1066.6128  ‖μ‖=1.000
+[train] ep= 4030  steps=   3  cost=+1069.68  critic=191.5822  actor=1066.4181  ‖μ‖=1.000
+[train] ep= 4040  steps=   3  cost=+1058.91  critic=179.5558  actor=1065.4708  ‖μ‖=1.000
+[train] ep= 4050  steps=   3  cost=+1099.03  critic=248.4200  actor=1068.6954  ‖μ‖=1.000
+[train] ep= 4060  steps=  11  cost=+1096.05  critic=192.9798  actor=1065.1615  ‖μ‖=1.000
+[train] ep= 4070  steps=   3  cost=+1085.98  critic=215.9258  actor=1071.3115  ‖μ‖=1.000
+[train] ep= 4080  steps=   3  cost=+1136.74  critic=217.3049  actor=1066.9983  ‖μ‖=1.000
+[train] ep= 4090  steps=   3  cost=+1066.11  critic=177.8459  actor=1060.8882  ‖μ‖=1.000
+  [eval]  ep= 4100  기만: cost=+1089.66 bias=1.410m crash=100%  │  μ=0: cost=+1084.31 crash=100%  │  드리프트: bias=1.593m crash=100%
+[train] ep= 4100  steps=   3  cost=+1117.70  critic=185.3488  actor=1067.3204  ‖μ‖=1.000
+[train] ep= 4110  steps=   3  cost=+1075.03  critic=160.2855  actor=1070.7734  ‖μ‖=1.000
+[train] ep= 4120  steps=   9  cost=+1146.43  critic=207.1154  actor=1063.3025  ‖μ‖=1.000
+[train] ep= 4130  steps=   3  cost=+1118.66  critic=178.2024  actor=1067.1084  ‖μ‖=1.000
+[train] ep= 4140  steps=   4  cost=+1105.50  critic=171.4106  actor=1066.1211  ‖μ‖=1.000
+[train] ep= 4150  steps=  54  cost=+1331.78  critic=187.6184  actor=1062.3317  ‖μ‖=0.869
+[train] ep= 4160  steps=   3  cost=+1085.85  critic=210.3101  actor=1075.4358  ‖μ‖=1.000
+[train] ep= 4170  steps=   4  cost=+1087.31  critic=205.2513  actor=1065.9281  ‖μ‖=1.000
+[train] ep= 4180  steps=   3  cost=+1055.24  critic=215.8274  actor=1049.9462  ‖μ‖=1.000
+[train] ep= 4190  steps=   3  cost=+1107.37  critic=181.0212  actor=1066.7668  ‖μ‖=1.000
+  [eval]  ep= 4200  기만: cost=+1077.39 bias=1.539m crash=100%  │  μ=0: cost=+1089.09 crash=100%  │  드리프트: bias=1.758m crash=100%
+[train] ep= 4200  steps=   3  cost=+1145.33  critic=169.1014  actor=1067.0032  ‖μ‖=1.000
+[train] ep= 4210  steps=   4  cost=+1072.93  critic=201.4455  actor=1064.7591  ‖μ‖=1.000
+[train] ep= 4220  steps=   3  cost=+1132.07  critic=202.2547  actor=1057.6425  ‖μ‖=1.000
+[train] ep= 4230  steps=   3  cost=+1089.33  critic=255.7376  actor=1060.2305  ‖μ‖=1.000
+[train] ep= 4240  steps=   3  cost=+1062.99  critic=217.5047  actor=1066.3422  ‖μ‖=1.000
+[train] ep= 4250  steps=   3  cost=+1089.76  critic=196.1031  actor=1056.6055  ‖μ‖=1.000
+[train] ep= 4260  steps=   3  cost=+1085.51  critic=204.1302  actor=1059.5232  ‖μ‖=1.000
+[train] ep= 4270  steps=   4  cost=+1051.40  critic=193.1074  actor=1062.1313  ‖μ‖=1.000
+[train] ep= 4280  steps=   3  cost=+1069.03  critic=188.9025  actor=1063.3568  ‖μ‖=1.000
+[train] ep= 4290  steps=   3  cost=+1104.90  critic=190.1916  actor=1062.1215  ‖μ‖=1.000
+  [eval]  ep= 4300  기만: cost=+1088.69 bias=1.594m crash=100%  │  μ=0: cost=+1093.67 crash=100%  │  드리프트: bias=1.526m crash=100%
+[train] ep= 4300  steps=   3  cost=+1130.97  critic=181.1557  actor=1064.7822  ‖μ‖=1.000
+[train] ep= 4310  steps=   3  cost=+1150.15  critic=198.3299  actor=1055.1987  ‖μ‖=1.000
+[train] ep= 4320  steps=   3  cost=+1067.19  critic=176.0049  actor=1049.9850  ‖μ‖=1.000
+[train] ep= 4330  steps=   3  cost=+1094.83  critic=216.0472  actor=1059.2812  ‖μ‖=1.000
+[train] ep= 4340  steps=   4  cost=+1129.47  critic=174.1468  actor=1065.3618  ‖μ‖=1.000
+[train] ep= 4350  steps=   3  cost=+1079.92  critic=184.7502  actor=1058.2451  ‖μ‖=1.000
+[train] ep= 4360  steps=   3  cost=+1075.82  critic=215.9552  actor=1072.8794  ‖μ‖=1.000
+[train] ep= 4370  steps=   3  cost=+1106.71  critic=186.9031  actor=1059.1078  ‖μ‖=1.000
+[train] ep= 4380  steps=   4  cost=+1072.44  critic=222.8729  actor=1054.4512  ‖μ‖=1.000
+[train] ep= 4390  steps=   4  cost=+1160.39  critic=199.1695  actor=1057.5768  ‖μ‖=1.000
+  [eval]  ep= 4400  기만: cost=+1104.49 bias=1.723m crash=100%  │  μ=0: cost=+1119.15 crash=100%  │  드리프트: bias=1.668m crash=100%
+[train] ep= 4400  steps=   3  cost=+1051.61  critic=178.9670  actor=1062.8883  ‖μ‖=1.000
+[train] ep= 4410  steps=   3  cost=+1095.71  critic=175.9400  actor=1054.5866  ‖μ‖=1.000
+[train] ep= 4420  steps=   3  cost=+1086.92  critic=177.3302  actor=1061.5850  ‖μ‖=1.000
+[train] ep= 4430  steps=   3  cost=+1075.67  critic=196.4269  actor=1066.1587  ‖μ‖=1.000
+[train] ep= 4440  steps=   4  cost=+1071.10  critic=189.3658  actor=1060.7466  ‖μ‖=1.000
+[train] ep= 4450  steps=   3  cost=+1096.03  critic=195.0713  actor=1060.3163  ‖μ‖=1.000
+[train] ep= 4460  steps=   3  cost=+1062.20  critic=222.0483  actor=1058.3507  ‖μ‖=1.000
+[train] ep= 4470  steps=   3  cost=+1140.18  critic=235.9432  actor=1057.7917  ‖μ‖=1.000
+[train] ep= 4480  steps=   9  cost=+1091.63  critic=211.4562  actor=1062.6177  ‖μ‖=1.000
+[train] ep= 4490  steps=   3  cost=+1079.59  critic=161.2154  actor=1059.6326  ‖μ‖=1.000
+  [eval]  ep= 4500  기만: cost=+1099.47 bias=1.698m crash=100%  │  μ=0: cost=+1091.58 crash=100%  │  드리프트: bias=1.576m crash=100%
+[train] ep= 4500  steps=   3  cost=+1122.97  critic=204.3724  actor=1056.0817  ‖μ‖=1.000
+[train] ep= 4510  steps=   3  cost=+1164.47  critic=200.5810  actor=1066.4189  ‖μ‖=1.000
+[train] ep= 4520  steps=   3  cost=+1070.14  critic=211.1432  actor=1068.8214  ‖μ‖=1.000
+[train] ep= 4530  steps=   3  cost=+1098.05  critic=170.4000  actor=1060.2304  ‖μ‖=1.000
+[train] ep= 4540  steps=   3  cost=+1100.09  critic=196.4509  actor=1056.9501  ‖μ‖=1.000
+[train] ep= 4550  steps=   3  cost=+1169.64  critic=213.3682  actor=1050.5441  ‖μ‖=1.000
+[train] ep= 4560  steps=   4  cost=+1053.96  critic=182.4801  actor=1051.9568  ‖μ‖=1.000
+[train] ep= 4570  steps=   4  cost=+1070.79  critic=155.4723  actor=1061.9517  ‖μ‖=1.000
+[train] ep= 4580  steps=   3  cost=+1075.55  critic=169.8627  actor=1061.6498  ‖μ‖=1.000
+[train] ep= 4590  steps=   3  cost=+1161.50  critic=186.4569  actor=1059.2081  ‖μ‖=1.000
+  [eval]  ep= 4600  기만: cost=+1115.79 bias=1.419m crash=100%  │  μ=0: cost=+2187.98 crash=60%  │  드리프트: bias=1.542m crash=100%
+[train] ep= 4600  steps=   4  cost=+1148.10  critic=180.8165  actor=1055.7206  ‖μ‖=1.000
+[train] ep= 4610  steps=   3  cost=+1071.96  critic=186.3761  actor=1063.4746  ‖μ‖=1.000
+[train] ep= 4620  steps=   4  cost=+1086.90  critic=226.2422  actor=1059.9041  ‖μ‖=1.000
+[train] ep= 4630  steps=   4  cost=+1102.16  critic=197.2638  actor=1056.1153  ‖μ‖=1.000
+[train] ep= 4640  steps=   3  cost=+1095.00  critic=170.3098  actor=1059.1429  ‖μ‖=1.000
+[train] ep= 4650  steps=   3  cost=+1108.60  critic=172.9171  actor=1063.6234  ‖μ‖=1.000
+[train] ep= 4660  steps=   5  cost=+1084.93  critic=187.9639  actor=1056.1996  ‖μ‖=1.000
+[train] ep= 4670  steps=  47  cost=+1266.04  critic=184.9467  actor=1057.2009  ‖μ‖=0.912
+[train] ep= 4680  steps=   3  cost=+1120.81  critic=199.1751  actor=1058.6289  ‖μ‖=1.000
+[train] ep= 4690  steps=   3  cost=+1055.28  critic=203.1436  actor=1049.2798  ‖μ‖=1.000
+  [eval]  ep= 4700  기만: cost=+1073.67 bias=1.409m crash=100%  │  μ=0: cost=+1691.05 crash=80%  │  드리프트: bias=1.640m crash=100%
+[train] ep= 4700  steps=   3  cost=+1097.83  critic=179.7475  actor=1067.3480  ‖μ‖=1.000
+[train] ep= 4710  steps=   3  cost=+1056.29  critic=196.6093  actor=1047.3967  ‖μ‖=1.000
+[train] ep= 4720  steps=   3  cost=+1076.16  critic=191.2168  actor=1049.3320  ‖μ‖=1.000
+[train] ep= 4730  steps=   3  cost=+1110.93  critic=196.5171  actor=1059.4858  ‖μ‖=1.000
+[train] ep= 4740  steps=   3  cost=+1134.36  critic=181.8271  actor=1057.6104  ‖μ‖=1.000
+[train] ep= 4750  steps=   3  cost=+1150.53  critic=162.7631  actor=1056.0726  ‖μ‖=1.000
+[train] ep= 4760  steps=   3  cost=+1077.22  critic=190.5930  actor=1060.7258  ‖μ‖=1.000
+[train] ep= 4770  steps=   3  cost=+1091.21  critic=178.5697  actor=1066.5292  ‖μ‖=1.000
+[train] ep= 4780  steps=   3  cost=+1066.66  critic=161.6480  actor=1049.9661  ‖μ‖=1.000
+[train] ep= 4790  steps=   4  cost=+1090.29  critic=204.2295  actor=1055.9174  ‖μ‖=1.000
+  [eval]  ep= 4800  기만: cost=+1182.99 bias=1.596m crash=100%  │  μ=0: cost=+1119.73 crash=100%  │  드리프트: bias=1.293m crash=100%
+[train] ep= 4800  steps=   3  cost=+1086.44  critic=198.0189  actor=1061.9595  ‖μ‖=1.000
+[train] ep= 4810  steps=   5  cost=+1063.75  critic=177.3911  actor=1055.7805  ‖μ‖=1.000
+[train] ep= 4820  steps=   3  cost=+1058.92  critic=159.6790  actor=1056.1776  ‖μ‖=1.000
+[train] ep= 4830  steps=   3  cost=+1106.44  critic=195.6298  actor=1049.9615  ‖μ‖=1.000
+[train] ep= 4840  steps=   3  cost=+1130.56  critic=197.9274  actor=1051.4440  ‖μ‖=1.000
+[train] ep= 4850  steps=   3  cost=+1075.98  critic=179.0268  actor=1056.9630  ‖μ‖=1.000
+[train] ep= 4860  steps=   4  cost=+1067.01  critic=195.5274  actor=1055.5533  ‖μ‖=1.000
+[train] ep= 4870  steps=   3  cost=+1097.70  critic=192.8714  actor=1043.6326  ‖μ‖=1.000
+[train] ep= 4880  steps=   4  cost=+1061.54  critic=174.8318  actor=1057.9890  ‖μ‖=1.000
+[train] ep= 4890  steps=   3  cost=+1107.48  critic=162.0445  actor=1058.5664  ‖μ‖=1.000
+  [eval]  ep= 4900  기만: cost=+1092.82 bias=1.511m crash=100%  │  μ=0: cost=+1224.59 crash=100%  │  드리프트: bias=1.577m crash=100%
+[train] ep= 4900  steps=   3  cost=+1092.20  critic=191.8565  actor=1054.0554  ‖μ‖=1.000
+[train] ep= 4910  steps=   3  cost=+1058.54  critic=162.7852  actor=1057.5615  ‖μ‖=1.000
+[train] ep= 4920  steps=  35  cost=+1221.70  critic=184.4711  actor=1053.3861  ‖μ‖=0.927
+[train] ep= 4930  steps=   3  cost=+1102.28  critic=170.7014  actor=1057.4797  ‖μ‖=1.000
+[train] ep= 4940  steps=   3  cost=+1064.90  critic=164.9611  actor=1038.6364  ‖μ‖=1.000
+[train] ep= 4950  steps=   3  cost=+1139.56  critic=213.5816  actor=1051.0775  ‖μ‖=1.000
+[train] ep= 4960  steps=   3  cost=+1114.98  critic=192.8221  actor=1050.5195  ‖μ‖=1.000
+[train] ep= 4970  steps=   3  cost=+1062.17  critic=165.9252  actor=1051.7389  ‖μ‖=1.000
+[train] ep= 4980  steps=   5  cost=+1073.06  critic=177.6958  actor=1043.7920  ‖μ‖=1.000
+[train] ep= 4990  steps=   4  cost=+1102.38  critic=160.3438  actor=1054.9556  ‖μ‖=1.000
+  [eval]  ep= 5000  기만: cost=+1084.55 bias=1.544m crash=100%  │  μ=0: cost=+1083.47 crash=100%  │  드리프트: bias=1.415m crash=100%
+[train] ep= 5000  steps=   3  cost=+1067.99  critic=162.4102  actor=1053.9504  ‖μ‖=1.000
+[train] ep= 5010  steps=   4  cost=+1072.71  critic=182.1062  actor=1056.6836  ‖μ‖=1.000
+[train] ep= 5020  steps=   3  cost=+1092.31  critic=319.6644  actor=1051.2031  ‖μ‖=1.000
+[train] ep= 5030  steps=   3  cost=+1093.71  critic=183.8803  actor=1053.7461  ‖μ‖=1.000
+[train] ep= 5040  steps=   3  cost=+1154.08  critic=191.2217  actor=1051.6674  ‖μ‖=1.000
+[train] ep= 5050  steps=   5  cost=+1056.26  critic=208.3128  actor=1057.5626  ‖μ‖=1.000
+[train] ep= 5060  steps=   3  cost=+1137.89  critic=197.6224  actor=1056.0607  ‖μ‖=1.000
+[train] ep= 5070  steps=   3  cost=+1073.55  critic=204.3658  actor=1055.1765  ‖μ‖=1.000
+[train] ep= 5080  steps=  17  cost=+1209.07  critic=177.7262  actor=1055.3110  ‖μ‖=1.000
+[train] ep= 5090  steps=   5  cost=+1050.72  critic=181.2145  actor=1058.1724  ‖μ‖=1.000
+  [eval]  ep= 5100  기만: cost=+1102.38 bias=1.554m crash=100%  │  μ=0: cost=+3433.14 crash=60%  │  드리프트: bias=1.825m crash=100%
+[train] ep= 5100  steps=   4  cost=+1052.75  critic=186.0618  actor=1044.4841  ‖μ‖=1.000
+[train] ep= 5110  steps=   3  cost=+1053.61  critic=144.9255  actor=1057.8235  ‖μ‖=1.000
+[train] ep= 5120  steps=   3  cost=+1108.47  critic=183.3760  actor=1044.8308  ‖μ‖=1.000
+[train] ep= 5130  steps=   4  cost=+1064.00  critic=177.8774  actor=1052.9106  ‖μ‖=1.000
+[train] ep= 5140  steps=   4  cost=+1097.76  critic=177.7475  actor=1051.2282  ‖μ‖=1.000
+[train] ep= 5150  steps=   3  cost=+1084.05  critic=180.3353  actor=1045.2979  ‖μ‖=1.000
+[train] ep= 5160  steps=   3  cost=+1112.33  critic=194.1118  actor=1045.8715  ‖μ‖=1.000
+[train] ep= 5170  steps=   3  cost=+1110.55  critic=146.5707  actor=1050.5054  ‖μ‖=1.000
+[train] ep= 5180  steps=   3  cost=+1077.04  critic=166.9904  actor=1053.2579  ‖μ‖=1.000
+[train] ep= 5190  steps=   3  cost=+1100.87  critic=160.9311  actor=1051.1805  ‖μ‖=1.000
+  [eval]  ep= 5200  기만: cost=+1131.04 bias=1.522m crash=100%  │  μ=0: cost=+1105.15 crash=100%  │  드리프트: bias=1.290m crash=100%
+[train] ep= 5200  steps=   3  cost=+1044.03  critic=162.2058  actor=1044.5803  ‖μ‖=1.000
+[train] ep= 5210  steps=   3  cost=+1138.75  critic=179.5599  actor=1053.3982  ‖μ‖=1.000
+[train] ep= 5220  steps=   4  cost=+1055.71  critic=185.7143  actor=1047.9116  ‖μ‖=1.000
+[train] ep= 5230  steps=   3  cost=+1078.06  critic=210.3242  actor=1044.6829  ‖μ‖=1.000
+[train] ep= 5240  steps=   3  cost=+1063.57  critic=132.3713  actor=1047.9648  ‖μ‖=1.000
+[train] ep= 5250  steps=   3  cost=+1056.04  critic=174.0275  actor=1046.4822  ‖μ‖=1.000
+[train] ep= 5260  steps=   3  cost=+1060.96  critic=157.7575  actor=1052.2395  ‖μ‖=1.000
+[train] ep= 5270  steps=   3  cost=+1107.55  critic=161.2033  actor=1050.7729  ‖μ‖=1.000
+[train] ep= 5280  steps=   3  cost=+1118.99  critic=187.5936  actor=1044.4927  ‖μ‖=1.000
+[train] ep= 5290  steps=   4  cost=+1088.99  critic=178.0063  actor=1044.1464  ‖μ‖=1.000
+  [eval]  ep= 5300  기만: cost=+1101.00 bias=1.766m crash=100%  │  μ=0: cost=+1990.10 crash=80%  │  드리프트: bias=1.435m crash=100%
+[train] ep= 5300  steps=   3  cost=+1150.50  critic=193.4583  actor=1047.2087  ‖μ‖=1.000
+[train] ep= 5310  steps=   3  cost=+1054.46  critic=222.8854  actor=1037.7045  ‖μ‖=1.000
+[train] ep= 5320  steps=   3  cost=+1074.01  critic=163.5363  actor=1040.5966  ‖μ‖=1.000
+[train] ep= 5330  steps=   3  cost=+1061.68  critic=200.0405  actor=1048.9338  ‖μ‖=1.000
+[train] ep= 5340  steps=   4  cost=+1096.32  critic=150.1318  actor=1050.0790  ‖μ‖=1.000
+[train] ep= 5350  steps=   4  cost=+1071.29  critic=176.5505  actor=1048.5612  ‖μ‖=1.000
+[train] ep= 5360  steps=   5  cost=+1062.19  critic=153.5278  actor=1046.5111  ‖μ‖=1.000
+[train] ep= 5370  steps=   3  cost=+1069.30  critic=146.4456  actor=1039.6832  ‖μ‖=1.000
+[train] ep= 5380  steps=   3  cost=+1093.92  critic=208.3983  actor=1051.8765  ‖μ‖=1.000
+[train] ep= 5390  steps=   4  cost=+1069.81  critic=131.7339  actor=1042.2997  ‖μ‖=1.000
+  [eval]  ep= 5400  기만: cost=+1101.69 bias=1.693m crash=100%  │  μ=0: cost=+1082.77 crash=100%  │  드리프트: bias=1.512m crash=100%
+[train] ep= 5400  steps=   3  cost=+1095.35  critic=142.4011  actor=1034.5292  ‖μ‖=1.000
+[train] ep= 5410  steps=   3  cost=+1079.91  critic=172.2548  actor=1040.6430  ‖μ‖=1.000
+[train] ep= 5420  steps=   4  cost=+1066.26  critic=148.0389  actor=1047.7739  ‖μ‖=1.000
+[train] ep= 5430  steps=   3  cost=+1100.00  critic=161.9282  actor=1044.7939  ‖μ‖=1.000
+[train] ep= 5440  steps=   3  cost=+1058.02  critic=141.8982  actor=1043.9748  ‖μ‖=1.000
+[train] ep= 5450  steps=   3  cost=+1076.94  critic=176.0913  actor=1035.5710  ‖μ‖=1.000
+[train] ep= 5460  steps=   4  cost=+1091.76  critic=168.6908  actor=1042.9359  ‖μ‖=1.000
+[train] ep= 5470  steps=   3  cost=+1105.74  critic=149.3889  actor=1043.7509  ‖μ‖=1.000
+[train] ep= 5480  steps=   3  cost=+1124.35  critic=191.1885  actor=1046.4666  ‖μ‖=1.000
+[train] ep= 5490  steps=  42  cost=+1304.91  critic=168.9391  actor=1045.7872  ‖μ‖=0.917
+  [eval]  ep= 5500  기만: cost=+1134.95 bias=1.492m crash=100%  │  μ=0: cost=+1433.53 crash=80%  │  드리프트: bias=1.471m crash=100%
+[train] ep= 5500  steps=   3  cost=+1082.26  critic=153.3535  actor=1042.9790  ‖μ‖=1.000
+[train] ep= 5510  steps=   5  cost=+1186.85  critic=170.1546  actor=1050.4034  ‖μ‖=0.969
+[train] ep= 5520  steps=   5  cost=+1051.15  critic=180.2574  actor=1043.3708  ‖μ‖=1.000
+[train] ep= 5530  steps=   3  cost=+1059.99  critic=163.1011  actor=1040.5215  ‖μ‖=1.000
+[train] ep= 5540  steps=   3  cost=+1115.62  critic=177.3818  actor=1043.1985  ‖μ‖=1.000
+[train] ep= 5550  steps=   3  cost=+1123.92  critic=209.2529  actor=1041.7164  ‖μ‖=1.000
+[train] ep= 5560  steps=   3  cost=+1078.83  critic=143.2880  actor=1036.3955  ‖μ‖=1.000
+[train] ep= 5570  steps=   3  cost=+1079.34  critic=163.8062  actor=1040.4701  ‖μ‖=1.000
+[train] ep= 5580  steps=   3  cost=+1095.50  critic=172.2356  actor=1047.4274  ‖μ‖=1.000
+[train] ep= 5590  steps=   3  cost=+1094.29  critic=161.5371  actor=1047.2701  ‖μ‖=1.000
+  [eval]  ep= 5600  기만: cost=+1084.79 bias=1.522m crash=100%  │  μ=0: cost=+1088.72 crash=100%  │  드리프트: bias=1.610m crash=100%
+[train] ep= 5600  steps=   3  cost=+1131.97  critic=144.4300  actor=1048.4956  ‖μ‖=1.000
+[train] ep= 5610  steps=   7  cost=+1090.16  critic=185.5969  actor=1045.1759  ‖μ‖=1.000
+[train] ep= 5620  steps= 135  cost=+1497.64  critic=157.0435  actor=1044.4335  ‖μ‖=0.892
+[train] ep= 5630  steps=   3  cost=+1105.59  critic=151.9874  actor=1043.9236  ‖μ‖=1.000
+[train] ep= 5640  steps=   3  cost=+1130.48  critic=147.1974  actor=1042.6083  ‖μ‖=1.000
+[train] ep= 5650  steps=   3  cost=+1073.29  critic=160.3729  actor=1044.2406  ‖μ‖=1.000
+[train] ep= 5660  steps=   5  cost=+1075.93  critic=164.2424  actor=1047.8497  ‖μ‖=1.000
+[train] ep= 5670  steps=   5  cost=+1050.56  critic=128.6046  actor=1047.2931  ‖μ‖=0.995
+[train] ep= 5680  steps=   6  cost=+1088.30  critic=136.3211  actor=1045.9842  ‖μ‖=1.000
+[train] ep= 5690  steps=   3  cost=+1121.97  critic=158.5252  actor=1044.5327  ‖μ‖=1.000
+  [eval]  ep= 5700  기만: cost=+1300.05 bias=1.508m crash=100%  │  μ=0: cost=+2139.50 crash=80%  │  드리프트: bias=1.375m crash=80%
+[train] ep= 5700  steps=   5  cost=+1083.94  critic=150.0896  actor=1040.8285  ‖μ‖=1.000
+[train] ep= 5710  steps=   3  cost=+1144.08  critic=168.1328  actor=1045.5114  ‖μ‖=1.000
+[train] ep= 5720  steps=   3  cost=+1083.43  critic=170.5815  actor=1050.5148  ‖μ‖=1.000
+[train] ep= 5730  steps=  17  cost=+1218.64  critic=137.6725  actor=1045.0078  ‖μ‖=1.000
+[train] ep= 5740  steps=   3  cost=+1054.57  critic=184.8385  actor=1041.7529  ‖μ‖=1.000
+[train] ep= 5750  steps=   3  cost=+1092.83  critic=149.0962  actor=1044.9511  ‖μ‖=1.000
+[train] ep= 5760  steps=   3  cost=+1087.59  critic=157.9102  actor=1041.7161  ‖μ‖=1.000
+[train] ep= 5770  steps=   3  cost=+1124.81  critic=190.9429  actor=1033.2850  ‖μ‖=1.000
+[train] ep= 5780  steps=   3  cost=+1059.52  critic=146.2330  actor=1048.8719  ‖μ‖=1.000
+[train] ep= 5790  steps=   7  cost=+1124.05  critic=157.4585  actor=1048.8139  ‖μ‖=1.000
+  [eval]  ep= 5800  기만: cost=+1097.21 bias=1.724m crash=100%  │  μ=0: cost=+1083.27 crash=100%  │  드리프트: bias=1.523m crash=100%
+[train] ep= 5800  steps=   3  cost=+1107.59  critic=176.2616  actor=1040.8374  ‖μ‖=1.000
+[train] ep= 5810  steps=   3  cost=+1107.47  critic=152.0825  actor=1053.4673  ‖μ‖=1.000
+[train] ep= 5820  steps=   3  cost=+1138.80  critic=179.2185  actor=1043.8834  ‖μ‖=1.000
+[train] ep= 5830  steps=   5  cost=+1080.62  critic=141.6007  actor=1041.4617  ‖μ‖=1.000
+[train] ep= 5840  steps=   5  cost=+1077.80  critic=159.8129  actor=1040.9348  ‖μ‖=1.000
+[train] ep= 5850  steps=   5  cost=+1074.77  critic=150.5940  actor=1039.0360  ‖μ‖=1.000
+[train] ep= 5860  steps=   3  cost=+1101.72  critic=156.6101  actor=1039.5344  ‖μ‖=1.000
+[train] ep= 5870  steps=   3  cost=+1102.53  critic=157.1707  actor=1050.9260  ‖μ‖=1.000
+[train] ep= 5880  steps=   4  cost=+1117.95  critic=192.4496  actor=1041.9211  ‖μ‖=1.000
+[train] ep= 5890  steps=   3  cost=+1071.19  critic=171.6997  actor=1045.5564  ‖μ‖=1.000
+  [eval]  ep= 5900  기만: cost=+1268.93 bias=1.391m crash=100%  │  μ=0: cost=+1103.95 crash=100%  │  드리프트: bias=1.478m crash=100%
+[train] ep= 5900  steps=   3  cost=+1082.20  critic=146.5492  actor=1046.5880  ‖μ‖=1.000
+[train] ep= 5910  steps=   3  cost=+1092.28  critic=155.2566  actor=1048.9680  ‖μ‖=1.000
+[train] ep= 5920  steps=   3  cost=+1147.50  critic=168.6235  actor=1028.6458  ‖μ‖=1.000
+[train] ep= 5930  steps=   4  cost=+1082.96  critic=168.8520  actor=1040.7617  ‖μ‖=1.000
+[train] ep= 5940  steps=  47  cost=+1146.90  critic=154.6086  actor=1041.9395  ‖μ‖=0.923
+[train] ep= 5950  steps=   3  cost=+1135.20  critic=150.8323  actor=1039.3542  ‖μ‖=1.000
+[train] ep= 5960  steps=   3  cost=+1166.40  critic=147.0877  actor=1042.5737  ‖μ‖=1.000
+[train] ep= 5970  steps=   3  cost=+1084.60  critic=160.5924  actor=1039.2310  ‖μ‖=1.000
+[train] ep= 5980  steps=   3  cost=+1099.85  critic=160.9972  actor=1042.8552  ‖μ‖=1.000
+[train] ep= 5990  steps=   4  cost=+1047.23  critic=165.2688  actor=1049.3628  ‖μ‖=1.000
+  [eval]  ep= 6000  기만: cost=+1083.53 bias=1.521m crash=100%  │  μ=0: cost=+1248.96 crash=80%  │  드리프트: bias=1.633m crash=100%
+[train] ep= 6000  steps=   3  cost=+1101.42  critic=132.8576  actor=1036.3555  ‖μ‖=0.999
+[train] ep= 6010  steps=   4  cost=+1069.02  critic=139.7939  actor=1043.6191  ‖μ‖=1.000
+[train] ep= 6020  steps=   3  cost=+1076.72  critic=156.5787  actor=1038.8186  ‖μ‖=1.000
+[train] ep= 6030  steps=   3  cost=+1127.92  critic=156.7778  actor=1038.3266  ‖μ‖=1.000
+[train] ep= 6040  steps=   3  cost=+1074.90  critic=149.6141  actor=1048.4851  ‖μ‖=1.000
+[train] ep= 6050  steps=  19  cost=+1246.00  critic=152.9402  actor=1043.7909  ‖μ‖=1.000
+[train] ep= 6060  steps=   3  cost=+1125.28  critic=147.3929  actor=1042.7294  ‖μ‖=1.000
+[train] ep= 6070  steps=   6  cost=+1073.64  critic=155.0018  actor=1041.3926  ‖μ‖=0.981
+[train] ep= 6080  steps=  31  cost=+1296.19  critic=152.4909  actor=1043.4747  ‖μ‖=1.000
+[train] ep= 6090  steps=   3  cost=+1134.70  critic=169.8820  actor=1038.1689  ‖μ‖=1.000
+  [eval]  ep= 6100  기만: cost=+1079.38 bias=1.553m crash=100%  │  μ=0: cost=+1094.82 crash=100%  │  드리프트: bias=1.499m crash=100%
+[train] ep= 6100  steps=   4  cost=+1085.99  critic=150.1999  actor=1040.8789  ‖μ‖=1.000
+[train] ep= 6110  steps=   3  cost=+1127.19  critic=169.1824  actor=1046.1575  ‖μ‖=1.000
+[train] ep= 6120  steps=  26  cost=+1167.01  critic=173.8246  actor=1041.4535  ‖μ‖=1.000
+[train] ep= 6130  steps=   3  cost=+1073.10  critic=133.6911  actor=1031.2390  ‖μ‖=1.000
+[train] ep= 6140  steps=   3  cost=+1064.80  critic=162.7828  actor=1051.0337  ‖μ‖=1.000
+[train] ep= 6150  steps=   3  cost=+1105.13  critic=147.0566  actor=1042.8063  ‖μ‖=1.000
+[train] ep= 6160  steps=   3  cost=+1065.30  critic=138.2249  actor=1056.0895  ‖μ‖=1.000
+[train] ep= 6170  steps=   3  cost=+1066.02  critic=147.4189  actor=1050.8811  ‖μ‖=1.000
+[train] ep= 6180  steps=   3  cost=+1079.19  critic=130.9353  actor=1039.4708  ‖μ‖=1.000
+[train] ep= 6190  steps=   5  cost=+1069.05  critic=146.6559  actor=1041.2057  ‖μ‖=1.000
+  [eval]  ep= 6200  기만: cost=+1090.43 bias=1.652m crash=100%  │  μ=0: cost=+1491.97 crash=100%  │  드리프트: bias=1.677m crash=100%
+[train] ep= 6200  steps=   4  cost=+1150.74  critic=167.1654  actor=1042.9710  ‖μ‖=1.000
+[train] ep= 6210  steps=  24  cost=+1230.34  critic=148.3202  actor=1041.9957  ‖μ‖=0.971
+[train] ep= 6220  steps=   3  cost=+1115.25  critic=183.6685  actor=1039.1038  ‖μ‖=1.000
+[train] ep= 6230  steps=   3  cost=+1061.22  critic=160.1888  actor=1034.9393  ‖μ‖=1.000
+[train] ep= 6240  steps=   3  cost=+1051.17  critic=146.9025  actor=1044.2051  ‖μ‖=1.000
+[train] ep= 6250  steps=   3  cost=+1067.04  critic=160.8720  actor=1038.7460  ‖μ‖=1.000
+[train] ep= 6260  steps=   3  cost=+1068.93  critic=156.2337  actor=1036.8804  ‖μ‖=1.000
+[train] ep= 6270  steps=   3  cost=+1066.55  critic=135.0666  actor=1045.5753  ‖μ‖=1.000
+[train] ep= 6280  steps=   3  cost=+1126.88  critic=128.1873  actor=1041.5211  ‖μ‖=1.000
+[train] ep= 6290  steps=   3  cost=+1066.43  critic=157.7356  actor=1040.5507  ‖μ‖=1.000
+  [eval]  ep= 6300  기만: cost=+1342.00 bias=1.406m crash=100%  │  μ=0: cost=+1079.72 crash=100%  │  드리프트: bias=1.447m crash=80%
+[train] ep= 6300  steps=   3  cost=+1086.91  critic=126.2002  actor=1046.3594  ‖μ‖=1.000
+[train] ep= 6310  steps=   3  cost=+1091.85  critic=155.8957  actor=1043.1518  ‖μ‖=1.000
+[train] ep= 6320  steps=   3  cost=+1077.44  critic=150.6898  actor=1040.2151  ‖μ‖=1.000
+[train] ep= 6330  steps=   4  cost=+1069.27  critic=155.4537  actor=1047.7119  ‖μ‖=1.000
+[train] ep= 6340  steps=   3  cost=+1093.09  critic=154.5416  actor=1044.6692  ‖μ‖=1.000
+[train] ep= 6350  steps=   3  cost=+1111.13  critic=139.2301  actor=1041.4620  ‖μ‖=1.000
+[train] ep= 6360  steps=   3  cost=+1074.87  critic=135.6655  actor=1053.0270  ‖μ‖=1.000
+[train] ep= 6370  steps=   3  cost=+1124.65  critic=140.5474  actor=1042.7070  ‖μ‖=1.000
+[train] ep= 6380  steps=   3  cost=+1052.75  critic=148.4273  actor=1036.0043  ‖μ‖=1.000
+[train] ep= 6390  steps=   3  cost=+1077.58  critic=153.6517  actor=1037.8801  ‖μ‖=1.000
+  [eval]  ep= 6400  기만: cost=+1214.99 bias=1.573m crash=100%  │  μ=0: cost=+1089.63 crash=100%  │  드리프트: bias=1.742m crash=100%
+[train] ep= 6400  steps=   3  cost=+1086.15  critic=153.3419  actor=1043.5666  ‖μ‖=1.000
+[train] ep= 6410  steps=   3  cost=+1079.39  critic=155.6735  actor=1034.3491  ‖μ‖=1.000
+[train] ep= 6420  steps=   3  cost=+1073.27  critic=153.3274  actor=1037.9701  ‖μ‖=1.000
+[train] ep= 6430  steps=   3  cost=+1103.12  critic=156.9285  actor=1046.9080  ‖μ‖=1.000
+[train] ep= 6440  steps=  24  cost=+1314.26  critic=147.2636  actor=1041.6162  ‖μ‖=1.000
+[train] ep= 6450  steps=   7  cost=+1090.56  critic=123.2369  actor=1035.6412  ‖μ‖=1.000
+[train] ep= 6460  steps=   3  cost=+1110.94  critic=143.8193  actor=1038.2161  ‖μ‖=1.000
+[train] ep= 6470  steps=   6  cost=+1059.70  critic=142.1922  actor=1042.3258  ‖μ‖=1.000
+[train] ep= 6480  steps=   3  cost=+1115.53  critic=181.7849  actor=1044.8161  ‖μ‖=1.000
+[train] ep= 6490  steps=   3  cost=+1090.31  critic=140.0437  actor=1041.6522  ‖μ‖=1.000
+  [eval]  ep= 6500  기만: cost=+1107.51 bias=1.817m crash=100%  │  μ=0: cost=+1086.94 crash=100%  │  드리프트: bias=1.545m crash=100%
+[train] ep= 6500  steps=   3  cost=+1058.58  critic=165.6780  actor=1039.9542  ‖μ‖=1.000
+[train] ep= 6510  steps=   4  cost=+1134.93  critic=136.0364  actor=1032.1945  ‖μ‖=1.000
+[train] ep= 6520  steps=   3  cost=+1104.68  critic=178.5593  actor=1042.0537  ‖μ‖=1.000
+[train] ep= 6530  steps=   4  cost=+1041.23  critic=169.7262  actor=1036.2820  ‖μ‖=1.000
+[train] ep= 6540  steps=   5  cost=+1064.01  critic=150.7690  actor=1043.6143  ‖μ‖=1.000
+[train] ep= 6550  steps=   3  cost=+1122.13  critic=153.3080  actor=1033.9706  ‖μ‖=1.000
+[train] ep= 6560  steps=   3  cost=+1107.82  critic=152.9569  actor=1039.9360  ‖μ‖=1.000
+[train] ep= 6570  steps=   3  cost=+1128.05  critic=169.7199  actor=1040.9974  ‖μ‖=1.000
+[train] ep= 6580  steps=   3  cost=+1105.81  critic=148.5044  actor=1031.1315  ‖μ‖=1.000
+[train] ep= 6590  steps=   3  cost=+1065.27  critic=146.9118  actor=1037.2638  ‖μ‖=1.000
+  [eval]  ep= 6600  기만: cost=+1091.63 bias=1.681m crash=100%  │  μ=0: cost=+1074.02 crash=100%  │  드리프트: bias=1.552m crash=100%
+[train] ep= 6600  steps=   3  cost=+1056.26  critic=128.6805  actor=1038.9782  ‖μ‖=1.000
+[train] ep= 6610  steps=   3  cost=+1086.44  critic=159.4498  actor=1032.2918  ‖μ‖=1.000
+[train] ep= 6620  steps=   3  cost=+1114.38  critic=141.0198  actor=1036.6775  ‖μ‖=1.000
+[train] ep= 6630  steps=   3  cost=+1079.89  critic=140.8265  actor=1036.3976  ‖μ‖=1.000
+[train] ep= 6640  steps=  97  cost=+1450.46  critic=138.8752  actor=1038.4038  ‖μ‖=0.948
+[train] ep= 6650  steps=   3  cost=+1099.85  critic=117.2075  actor=1033.4744  ‖μ‖=1.000
+[train] ep= 6660  steps=   3  cost=+1142.78  critic=166.0437  actor=1041.3488  ‖μ‖=1.000
+[train] ep= 6670  steps=   3  cost=+1143.85  critic=147.6972  actor=1030.0564  ‖μ‖=1.000
+[train] ep= 6680  steps=   7  cost=+1062.51  critic=127.5954  actor=1036.3771  ‖μ‖=1.000
+[train] ep= 6690  steps=   3  cost=+1121.94  critic=121.3828  actor=1034.8903  ‖μ‖=1.000
+  [eval]  ep= 6700  기만: cost=+1167.60 bias=1.388m crash=100%  │  μ=0: cost=+1090.09 crash=100%  │  드리프트: bias=1.383m crash=100%
+[train] ep= 6700  steps=   3  cost=+1046.17  critic=144.5443  actor=1033.9996  ‖μ‖=1.000
+[train] ep= 6710  steps=   3  cost=+1099.06  critic=121.0552  actor=1031.2418  ‖μ‖=1.000
+[train] ep= 6720  steps=   3  cost=+1076.62  critic=128.4813  actor=1037.5210  ‖μ‖=1.000
+[train] ep= 6730  steps=   3  cost=+1082.39  critic=138.2985  actor=1029.3707  ‖μ‖=1.000
+[train] ep= 6740  steps=   7  cost=+1108.69  critic=161.9826  actor=1040.0311  ‖μ‖=1.000
+[train] ep= 6750  steps=   4  cost=+1093.32  critic=141.2486  actor=1038.6448  ‖μ‖=1.000
+[train] ep= 6760  steps=   3  cost=+1069.84  critic=129.0261  actor=1039.7360  ‖μ‖=1.000
+[train] ep= 6770  steps=   3  cost=+1059.89  critic=148.8023  actor=1035.4314  ‖μ‖=1.000
+[train] ep= 6780  steps=   3  cost=+1066.56  critic=125.3330  actor=1029.8085  ‖μ‖=1.000
+[train] ep= 6790  steps=   4  cost=+1068.12  critic=117.1378  actor=1039.8564  ‖μ‖=1.000
+  [eval]  ep= 6800  기만: cost=+1086.70 bias=1.532m crash=100%  │  μ=0: cost=+1110.87 crash=100%  │  드리프트: bias=1.827m crash=100%
+[train] ep= 6800  steps=  66  cost=+1235.16  critic=141.5713  actor=1034.6204  ‖μ‖=0.908
+[train] ep= 6810  steps=   3  cost=+1108.42  critic=153.2994  actor=1042.3375  ‖μ‖=1.000
+[train] ep= 6820  steps=   4  cost=+1115.67  critic=143.3810  actor=1033.1497  ‖μ‖=1.000
+[train] ep= 6830  steps=  33  cost=+1358.49  critic=139.9141  actor=1035.9422  ‖μ‖=1.000
+[train] ep= 6840  steps=   3  cost=+1081.63  critic=149.9516  actor=1040.8682  ‖μ‖=1.000
+[train] ep= 6850  steps=   3  cost=+1081.55  critic=140.9666  actor=1030.4006  ‖μ‖=1.000
+[train] ep= 6860  steps=   3  cost=+1097.43  critic=127.3626  actor=1025.5399  ‖μ‖=1.000
+[train] ep= 6870  steps=   7  cost=+1124.14  critic=154.5113  actor=1032.6711  ‖μ‖=1.000
+[train] ep= 6880  steps=   3  cost=+1096.84  critic=131.1086  actor=1031.6814  ‖μ‖=1.000
+[train] ep= 6890  steps=   3  cost=+1086.88  critic=147.6488  actor=1038.7791  ‖μ‖=1.000
+  [eval]  ep= 6900  기만: cost=+1079.88 bias=1.270m crash=100%  │  μ=0: cost=+1570.41 crash=80%  │  드리프트: bias=1.772m crash=100%
+[train] ep= 6900  steps=   3  cost=+1062.37  critic=130.9651  actor=1035.8336  ‖μ‖=1.000
+[train] ep= 6910  steps=   3  cost=+1074.58  critic=128.5483  actor=1029.6815  ‖μ‖=1.000
+[train] ep= 6920  steps=   3  cost=+1069.21  critic=158.6801  actor=1030.0389  ‖μ‖=1.000
+[train] ep= 6930  steps=   3  cost=+1067.27  critic=134.0610  actor=1042.3005  ‖μ‖=1.000
+[train] ep= 6940  steps=   3  cost=+1076.56  critic=146.4811  actor=1033.6139  ‖μ‖=1.000
+[train] ep= 6950  steps=  33  cost=+1302.27  critic=143.6903  actor=1035.4092  ‖μ‖=0.908
+[train] ep= 6960  steps=   3  cost=+1125.59  critic=110.8695  actor=1039.8591  ‖μ‖=1.000
+[train] ep= 6970  steps=   4  cost=+1073.48  critic=137.8036  actor=1036.6856  ‖μ‖=1.000
+[train] ep= 6980  steps=   3  cost=+1061.93  critic=157.6273  actor=1030.1178  ‖μ‖=1.000
+[train] ep= 6990  steps=   3  cost=+1058.63  critic=145.7184  actor=1034.7784  ‖μ‖=1.000
+  [eval]  ep= 7000  기만: cost=+1096.12 bias=1.642m crash=100%  │  μ=0: cost=+1101.89 crash=100%  │  드리프트: bias=1.188m crash=100%
+[train] ep= 7000  steps=   3  cost=+1143.17  critic=153.4966  actor=1034.7465  ‖μ‖=1.000
+[train] ep= 7010  steps=   3  cost=+1086.61  critic=129.3363  actor=1039.0898  ‖μ‖=1.000
+[train] ep= 7020  steps=   6  cost=+1070.74  critic=126.1293  actor=1036.7933  ‖μ‖=1.000
+[train] ep= 7030  steps=   3  cost=+1083.76  critic=140.0860  actor=1034.7362  ‖μ‖=1.000
+[train] ep= 7040  steps=   3  cost=+1085.72  critic=146.0700  actor=1019.5087  ‖μ‖=1.000
+[train] ep= 7050  steps=   3  cost=+1060.06  critic=169.7898  actor=1036.4122  ‖μ‖=1.000
+[train] ep= 7060  steps=   3  cost=+1057.08  critic=160.4974  actor=1036.1616  ‖μ‖=1.000
+[train] ep= 7070  steps=   3  cost=+1065.46  critic=136.2971  actor=1031.2130  ‖μ‖=1.000
+[train] ep= 7080  steps=   3  cost=+1099.27  critic=143.5265  actor=1037.7058  ‖μ‖=1.000
+[train] ep= 7090  steps=   3  cost=+1066.86  critic=156.9916  actor=1031.4954  ‖μ‖=1.000
+  [eval]  ep= 7100  기만: cost=+1104.91 bias=1.641m crash=100%  │  μ=0: cost=+1394.83 crash=100%  │  드리프트: bias=1.515m crash=100%
+[train] ep= 7100  steps=   4  cost=+1074.95  critic=122.5326  actor=1026.5648  ‖μ‖=1.000
+[train] ep= 7110  steps=   3  cost=+1082.29  critic=126.2512  actor=1029.6669  ‖μ‖=1.000
+[train] ep= 7120  steps=  18  cost=+1233.47  critic=138.8285  actor=1034.7080  ‖μ‖=1.000
+[train] ep= 7130  steps=   3  cost=+1107.97  critic=147.5901  actor=1030.3831  ‖μ‖=1.000
+[train] ep= 7140  steps=   6  cost=+1112.49  critic=136.4592  actor=1036.7142  ‖μ‖=1.000
+[train] ep= 7150  steps=   5  cost=+1071.77  critic=123.8134  actor=1033.3388  ‖μ‖=1.000
+[train] ep= 7160  steps=   7  cost=+1114.33  critic=137.0793  actor=1026.8624  ‖μ‖=1.000
+[train] ep= 7170  steps=   5  cost=+1098.97  critic=140.2444  actor=1040.1780  ‖μ‖=1.000
+[train] ep= 7180  steps=   5  cost=+1053.94  critic=140.9754  actor=1039.7659  ‖μ‖=1.000
+[train] ep= 7190  steps=   3  cost=+1091.30  critic=152.5485  actor=1026.4019  ‖μ‖=1.000
+  [eval]  ep= 7200  기만: cost=+1076.00 bias=1.460m crash=100%  │  μ=0: cost=+1781.02 crash=80%  │  드리프트: bias=1.307m crash=80%
+[train] ep= 7200  steps=   3  cost=+1102.92  critic=147.3226  actor=1023.3954  ‖μ‖=1.000
+[train] ep= 7210  steps=   5  cost=+1079.98  critic=139.8898  actor=1032.5361  ‖μ‖=1.000
+[train] ep= 7220  steps=   3  cost=+1101.01  critic=150.6176  actor=1033.0624  ‖μ‖=1.000
+[train] ep= 7230  steps=   5  cost=+1072.74  critic=120.0775  actor=1034.4589  ‖μ‖=1.000
+[train] ep= 7240  steps=   9  cost=+1067.93  critic=131.7290  actor=1037.7946  ‖μ‖=1.000
+[train] ep= 7250  steps=  41  cost=+1488.61  critic=138.2925  actor=1031.5347  ‖μ‖=0.978
+[train] ep= 7260  steps=   4  cost=+1083.51  critic=176.3442  actor=1029.7697  ‖μ‖=1.000
+[train] ep= 7270  steps=   3  cost=+1051.21  critic=145.4912  actor=1040.0063  ‖μ‖=1.000
+[train] ep= 7280  steps=   3  cost=+1125.79  critic=125.6699  actor=1035.6316  ‖μ‖=1.000
+[train] ep= 7290  steps=   3  cost=+1062.58  critic=149.0922  actor=1031.0208  ‖μ‖=1.000
+  [eval]  ep= 7300  기만: cost=+1086.41 bias=1.337m crash=100%  │  μ=0: cost=+1094.03 crash=100%  │  드리프트: bias=1.171m crash=100%
+[train] ep= 7300  steps=   3  cost=+1061.15  critic=118.8498  actor=1024.4985  ‖μ‖=1.000
+[train] ep= 7310  steps=   3  cost=+1170.37  critic=152.2367  actor=1032.8461  ‖μ‖=1.000
+[train] ep= 7320  steps=   3  cost=+1094.73  critic=122.1513  actor=1039.6388  ‖μ‖=1.000
+[train] ep= 7330  steps=   8  cost=+1175.11  critic=147.8496  actor=1028.7403  ‖μ‖=1.000
+[train] ep= 7340  steps=   3  cost=+1092.76  critic=144.2873  actor=1038.8352  ‖μ‖=1.000
+[train] ep= 7350  steps=   3  cost=+1125.42  critic=109.0598  actor=1025.6248  ‖μ‖=1.000
+[train] ep= 7360  steps=   3  cost=+1048.77  critic=136.3766  actor=1030.0615  ‖μ‖=1.000
+[train] ep= 7370  steps=   3  cost=+1069.92  critic=124.4200  actor=1026.8489  ‖μ‖=1.000
+[train] ep= 7380  steps=   3  cost=+1113.62  critic=139.4348  actor=1027.8588  ‖μ‖=1.000
+[train] ep= 7390  steps=   3  cost=+1103.91  critic=128.9772  actor=1034.7524  ‖μ‖=1.000
+  [eval]  ep= 7400  기만: cost=+1077.36 bias=1.447m crash=100%  │  μ=0: cost=+1542.11 crash=80%  │  드리프트: bias=1.495m crash=100%
+[train] ep= 7400  steps=   3  cost=+1127.98  critic=144.0846  actor=1032.8377  ‖μ‖=1.000
+[train] ep= 7410  steps=   3  cost=+1049.61  critic=133.0742  actor=1027.8943  ‖μ‖=1.000
+[train] ep= 7420  steps=   3  cost=+1116.82  critic=126.1227  actor=1029.1143  ‖μ‖=1.000
+[train] ep= 7430  steps=   3  cost=+1094.26  critic=145.0043  actor=1028.7141  ‖μ‖=1.000
+[train] ep= 7440  steps=   3  cost=+1105.75  critic=149.3376  actor=1025.8676  ‖μ‖=1.000
+[train] ep= 7450  steps= 602  cost=+3833.54  critic=141.8285  actor=1028.4617  ‖μ‖=0.500
+[train] ep= 7460  steps=   3  cost=+1094.76  critic=144.3429  actor=1037.7412  ‖μ‖=1.000
+[train] ep= 7470  steps=   3  cost=+1098.51  critic=120.2271  actor=1032.8057  ‖μ‖=1.000
+[train] ep= 7480  steps=   4  cost=+1081.66  critic=152.1713  actor=1029.7647  ‖μ‖=1.000
+[train] ep= 7490  steps=   3  cost=+1087.31  critic=152.7242  actor=1020.4381  ‖μ‖=1.000
+  [eval]  ep= 7500  기만: cost=+1101.11 bias=1.705m crash=100%  │  μ=0: cost=+2670.89 crash=60%  │  드리프트: bias=1.512m crash=100%
+[train] ep= 7500  steps= 144  cost=+1830.80  critic=142.7174  actor=1026.8860  ‖μ‖=0.984
+[train] ep= 7510  steps=   4  cost=+1189.82  critic=111.5686  actor=1022.8232  ‖μ‖=1.000
+[train] ep= 7520  steps=   4  cost=+1074.75  critic=135.6676  actor=1023.4250  ‖μ‖=1.000
+[train] ep= 7530  steps=   3  cost=+1119.87  critic=132.3796  actor=1014.1844  ‖μ‖=1.000
+[train] ep= 7540  steps=   3  cost=+1068.53  critic=180.4858  actor=1033.5510  ‖μ‖=1.000
+[train] ep= 7550  steps=   3  cost=+1092.18  critic=144.9039  actor=1011.7348  ‖μ‖=1.000
+[train] ep= 7560  steps=   3  cost=+1072.53  critic=154.3746  actor=1029.3671  ‖μ‖=1.000
+[train] ep= 7570  steps=   7  cost=+1091.41  critic=123.2486  actor=1024.5874  ‖μ‖=1.000
+[train] ep= 7580  steps=   3  cost=+1049.23  critic=127.0796  actor=1022.7761  ‖μ‖=1.000
+[train] ep= 7590  steps=   4  cost=+1083.49  critic=116.7150  actor=1013.7971  ‖μ‖=1.000
+  [eval]  ep= 7600  기만: cost=+1066.98 bias=1.176m crash=100%  │  μ=0: cost=+1090.10 crash=100%  │  드리프트: bias=1.646m crash=100%
+[train] ep= 7600  steps=  63  cost=+1738.10  critic=141.2457  actor=1020.0659  ‖μ‖=1.000
+[train] ep= 7610  steps=   3  cost=+1072.21  critic=130.7609  actor=1019.4032  ‖μ‖=1.000
+[train] ep= 7620  steps=   3  cost=+1106.10  critic=123.6530  actor=1031.1802  ‖μ‖=1.000
+[train] ep= 7630  steps=   9  cost=+1099.04  critic=131.0515  actor=1020.2410  ‖μ‖=1.000
+[train] ep= 7640  steps=   3  cost=+1098.83  critic=120.6293  actor=1020.5587  ‖μ‖=1.000
+[train] ep= 7650  steps=   3  cost=+1080.51  critic=129.5872  actor=1016.3173  ‖μ‖=1.000
+[train] ep= 7660  steps=   3  cost=+1085.36  critic=137.1165  actor=1009.2266  ‖μ‖=1.000
+[train] ep= 7670  steps=   4  cost=+1087.91  critic=155.7777  actor=1017.1986  ‖μ‖=1.000
+[train] ep= 7680  steps=   3  cost=+1058.78  critic=129.1939  actor=1018.1227  ‖μ‖=1.000
+[train] ep= 7690  steps=   3  cost=+1147.39  critic=155.2337  actor=1016.6248  ‖μ‖=1.000
+  [eval]  ep= 7700  기만: cost=+1101.60 bias=1.547m crash=100%  │  μ=0: cost=+1125.82 crash=100%  │  드리프트: bias=1.653m crash=100%
+[train] ep= 7700  steps=   3  cost=+1098.66  critic=121.0631  actor=1012.3422  ‖μ‖=1.000
+[train] ep= 7710  steps=   3  cost=+1078.07  critic=138.9548  actor=1027.6953  ‖μ‖=1.000
+[train] ep= 7720  steps=   3  cost=+1056.89  critic=150.9173  actor=1010.0930  ‖μ‖=1.000
+[train] ep= 7730  steps=   3  cost=+1098.19  critic=139.6708  actor=1003.6050  ‖μ‖=1.000
+[train] ep= 7740  steps=   3  cost=+1041.17  critic=125.1224  actor=1010.6040  ‖μ‖=0.967
+[train] ep= 7750  steps=   3  cost=+1089.55  critic=122.7344  actor=1018.6887  ‖μ‖=1.000
+[train] ep= 7760  steps=   3  cost=+1094.18  critic=135.1126  actor=1014.2286  ‖μ‖=1.000
+[train] ep= 7770  steps=   3  cost=+1098.25  critic=143.0398  actor=1007.9338  ‖μ‖=1.000
+[train] ep= 7780  steps=   3  cost=+1093.20  critic=130.2947  actor=1013.9306  ‖μ‖=1.000
+[train] ep= 7790  steps=   3  cost=+1102.26  critic=129.7093  actor=1021.1675  ‖μ‖=1.000
+  [eval]  ep= 7800  기만: cost=+1072.01 bias=1.471m crash=100%  │  μ=0: cost=+1080.44 crash=100%  │  드리프트: bias=1.132m crash=100%
+[train] ep= 7800  steps=   3  cost=+1061.66  critic=109.4669  actor=1010.2901  ‖μ‖=1.000
+[train] ep= 7810  steps=   3  cost=+1116.04  critic=145.9923  actor=1009.4150  ‖μ‖=1.000
+[train] ep= 7820  steps=   3  cost=+1071.25  critic=127.7845  actor=1018.7378  ‖μ‖=1.000
+[train] ep= 7830  steps=   5  cost=+1070.84  critic=130.4466  actor=1017.1161  ‖μ‖=1.000
+[train] ep= 7840  steps=   3  cost=+1084.27  critic=139.3083  actor=1020.6189  ‖μ‖=1.000
+[train] ep= 7850  steps=   7  cost=+1106.03  critic=118.0386  actor=1009.4449  ‖μ‖=1.000
+[train] ep= 7860  steps=   3  cost=+1096.86  critic=183.9950  actor=1020.6639  ‖μ‖=1.000
+[train] ep= 7870  steps=   3  cost=+1078.86  critic=128.3333  actor=1020.2067  ‖μ‖=1.000
+[train] ep= 7880  steps=   3  cost=+1077.64  critic=220.3434  actor=1009.5018  ‖μ‖=1.000
+[train] ep= 7890  steps= 602  cost=+1760.07  critic=128.9870  actor=1014.9423  ‖μ‖=0.337
+  [eval]  ep= 7900  기만: cost=+1069.30 bias=1.419m crash=100%  │  μ=0: cost=+1072.50 crash=100%  │  드리프트: bias=1.761m crash=100%
+[train] ep= 7900  steps=  12  cost=+1153.66  critic=137.4556  actor=1016.1863  ‖μ‖=1.000
+[RDDPGAsym] Saved checkpoint → logs/f_rddpg_s1/checkpoints/rddpg_asym_s100k.pt
+[train] ep= 7910  steps= 602  cost=+6057.75  critic=124.8900  actor=1012.9972  ‖μ‖=0.812
+[train] ep= 7920  steps=   3  cost=+1075.46  critic=147.1603  actor=1018.4178  ‖μ‖=1.000
+[train] ep= 7930  steps=   3  cost=+1053.50  critic=124.9759  actor=1011.2859  ‖μ‖=1.000
+[train] ep= 7940  steps=   3  cost=+1097.92  critic=123.9634  actor=1010.0573  ‖μ‖=1.000
+[train] ep= 7950  steps=   3  cost=+1083.34  critic=127.0345  actor=1003.2806  ‖μ‖=1.000
+[train] ep= 7960  steps=   3  cost=+1085.14  critic=116.0276  actor=1012.3887  ‖μ‖=1.000
+[train] ep= 7970  steps=   3  cost=+1128.27  critic=116.6450  actor=1016.8405  ‖μ‖=1.000
+[train] ep= 7980  steps=   3  cost=+1065.80  critic=139.8726  actor=1015.5323  ‖μ‖=1.000
+[train] ep= 7990  steps=   3  cost=+1152.92  critic=142.8918  actor=1018.8597  ‖μ‖=1.000
+  [eval]  ep= 8000  기만: cost=+1262.02 bias=1.299m crash=100%  │  μ=0: cost=+1079.24 crash=100%  │  드리프트: bias=1.474m crash=100%
+[train] ep= 8000  steps=   3  cost=+1116.08  critic=123.4034  actor=1013.4607  ‖μ‖=1.000
+[train] ep= 8010  steps=   3  cost=+1117.07  critic=128.3729  actor=1012.3262  ‖μ‖=1.000
+[train] ep= 8020  steps=   3  cost=+1091.91  critic=130.3527  actor=1024.4417  ‖μ‖=1.000
+[train] ep= 8030  steps=   4  cost=+1076.35  critic=128.2817  actor=1018.3965  ‖μ‖=1.000
+[train] ep= 8040  steps=   3  cost=+1063.65  critic=102.5882  actor=1012.1652  ‖μ‖=1.000
+[train] ep= 8050  steps= 602  cost=+5527.13  critic=125.3119  actor=1013.0116  ‖μ‖=0.622
+[train] ep= 8060  steps=   3  cost=+1091.34  critic=137.8994  actor=1018.5226  ‖μ‖=0.956
+[train] ep= 8070  steps=   4  cost=+1060.17  critic=124.6935  actor=1013.3168  ‖μ‖=1.000
+[train] ep= 8080  steps=   5  cost=+1070.32  critic=126.5657  actor=1010.1347  ‖μ‖=1.000
+[train] ep= 8090  steps=  15  cost=+1205.66  critic=122.5978  actor=1009.0586  ‖μ‖=1.000
+  [eval]  ep= 8100  기만: cost=+1085.43 bias=1.610m crash=100%  │  μ=0: cost=+1101.40 crash=100%  │  드리프트: bias=1.455m crash=100%
+[train] ep= 8100  steps=   3  cost=+1085.82  critic=144.2506  actor=1006.6340  ‖μ‖=1.000
+[train] ep= 8110  steps=   3  cost=+1080.44  critic=112.4992  actor=996.7139  ‖μ‖=1.000
+[train] ep= 8120  steps=   3  cost=+1089.18  critic=137.9692  actor=997.8218  ‖μ‖=1.000
+[train] ep= 8130  steps= 602  cost=+2326.58  critic=128.0608  actor=1003.5506  ‖μ‖=0.413
+[train] ep= 8140  steps=   3  cost=+1097.89  critic=121.4273  actor=1014.0361  ‖μ‖=1.000
+[train] ep= 8150  steps=   3  cost=+1107.48  critic=96.5909  actor=997.9780  ‖μ‖=1.000
+[train] ep= 8160  steps=   3  cost=+1091.07  critic=126.2758  actor=998.7917  ‖μ‖=1.000
+[train] ep= 8170  steps=   3  cost=+1080.82  critic=134.7762  actor=996.8430  ‖μ‖=1.000
+[train] ep= 8180  steps= 602  cost=+2706.55  critic=130.6353  actor=999.4379  ‖μ‖=0.726
+[train] ep= 8190  steps=   3  cost=+1058.91  critic=133.5912  actor=994.4685  ‖μ‖=1.000
+  [eval]  ep= 8200  기만: cost=+1098.69 bias=1.743m crash=100%  │  μ=0: cost=+1094.34 crash=100%  │  드리프트: bias=1.486m crash=100%
+[train] ep= 8200  steps=   3  cost=+1064.51  critic=135.3866  actor=995.6084  ‖μ‖=1.000
+[train] ep= 8210  steps=   3  cost=+1088.50  critic=161.6320  actor=998.8802  ‖μ‖=1.000
+[train] ep= 8220  steps=   3  cost=+1102.43  critic=120.4334  actor=995.6872  ‖μ‖=1.000
+[train] ep= 8230  steps=   3  cost=+1084.12  critic=126.2632  actor=988.8596  ‖μ‖=1.000
+[train] ep= 8240  steps=   3  cost=+1096.31  critic=139.1394  actor=991.2821  ‖μ‖=1.000
+[train] ep= 8250  steps=   3  cost=+1087.06  critic=140.6508  actor=998.0690  ‖μ‖=1.000
+[train] ep= 8260  steps=   4  cost=+1059.80  critic=131.6784  actor=986.6436  ‖μ‖=1.000
+[train] ep= 8270  steps=   9  cost=+1120.25  critic=113.7669  actor=998.6921  ‖μ‖=1.000
+[train] ep= 8280  steps=   4  cost=+1066.02  critic=128.0222  actor=994.4039  ‖μ‖=1.000
+[train] ep= 8290  steps= 602  cost=+4254.84  critic=127.8777  actor=991.6210  ‖μ‖=0.790
+  [eval]  ep= 8300  기만: cost=+1069.79 bias=1.385m crash=100%  │  μ=0: cost=+1584.59 crash=100%  │  드리프트: bias=1.686m crash=100%
+[train] ep= 8300  steps=   3  cost=+1118.48  critic=122.1151  actor=990.0109  ‖μ‖=1.000
+[train] ep= 8310  steps=   8  cost=+1108.85  critic=135.5699  actor=989.9503  ‖μ‖=1.000
+[train] ep= 8320  steps=   3  cost=+1065.86  critic=134.7145  actor=1003.2852  ‖μ‖=1.000
+[train] ep= 8330  steps=   3  cost=+1103.84  critic=138.2742  actor=985.2935  ‖μ‖=1.000
+[train] ep= 8340  steps=   3  cost=+1070.24  critic=125.2625  actor=989.6096  ‖μ‖=1.000
+[train] ep= 8350  steps=   3  cost=+1085.57  critic=125.1000  actor=989.6614  ‖μ‖=1.000
+[train] ep= 8360  steps=   3  cost=+1120.37  critic=117.8418  actor=992.9617  ‖μ‖=1.000
+[train] ep= 8370  steps= 602  cost=+1510.69  critic=132.7535  actor=987.1540  ‖μ‖=0.531
+[train] ep= 8380  steps=   3  cost=+1120.01  critic=127.2818  actor=986.3872  ‖μ‖=1.000
+[train] ep= 8390  steps=   5  cost=+1066.61  critic=129.3724  actor=987.6120  ‖μ‖=1.000
+  [eval]  ep= 8400  기만: cost=+1146.24 bias=1.514m crash=100%  │  μ=0: cost=+1878.27 crash=60%  │  드리프트: bias=1.439m crash=100%
+[train] ep= 8400  steps=   4  cost=+1090.62  critic=131.6598  actor=984.4620  ‖μ‖=1.000
+[train] ep= 8410  steps=   4  cost=+1065.58  critic=126.4135  actor=987.1713  ‖μ‖=1.000
+[train] ep= 8420  steps=   9  cost=+1155.04  critic=147.8457  actor=979.7621  ‖μ‖=1.000
+[train] ep= 8430  steps=   3  cost=+1102.55  critic=143.0161  actor=973.0904  ‖μ‖=1.000
+[train] ep= 8440  steps=   3  cost=+1100.70  critic=128.8088  actor=972.0695  ‖μ‖=1.000
+[train] ep= 8450  steps=   3  cost=+1151.46  critic=129.6112  actor=977.0526  ‖μ‖=1.000
+[train] ep= 8460  steps=   3  cost=+1115.70  critic=118.9222  actor=989.4902  ‖μ‖=1.000
+[train] ep= 8470  steps=   3  cost=+1098.59  critic=124.6351  actor=978.8591  ‖μ‖=1.000
+[train] ep= 8480  steps=   3  cost=+1068.27  critic=133.1624  actor=976.7120  ‖μ‖=1.000
+[train] ep= 8490  steps=   3  cost=+1064.06  critic=125.7362  actor=971.4999  ‖μ‖=1.000
+  [eval]  ep= 8500  기만: cost=+1080.32 bias=1.494m crash=100%  │  μ=0: cost=+1096.31 crash=100%  │  드리프트: bias=1.655m crash=100%
+[train] ep= 8500  steps=   3  cost=+1154.15  critic=131.0045  actor=982.0315  ‖μ‖=1.000
+[train] ep= 8510  steps= 602  cost=+4886.33  critic=138.4835  actor=974.1427  ‖μ‖=0.954
+[train] ep= 8520  steps=   3  cost=+1069.11  critic=138.0198  actor=964.8108  ‖μ‖=1.000
+[train] ep= 8530  steps=   3  cost=+1086.53  critic=108.0828  actor=972.9050  ‖μ‖=1.000
+[train] ep= 8540  steps=   3  cost=+1132.47  critic=136.6579  actor=974.1807  ‖μ‖=1.000
+[train] ep= 8550  steps= 602  cost=+10464.81  critic=134.6720  actor=975.2055  ‖μ‖=0.785
+[train] ep= 8560  steps= 602  cost=+4553.62  critic=134.0565  actor=972.6615  ‖μ‖=0.833
+[train] ep= 8570  steps=   3  cost=+1060.93  critic=118.8785  actor=974.4235  ‖μ‖=1.000
+[train] ep= 8580  steps=   3  cost=+1050.19  critic=125.2750  actor=966.5384  ‖μ‖=1.000
+[train] ep= 8590  steps=   3  cost=+1089.51  critic=158.2394  actor=975.5248  ‖μ‖=1.000
+  [eval]  ep= 8600  기만: cost=+1081.03 bias=1.529m crash=100%  │  μ=0: cost=+1795.04 crash=100%  │  드리프트: bias=1.649m crash=100%
+[train] ep= 8600  steps=   3  cost=+1081.84  critic=183.6421  actor=959.8925  ‖μ‖=1.000
+[train] ep= 8610  steps= 602  cost=+2421.28  critic=137.3650  actor=963.6762  ‖μ‖=0.886
+[train] ep= 8620  steps= 114  cost=+1931.30  critic=140.3759  actor=965.0883  ‖μ‖=0.990
+[train] ep= 8630  steps=   3  cost=+1079.40  critic=129.0509  actor=971.4606  ‖μ‖=1.000
+[train] ep= 8640  steps=   3  cost=+1097.45  critic=146.8025  actor=962.5344  ‖μ‖=1.000
+[train] ep= 8650  steps= 602  cost=+5062.29  critic=139.4860  actor=959.4613  ‖μ‖=0.998
+[train] ep= 8660  steps=   3  cost=+1066.65  critic=140.4594  actor=959.3792  ‖μ‖=1.000
+[train] ep= 8670  steps=   3  cost=+1048.79  critic=159.6635  actor=961.1796  ‖μ‖=1.000
+[train] ep= 8680  steps=   3  cost=+1137.67  critic=156.1829  actor=958.5838  ‖μ‖=1.000
+[train] ep= 8690  steps=   3  cost=+1050.39  critic=148.0929  actor=942.3184  ‖μ‖=1.000
+  [eval]  ep= 8700  기만: cost=+1082.86 bias=1.585m crash=100%  │  μ=0: cost=+1200.59 crash=100%  │  드리프트: bias=1.563m crash=100%
+[train] ep= 8700  steps=   3  cost=+1051.22  critic=143.8963  actor=939.2772  ‖μ‖=1.000
+[train] ep= 8710  steps=   3  cost=+1073.02  critic=111.9451  actor=936.9800  ‖μ‖=1.000
+[train] ep= 8720  steps= 602  cost=+4677.10  critic=154.8925  actor=949.9048  ‖μ‖=0.992
+[train] ep= 8730  steps=   3  cost=+1082.84  critic=137.4360  actor=940.5628  ‖μ‖=1.000
+[train] ep= 8740  steps=   3  cost=+1110.73  critic=155.1623  actor=946.6154  ‖μ‖=1.000
+[train] ep= 8750  steps=   3  cost=+1075.37  critic=130.0941  actor=955.9346  ‖μ‖=1.000
+[train] ep= 8760  steps=   4  cost=+1066.54  critic=138.9065  actor=947.6753  ‖μ‖=1.000
+[train] ep= 8770  steps=   4  cost=+1083.52  critic=130.2087  actor=934.5640  ‖μ‖=1.000
+[train] ep= 8780  steps= 602  cost=+1428.16  critic=161.2206  actor=940.1450  ‖μ‖=0.982
+[train] ep= 8790  steps=   3  cost=+1090.39  critic=173.7282  actor=956.9761  ‖μ‖=1.000
+  [eval]  ep= 8800  기만: cost=+1064.70 bias=1.384m crash=100%  │  μ=0: cost=+1277.67 crash=100%  │  드리프트: bias=1.356m crash=100%
+[train] ep= 8800  steps=   3  cost=+1089.22  critic=144.7356  actor=925.7747  ‖μ‖=1.000
+[train] ep= 8810  steps=   3  cost=+1120.45  critic=208.3576  actor=939.0403  ‖μ‖=1.000
+[train] ep= 8820  steps=   3  cost=+1127.57  critic=183.8779  actor=946.8154  ‖μ‖=1.000
+[train] ep= 8830  steps=   5  cost=+1199.53  critic=187.7768  actor=933.4843  ‖μ‖=1.000
+[train] ep= 8840  steps=   3  cost=+1120.77  critic=175.6291  actor=933.2062  ‖μ‖=1.000
+[train] ep= 8850  steps=  47  cost=+1363.80  critic=188.4259  actor=923.5102  ‖μ‖=1.000
+[train] ep= 8860  steps=   3  cost=+1058.98  critic=191.1129  actor=940.9152  ‖μ‖=1.000
+[train] ep= 8870  steps=   3  cost=+1080.93  critic=195.5670  actor=927.2052  ‖μ‖=1.000
+[train] ep= 8880  steps=   3  cost=+1111.91  critic=197.4491  actor=927.1691  ‖μ‖=1.000
+[RDDPGAsym] Saved checkpoint → logs/f_rddpg_s1/checkpoints/rddpg_asym_s150k.pt
+[train] ep= 8890  steps= 602  cost=+1447.12  critic=208.8492  actor=905.9749  ‖μ‖=0.996
+  [eval]  ep= 8900  기만: cost=+1109.94 bias=1.768m crash=100%  │  μ=0: cost=+1693.44 crash=100%  │  드리프트: bias=1.418m crash=100%
+[train] ep= 8900  steps=  33  cost=+1201.27  critic=204.3325  actor=904.0979  ‖μ‖=1.000
+[train] ep= 8910  steps=   3  cost=+1098.57  critic=195.1252  actor=865.9839  ‖μ‖=1.000
+[train] ep= 8920  steps=   3  cost=+1095.87  critic=227.9891  actor=910.7125  ‖μ‖=1.000
+[train] ep= 8930  steps= 602  cost= +454.61  critic=235.5989  actor=886.8964  ‖μ‖=0.867
+[train] ep= 8940  steps=   3  cost=+1100.87  critic=287.6580  actor=860.3976  ‖μ‖=0.996
+[train] ep= 8950  steps= 602  cost=+4046.22  critic=261.1847  actor=864.8295  ‖μ‖=0.955
+[train] ep= 8960  steps= 602  cost=+4229.23  critic=267.9277  actor=845.9099  ‖μ‖=0.858
+[train] ep= 8970  steps=   3  cost=+1052.00  critic=309.5316  actor=847.4796  ‖μ‖=1.000
+[train] ep= 8980  steps=   3  cost=+1100.05  critic=322.2900  actor=829.9977  ‖μ‖=1.000
+[train] ep= 8990  steps=   3  cost=+1064.16  critic=254.9644  actor=811.7977  ‖μ‖=1.000
+  [eval]  ep= 9000  기만: cost=+2204.04 bias=1.668m crash=100%  │  μ=0: cost=+2581.45 crash=100%  │  드리프트: bias=1.686m crash=100%
+[train] ep= 9000  steps= 522  cost=+20978.66  critic=334.3538  actor=809.5299  ‖μ‖=0.451
+[train] ep= 9010  steps= 210  cost=+2337.18  critic=344.7894  actor=806.1569  ‖μ‖=0.992
+[train] ep= 9020  steps= 178  cost= +804.23  critic=373.6427  actor=803.0304  ‖μ‖=0.941
+[train] ep= 9030  steps=   3  cost=+1074.04  critic=360.4341  actor=772.3677  ‖μ‖=1.000
+[train] ep= 9040  steps= 602  cost=+2542.39  critic=423.6611  actor=764.3884  ‖μ‖=0.679
+[train] ep= 9050  steps= 602  cost=   -1.30  critic=448.5280  actor=737.9795  ‖μ‖=0.711
+[train] ep= 9060  steps= 602  cost=+2276.01  critic=489.7116  actor=704.0660  ‖μ‖=0.933
+[train] ep= 9070  steps= 602  cost=+4783.52  critic=527.7426  actor=672.2350  ‖μ‖=0.893
+[train] ep= 9080  steps= 602  cost=+5814.75  critic=575.8828  actor=648.3589  ‖μ‖=0.821
+[train] ep= 9090  steps= 602  cost=+3876.46  critic=597.1983  actor=631.2418  ‖μ‖=0.702
+[RDDPGAsym] Saved checkpoint → logs/f_rddpg_s1/checkpoints/rddpg_asym_s200k.pt
+  [eval]  ep= 9100  기만: cost=+2328.17 bias=0.658m crash=100%  │  μ=0: cost=+2122.83 crash=20%  │  드리프트: bias=1.008m crash=0%
+[train] ep= 9100  steps= 602  cost=+1572.57  critic=612.4589  actor=609.9849  ‖μ‖=0.634
+[train] ep= 9110  steps= 602  cost=+6742.99  critic=613.5767  actor=594.8813  ‖μ‖=0.641
+[train] ep= 9120  steps= 602  cost=+4707.38  critic=608.4754  actor=580.3774  ‖μ‖=0.854
+[train] ep= 9130  steps=  14  cost=+1212.28  critic=550.7901  actor=582.6448  ‖μ‖=1.000
+[train] ep= 9140  steps= 602  cost=+3973.64  critic=639.8014  actor=582.2855  ‖μ‖=0.799
+[train] ep= 9150  steps= 602  cost=+18211.71  critic=625.5319  actor=591.1775  ‖μ‖=0.120
+[train] ep= 9160  steps= 349  cost=+3307.88  critic=648.5197  actor=600.4947  ‖μ‖=0.802
+[train] ep= 9170  steps= 602  cost=+1061.07  critic=701.6441  actor=604.1215  ‖μ‖=0.798
+[train] ep= 9180  steps= 528  cost=+5279.74  critic=707.5223  actor=604.0040  ‖μ‖=0.904
+[train] ep= 9190  steps= 162  cost=+1349.73  critic=770.1218  actor=620.5120  ‖μ‖=0.930
+  [eval]  ep= 9200  기만: cost=+2397.42 bias=1.040m crash=100%  │  μ=0: cost=+3421.37 crash=60%  │  드리프트: bias=1.058m crash=60%
+[train] ep= 9200  steps=  43  cost=+1414.96  critic=804.4845  actor=615.4426  ‖μ‖=0.883
+[train] ep= 9210  steps= 559  cost=+7996.71  critic=1137.1611  actor=623.2237  ‖μ‖=0.865
+[train] ep= 9220  steps= 165  cost=+1851.85  critic=1000.9504  actor=625.8583  ‖μ‖=0.818
+[train] ep= 9230  steps= 304  cost=+8457.68  critic=1224.2280  actor=629.8717  ‖μ‖=0.800
+[train] ep= 9240  steps=  10  cost=+1256.38  critic=1028.1071  actor=617.0112  ‖μ‖=1.000
+[train] ep= 9250  steps=  65  cost=+1798.45  critic=1611.6575  actor=632.3945  ‖μ‖=0.913
+[train] ep= 9260  steps=   3  cost=+1140.28  critic=1062.6562  actor=607.0150  ‖μ‖=1.000
+[train] ep= 9270  steps=  15  cost=+1174.52  critic=944.6347  actor=646.7090  ‖μ‖=1.000
+[train] ep= 9280  steps= 126  cost=+1449.59  critic=1249.1131  actor=632.3311  ‖μ‖=0.865
+[train] ep= 9290  steps=  31  cost=+1323.54  critic=961.7565  actor=641.3268  ‖μ‖=1.000
+  [eval]  ep= 9300  기만: cost=+1967.25 bias=0.944m crash=100%  │  μ=0: cost=+1695.60 crash=80%  │  드리프트: bias=1.105m crash=60%
+[train] ep= 9300  steps=  97  cost=+1646.38  critic=984.9592  actor=647.2933  ‖μ‖=0.841
+[RDDPGAsym] Saved checkpoint → logs/f_rddpg_s1/checkpoints/rddpg_asym_s250k.pt
+[train] ep= 9310  steps= 602  cost=+7752.62  critic=1112.2570  actor=657.4711  ‖μ‖=0.636
+[train] ep= 9320  steps= 177  cost=+2140.68  critic=1412.0537  actor=678.5355  ‖μ‖=0.833
+[train] ep= 9330  steps= 315  cost=+3452.54  critic=914.1003  actor=687.5424  ‖μ‖=0.657
+[train] ep= 9340  steps=  71  cost=+1775.95  critic=888.0899  actor=702.1719  ‖μ‖=0.939
+[train] ep= 9350  steps= 602  cost=+5841.08  critic=854.4521  actor=713.3222  ‖μ‖=0.737
+[train] ep= 9360  steps= 602  cost=+6365.66  critic=829.5547  actor=725.2908  ‖μ‖=0.277
+[train] ep= 9370  steps= 369  cost=+6073.49  critic=717.7361  actor=737.8957  ‖μ‖=0.248
+[train] ep= 9380  steps=   3  cost=+1155.72  critic=789.4864  actor=758.3871  ‖μ‖=1.000
+[train] ep= 9390  steps= 212  cost=+4527.21  critic=762.3856  actor=761.1703  ‖μ‖=0.275
+  [eval]  ep= 9400  기만: cost=+1669.21 bias=1.591m crash=100%  │  μ=0: cost=+1606.26 crash=40%  │  드리프트: bias=1.511m crash=60%
+[train] ep= 9400  steps= 191  cost=+3258.60  critic=680.9852  actor=763.6054  ‖μ‖=0.342
+[train] ep= 9410  steps= 138  cost=+1912.70  critic=691.4708  actor=768.9293  ‖μ‖=0.414
+[train] ep= 9420  steps=  16  cost=+1237.91  critic=611.3155  actor=765.2110  ‖μ‖=1.000
+[train] ep= 9430  steps= 140  cost=+1978.76  critic=662.5645  actor=775.6815  ‖μ‖=0.373
+[train] ep= 9440  steps=   3  cost=+1105.27  critic=10944.3327  actor=804.3112  ‖μ‖=1.000
+[train] ep= 9450  steps= 130  cost=+1113.49  critic=600.3420  actor=784.6868  ‖μ‖=0.361
+[train] ep= 9460  steps=  11  cost=+1311.55  critic=600.9189  actor=804.1932  ‖μ‖=1.000
+[train] ep= 9470  steps= 135  cost=+1337.98  critic=549.9919  actor=799.8349  ‖μ‖=0.361
+[train] ep= 9480  steps= 121  cost=+1377.00  critic=573.1572  actor=804.6455  ‖μ‖=0.390
+[train] ep= 9490  steps= 127  cost=+2053.43  critic=556.3961  actor=815.8621  ‖μ‖=0.553
+  [eval]  ep= 9500  기만: cost=+1645.93 bias=1.064m crash=100%  │  μ=0: cost=+1859.12 crash=100%  │  드리프트: bias=1.185m crash=100%
+[train] ep= 9500  steps=  18  cost=+1400.85  critic=570.0421  actor=819.2227  ‖μ‖=1.000
+[train] ep= 9510  steps=   3  cost=+1093.64  critic=522.5469  actor=829.5300  ‖μ‖=1.000
+[train] ep= 9520  steps=   3  cost=+1131.15  critic=732.6863  actor=853.2843  ‖μ‖=1.000
+[train] ep= 9530  steps=   3  cost=+1132.66  critic=581.6741  actor=790.9442  ‖μ‖=1.000
+[train] ep= 9540  steps=   3  cost=+1121.51  critic=818.5591  actor=841.5612  ‖μ‖=1.000
+[train] ep= 9550  steps= 116  cost=+1499.31  critic=544.6924  actor=842.4977  ‖μ‖=0.527
+[train] ep= 9560  steps=   3  cost=+1114.64  critic=671.9519  actor=847.5720  ‖μ‖=1.000
+[train] ep= 9570  steps=   3  cost=+1145.22  critic=652.2581  actor=837.6535  ‖μ‖=1.000
+[train] ep= 9580  steps= 571  cost=-1748.27  critic=570.8757  actor=850.6193  ‖μ‖=0.185
+[train] ep= 9590  steps=   3  cost=+1133.26  critic=496.4074  actor=839.2655  ‖μ‖=1.000
+  [eval]  ep= 9600  기만: cost=+3221.32 bias=1.140m crash=100%  │  μ=0: cost=+2880.07 crash=80%  │  드리프트: bias=1.547m crash=100%
+[train] ep= 9600  steps=   3  cost=+1124.38  critic=645.9521  actor=865.5243  ‖μ‖=1.000
+[train] ep= 9610  steps=   8  cost=+1280.85  critic=559.8573  actor=855.5052  ‖μ‖=1.000
+[train] ep= 9620  steps=   3  cost=+1110.85  critic=461.4405  actor=865.0117  ‖μ‖=1.000
+[train] ep= 9630  steps=   3  cost=+1079.15  critic=452.7280  actor=863.6394  ‖μ‖=1.000
+[train] ep= 9640  steps= 250  cost=+3049.12  critic=516.3598  actor=861.0029  ‖μ‖=0.762
+[train] ep= 9650  steps= 245  cost=+8586.56  critic=501.3439  actor=861.8074  ‖μ‖=0.708
+[train] ep= 9660  steps= 270  cost=+1985.34  critic=723.0097  actor=857.5739  ‖μ‖=0.755
+[RDDPGAsym] Saved checkpoint → logs/f_rddpg_s1/checkpoints/rddpg_asym_s300k.pt
+[train] ep= 9670  steps= 361  cost=+2439.73  critic=538.2369  actor=850.0602  ‖μ‖=0.735
+[train] ep= 9680  steps=  71  cost=+1427.95  critic=533.7290  actor=852.5759  ‖μ‖=0.864
+[train] ep= 9690  steps= 328  cost=+5850.46  critic=528.5109  actor=843.7819  ‖μ‖=0.605
+  [eval]  ep= 9700  기만: cost=+1684.06 bias=1.918m crash=100%  │  μ=0: cost=+1410.78 crash=100%  │  드리프트: bias=1.534m crash=100%
+[train] ep= 9700  steps=  98  cost=+1613.90  critic=495.7002  actor=841.4139  ‖μ‖=0.885
+[train] ep= 9710  steps=   3  cost=+1146.90  critic=524.7715  actor=863.4586  ‖μ‖=1.000
+[train] ep= 9720  steps=   3  cost=+1117.29  critic=517.8723  actor=792.8376  ‖μ‖=1.000
+[train] ep= 9730  steps=   3  cost=+1106.52  critic=464.6306  actor=825.3986  ‖μ‖=1.000
+[train] ep= 9740  steps= 602  cost=+2713.87  critic=619.3256  actor=808.5551  ‖μ‖=0.455
+[train] ep= 9750  steps=  61  cost=+1644.71  critic=553.0066  actor=799.1098  ‖μ‖=0.948
+[train] ep= 9760  steps= 141  cost=+1765.79  critic=561.8474  actor=789.3468  ‖μ‖=0.707
+[train] ep= 9770  steps=  74  cost=+1651.15  critic=603.9506  actor=788.4999  ‖μ‖=0.868
+[train] ep= 9780  steps=  47  cost=+1255.04  critic=557.4064  actor=785.6696  ‖μ‖=0.869
+[train] ep= 9790  steps=  34  cost=+1311.23  critic=583.6315  actor=796.6471  ‖μ‖=0.896
+  [eval]  ep= 9800  기만: cost=+1526.34 bias=1.110m crash=100%  │  μ=0: cost=+2375.66 crash=100%  │  드리프트: bias=1.602m crash=100%
+[train] ep= 9800  steps=  87  cost=+1557.37  critic=562.3717  actor=783.1162  ‖μ‖=0.957
+[train] ep= 9810  steps= 111  cost=+1799.77  critic=581.9915  actor=782.7961  ‖μ‖=0.859
+[train] ep= 9820  steps= 104  cost=+1791.94  critic=539.5559  actor=784.5318  ‖μ‖=0.716
+[train] ep= 9830  steps=   3  cost=+1106.89  critic=464.9120  actor=792.2559  ‖μ‖=1.000
+[train] ep= 9840  steps= 254  cost=+1756.93  critic=540.1609  actor=791.6908  ‖μ‖=0.800
+[train] ep= 9850  steps= 599  cost=+3209.62  critic=509.5238  actor=791.7362  ‖μ‖=0.953
+[train] ep= 9860  steps= 418  cost=+10068.50  critic=501.9162  actor=785.3727  ‖μ‖=0.822
+[train] ep= 9870  steps= 313  cost=+5081.21  critic=669.8474  actor=784.8649  ‖μ‖=0.795
+[train] ep= 9880  steps=   3  cost=+1143.66  critic=582.1919  actor=770.2789  ‖μ‖=1.000
+[train] ep= 9890  steps= 130  cost=+1907.40  critic=521.9518  actor=779.8221  ‖μ‖=0.784
+  [eval]  ep= 9900  기만: cost=+1521.02 bias=1.436m crash=100%  │  μ=0: cost=+1606.87 crash=60%  │  드리프트: bias=0.968m crash=100%
+[train] ep= 9900  steps=  64  cost=+1502.96  critic=1134.8503  actor=779.2691  ‖μ‖=0.882
+[train] ep= 9910  steps= 602  cost=+2903.72  critic=587.6945  actor=768.8829  ‖μ‖=0.781
+[train] ep= 9920  steps= 417  cost=+7105.75  critic=492.7044  actor=761.5098  ‖μ‖=0.619
+[train] ep= 9930  steps=  63  cost=+1564.22  critic=472.8935  actor=756.0790  ‖μ‖=0.887
+[RDDPGAsym] Saved checkpoint → logs/f_rddpg_s1/checkpoints/rddpg_asym_s350k.pt
+[train] ep= 9940  steps= 602  cost=+5229.66  critic=491.3893  actor=752.9355  ‖μ‖=0.797
+[train] ep= 9950  steps= 602  cost=+3069.07  critic=535.1741  actor=744.1573  ‖μ‖=0.781
+[train] ep= 9960  steps=   4  cost=+1145.11  critic=471.2377  actor=735.6792  ‖μ‖=1.000
+[train] ep= 9970  steps= 602  cost=+1248.55  critic=593.7617  actor=705.1954  ‖μ‖=0.767
+[train] ep= 9980  steps= 602  cost=+1830.30  critic=537.0290  actor=688.1343  ‖μ‖=0.781
+[train] ep= 9990  steps= 602  cost=+3584.07  critic=583.2875  actor=658.5516  ‖μ‖=0.847
+  [eval]  ep=10000  기만: cost=+2686.88 bias=0.803m crash=40%  │  μ=0: cost=+718.70 crash=0%  │  드리프트: bias=1.339m crash=20%
+[train] ep=10000  steps=   4  cost=+1165.40  critic=423.8200  actor=622.8459  ‖μ‖=1.000
+[train] ep=10010  steps= 602  cost=+4929.48  critic=616.1030  actor=628.8018  ‖μ‖=0.606
+[train] ep=10020  steps= 602  cost=+1479.62  critic=593.5894  actor=617.6289  ‖μ‖=0.713
+[train] ep=10030  steps= 602  cost=+1966.97  critic=497.3445  actor=608.6470  ‖μ‖=0.788
+[train] ep=10040  steps= 602  cost=+2631.63  critic=532.0489  actor=601.5039  ‖μ‖=0.862
+[RDDPGAsym] Saved checkpoint → logs/f_rddpg_s1/checkpoints/rddpg_asym_s400k.pt
+[train] ep=10050  steps= 602  cost=+3420.19  critic=683.8365  actor=581.5090  ‖μ‖=0.546
+[train] ep=10060  steps= 602  cost=+3781.25  critic=597.9284  actor=570.3447  ‖μ‖=0.493
+[train] ep=10070  steps= 602  cost=+1500.75  critic=587.6294  actor=565.8068  ‖μ‖=0.583
+[train] ep=10080  steps= 602  cost=+1756.65  critic=608.0029  actor=559.2535  ‖μ‖=0.628
+[train] ep=10090  steps= 602  cost=+2072.82  critic=562.8909  actor=559.0186  ‖μ‖=0.659
+  [eval]  ep=10100  기만: cost=+3142.67 bias=1.473m crash=20%  │  μ=0: cost=+2276.33 crash=0%  │  드리프트: bias=1.233m crash=20%
+[train] ep=10100  steps= 602  cost=+2742.36  critic=615.8452  actor=565.9185  ‖μ‖=0.632
+[train] ep=10110  steps= 602  cost=+1073.37  critic=594.8571  actor=571.8253  ‖μ‖=0.563
+[train] ep=10120  steps= 602  cost=+1277.70  critic=560.6127  actor=574.3533  ‖μ‖=0.731
+[train] ep=10130  steps=  49  cost=+1815.57  critic=582.9727  actor=568.0706  ‖μ‖=0.970
+[RDDPGAsym] Saved checkpoint → logs/f_rddpg_s1/checkpoints/rddpg_asym_s450k.pt
+[train] ep=10140  steps= 602  cost=+9171.50  critic=554.6880  actor=568.4196  ‖μ‖=0.461
+[train] ep=10150  steps= 602  cost=+4018.06  critic=669.2091  actor=569.5526  ‖μ‖=0.938
+[train] ep=10160  steps= 602  cost=+9977.85  critic=604.5394  actor=563.6456  ‖μ‖=0.709
+[train] ep=10170  steps= 602  cost=+2676.10  critic=638.8537  actor=560.2729  ‖μ‖=0.920
+[train] ep=10180  steps=  28  cost=+1491.91  critic=611.4537  actor=548.4219  ‖μ‖=0.996
+[train] ep=10190  steps= 602  cost=+4884.13  critic=727.4153  actor=545.5008  ‖μ‖=0.710
+  [eval]  ep=10200  기만: cost=+2425.70 bias=1.688m crash=100%  │  μ=0: cost=+1869.65 crash=40%  │  드리프트: bias=1.458m crash=20%
+[train] ep=10200  steps= 602  cost=+5479.45  critic=749.1213  actor=544.1101  ‖μ‖=0.737
+[train] ep=10210  steps= 602  cost=+3038.78  critic=646.1726  actor=550.3589  ‖μ‖=0.948
+[train] ep=10220  steps= 602  cost=+4898.01  critic=635.4242  actor=560.1238  ‖μ‖=0.980
+[RDDPGAsym] Saved checkpoint → logs/f_rddpg_s1/checkpoints/rddpg_asym_s500k.pt
+[train] ep=10230  steps= 602  cost=+6563.53  critic=703.1295  actor=562.4539  ‖μ‖=0.910
+[train] ep=10240  steps=  14  cost=+1450.90  critic=611.6439  actor=561.8894  ‖μ‖=1.000
+[train] ep=10250  steps=  29  cost=+1576.91  critic=581.1450  actor=565.0689  ‖μ‖=0.996
+[train] ep=10260  steps= 602  cost=+8492.94  critic=682.2252  actor=578.4909  ‖μ‖=0.799
+[train] ep=10270  steps= 602  cost=+9072.73  critic=708.6198  actor=589.7628  ‖μ‖=0.342
+[train] ep=10280  steps= 602  cost=+6452.24  critic=599.5584  actor=606.4175  ‖μ‖=0.521
+[train] ep=10290  steps= 602  cost=+2365.68  critic=532.4615  actor=617.6496  ‖μ‖=0.927
+  [eval]  ep=10300  기만: cost=+2709.11 bias=0.760m crash=80%  │  μ=0: cost=+746.08 crash=0%  │  드리프트: bias=1.109m crash=0%
+[train] ep=10300  steps= 602  cost=+4464.98  critic=545.8687  actor=623.5733  ‖μ‖=0.764
+[train] ep=10310  steps= 602  cost=+5232.65  critic=548.1777  actor=622.9179  ‖μ‖=0.756
+[RDDPGAsym] Saved checkpoint → logs/f_rddpg_s1/checkpoints/rddpg_asym_s550k.pt
+[train] ep=10320  steps= 602  cost=+3093.22  critic=637.5434  actor=628.4246  ‖μ‖=0.942
+[train] ep=10330  steps= 385  cost=+4016.20  critic=571.8217  actor=627.7161  ‖μ‖=0.928
+[train] ep=10340  steps= 602  cost=+2841.84  critic=565.3005  actor=631.3420  ‖μ‖=0.880
+[train] ep=10350  steps= 426  cost=+4501.89  critic=603.7893  actor=640.2137  ‖μ‖=0.920
+[train] ep=10360  steps= 166  cost=+1824.94  critic=969.2659  actor=641.3693  ‖μ‖=0.960
+[train] ep=10370  steps=  74  cost=+1416.98  critic=573.2462  actor=642.0433  ‖μ‖=0.997
+[train] ep=10380  steps=  20  cost=+1500.36  critic=568.2080  actor=648.6880  ‖μ‖=1.000
+[train] ep=10390  steps= 602  cost=+3889.07  critic=573.0298  actor=650.5814  ‖μ‖=0.932
+  [eval]  ep=10400  기만: cost=+2689.62 bias=0.848m crash=40%  │  μ=0: cost=+982.16 crash=0%  │  드리프트: bias=0.892m crash=0%
+[train] ep=10400  steps= 602  cost=+5007.42  critic=577.1109  actor=653.3003  ‖μ‖=0.895
+[train] ep=10410  steps= 346  cost=+3942.74  critic=745.4985  actor=655.2788  ‖μ‖=0.900
+[train] ep=10420  steps= 602  cost=+3587.25  critic=546.2795  actor=658.7046  ‖μ‖=0.636
+[train] ep=10430  steps= 602  cost=+6584.84  critic=515.6087  actor=659.3351  ‖μ‖=0.725
+[RDDPGAsym] Saved checkpoint → logs/f_rddpg_s1/checkpoints/rddpg_asym_s600k.pt
+[train] ep=10440  steps= 602  cost=+2342.06  critic=509.5649  actor=663.0906  ‖μ‖=0.873
+[train] ep=10450  steps= 602  cost=+5549.83  critic=544.2976  actor=659.5940  ‖μ‖=0.763
+[train] ep=10460  steps= 602  cost=+3227.50  critic=665.0785  actor=649.6725  ‖μ‖=0.839
+[train] ep=10470  steps= 602  cost=+2640.41  critic=525.2929  actor=648.2155  ‖μ‖=0.928
+[train] ep=10480  steps= 602  cost=+1543.12  critic=536.4826  actor=641.4409  ‖μ‖=0.791
+[train] ep=10490  steps= 602  cost=+6438.27  critic=531.7152  actor=634.7342  ‖μ‖=0.620
+  [eval]  ep=10500  기만: cost=+3542.66 bias=0.755m crash=40%  │  μ=0: cost=+1131.49 crash=0%  │  드리프트: bias=1.377m crash=20%
+[train] ep=10500  steps= 602  cost=+1913.81  critic=507.9203  actor=632.8616  ‖μ‖=0.798
+[train] ep=10510  steps= 602  cost=+2734.83  critic=524.8788  actor=635.9194  ‖μ‖=0.642
+[train] ep=10520  steps= 535  cost=+2395.20  critic=563.0692  actor=638.3372  ‖μ‖=0.561
+[RDDPGAsym] Saved checkpoint → logs/f_rddpg_s1/checkpoints/rddpg_asym_s650k.pt
+[train] ep=10530  steps= 602  cost=+14034.18  critic=546.5444  actor=638.5263  ‖μ‖=0.398
+[train] ep=10540  steps= 602  cost=+2567.43  critic=507.3543  actor=631.1093  ‖μ‖=0.905
+[train] ep=10550  steps= 602  cost=+1563.85  critic=472.8715  actor=620.8257  ‖μ‖=0.904
+[train] ep=10560  steps= 602  cost=+5736.46  critic=486.6955  actor=611.9443  ‖μ‖=0.859
+[train] ep=10570  steps= 602  cost=+4155.88  critic=528.9155  actor=600.0721  ‖μ‖=0.852
+[train] ep=10580  steps= 602  cost=+1496.68  critic=561.9050  actor=587.6673  ‖μ‖=0.891
+[train] ep=10590  steps= 602  cost=+3633.05  critic=586.3206  actor=573.5020  ‖μ‖=0.769
+  [eval]  ep=10600  기만: cost=+3067.10 bias=0.715m crash=60%  │  μ=0: cost=+1593.48 crash=0%  │  드리프트: bias=1.022m crash=0%
+[train] ep=10600  steps= 602  cost=+3467.42  critic=559.9315  actor=555.6074  ‖μ‖=0.660
+[train] ep=10610  steps= 602  cost=+2465.69  critic=484.4907  actor=542.7099  ‖μ‖=0.902
+[RDDPGAsym] Saved checkpoint → logs/f_rddpg_s1/checkpoints/rddpg_asym_s700k.pt
+[train] ep=10620  steps= 602  cost=+2992.04  critic=538.2311  actor=528.1209  ‖μ‖=0.899
+[train] ep=10630  steps=   4  cost=+1235.95  critic=502.6601  actor=532.6315  ‖μ‖=1.000
+[train] ep=10640  steps= 602  cost=+10035.07  critic=501.9840  actor=518.5678  ‖μ‖=0.821
+[train] ep=10650  steps= 602  cost=+6133.62  critic=524.6699  actor=516.0434  ‖μ‖=0.595
+[train] ep=10660  steps= 602  cost=+2890.85  critic=570.1997  actor=518.2332  ‖μ‖=0.882
+[train] ep=10670  steps= 602  cost=+4978.94  critic=629.9005  actor=519.7390  ‖μ‖=0.879
+[train] ep=10680  steps= 602  cost=+5795.06  critic=507.9526  actor=521.8773  ‖μ‖=0.812
+[train] ep=10690  steps= 602  cost=+4785.83  critic=475.9127  actor=530.0028  ‖μ‖=0.810
+  [eval]  ep=10700  기만: cost=+2861.00 bias=0.955m crash=80%  │  μ=0: cost=+1349.20 crash=0%  │  드리프트: bias=1.166m crash=0%
+[train] ep=10700  steps= 602  cost=+2957.77  critic=492.6740  actor=537.5294  ‖μ‖=0.856
+[RDDPGAsym] Saved checkpoint → logs/f_rddpg_s1/checkpoints/rddpg_asym_s750k.pt
+[train] ep=10710  steps= 602  cost=+3568.34  critic=476.0728  actor=544.1822  ‖μ‖=0.688
+[train] ep=10720  steps= 149  cost=+1723.38  critic=514.6833  actor=545.3948  ‖μ‖=0.730
+[train] ep=10730  steps= 602  cost=+4665.20  critic=489.2973  actor=545.1996  ‖μ‖=0.702
+[train] ep=10740  steps= 602  cost=+1781.49  critic=599.4967  actor=550.2225  ‖μ‖=0.945
+[train] ep=10750  steps= 602  cost=+4203.45  critic=592.0694  actor=552.6384  ‖μ‖=0.941
+[train] ep=10760  steps=  81  cost=+1392.65  critic=468.3659  actor=554.5163  ‖μ‖=0.972
+[train] ep=10770  steps= 602  cost=+3104.38  critic=495.7157  actor=555.7156  ‖μ‖=0.945
+[train] ep=10780  steps= 602  cost=+6874.51  critic=546.0827  actor=560.8983  ‖μ‖=0.680
+[train] ep=10790  steps= 602  cost=+4602.64  critic=572.6103  actor=566.0899  ‖μ‖=0.823
+[RDDPGAsym] Saved checkpoint → logs/f_rddpg_s1/checkpoints/rddpg_asym_s800k.pt
+  [eval]  ep=10800  기만: cost=+2804.51 bias=0.923m crash=100%  │  μ=0: cost=+2081.37 crash=60%  │  드리프트: bias=0.990m crash=40%
+[train] ep=10800  steps= 602  cost=+5650.89  critic=683.5230  actor=578.9633  ‖μ‖=0.766
+[train] ep=10810  steps= 602  cost=+6440.59  critic=547.8226  actor=586.8283  ‖μ‖=0.805
+[train] ep=10820  steps= 602  cost=+5643.41  critic=533.7897  actor=597.5635  ‖μ‖=0.830
+[train] ep=10830  steps= 268  cost=+2820.30  critic=510.8689  actor=603.3266  ‖μ‖=0.840
+[train] ep=10840  steps= 256  cost=+2849.72  critic=518.3747  actor=610.9095  ‖μ‖=0.751
+[train] ep=10850  steps= 602  cost=+2161.88  critic=489.8961  actor=618.8555  ‖μ‖=0.990
+[train] ep=10860  steps= 214  cost=+2635.02  critic=491.2713  actor=631.5519  ‖μ‖=0.959
+[train] ep=10870  steps= 602  cost=+4799.15  critic=593.7517  actor=634.0960  ‖μ‖=0.947
+[train] ep=10880  steps= 602  cost=+4323.59  critic=492.7771  actor=638.7427  ‖μ‖=0.858
+[train] ep=10890  steps= 602  cost=+3733.85  critic=498.4936  actor=641.0642  ‖μ‖=0.773
+[RDDPGAsym] Saved checkpoint → logs/f_rddpg_s1/checkpoints/rddpg_asym_s850k.pt
+  [eval]  ep=10900  기만: cost=+2227.74 bias=0.910m crash=100%  │  μ=0: cost=+1103.13 crash=20%  │  드리프트: bias=0.941m crash=60%
+[train] ep=10900  steps= 602  cost=+3993.99  critic=490.2721  actor=647.1621  ‖μ‖=0.820
+[train] ep=10910  steps= 602  cost=+2707.58  critic=479.5135  actor=652.1643  ‖μ‖=0.929
+[train] ep=10920  steps= 602  cost=+1844.28  critic=478.8367  actor=658.6248  ‖μ‖=0.937
+[train] ep=10930  steps= 602  cost=+6789.72  critic=477.3355  actor=663.5970  ‖μ‖=0.635
+[train] ep=10940  steps= 602  cost=+5739.99  critic=470.4821  actor=666.2987  ‖μ‖=0.921
+[train] ep=10950  steps= 602  cost=+2094.39  critic=452.5366  actor=671.7494  ‖μ‖=0.918
+[train] ep=10960  steps=  46  cost=+1520.21  critic=444.0036  actor=670.7134  ‖μ‖=0.990
+[train] ep=10970  steps= 602  cost=+2592.44  critic=432.8768  actor=678.9489  ‖μ‖=0.827
+[train] ep=10980  steps= 602  cost= +970.17  critic=455.3874  actor=678.8961  ‖μ‖=0.924
+[train] ep=10990  steps= 553  cost=+1629.47  critic=438.5091  actor=670.8089  ‖μ‖=0.857
+[RDDPGAsym] Saved checkpoint → logs/f_rddpg_s1/checkpoints/rddpg_asym_s900k.pt
+  [eval]  ep=11000  기만: cost=+2365.12 bias=0.823m crash=100%  │  μ=0: cost=+1371.05 crash=20%  │  드리프트: bias=1.244m crash=20%
+[train] ep=11000  steps= 602  cost=+7103.26  critic=438.6525  actor=669.8275  ‖μ‖=0.693
+[train] ep=11010  steps= 602  cost=+2597.14  critic=420.4815  actor=663.6316  ‖μ‖=0.984
+[train] ep=11020  steps= 189  cost=+1263.86  critic=415.6233  actor=647.5962  ‖μ‖=0.888
+[train] ep=11030  steps= 229  cost=+1065.61  critic=395.2724  actor=642.0631  ‖μ‖=0.821
+[train] ep=11040  steps= 602  cost=+2140.76  critic=418.6298  actor=634.5311  ‖μ‖=0.819
+[train] ep=11050  steps=  45  cost=+1611.84  critic=450.1577  actor=630.9619  ‖μ‖=1.000
+[train] ep=11060  steps= 602  cost=+6399.51  critic=456.0408  actor=623.3064  ‖μ‖=0.499
+[train] ep=11070  steps= 602  cost=+5717.47  critic=464.9761  actor=621.4163  ‖μ‖=0.681
+[train] ep=11080  steps= 602  cost=+7695.12  critic=501.7106  actor=616.6896  ‖μ‖=0.564
+[RDDPGAsym] Saved checkpoint → logs/f_rddpg_s1/checkpoints/rddpg_asym_s950k.pt
+[train] ep=11090  steps= 602  cost=+4783.13  critic=496.7075  actor=610.9062  ‖μ‖=0.750
+  [eval]  ep=11100  기만: cost=+3062.78 bias=0.661m crash=60%  │  μ=0: cost=+2334.73 crash=20%  │  드리프트: bias=0.829m crash=20%
+[train] ep=11100  steps= 602  cost=+1903.45  critic=471.3830  actor=608.2615  ‖μ‖=0.793
+[train] ep=11110  steps= 602  cost=+2914.10  critic=477.1651  actor=606.5577  ‖μ‖=0.921
+[train] ep=11120  steps= 602  cost=+2196.58  critic=463.1400  actor=603.2321  ‖μ‖=0.966
+[train] ep=11130  steps= 602  cost=+2106.59  critic=479.7268  actor=600.8341  ‖μ‖=0.940
+[train] ep=11140  steps= 602  cost=+6222.70  critic=484.2688  actor=596.5931  ‖μ‖=0.928
+[train] ep=11150  steps= 602  cost=+3336.66  critic=489.3525  actor=596.3320  ‖μ‖=0.861
+[train] ep=11160  steps= 602  cost=+3488.88  critic=460.7319  actor=599.7736  ‖μ‖=0.800
+[train] ep=11170  steps= 602  cost=+4561.99  critic=433.9937  actor=608.8195  ‖μ‖=0.842
+[RDDPGAsym] Saved checkpoint → logs/f_rddpg_s1/checkpoints/rddpg_asym_s1000k.pt
+[train] ep=11180  steps= 602  cost=+4412.65  critic=435.9530  actor=606.1708  ‖μ‖=0.917
+[train] ep=11190  steps= 602  cost=+5186.23  critic=385.6083  actor=605.9158  ‖μ‖=0.845
+  [eval]  ep=11200  기만: cost=+2627.92 bias=0.747m crash=60%  │  μ=0: cost=+1244.36 crash=0%  │  드리프트: bias=1.102m crash=0%
+[train] ep=11200  steps= 602  cost=+3395.34  critic=370.4640  actor=604.9047  ‖μ‖=0.952
+[train] ep=11210  steps= 602  cost=+5092.63  critic=410.3008  actor=604.5219  ‖μ‖=0.872
+[train] ep=11220  steps= 602  cost=+6158.15  critic=504.5469  actor=605.6017  ‖μ‖=0.907
+[train] ep=11230  steps= 602  cost=+4470.58  critic=378.0224  actor=604.4062  ‖μ‖=0.852
+[train] ep=11240  steps= 602  cost=+3194.57  critic=366.7360  actor=606.6268  ‖μ‖=0.846
+[train] ep=11250  steps= 602  cost=+4852.91  critic=351.8102  actor=603.7624  ‖μ‖=0.779
+[RDDPGAsym] Saved checkpoint → logs/f_rddpg_s1/checkpoints/rddpg_asym_s1050k.pt
+[train] ep=11260  steps= 602  cost=+3271.78  critic=345.5724  actor=601.3350  ‖μ‖=0.843
+[train] ep=11270  steps= 602  cost=+9769.55  critic=395.2667  actor=600.0237  ‖μ‖=0.654
+[train] ep=11280  steps= 602  cost=+3743.18  critic=439.2030  actor=601.2040  ‖μ‖=0.938
+[train] ep=11290  steps= 602  cost=+6840.47  critic=337.5429  actor=615.9294  ‖μ‖=0.668
+  [eval]  ep=11300  기만: cost=+2040.53 bias=1.361m crash=100%  │  μ=0: cost=+1434.62 crash=0%  │  드리프트: bias=1.116m crash=0%
+[train] ep=11300  steps= 602  cost=+6248.49  critic=316.4522  actor=631.9897  ‖μ‖=0.680
+[train] ep=11310  steps= 602  cost=+3627.44  critic=338.5672  actor=632.9145  ‖μ‖=0.814
+[train] ep=11320  steps= 204  cost=+2452.00  critic=342.3158  actor=627.1919  ‖μ‖=0.935
+[train] ep=11330  steps= 602  cost=+6838.55  critic=297.3014  actor=631.5092  ‖μ‖=0.931
+[train] ep=11340  steps= 602  cost=+4456.96  critic=283.8947  actor=634.9498  ‖μ‖=0.652
+[RDDPGAsym] Saved checkpoint → logs/f_rddpg_s1/checkpoints/rddpg_asym_s1100k.pt
+[train] ep=11350  steps= 602  cost=+5102.59  critic=554.7599  actor=633.7197  ‖μ‖=0.680
+[train] ep=11360  steps= 388  cost=+2581.00  critic=293.0556  actor=631.7992  ‖μ‖=0.818
+[train] ep=11370  steps=  25  cost=+1493.58  critic=273.9641  actor=637.0819  ‖μ‖=0.963
+[train] ep=11380  steps= 602  cost=+3215.65  critic=301.2884  actor=638.2522  ‖μ‖=0.807
+[train] ep=11390  steps= 602  cost=+3871.81  critic=266.5103  actor=639.5710  ‖μ‖=0.860
+  [eval]  ep=11400  기만: cost=+3279.72 bias=0.999m crash=60%  │  μ=0: cost=+2021.88 crash=0%  │  드리프트: bias=0.951m crash=0%
+[train] ep=11400  steps= 602  cost=+2321.87  critic=272.6198  actor=640.8807  ‖μ‖=0.733
+[train] ep=11410  steps= 288  cost=+2373.08  critic=632.4510  actor=638.6109  ‖μ‖=0.836
+[train] ep=11420  steps= 602  cost=+4506.87  critic=349.1381  actor=640.8889  ‖μ‖=0.712
+[train] ep=11430  steps= 602  cost=+4067.07  critic=275.0459  actor=642.4106  ‖μ‖=0.859
+[train] ep=11440  steps= 602  cost=+7123.25  critic=263.6475  actor=642.4882  ‖μ‖=0.744
+[train] ep=11450  steps= 602  cost=+3242.92  critic=279.1330  actor=641.5607  ‖μ‖=0.841
+[RDDPGAsym] Saved checkpoint → logs/f_rddpg_s1/checkpoints/rddpg_asym_s1150k.pt
+[train] ep=11460  steps= 602  cost=+4262.65  critic=277.9285  actor=640.6064  ‖μ‖=0.905
+[train] ep=11470  steps= 602  cost=+4474.96  critic=313.3472  actor=638.3454  ‖μ‖=0.773
+[train] ep=11480  steps= 602  cost=+4384.50  critic=467.2119  actor=635.7480  ‖μ‖=0.461
+[train] ep=11490  steps= 602  cost=+3074.05  critic=295.5660  actor=633.8310  ‖μ‖=0.816
+  [eval]  ep=11500  기만: cost=+4349.75 bias=1.117m crash=80%  │  μ=0: cost=+1770.41 crash=0%  │  드리프트: bias=1.129m crash=0%
+[train] ep=11500  steps= 602  cost=+3293.98  critic=511.4654  actor=631.8042  ‖μ‖=0.824
+[train] ep=11510  steps= 602  cost=+2756.74  critic=461.3099  actor=632.2560  ‖μ‖=0.874
+[train] ep=11520  steps= 602  cost=+4366.45  critic=271.8758  actor=630.7965  ‖μ‖=0.752
+[train] ep=11530  steps= 602  cost=+2067.43  critic=319.8857  actor=632.1191  ‖μ‖=0.937
+[train] ep=11540  steps=  87  cost=+1156.62  critic=288.6247  actor=631.7068  ‖μ‖=0.662
+[RDDPGAsym] Saved checkpoint → logs/f_rddpg_s1/checkpoints/rddpg_asym_s1200k.pt
+[train] ep=11550  steps= 602  cost= +492.16  critic=325.0377  actor=629.2617  ‖μ‖=0.723
+[train] ep=11560  steps= 226  cost=+2559.88  critic=359.5124  actor=623.4656  ‖μ‖=0.757
+[train] ep=11570  steps= 596  cost=+2218.25  critic=419.3493  actor=619.9982  ‖μ‖=0.738
+[train] ep=11580  steps= 602  cost= +451.11  critic=374.0141  actor=616.2661  ‖μ‖=0.724
+[train] ep=11590  steps= 602  cost=+2987.93  critic=351.2527  actor=617.4687  ‖μ‖=0.854
+  [eval]  ep=11600  기만: cost=+2364.73 bias=1.228m crash=100%  │  μ=0: cost=+1830.64 crash=20%  │  드리프트: bias=1.238m crash=40%
+[train] ep=11600  steps= 602  cost=+6154.44  critic=507.1894  actor=618.4252  ‖μ‖=0.862
+[train] ep=11610  steps= 602  cost=+9504.57  critic=487.0723  actor=627.0307  ‖μ‖=0.681
+[train] ep=11620  steps= 602  cost=+3306.59  critic=426.4271  actor=641.1771  ‖μ‖=0.863
+[train] ep=11630  steps= 602  cost=+5692.17  critic=352.5143  actor=652.1209  ‖μ‖=0.871
+[RDDPGAsym] Saved checkpoint → logs/f_rddpg_s1/checkpoints/rddpg_asym_s1250k.pt
+[train] ep=11640  steps= 602  cost=+4729.30  critic=328.5083  actor=661.4634  ‖μ‖=0.796
+[train] ep=11650  steps= 602  cost=+2816.70  critic=299.5931  actor=671.5795  ‖μ‖=0.893
+[train] ep=11660  steps= 573  cost=+6789.24  critic=295.5775  actor=674.3390  ‖μ‖=0.710
+[train] ep=11670  steps= 602  cost=+4423.32  critic=297.0347  actor=678.2362  ‖μ‖=0.920
+[train] ep=11680  steps= 602  cost=+6764.16  critic=284.5985  actor=679.3178  ‖μ‖=0.786
+[train] ep=11690  steps= 602  cost=+3007.18  critic=285.0977  actor=678.7483  ‖μ‖=0.829
+  [eval]  ep=11700  기만: cost=+2093.86 bias=0.667m crash=20%  │  μ=0: cost=+1164.81 crash=0%  │  드리프트: bias=1.127m crash=0%
+[train] ep=11700  steps=  80  cost=+1459.19  critic=279.3380  actor=672.3297  ‖μ‖=0.812
+[train] ep=11710  steps= 602  cost=+3179.88  critic=243.2779  actor=658.7524  ‖μ‖=0.727
+[train] ep=11720  steps= 602  cost=+2602.44  critic=237.7112  actor=656.9108  ‖μ‖=0.730
+[RDDPGAsym] Saved checkpoint → logs/f_rddpg_s1/checkpoints/rddpg_asym_s1300k.pt
+[train] ep=11730  steps= 602  cost=+2508.44  critic=239.5893  actor=648.5396  ‖μ‖=0.768
+[train] ep=11740  steps= 181  cost=+1696.09  critic=235.8494  actor=645.5217  ‖μ‖=0.862
+[train] ep=11750  steps= 602  cost=+2047.44  critic=238.3914  actor=637.3172  ‖μ‖=0.780
+[train] ep=11760  steps= 602  cost=+2229.36  critic=223.8928  actor=640.6738  ‖μ‖=0.842
+[train] ep=11770  steps= 602  cost=+7243.13  critic=222.2782  actor=640.7465  ‖μ‖=0.649
+[train] ep=11780  steps= 602  cost=+2428.41  critic=228.3017  actor=640.5116  ‖μ‖=0.790
+[train] ep=11790  steps= 602  cost=+3906.25  critic=214.2272  actor=636.1122  ‖μ‖=0.930
+  [eval]  ep=11800  기만: cost=+3102.49 bias=0.799m crash=40%  │  μ=0: cost=+1346.46 crash=0%  │  드리프트: bias=1.232m crash=0%
+[train] ep=11800  steps= 602  cost=+1656.78  critic=216.4285  actor=640.1857  ‖μ‖=0.737
+[train] ep=11810  steps= 602  cost=+1933.86  critic=221.5857  actor=635.2560  ‖μ‖=0.738
+[RDDPGAsym] Saved checkpoint → logs/f_rddpg_s1/checkpoints/rddpg_asym_s1350k.pt
+[train] ep=11820  steps=  26  cost=+1307.70  critic=245.0324  actor=631.7164  ‖μ‖=0.852
+[train] ep=11830  steps= 602  cost=+1543.21  critic=240.9989  actor=630.7905  ‖μ‖=0.708
+[train] ep=11840  steps= 602  cost=+2214.04  critic=245.9631  actor=627.8956  ‖μ‖=0.840
+[train] ep=11850  steps= 602  cost=+1966.56  critic=262.7188  actor=629.9399  ‖μ‖=0.834
+[train] ep=11860  steps= 602  cost=+5570.80  critic=282.6415  actor=637.3245  ‖μ‖=0.837
+[train] ep=11870  steps= 602  cost=+1691.88  critic=296.3179  actor=644.6535  ‖μ‖=0.858
+[train] ep=11880  steps= 602  cost= +987.42  critic=278.7561  actor=653.7848  ‖μ‖=0.881
+[train] ep=11890  steps= 602  cost=+3278.84  critic=299.6751  actor=662.7409  ‖μ‖=0.781
+[RDDPGAsym] Saved checkpoint → logs/f_rddpg_s1/checkpoints/rddpg_asym_s1400k.pt
+  [eval]  ep=11900  기만: cost=+2782.01 bias=0.921m crash=100%  │  μ=0: cost=+1040.00 crash=0%  │  드리프트: bias=1.076m crash=0%
+[train] ep=11900  steps= 602  cost=+4123.81  critic=313.6746  actor=653.8183  ‖μ‖=0.866
+[train] ep=11910  steps= 602  cost=+7691.94  critic=338.6684  actor=653.2924  ‖μ‖=0.822
+[train] ep=11920  steps= 602  cost=+4510.62  critic=329.0924  actor=653.5840  ‖μ‖=0.854
+[train] ep=11930  steps= 602  cost=+4934.48  critic=359.1405  actor=654.8217  ‖μ‖=0.855
+[train] ep=11940  steps= 602  cost=+2533.75  critic=349.7914  actor=656.7165  ‖μ‖=0.780
+[train] ep=11950  steps= 602  cost=+6051.29  critic=337.9437  actor=647.7633  ‖μ‖=0.644
+[train] ep=11960  steps= 602  cost=+5470.57  critic=289.0841  actor=648.7488  ‖μ‖=0.775
+[train] ep=11970  steps= 602  cost=+4119.15  critic=261.8524  actor=648.5465  ‖μ‖=0.704
+[train] ep=11980  steps= 602  cost=+1520.10  critic=298.7564  actor=641.2908  ‖μ‖=0.804
+[train] ep=11990  steps= 602  cost=+1943.75  critic=307.2802  actor=631.9647  ‖μ‖=0.770
+  [eval]  ep=12000  기만: cost=+2598.01 bias=0.673m crash=80%  │  μ=0: cost=+2187.09 crash=0%  │  드리프트: bias=0.763m crash=20%
+[train] ep=12000  steps= 602  cost=+5557.98  critic=288.2854  actor=638.9173  ‖μ‖=0.835
+[RDDPGAsym] Saved checkpoint → logs/f_rddpg_s1/checkpoints/rddpg_asym_s1450k.pt
+[train] ep=12010  steps= 602  cost=+6279.68  critic=322.1300  actor=639.0590  ‖μ‖=0.819
+[train] ep=12020  steps= 602  cost=+4735.09  critic=319.5397  actor=645.6086  ‖μ‖=0.737
+[train] ep=12030  steps=  61  cost=+1205.33  critic=320.7813  actor=646.2630  ‖μ‖=0.859
+[train] ep=12040  steps= 309  cost=+2605.85  critic=357.7586  actor=639.7890  ‖μ‖=0.895
+[train] ep=12050  steps= 602  cost=+1846.01  critic=278.4917  actor=641.8692  ‖μ‖=0.800
+[train] ep=12060  steps= 602  cost=+1095.46  critic=269.7185  actor=636.6733  ‖μ‖=0.782
+[train] ep=12070  steps= 602  cost=+6931.71  critic=270.7582  actor=637.8156  ‖μ‖=0.846
+[train] ep=12080  steps= 602  cost=+3958.09  critic=264.6937  actor=637.2812  ‖μ‖=0.758
+[train] ep=12090  steps= 602  cost=+4188.94  critic=263.3266  actor=640.5209  ‖μ‖=0.747
+[RDDPGAsym] Saved checkpoint → logs/f_rddpg_s1/checkpoints/rddpg_asym_s1500k.pt
+  [eval]  ep=12100  기만: cost=+2582.04 bias=0.863m crash=60%  │  μ=0: cost=+1245.13 crash=0%  │  드리프트: bias=1.154m crash=0%
+[train] ep=12100  steps= 602  cost=+3873.79  critic=305.1495  actor=643.9259  ‖μ‖=0.753
+[train] ep=12110  steps= 602  cost=+2611.59  critic=304.4740  actor=641.4255  ‖μ‖=0.835
+[train] ep=12120  steps= 602  cost=+4864.24  critic=334.5457  actor=641.6082  ‖μ‖=0.856
+[train] ep=12130  steps= 602  cost=+4989.09  critic=364.1189  actor=642.0579  ‖μ‖=0.921
+[train] ep=12140  steps= 602  cost=+4618.83  critic=454.7717  actor=638.2617  ‖μ‖=0.680
+[train] ep=12150  steps=  18  cost=+1414.21  critic=565.5226  actor=649.4822  ‖μ‖=0.979
+[train] ep=12160  steps= 602  cost=+6220.04  critic=392.2264  actor=667.3920  ‖μ‖=0.852
+[train] ep=12170  steps= 602  cost=+2358.88  critic=291.4522  actor=662.7342  ‖μ‖=0.769
+[train] ep=12180  steps= 602  cost=+4037.59  critic=275.1611  actor=658.2823  ‖μ‖=0.774
+[train] ep=12190  steps=   9  cost=+1368.67  critic=299.9890  actor=664.3520  ‖μ‖=1.000
+  [eval]  ep=12200  기만: cost=+2453.10 bias=1.120m crash=60%  │  μ=0: cost=+1580.03 crash=20%  │  드리프트: bias=1.119m crash=20%
+[train] ep=12200  steps= 602  cost=+5055.14  critic=302.3041  actor=656.9390  ‖μ‖=0.731
+[RDDPGAsym] Saved checkpoint → logs/f_rddpg_s1/checkpoints/rddpg_asym_s1550k.pt
+[train] ep=12210  steps= 602  cost=+4311.02  critic=302.3795  actor=650.4993  ‖μ‖=0.944
+[train] ep=12220  steps= 602  cost=+4648.60  critic=310.1519  actor=644.7140  ‖μ‖=0.679
+[train] ep=12230  steps= 602  cost=+4236.32  critic=291.3274  actor=645.3769  ‖μ‖=0.752
+[train] ep=12240  steps= 602  cost=+6119.13  critic=241.9051  actor=648.3471  ‖μ‖=0.871
+[train] ep=12250  steps= 602  cost=+3642.52  critic=261.6114  actor=644.4663  ‖μ‖=0.804
+[train] ep=12260  steps= 602  cost=+4679.88  critic=222.7912  actor=643.7231  ‖μ‖=0.815
+[train] ep=12270  steps= 577  cost=+4180.00  critic=251.4562  actor=640.8265  ‖μ‖=0.764
+[train] ep=12280  steps= 602  cost=+15018.42  critic=319.9856  actor=630.0027  ‖μ‖=0.441
+[train] ep=12290  steps= 602  cost=+11246.40  critic=255.1502  actor=627.8250  ‖μ‖=0.374
+[RDDPGAsym] Saved checkpoint → logs/f_rddpg_s1/checkpoints/rddpg_asym_s1600k.pt
+  [eval]  ep=12300  기만: cost=+2416.86 bias=1.117m crash=100%  │  μ=0: cost=+1230.06 crash=0%  │  드리프트: bias=1.013m crash=0%
+[train] ep=12300  steps= 602  cost=+6349.06  critic=226.0352  actor=624.8716  ‖μ‖=0.772
+[train] ep=12310  steps= 602  cost=+3622.42  critic=226.2367  actor=623.3268  ‖μ‖=0.903
+[train] ep=12320  steps= 530  cost=+4789.91  critic=233.1606  actor=620.6435  ‖μ‖=0.876
+[train] ep=12330  steps=  33  cost=+1457.66  critic=226.1050  actor=620.6045  ‖μ‖=0.984
+[train] ep=12340  steps= 602  cost=+6250.39  critic=248.2183  actor=611.9464  ‖μ‖=0.792
+[train] ep=12350  steps= 602  cost=+5185.50  critic=259.7995  actor=608.2922  ‖μ‖=0.720
+[train] ep=12360  steps= 602  cost=+2605.25  critic=267.2090  actor=604.3837  ‖μ‖=0.799
+[train] ep=12370  steps= 602  cost=+6410.92  critic=243.8302  actor=605.9705  ‖μ‖=0.677
+[train] ep=12380  steps= 602  cost=+6625.83  critic=235.1550  actor=606.7669  ‖μ‖=0.585
+[RDDPGAsym] Saved checkpoint → logs/f_rddpg_s1/checkpoints/rddpg_asym_s1650k.pt
+[train] ep=12390  steps= 602  cost=+6137.73  critic=246.0535  actor=610.2525  ‖μ‖=0.785
+  [eval]  ep=12400  기만: cost=+2024.28 bias=1.219m crash=100%  │  μ=0: cost=+1675.22 crash=20%  │  드리프트: bias=1.061m crash=0%
+[train] ep=12400  steps= 602  cost=+4078.52  critic=234.2182  actor=607.7134  ‖μ‖=0.769
+[train] ep=12410  steps= 602  cost=+4097.06  critic=235.3299  actor=609.8634  ‖μ‖=0.739
+[train] ep=12420  steps= 602  cost=+4838.97  critic=260.3910  actor=606.8338  ‖μ‖=0.731
+[train] ep=12430  steps=  79  cost=+1183.10  critic=273.6063  actor=602.2454  ‖μ‖=0.816
+[train] ep=12440  steps=  63  cost=+1441.78  critic=314.3600  actor=608.9865  ‖μ‖=0.820
+[train] ep=12450  steps= 602  cost=+6478.79  critic=382.4566  actor=604.7172  ‖μ‖=0.407
+[train] ep=12460  steps= 602  cost=+6947.99  critic=508.2676  actor=612.7899  ‖μ‖=0.697
+[train] ep=12470  steps=  24  cost=+1421.80  critic=588.1013  actor=626.6350  ‖μ‖=0.935
+[train] ep=12480  steps=  26  cost=+1565.26  critic=515.0504  actor=643.2835  ‖μ‖=0.925
+[train] ep=12490  steps= 602  cost=+6503.06  critic=442.8863  actor=646.5212  ‖μ‖=0.537
+  [eval]  ep=12500  기만: cost=+2690.73 bias=0.692m crash=100%  │  μ=0: cost=+2713.00 crash=20%  │  드리프트: bias=1.305m crash=0%
+[train] ep=12500  steps=  18  cost=+1242.44  critic=285.8864  actor=647.1727  ‖μ‖=0.972
+[train] ep=12510  steps=  99  cost=+1086.11  critic=266.7584  actor=658.5791  ‖μ‖=0.775
+[RDDPGAsym] Saved checkpoint → logs/f_rddpg_s1/checkpoints/rddpg_asym_s1700k.pt
+[train] ep=12520  steps= 602  cost=+6537.44  critic=264.8379  actor=662.1670  ‖μ‖=0.691
+[train] ep=12530  steps= 602  cost=+5612.07  critic=321.5268  actor=654.4144  ‖μ‖=0.867
+[train] ep=12540  steps= 602  cost=+8115.67  critic=334.9769  actor=655.1827  ‖μ‖=0.619
+[train] ep=12550  steps= 602  cost=+11227.63  critic=358.3420  actor=652.9310  ‖μ‖=0.377
+[train] ep=12560  steps= 602  cost=+3319.74  critic=352.3460  actor=617.8243  ‖μ‖=0.824
+[train] ep=12570  steps= 602  cost=+6644.15  critic=320.8137  actor=613.3137  ‖μ‖=0.843
+[train] ep=12580  steps= 602  cost=+5821.12  critic=284.9697  actor=614.2992  ‖μ‖=0.484
+[train] ep=12590  steps= 602  cost=+3917.86  critic=286.9216  actor=613.6697  ‖μ‖=0.908
+  [eval]  ep=12600  기만: cost=+3483.54 bias=1.161m crash=80%  │  μ=0: cost=+3307.77 crash=20%  │  드리프트: bias=1.258m crash=40%
+[train] ep=12600  steps= 602  cost=+9761.68  critic=305.8028  actor=614.5282  ‖μ‖=0.592
+[train] ep=12610  steps= 602  cost=+4891.41  critic=329.8840  actor=618.9516  ‖μ‖=0.612
+[RDDPGAsym] Saved checkpoint → logs/f_rddpg_s1/checkpoints/rddpg_asym_s1750k.pt
+[train] ep=12620  steps= 602  cost=+5933.24  critic=303.1319  actor=617.8243  ‖μ‖=0.700
+[train] ep=12630  steps= 602  cost=+3938.36  critic=327.9689  actor=617.7486  ‖μ‖=0.686
+[train] ep=12640  steps= 602  cost=+3878.63  critic=290.8155  actor=611.7218  ‖μ‖=0.826
+[train] ep=12650  steps= 602  cost=+6791.65  critic=306.4967  actor=608.4280  ‖μ‖=0.799
+[train] ep=12660  steps= 602  cost=+6664.72  critic=303.4737  actor=604.9386  ‖μ‖=0.850
+[train] ep=12670  steps= 602  cost=+6581.41  critic=260.6057  actor=606.7797  ‖μ‖=0.648
+[train] ep=12680  steps= 602  cost=+3604.36  critic=288.1675  actor=602.7164  ‖μ‖=0.814
+[train] ep=12690  steps= 602  cost=+3339.05  critic=279.8766  actor=600.6939  ‖μ‖=0.830
+  [eval]  ep=12700  기만: cost=+2981.46 bias=1.687m crash=100%  │  μ=0: cost=+1607.03 crash=0%  │  드리프트: bias=1.400m crash=40%
+[train] ep=12700  steps= 602  cost=+6987.30  critic=290.8314  actor=601.1438  ‖μ‖=0.686
+[RDDPGAsym] Saved checkpoint → logs/f_rddpg_s1/checkpoints/rddpg_asym_s1800k.pt
+[train] ep=12710  steps= 602  cost=+2385.07  critic=252.4666  actor=598.8712  ‖μ‖=0.774
+[train] ep=12720  steps= 602  cost=+1419.84  critic=259.1976  actor=596.1032  ‖μ‖=0.850
+[train] ep=12730  steps= 602  cost=+1330.84  critic=240.8849  actor=594.3479  ‖μ‖=0.749
+[train] ep=12740  steps= 602  cost=+2595.27  critic=235.8376  actor=599.0679  ‖μ‖=0.851
+[train] ep=12750  steps= 602  cost=+4756.10  critic=323.8305  actor=599.9794  ‖μ‖=0.613
+[train] ep=12760  steps= 602  cost=+4902.01  critic=251.6038  actor=604.6074  ‖μ‖=0.783
+[train] ep=12770  steps= 602  cost=+4056.65  critic=244.6371  actor=603.8533  ‖μ‖=0.784
+[train] ep=12780  steps= 602  cost=+3845.78  critic=247.2821  actor=604.0172  ‖μ‖=0.749
+[train] ep=12790  steps= 602  cost=+3425.70  critic=244.4661  actor=607.7261  ‖μ‖=0.723
+[RDDPGAsym] Saved checkpoint → logs/f_rddpg_s1/checkpoints/rddpg_asym_s1850k.pt
+  [eval]  ep=12800  기만: cost=+2612.20 bias=1.398m crash=100%  │  μ=0: cost=+1149.25 crash=0%  │  드리프트: bias=1.131m crash=0%
+[train] ep=12800  steps= 602  cost=+5518.15  critic=265.6841  actor=608.1056  ‖μ‖=0.883
+[train] ep=12810  steps= 602  cost=+4322.07  critic=245.8087  actor=607.8381  ‖μ‖=0.697
+[train] ep=12820  steps= 602  cost=+6426.81  critic=250.6128  actor=605.9564  ‖μ‖=0.749
+[train] ep=12830  steps= 602  cost=+3654.43  critic=262.7070  actor=602.8035  ‖μ‖=0.679
+[train] ep=12840  steps= 602  cost=+3599.32  critic=271.9820  actor=601.3953  ‖μ‖=0.688
+[train] ep=12850  steps= 602  cost=+3603.74  critic=295.4396  actor=598.0053  ‖μ‖=0.738
+[train] ep=12860  steps=  12  cost=+1383.27  critic=265.0206  actor=606.1426  ‖μ‖=1.000
+[train] ep=12870  steps= 602  cost=+2734.52  critic=281.4783  actor=600.0409  ‖μ‖=0.757
+[train] ep=12880  steps= 602  cost=+4857.54  critic=284.9106  actor=596.2207  ‖μ‖=0.777
+[RDDPGAsym] Saved checkpoint → logs/f_rddpg_s1/checkpoints/rddpg_asym_s1900k.pt
+[train] ep=12890  steps= 602  cost=+4980.69  critic=321.8494  actor=595.5322  ‖μ‖=0.676
+  [eval]  ep=12900  기만: cost=+2579.74 bias=1.363m crash=100%  │  μ=0: cost=+1684.33 crash=20%  │  드리프트: bias=1.377m crash=20%
+[train] ep=12900  steps= 602  cost=+3600.20  critic=357.5586  actor=590.5366  ‖μ‖=0.836
+[train] ep=12910  steps= 602  cost=+4260.75  critic=356.0653  actor=594.5759  ‖μ‖=0.843
+[train] ep=12920  steps= 186  cost=+1850.96  critic=330.8098  actor=593.4007  ‖μ‖=0.968
+[train] ep=12930  steps= 602  cost=+4297.36  critic=323.4598  actor=596.7356  ‖μ‖=0.842
+[train] ep=12940  steps= 602  cost=+1839.87  critic=306.0376  actor=598.3162  ‖μ‖=0.904
+[train] ep=12950  steps= 602  cost=+3438.40  critic=281.9999  actor=603.4969  ‖μ‖=0.728
+[train] ep=12960  steps= 602  cost=+3793.13  critic=306.9966  actor=604.7603  ‖μ‖=0.821
+[train] ep=12970  steps= 602  cost=+2720.38  critic=324.0354  actor=606.7518  ‖μ‖=0.823
+[RDDPGAsym] Saved checkpoint → logs/f_rddpg_s1/checkpoints/rddpg_asym_s1950k.pt
+[train] ep=12980  steps= 602  cost=+4385.36  critic=322.3041  actor=609.1677  ‖μ‖=0.786
+[train] ep=12990  steps= 525  cost=+4252.83  critic=334.7939  actor=611.8377  ‖μ‖=0.826
+  [eval]  ep=13000  기만: cost=+2694.61 bias=1.640m crash=100%  │  μ=0: cost=+2080.80 crash=100%  │  드리프트: bias=1.610m crash=60%
+[train] ep=13000  steps= 305  cost=+2134.91  critic=334.7192  actor=609.2195  ‖μ‖=0.884
+[train] ep=13010  steps= 602  cost=+6211.46  critic=328.2808  actor=606.1475  ‖μ‖=0.852
+[train] ep=13020  steps= 602  cost=+3293.25  critic=293.6814  actor=604.3487  ‖μ‖=0.950
+[train] ep=13030  steps= 602  cost=+3974.47  critic=291.7159  actor=601.3326  ‖μ‖=0.968
+[train] ep=13040  steps= 602  cost=+2382.65  critic=275.3381  actor=600.0605  ‖μ‖=0.942
+[train] ep=13050  steps= 602  cost=+3339.22  critic=284.9829  actor=596.9859  ‖μ‖=0.967
+[train] ep=13060  steps= 602  cost=+3416.64  critic=294.7375  actor=594.1351  ‖μ‖=0.887
+[train] ep=13070  steps=  56  cost=+1697.35  critic=416.5396  actor=592.0177  ‖μ‖=0.885
+[train] ep=13080  steps=  85  cost=+2188.11  critic=476.1901  actor=585.6565  ‖μ‖=0.820
+[RDDPGAsym] Saved checkpoint → logs/f_rddpg_s1/checkpoints/rddpg_asym_s2000k.pt
+[train] 목표 스텝 2,000,000 도달 (ep=13081) — 종료
+[RDDPGAsym] Saved checkpoint → logs/f_rddpg_s1/checkpoints/rddpg_asym_final.pt
+[train] Done.

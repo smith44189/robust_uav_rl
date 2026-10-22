@@ -1,0 +1,412 @@
+{
+  "created_utc": "2026-10-04T10:42:10.214077+00:00",
+  "victims": [
+    {
+      "id": "rarl30_s1",
+      "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\rarl30_s1\\checkpoints\\rddpg_asym_s900k.pt",
+      "checkpoint_sha256": "10a2aa8062545ca6c60e2a3cb2787a925481ae0ff15f583e6ed2c9fadf42c5de",
+      "br_checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_stage23_s1s2_20260916\\stage3_br\\rarl30_s1_track_a9600001\\attempt_01\\attack\\checkpoints\\br_final.pt",
+      "br_checkpoint_sha256": "cefd6b61664b7ed6fe72a1d9083ad30d5068a9930c0850e4d3d41c5ea3a8a745",
+      "eta": 0.0,
+      "historical_script": {
+        "id": "d13_v5",
+        "direction_name": "corner_1_-1_-1",
+        "direction": [
+          0.6917144638660746,
+          -0.6917144638660746,
+          -0.20751433915982237
+        ],
+        "rate": 1.0
+      }
+    },
+    {
+      "id": "rddpg30_s1",
+      "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\rddpg30_s1\\checkpoints\\rddpg_asym_s1000k.pt",
+      "checkpoint_sha256": "eea12d40d95471f383f2072bda1eabc63ed8793ef1643696c20d63f2531fdb8a",
+      "br_checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_stage23_s1s2_20260916\\stage3_br\\rddpg30_s1_game_a9600002\\attempt_01\\attack\\checkpoints\\br_s50k.pt",
+      "br_checkpoint_sha256": "7d6a23913605d085296200d79af1afcd0c48a02e1fbd75fcfbc702af70b75fe1",
+      "eta": 2.0,
+      "historical_script": {
+        "id": "d14_v5",
+        "direction_name": "corner_-1_1_1",
+        "direction": [
+          -0.6917144638660746,
+          0.6917144638660746,
+          0.20751433915982237
+        ],
+        "rate": 1.0
+      }
+    }
+  ],
+  "gamma": 0.99,
+  "env": {
+    "randomize_target": true,
+    "target_xy_range": 6.0,
+    "target_z_range": [
+      1.0,
+      3.0
+    ],
+    "fail_radius": 14.0,
+    "episode_len_sec": 20.0,
+    "zeta": 28000.0,
+    "eta": 2.0,
+    "mu_max_xy": 1.0,
+    "mu_max_z": 0.3,
+    "pull_rate": 1.0,
+    "adv_action_mode": "velocity"
+  },
+  "wrappers": [
+    {
+      "id": "tau0.0_gain0.5",
+      "tau_s": 0.0,
+      "gain": 0.5
+    },
+    {
+      "id": "tau0.0_gain1.0",
+      "tau_s": 0.0,
+      "gain": 1.0
+    },
+    {
+      "id": "tau0.0_gain2.0",
+      "tau_s": 0.0,
+      "gain": 2.0
+    },
+    {
+      "id": "tau0.1_gain0.5",
+      "tau_s": 0.1,
+      "gain": 0.5
+    },
+    {
+      "id": "tau0.1_gain1.0",
+      "tau_s": 0.1,
+      "gain": 1.0
+    },
+    {
+      "id": "tau0.1_gain2.0",
+      "tau_s": 0.1,
+      "gain": 2.0
+    },
+    {
+      "id": "tau0.5_gain0.5",
+      "tau_s": 0.5,
+      "gain": 0.5
+    },
+    {
+      "id": "tau0.5_gain1.0",
+      "tau_s": 0.5,
+      "gain": 1.0
+    },
+    {
+      "id": "tau0.5_gain2.0",
+      "tau_s": 0.5,
+      "gain": 2.0
+    },
+    {
+      "id": "tau2.0_gain0.5",
+      "tau_s": 2.0,
+      "gain": 0.5
+    },
+    {
+      "id": "tau2.0_gain1.0",
+      "tau_s": 2.0,
+      "gain": 1.0
+    },
+    {
+      "id": "tau2.0_gain2.0",
+      "tau_s": 2.0,
+      "gain": 2.0
+    },
+    {
+      "id": "tau10.0_gain0.5",
+      "tau_s": 10.0,
+      "gain": 0.5
+    },
+    {
+      "id": "tau10.0_gain1.0",
+      "tau_s": 10.0,
+      "gain": 1.0
+    },
+    {
+      "id": "tau10.0_gain2.0",
+      "tau_s": 10.0,
+      "gain": 2.0
+    },
+    {
+      "id": "tauhold_gain0.5",
+      "tau_s": "hold",
+      "gain": 0.5
+    },
+    {
+      "id": "tauhold_gain1.0",
+      "tau_s": "hold",
+      "gain": 1.0
+    },
+    {
+      "id": "tauhold_gain2.0",
+      "tau_s": "hold",
+      "gain": 2.0
+    }
+  ],
+  "scripts": [
+    {
+      "id": "d00_v5",
+      "direction_name": "E",
+      "direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "rate": 1.0
+    },
+    {
+      "id": "d01_v5",
+      "direction_name": "NE",
+      "direction": [
+        0.7071067811865476,
+        0.7071067811865476,
+        0.0
+      ],
+      "rate": 1.0
+    },
+    {
+      "id": "d02_v5",
+      "direction_name": "N",
+      "direction": [
+        6.123233995736766e-17,
+        1.0,
+        0.0
+      ],
+      "rate": 1.0
+    },
+    {
+      "id": "d03_v5",
+      "direction_name": "NW",
+      "direction": [
+        -0.7071067811865475,
+        0.7071067811865476,
+        0.0
+      ],
+      "rate": 1.0
+    },
+    {
+      "id": "d04_v5",
+      "direction_name": "W",
+      "direction": [
+        -1.0,
+        1.2246467991473532e-16,
+        0.0
+      ],
+      "rate": 1.0
+    },
+    {
+      "id": "d05_v5",
+      "direction_name": "SW",
+      "direction": [
+        -0.7071067811865477,
+        -0.7071067811865475,
+        0.0
+      ],
+      "rate": 1.0
+    },
+    {
+      "id": "d06_v5",
+      "direction_name": "S",
+      "direction": [
+        -1.8369701987210297e-16,
+        -1.0,
+        0.0
+      ],
+      "rate": 1.0
+    },
+    {
+      "id": "d07_v5",
+      "direction_name": "SE",
+      "direction": [
+        0.7071067811865474,
+        -0.7071067811865477,
+        0.0
+      ],
+      "rate": 1.0
+    },
+    {
+      "id": "d08_v5",
+      "direction_name": "up",
+      "direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rate": 1.0
+    },
+    {
+      "id": "d09_v5",
+      "direction_name": "down",
+      "direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "rate": 1.0
+    },
+    {
+      "id": "d10_v5",
+      "direction_name": "corner_1_1_1",
+      "direction": [
+        0.6917144638660746,
+        0.6917144638660746,
+        0.20751433915982237
+      ],
+      "rate": 1.0
+    },
+    {
+      "id": "d11_v5",
+      "direction_name": "corner_1_1_-1",
+      "direction": [
+        0.6917144638660746,
+        0.6917144638660746,
+        -0.20751433915982237
+      ],
+      "rate": 1.0
+    },
+    {
+      "id": "d12_v5",
+      "direction_name": "corner_1_-1_1",
+      "direction": [
+        0.6917144638660746,
+        -0.6917144638660746,
+        0.20751433915982237
+      ],
+      "rate": 1.0
+    },
+    {
+      "id": "d13_v5",
+      "direction_name": "corner_1_-1_-1",
+      "direction": [
+        0.6917144638660746,
+        -0.6917144638660746,
+        -0.20751433915982237
+      ],
+      "rate": 1.0
+    },
+    {
+      "id": "d14_v5",
+      "direction_name": "corner_-1_1_1",
+      "direction": [
+        -0.6917144638660746,
+        0.6917144638660746,
+        0.20751433915982237
+      ],
+      "rate": 1.0
+    },
+    {
+      "id": "d15_v5",
+      "direction_name": "corner_-1_1_-1",
+      "direction": [
+        -0.6917144638660746,
+        0.6917144638660746,
+        -0.20751433915982237
+      ],
+      "rate": 1.0
+    },
+    {
+      "id": "d16_v5",
+      "direction_name": "corner_-1_-1_1",
+      "direction": [
+        -0.6917144638660746,
+        -0.6917144638660746,
+        0.20751433915982237
+      ],
+      "rate": 1.0
+    },
+    {
+      "id": "d17_v5",
+      "direction_name": "corner_-1_-1_-1",
+      "direction": [
+        -0.6917144638660746,
+        -0.6917144638660746,
+        -0.20751433915982237
+      ],
+      "rate": 1.0
+    }
+  ],
+  "validation_seeds": [
+    26101000,
+    26101001,
+    26101002,
+    26101003,
+    26101004,
+    26101005,
+    26101006,
+    26101007
+  ],
+  "test_seeds": [
+    26102000,
+    26102001,
+    26102002,
+    26102003,
+    26102004,
+    26102005,
+    26102006,
+    26102007,
+    26102008,
+    26102009,
+    26102010,
+    26102011,
+    26102012,
+    26102013,
+    26102014,
+    26102015,
+    26102016,
+    26102017,
+    26102018,
+    26102019,
+    26102020,
+    26102021,
+    26102022,
+    26102023,
+    26102024,
+    26102025,
+    26102026,
+    26102027,
+    26102028,
+    26102029,
+    26102030,
+    26102031
+  ],
+  "engineering_seeds": [
+    26100000,
+    26100001
+  ],
+  "trace_test_seeds": [
+    26102000,
+    26102001,
+    26102002,
+    26102003
+  ],
+  "primary": "Highest validation mean discounted_J_game; fixed winner on disjoint test seeds.",
+  "filter": "z0=raw0. tau0 uses raw exactly; finite tau uses alpha=1-exp(-dt/tau), z=(1-alpha)*z+alpha*raw; hold keeps raw0. request=gain*z. Common environment rate/box projection follows.",
+  "information": "All attacks may use true 52-state, previous bias, clock and causal history. Neural wrappers use state and history; scripts use clock only. Initial-action hold adapts to initial goal/state, unlike a global fixed direction.",
+  "budget": "Each search family: 18 candidates x same 8 goals =144 new episode queries. Actual transitions and elapsed time recorded; no equality of historical training compute or realized energy.",
+  "terminal": "Original finite rollout stops at termination/truncation, includes original crash penalty. Original training bootstraps timeouts; this is matched scoring, not identical training objective.",
+  "test_methods": [
+    "clean",
+    "co_identity",
+    "br_identity",
+    "co_hold",
+    "br_hold",
+    "co_gain_selected",
+    "br_gain_selected",
+    "co_selected",
+    "br_selected",
+    "script_selected",
+    "historical_script"
+  ],
+  "no_tuning_on_test": true,
+  "no_neural_training": true,
+  "limitations": [
+    "Two fixed defender training-seed1 checkpoints, selected before this study; not training-seed generalization.",
+    "Only three declared finite candidate families. Equal query counts are not equal compute, information usage, or optimizer optimality.",
+    "Smoothing and gain change direction, energy and boundary behavior together; no isolated direction-persistence causal claim.",
+    "Eight validation goals can yield unstable selections. Report selection margins and retain all candidates."
+  ]
+}

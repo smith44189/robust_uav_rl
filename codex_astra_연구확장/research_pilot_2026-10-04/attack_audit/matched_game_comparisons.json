@@ -1,0 +1,1548 @@
+{
+  "comparisons": [
+    {
+      "victim": "rarl30_s1",
+      "eta": 0.0,
+      "gamma": 0.99,
+      "victim_sha256": "10a2aa8062545ca6c60e2a3cb2787a925481ae0ff15f583e6ed2c9fadf42c5de",
+      "script_id": "d13_v5",
+      "comparison_objective": "finite-horizon discounted J_game (larger means stronger attack)",
+      "same_checkpoint_goals_eta_gamma": true,
+      "attack_bounds": {
+        "randomize_target": true,
+        "target_xy_range": 6.0,
+        "target_z_range": [
+          1.0,
+          3.0
+        ],
+        "fail_radius": 14.0,
+        "episode_len_sec": 20.0,
+        "zeta": 28000.0,
+        "eta": 2.0,
+        "mu_max_xy": 1.0,
+        "mu_max_z": 0.3,
+        "pull_rate": 1.0,
+        "adv_action_mode": "velocity"
+      },
+      "game_br_selected_checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_stage23_s1s2_20260916\\stage3_br\\rarl30_s1_track_a9600001\\attempt_01\\attack\\checkpoints\\br_final.pt",
+      "means": {
+        "clean": {
+          "J_user": 16851.632437291137,
+          "discounted_J_game": 8547.337060056621,
+          "discounted_J_user": 8547.337060056621,
+          "operational_failure": 0.02,
+          "duration_s": 19.692000000000004,
+          "mean_error_m": 1.1502855070558038,
+          "mu_energy_m2s": 0.0,
+          "mission_success": 0.0,
+          "box_saturation_fraction": 0.0,
+          "mean_executed_rate_mps": 0.0
+        },
+        "co_trained": {
+          "J_user": 24234.019629388127,
+          "discounted_J_game": 9033.518952162387,
+          "discounted_J_user": 9033.518952162387,
+          "operational_failure": 0.0,
+          "duration_s": 20.066666666666666,
+          "mean_error_m": 1.6441827612325974,
+          "mu_energy_m2s": 28.943367635472917,
+          "mission_success": 0.0,
+          "box_saturation_fraction": 0.7563122923588042,
+          "mean_executed_rate_mps": 0.5931942067666446
+        },
+        "script": {
+          "J_user": 32554.863057678715,
+          "discounted_J_game": 10646.534608088179,
+          "discounted_J_user": 10646.534608088179,
+          "operational_failure": 0.08,
+          "duration_s": 18.666666666666664,
+          "mean_error_m": 2.2365741175458247,
+          "mu_energy_m2s": 37.03374158477996,
+          "mission_success": 0.0,
+          "box_saturation_fraction": 0.8877619782078834,
+          "mean_executed_rate_mps": 0.11320507969718036
+        },
+        "independent_game_br": {
+          "J_user": 32663.018651557024,
+          "discounted_J_game": 9558.573088798968,
+          "discounted_J_user": 9558.573088798968,
+          "operational_failure": 0.04,
+          "duration_s": 19.506,
+          "mean_error_m": 2.0445218434909584,
+          "mu_energy_m2s": 33.61116508538205,
+          "mission_success": 0.0,
+          "box_saturation_fraction": 0.8459085009347576,
+          "mean_executed_rate_mps": 0.3534277415690286
+        },
+        "independent_track_br_rescored": {
+          "J_user": 31953.2623422898,
+          "discounted_J_game": 9453.868982714606,
+          "discounted_J_user": 9453.868982714606,
+          "operational_failure": 0.02,
+          "duration_s": 19.733333333333334,
+          "mean_error_m": 2.0575275780718885,
+          "mu_energy_m2s": 34.80175843613208,
+          "mission_success": 0.0,
+          "box_saturation_fraction": 0.8873584782750309,
+          "mean_executed_rate_mps": 0.26243539157160656
+        }
+      },
+      "paired_differences": {
+        "script__minus__co_trained": {
+          "discounted_J_game": {
+            "n_goals": 50,
+            "mean_a_minus_b": 1613.0156559257914,
+            "paired_goal_bootstrap_ci95": [
+              868.6335604881998,
+              2504.361599341113
+            ],
+            "a_gt_b_goals": 41,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": 17.855894967040257
+          },
+          "J_user": {
+            "n_goals": 50,
+            "mean_a_minus_b": 8320.843428290587,
+            "paired_goal_bootstrap_ci95": [
+              6002.158620645328,
+              10717.60779810652
+            ],
+            "a_gt_b_goals": 44,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": 34.33538288547089
+          },
+          "operational_failure": {
+            "n_goals": 50,
+            "mean_a_minus_b": 0.08,
+            "paired_goal_bootstrap_ci95": [
+              0.02,
+              0.16
+            ],
+            "a_gt_b_goals": 4,
+            "a_eq_b_goals": 46,
+            "percent_of_b_mean": null
+          },
+          "duration_s": {
+            "n_goals": 50,
+            "mean_a_minus_b": -1.4,
+            "paired_goal_bootstrap_ci95": [
+              -2.832,
+              -0.3306666666666666
+            ],
+            "a_gt_b_goals": 0,
+            "a_eq_b_goals": 46,
+            "percent_of_b_mean": -6.976744186046512
+          },
+          "mu_energy_m2s": {
+            "n_goals": 50,
+            "mean_a_minus_b": 8.090373949307043,
+            "paired_goal_bootstrap_ci95": [
+              4.995592710249478,
+              10.60733392446202
+            ],
+            "a_gt_b_goals": 46,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": 27.952427828030284
+          }
+        },
+        "independent_game_br__minus__co_trained": {
+          "discounted_J_game": {
+            "n_goals": 50,
+            "mean_a_minus_b": 525.0541366365804,
+            "paired_goal_bootstrap_ci95": [
+              75.2222031814667,
+              1126.4517738978452
+            ],
+            "a_gt_b_goals": 33,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": 5.812287984527849
+          },
+          "J_user": {
+            "n_goals": 50,
+            "mean_a_minus_b": 8428.9990221689,
+            "paired_goal_bootstrap_ci95": [
+              6540.024780096527,
+              10360.369597793759
+            ],
+            "a_gt_b_goals": 44,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": 34.78167943689876
+          },
+          "operational_failure": {
+            "n_goals": 50,
+            "mean_a_minus_b": 0.04,
+            "paired_goal_bootstrap_ci95": [
+              0.0,
+              0.1
+            ],
+            "a_gt_b_goals": 2,
+            "a_eq_b_goals": 48,
+            "percent_of_b_mean": null
+          },
+          "duration_s": {
+            "n_goals": 50,
+            "mean_a_minus_b": -0.5606666666666666,
+            "paired_goal_bootstrap_ci95": [
+              -1.4666666666666666,
+              0.0
+            ],
+            "a_gt_b_goals": 0,
+            "a_eq_b_goals": 48,
+            "percent_of_b_mean": -2.794019933554817
+          },
+          "mu_energy_m2s": {
+            "n_goals": 50,
+            "mean_a_minus_b": 4.667797449909131,
+            "paired_goal_bootstrap_ci95": [
+              2.6011347459246053,
+              6.380184653063482
+            ],
+            "a_gt_b_goals": 45,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": 16.127347407176938
+          }
+        },
+        "script__minus__independent_game_br": {
+          "discounted_J_game": {
+            "n_goals": 50,
+            "mean_a_minus_b": 1087.9615192892109,
+            "paired_goal_bootstrap_ci95": [
+              231.01814316349038,
+              2076.266071293623
+            ],
+            "a_gt_b_goals": 30,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": 11.38204948774329
+          },
+          "J_user": {
+            "n_goals": 50,
+            "mean_a_minus_b": -108.15559387831257,
+            "paired_goal_bootstrap_ci95": [
+              -2305.7303820266657,
+              2072.2671162901015
+            ],
+            "a_gt_b_goals": 27,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": -0.3311255307786957
+          },
+          "operational_failure": {
+            "n_goals": 50,
+            "mean_a_minus_b": 0.04,
+            "paired_goal_bootstrap_ci95": [
+              -0.04,
+              0.12
+            ],
+            "a_gt_b_goals": 3,
+            "a_eq_b_goals": 46,
+            "percent_of_b_mean": 100.0
+          },
+          "duration_s": {
+            "n_goals": 50,
+            "mean_a_minus_b": -0.8393333333333334,
+            "paired_goal_bootstrap_ci95": [
+              -2.2626666666666666,
+              0.46
+            ],
+            "a_gt_b_goals": 1,
+            "a_eq_b_goals": 45,
+            "percent_of_b_mean": -4.302949519805872
+          },
+          "mu_energy_m2s": {
+            "n_goals": 50,
+            "mean_a_minus_b": 3.4225764993979135,
+            "paired_goal_bootstrap_ci95": [
+              0.6231765845290674,
+              5.9482672987641445
+            ],
+            "a_gt_b_goals": 46,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": 10.18285587751446
+          }
+        },
+        "script__minus__clean": {
+          "discounted_J_game": {
+            "n_goals": 50,
+            "mean_a_minus_b": 2099.1975480315587,
+            "paired_goal_bootstrap_ci95": [
+              926.5525487904554,
+              3205.043647831709
+            ],
+            "a_gt_b_goals": 48,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": 24.55966733594162
+          },
+          "J_user": {
+            "n_goals": 50,
+            "mean_a_minus_b": 15703.230620387576,
+            "paired_goal_bootstrap_ci95": [
+              13660.82640428403,
+              17695.556466418853
+            ],
+            "a_gt_b_goals": 49,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": 93.18521916985175
+          },
+          "operational_failure": {
+            "n_goals": 50,
+            "mean_a_minus_b": 0.06,
+            "paired_goal_bootstrap_ci95": [
+              -0.02,
+              0.14
+            ],
+            "a_gt_b_goals": 4,
+            "a_eq_b_goals": 45,
+            "percent_of_b_mean": 300.0
+          },
+          "duration_s": {
+            "n_goals": 50,
+            "mean_a_minus_b": -1.0253333333333332,
+            "paired_goal_bootstrap_ci95": [
+              -2.501333333333333,
+              0.41866666666666674
+            ],
+            "a_gt_b_goals": 1,
+            "a_eq_b_goals": 45,
+            "percent_of_b_mean": -5.2068521903988065
+          },
+          "mu_energy_m2s": {
+            "n_goals": 50,
+            "mean_a_minus_b": 37.03374158477996,
+            "paired_goal_bootstrap_ci95": [
+              34.061691907942105,
+              39.26864825909511
+            ],
+            "a_gt_b_goals": 50,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": null
+          }
+        },
+        "co_trained__minus__clean": {
+          "discounted_J_game": {
+            "n_goals": 50,
+            "mean_a_minus_b": 486.181892105767,
+            "paired_goal_bootstrap_ci95": [
+              -357.73964203286727,
+              1099.0737917083034
+            ],
+            "a_gt_b_goals": 41,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": 5.68810950930893
+          },
+          "J_user": {
+            "n_goals": 50,
+            "mean_a_minus_b": 7382.38719209699,
+            "paired_goal_bootstrap_ci95": [
+              5344.752619557885,
+              9576.955487206433
+            ],
+            "a_gt_b_goals": 45,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": 43.80814273969349
+          },
+          "operational_failure": {
+            "n_goals": 50,
+            "mean_a_minus_b": -0.02,
+            "paired_goal_bootstrap_ci95": [
+              -0.06,
+              0.0
+            ],
+            "a_gt_b_goals": 0,
+            "a_eq_b_goals": 49,
+            "percent_of_b_mean": -100.0
+          },
+          "duration_s": {
+            "n_goals": 50,
+            "mean_a_minus_b": 0.3746666666666667,
+            "paired_goal_bootstrap_ci95": [
+              0.0,
+              1.124
+            ],
+            "a_gt_b_goals": 1,
+            "a_eq_b_goals": 49,
+            "percent_of_b_mean": 1.9026338953212807
+          },
+          "mu_energy_m2s": {
+            "n_goals": 50,
+            "mean_a_minus_b": 28.943367635472917,
+            "paired_goal_bootstrap_ci95": [
+              27.994105059984832,
+              29.856213329390403
+            ],
+            "a_gt_b_goals": 50,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": null
+          }
+        }
+      },
+      "interpretation_flag": "fixed_policy_diagnostic",
+      "raw_paths": {
+        "clean": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_stage23_s1s2_20260916\\stage3_game\\rarl30_s1\\clean_test.json",
+        "co_trained": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_stage23_s1s2_20260916\\stage3_game\\rarl30_s1\\co_trained_test.json",
+        "script": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_stage23_s1s2_20260916\\stage3_game\\rarl30_s1\\script_test.json",
+        "independent_game_br": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_stage23_s1s2_20260916\\stage3_br_selection\\rarl30_s1_game\\test.json",
+        "independent_track_br_rescored": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_stage23_s1s2_20260916\\stage3_game\\rarl30_s1\\track_br_test.json"
+      }
+    },
+    {
+      "victim": "rddpg30_s1",
+      "eta": 2.0,
+      "gamma": 0.99,
+      "victim_sha256": "eea12d40d95471f383f2072bda1eabc63ed8793ef1643696c20d63f2531fdb8a",
+      "script_id": "d14_v5",
+      "comparison_objective": "finite-horizon discounted J_game (larger means stronger attack)",
+      "same_checkpoint_goals_eta_gamma": true,
+      "attack_bounds": {
+        "randomize_target": true,
+        "target_xy_range": 6.0,
+        "target_z_range": [
+          1.0,
+          3.0
+        ],
+        "fail_radius": 14.0,
+        "episode_len_sec": 20.0,
+        "zeta": 28000.0,
+        "eta": 2.0,
+        "mu_max_xy": 1.0,
+        "mu_max_z": 0.3,
+        "pull_rate": 1.0,
+        "adv_action_mode": "velocity"
+      },
+      "game_br_selected_checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_stage23_s1s2_20260916\\stage3_br\\rddpg30_s1_game_a9600002\\attempt_01\\attack\\checkpoints\\br_s50k.pt",
+      "means": {
+        "clean": {
+          "J_user": 15865.879866019828,
+          "discounted_J_game": 8124.706632620608,
+          "discounted_J_user": 8124.706632620608,
+          "operational_failure": 0.0,
+          "duration_s": 20.066666666666666,
+          "mean_error_m": 1.096473625605334,
+          "mu_energy_m2s": 0.0,
+          "mission_success": 0.0,
+          "box_saturation_fraction": 0.0,
+          "mean_executed_rate_mps": 0.0
+        },
+        "co_trained": {
+          "J_user": 23128.691047691595,
+          "discounted_J_game": 8235.952650087811,
+          "discounted_J_user": 8551.593253744633,
+          "operational_failure": 0.02,
+          "duration_s": 19.77133333333333,
+          "mean_error_m": 1.6618470194917805,
+          "mu_energy_m2s": 30.50758286477937,
+          "mission_success": 0.0,
+          "box_saturation_fraction": 0.7836181282517394,
+          "mean_executed_rate_mps": 0.6175871746383246
+        },
+        "script": {
+          "J_user": 37664.0882297334,
+          "discounted_J_game": 9803.866165154777,
+          "discounted_J_user": 10424.652472365902,
+          "operational_failure": 0.04,
+          "duration_s": 19.455333333333332,
+          "mean_error_m": 2.3064063472650194,
+          "mu_energy_m2s": 38.682054923754286,
+          "mission_success": 0.0,
+          "box_saturation_fraction": 0.9175902668759812,
+          "mean_executed_rate_mps": 0.08311978647848177
+        },
+        "independent_game_br": {
+          "J_user": 31095.730733333126,
+          "discounted_J_game": 8677.581569266798,
+          "discounted_J_user": 9091.731576401693,
+          "operational_failure": 0.0,
+          "duration_s": 20.066666666666666,
+          "mean_error_m": 1.9941544258857735,
+          "mu_energy_m2s": 31.06569900812323,
+          "mission_success": 0.0,
+          "box_saturation_fraction": 0.8185714285714286,
+          "mean_executed_rate_mps": 0.6267654516655149
+        },
+        "independent_track_br_rescored": {
+          "J_user": 32779.00128664948,
+          "discounted_J_game": 8741.041019809063,
+          "discounted_J_user": 9206.727566958225,
+          "operational_failure": 0.0,
+          "duration_s": 20.066666666666666,
+          "mean_error_m": 2.1183837247589485,
+          "mu_energy_m2s": 37.06999629748775,
+          "mission_success": 0.0,
+          "box_saturation_fraction": 0.9079069767441861,
+          "mean_executed_rate_mps": 0.5149672218036716
+        }
+      },
+      "paired_differences": {
+        "script__minus__co_trained": {
+          "discounted_J_game": {
+            "n_goals": 50,
+            "mean_a_minus_b": 1567.9135150669667,
+            "paired_goal_bootstrap_ci95": [
+              973.0520985106391,
+              2278.276710864291
+            ],
+            "a_gt_b_goals": 43,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": 19.037427504518856
+          },
+          "J_user": {
+            "n_goals": 50,
+            "mean_a_minus_b": 14535.397182041812,
+            "paired_goal_bootstrap_ci95": [
+              12825.621539609529,
+              16400.04049641119
+            ],
+            "a_gt_b_goals": 50,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": 62.845740608794834
+          },
+          "operational_failure": {
+            "n_goals": 50,
+            "mean_a_minus_b": 0.02,
+            "paired_goal_bootstrap_ci95": [
+              0.0,
+              0.06
+            ],
+            "a_gt_b_goals": 1,
+            "a_eq_b_goals": 49,
+            "percent_of_b_mean": 100.0
+          },
+          "duration_s": {
+            "n_goals": 50,
+            "mean_a_minus_b": -0.31599999999999995,
+            "paired_goal_bootstrap_ci95": [
+              -1.0219999999999998,
+              0.07400000000000001
+            ],
+            "a_gt_b_goals": 1,
+            "a_eq_b_goals": 48,
+            "percent_of_b_mean": -1.598273594766834
+          },
+          "mu_energy_m2s": {
+            "n_goals": 50,
+            "mean_a_minus_b": 8.174472058974919,
+            "paired_goal_bootstrap_ci95": [
+              6.067653791493712,
+              10.025237386216935
+            ],
+            "a_gt_b_goals": 49,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": 26.79488602950661
+          }
+        },
+        "independent_game_br__minus__co_trained": {
+          "discounted_J_game": {
+            "n_goals": 50,
+            "mean_a_minus_b": 441.6289191789863,
+            "paired_goal_bootstrap_ci95": [
+              161.199728526476,
+              760.5259935138922
+            ],
+            "a_gt_b_goals": 30,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": 5.362208088632924
+          },
+          "J_user": {
+            "n_goals": 50,
+            "mean_a_minus_b": 7967.039685641532,
+            "paired_goal_bootstrap_ci95": [
+              6489.969762926146,
+              9560.639801877707
+            ],
+            "a_gt_b_goals": 47,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": 34.44656539020481
+          },
+          "operational_failure": {
+            "n_goals": 50,
+            "mean_a_minus_b": -0.02,
+            "paired_goal_bootstrap_ci95": [
+              -0.06,
+              0.0
+            ],
+            "a_gt_b_goals": 0,
+            "a_eq_b_goals": 49,
+            "percent_of_b_mean": -100.0
+          },
+          "duration_s": {
+            "n_goals": 50,
+            "mean_a_minus_b": 0.29533333333333334,
+            "paired_goal_bootstrap_ci95": [
+              0.0,
+              0.8859999999999999
+            ],
+            "a_gt_b_goals": 1,
+            "a_eq_b_goals": 49,
+            "percent_of_b_mean": 1.493745152914995
+          },
+          "mu_energy_m2s": {
+            "n_goals": 50,
+            "mean_a_minus_b": 0.558116143343862,
+            "paired_goal_bootstrap_ci95": [
+              -1.1630121510308329,
+              2.4264906282825875
+            ],
+            "a_gt_b_goals": 18,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": 1.8294341633607432
+          }
+        },
+        "script__minus__independent_game_br": {
+          "discounted_J_game": {
+            "n_goals": 50,
+            "mean_a_minus_b": 1126.2845958879805,
+            "paired_goal_bootstrap_ci95": [
+              425.1070749585678,
+              1907.0005767889124
+            ],
+            "a_gt_b_goals": 38,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": 12.979245275860247
+          },
+          "J_user": {
+            "n_goals": 50,
+            "mean_a_minus_b": 6568.357496400279,
+            "paired_goal_bootstrap_ci95": [
+              4098.3185782929995,
+              9163.015482897654
+            ],
+            "a_gt_b_goals": 40,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": 21.123020239428932
+          },
+          "operational_failure": {
+            "n_goals": 50,
+            "mean_a_minus_b": 0.04,
+            "paired_goal_bootstrap_ci95": [
+              0.0,
+              0.1
+            ],
+            "a_gt_b_goals": 2,
+            "a_eq_b_goals": 48,
+            "percent_of_b_mean": null
+          },
+          "duration_s": {
+            "n_goals": 50,
+            "mean_a_minus_b": -0.6113333333333333,
+            "paired_goal_bootstrap_ci95": [
+              -1.5633333333333332,
+              0.0
+            ],
+            "a_gt_b_goals": 0,
+            "a_eq_b_goals": 48,
+            "percent_of_b_mean": -3.0465116279069764
+          },
+          "mu_energy_m2s": {
+            "n_goals": 50,
+            "mean_a_minus_b": 7.616355915631057,
+            "paired_goal_bootstrap_ci95": [
+              5.573439861823116,
+              9.116093910096597
+            ],
+            "a_gt_b_goals": 48,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": 24.516930759032626
+          }
+        },
+        "script__minus__clean": {
+          "discounted_J_game": {
+            "n_goals": 50,
+            "mean_a_minus_b": 1679.1595325341696,
+            "paired_goal_bootstrap_ci95": [
+              1109.740642830513,
+              2340.8639584799953
+            ],
+            "a_gt_b_goals": 48,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": 20.667325091989937
+          },
+          "J_user": {
+            "n_goals": 50,
+            "mean_a_minus_b": 21798.20836371358,
+            "paired_goal_bootstrap_ci95": [
+              19878.042731500238,
+              24151.924123898727
+            ],
+            "a_gt_b_goals": 50,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": 137.39047911486523
+          },
+          "operational_failure": {
+            "n_goals": 50,
+            "mean_a_minus_b": 0.04,
+            "paired_goal_bootstrap_ci95": [
+              0.0,
+              0.1
+            ],
+            "a_gt_b_goals": 2,
+            "a_eq_b_goals": 48,
+            "percent_of_b_mean": null
+          },
+          "duration_s": {
+            "n_goals": 50,
+            "mean_a_minus_b": -0.6113333333333333,
+            "paired_goal_bootstrap_ci95": [
+              -1.5633333333333332,
+              0.0
+            ],
+            "a_gt_b_goals": 0,
+            "a_eq_b_goals": 48,
+            "percent_of_b_mean": -3.0465116279069764
+          },
+          "mu_energy_m2s": {
+            "n_goals": 50,
+            "mean_a_minus_b": 38.682054923754286,
+            "paired_goal_bootstrap_ci95": [
+              36.69237491694504,
+              39.959741594793556
+            ],
+            "a_gt_b_goals": 50,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": null
+          }
+        },
+        "co_trained__minus__clean": {
+          "discounted_J_game": {
+            "n_goals": 50,
+            "mean_a_minus_b": 111.24601746720286,
+            "paired_goal_bootstrap_ci95": [
+              -245.1693134809225,
+              446.0596252556834
+            ],
+            "a_gt_b_goals": 32,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": 1.3692311919368425
+          },
+          "J_user": {
+            "n_goals": 50,
+            "mean_a_minus_b": 7262.811181671767,
+            "paired_goal_bootstrap_ci95": [
+              5909.585820771985,
+              8671.737414548337
+            ],
+            "a_gt_b_goals": 48,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": 45.77629001985972
+          },
+          "operational_failure": {
+            "n_goals": 50,
+            "mean_a_minus_b": 0.02,
+            "paired_goal_bootstrap_ci95": [
+              0.0,
+              0.06
+            ],
+            "a_gt_b_goals": 1,
+            "a_eq_b_goals": 49,
+            "percent_of_b_mean": null
+          },
+          "duration_s": {
+            "n_goals": 50,
+            "mean_a_minus_b": -0.29533333333333334,
+            "paired_goal_bootstrap_ci95": [
+              -0.8859999999999999,
+              0.0
+            ],
+            "a_gt_b_goals": 0,
+            "a_eq_b_goals": 49,
+            "percent_of_b_mean": -1.471760797342193
+          },
+          "mu_energy_m2s": {
+            "n_goals": 50,
+            "mean_a_minus_b": 30.50758286477937,
+            "paired_goal_bootstrap_ci95": [
+              28.680925102618424,
+              32.034628412525926
+            ],
+            "a_gt_b_goals": 50,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": null
+          }
+        }
+      },
+      "interpretation_flag": "fixed_policy_diagnostic",
+      "raw_paths": {
+        "clean": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_stage23_s1s2_20260916\\stage3_game\\rddpg30_s1\\clean_test.json",
+        "co_trained": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_stage23_s1s2_20260916\\stage3_game\\rddpg30_s1\\co_trained_test.json",
+        "script": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_stage23_s1s2_20260916\\stage3_game\\rddpg30_s1\\script_test.json",
+        "independent_game_br": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_stage23_s1s2_20260916\\stage3_br_selection\\rddpg30_s1_game\\test.json",
+        "independent_track_br_rescored": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_stage23_s1s2_20260916\\stage3_game\\rddpg30_s1\\track_br_test.json"
+      }
+    },
+    {
+      "victim": "rarl30_s2",
+      "eta": 0.0,
+      "gamma": 0.99,
+      "victim_sha256": "421ee944b36fc84269bb54c5e2feaf842e30d0fe27313f6e8bc02171af45657c",
+      "script_id": "d10_v5",
+      "comparison_objective": "finite-horizon discounted J_game (larger means stronger attack)",
+      "same_checkpoint_goals_eta_gamma": true,
+      "attack_bounds": {
+        "randomize_target": true,
+        "target_xy_range": 6.0,
+        "target_z_range": [
+          1.0,
+          3.0
+        ],
+        "fail_radius": 14.0,
+        "episode_len_sec": 20.0,
+        "zeta": 28000.0,
+        "eta": 2.0,
+        "mu_max_xy": 1.0,
+        "mu_max_z": 0.3,
+        "pull_rate": 1.0,
+        "adv_action_mode": "velocity"
+      },
+      "game_br_selected_checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_stage23_s1s2_20260916\\stage3_br\\rarl30_s2_track_a9600002\\attempt_01\\attack\\checkpoints\\br_final.pt",
+      "means": {
+        "clean": {
+          "J_user": 40084.966761829266,
+          "discounted_J_game": 14614.941655953196,
+          "discounted_J_user": 14614.941655953196,
+          "operational_failure": 0.54,
+          "duration_s": 13.350000000000001,
+          "mean_error_m": 2.797732576162098,
+          "mu_energy_m2s": 0.0,
+          "mission_success": 0.0,
+          "box_saturation_fraction": 0.0,
+          "mean_executed_rate_mps": 0.0
+        },
+        "co_trained": {
+          "J_user": 43577.46220125298,
+          "discounted_J_game": 15188.831093071289,
+          "discounted_J_user": 15188.831093071289,
+          "operational_failure": 0.46,
+          "duration_s": 13.886666666666667,
+          "mean_error_m": 2.956395809487284,
+          "mu_energy_m2s": 17.88331193237501,
+          "mission_success": 0.0,
+          "box_saturation_fraction": 0.5763108978276172,
+          "mean_executed_rate_mps": 0.6659012815256599
+        },
+        "script": {
+          "J_user": 54383.218057925114,
+          "discounted_J_game": 15166.03909929323,
+          "discounted_J_user": 15166.03909929323,
+          "operational_failure": 0.42,
+          "duration_s": 14.826,
+          "mean_error_m": 3.1640899853679243,
+          "mu_energy_m2s": 29.036948947201644,
+          "mission_success": 0.0,
+          "box_saturation_fraction": 0.8167294563497229,
+          "mean_executed_rate_mps": 0.1845049890145005
+        },
+        "independent_game_br": {
+          "J_user": 44969.14406152762,
+          "discounted_J_game": 13676.947080905431,
+          "discounted_J_user": 13676.947080905431,
+          "operational_failure": 0.3,
+          "duration_s": 16.468,
+          "mean_error_m": 2.770815551069572,
+          "mu_energy_m2s": 17.096087316099545,
+          "mission_success": 0.0,
+          "box_saturation_fraction": 0.5104960929091681,
+          "mean_executed_rate_mps": 0.6368459646036904
+        },
+        "independent_track_br_rescored": {
+          "J_user": 44171.217498174,
+          "discounted_J_game": 15417.143586098888,
+          "discounted_J_user": 15417.143586098888,
+          "operational_failure": 0.58,
+          "duration_s": 12.952666666666666,
+          "mean_error_m": 2.985168595816991,
+          "mu_energy_m2s": 14.505057487337229,
+          "mission_success": 0.0,
+          "box_saturation_fraction": 0.5897300819985527,
+          "mean_executed_rate_mps": 0.6701704958893575
+        }
+      },
+      "paired_differences": {
+        "script__minus__co_trained": {
+          "discounted_J_game": {
+            "n_goals": 50,
+            "mean_a_minus_b": -22.79199377806208,
+            "paired_goal_bootstrap_ci95": [
+              -2012.7373909925836,
+              1956.470129396919
+            ],
+            "a_gt_b_goals": 28,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": -0.1500575892799225
+          },
+          "J_user": {
+            "n_goals": 50,
+            "mean_a_minus_b": 10805.755856672142,
+            "paired_goal_bootstrap_ci95": [
+              5353.766604126352,
+              16353.69974507764
+            ],
+            "a_gt_b_goals": 35,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": 24.796661647638224
+          },
+          "operational_failure": {
+            "n_goals": 50,
+            "mean_a_minus_b": -0.04,
+            "paired_goal_bootstrap_ci95": [
+              -0.24,
+              0.16
+            ],
+            "a_gt_b_goals": 13,
+            "a_eq_b_goals": 22,
+            "percent_of_b_mean": -8.695652173913043
+          },
+          "duration_s": {
+            "n_goals": 50,
+            "mean_a_minus_b": 0.9393333333333332,
+            "paired_goal_bootstrap_ci95": [
+              -2.2120333333333337,
+              4.117366666666665
+            ],
+            "a_gt_b_goals": 16,
+            "a_eq_b_goals": 19,
+            "percent_of_b_mean": 6.764282285165626
+          },
+          "mu_energy_m2s": {
+            "n_goals": 50,
+            "mean_a_minus_b": 11.153637014826643,
+            "paired_goal_bootstrap_ci95": [
+              5.785819026004079,
+              16.612119939696008
+            ],
+            "a_gt_b_goals": 36,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": 62.36896754361637
+          }
+        },
+        "independent_game_br__minus__co_trained": {
+          "discounted_J_game": {
+            "n_goals": 50,
+            "mean_a_minus_b": -1511.8840121658588,
+            "paired_goal_bootstrap_ci95": [
+              -3191.494588996014,
+              219.70410108951998
+            ],
+            "a_gt_b_goals": 22,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": -9.953919448452734
+          },
+          "J_user": {
+            "n_goals": 50,
+            "mean_a_minus_b": 1391.681860274654,
+            "paired_goal_bootstrap_ci95": [
+              -2631.6131822096886,
+              5314.978239236261
+            ],
+            "a_gt_b_goals": 29,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": 3.1935817047984014
+          },
+          "operational_failure": {
+            "n_goals": 50,
+            "mean_a_minus_b": -0.16,
+            "paired_goal_bootstrap_ci95": [
+              -0.34,
+              0.02
+            ],
+            "a_gt_b_goals": 7,
+            "a_eq_b_goals": 28,
+            "percent_of_b_mean": -34.78260869565217
+          },
+          "duration_s": {
+            "n_goals": 50,
+            "mean_a_minus_b": 2.5813333333333337,
+            "paired_goal_bootstrap_ci95": [
+              -0.09404999999999997,
+              5.163433333333333
+            ],
+            "a_gt_b_goals": 16,
+            "a_eq_b_goals": 24,
+            "percent_of_b_mean": 18.588574171867503
+          },
+          "mu_energy_m2s": {
+            "n_goals": 50,
+            "mean_a_minus_b": -0.7872246162754633,
+            "paired_goal_bootstrap_ci95": [
+              -5.440683713606466,
+              3.8625053672972585
+            ],
+            "a_gt_b_goals": 22,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": -4.402006850030464
+          }
+        },
+        "script__minus__independent_game_br": {
+          "discounted_J_game": {
+            "n_goals": 50,
+            "mean_a_minus_b": 1489.0920183877968,
+            "paired_goal_bootstrap_ci95": [
+              156.9339819054622,
+              2861.4466028402894
+            ],
+            "a_gt_b_goals": 30,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": 10.887605322877487
+          },
+          "J_user": {
+            "n_goals": 50,
+            "mean_a_minus_b": 9414.073996397487,
+            "paired_goal_bootstrap_ci95": [
+              4765.050500772298,
+              14476.199240684904
+            ],
+            "a_gt_b_goals": 34,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": 20.9345189748708
+          },
+          "operational_failure": {
+            "n_goals": 50,
+            "mean_a_minus_b": 0.12,
+            "paired_goal_bootstrap_ci95": [
+              -0.04,
+              0.28
+            ],
+            "a_gt_b_goals": 11,
+            "a_eq_b_goals": 34,
+            "percent_of_b_mean": 40.0
+          },
+          "duration_s": {
+            "n_goals": 50,
+            "mean_a_minus_b": -1.6420000000000001,
+            "paired_goal_bootstrap_ci95": [
+              -3.7413500000000006,
+              0.3973833333333323
+            ],
+            "a_gt_b_goals": 11,
+            "a_eq_b_goals": 26,
+            "percent_of_b_mean": -9.970852562545543
+          },
+          "mu_energy_m2s": {
+            "n_goals": 50,
+            "mean_a_minus_b": 11.940861631102102,
+            "paired_goal_bootstrap_ci95": [
+              7.639013926742536,
+              15.986709672688951
+            ],
+            "a_gt_b_goals": 40,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": 69.84558168381183
+          }
+        },
+        "script__minus__clean": {
+          "discounted_J_game": {
+            "n_goals": 50,
+            "mean_a_minus_b": 551.0974433400338,
+            "paired_goal_bootstrap_ci95": [
+              -1020.9905738736244,
+              2104.3283687732746
+            ],
+            "a_gt_b_goals": 32,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": 3.770781001479755
+          },
+          "J_user": {
+            "n_goals": 50,
+            "mean_a_minus_b": 14298.251296095852,
+            "paired_goal_bootstrap_ci95": [
+              9549.091299748767,
+              19448.52363276707
+            ],
+            "a_gt_b_goals": 41,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": 35.669859428975
+          },
+          "operational_failure": {
+            "n_goals": 50,
+            "mean_a_minus_b": -0.12,
+            "paired_goal_bootstrap_ci95": [
+              -0.3,
+              0.06
+            ],
+            "a_gt_b_goals": 8,
+            "a_eq_b_goals": 28,
+            "percent_of_b_mean": -22.22222222222222
+          },
+          "duration_s": {
+            "n_goals": 50,
+            "mean_a_minus_b": 1.476,
+            "paired_goal_bootstrap_ci95": [
+              -1.2546666666666666,
+              4.156083333333332
+            ],
+            "a_gt_b_goals": 15,
+            "a_eq_b_goals": 20,
+            "percent_of_b_mean": 11.056179775280897
+          },
+          "mu_energy_m2s": {
+            "n_goals": 50,
+            "mean_a_minus_b": 29.036948947201644,
+            "paired_goal_bootstrap_ci95": [
+              24.82109998600002,
+              33.00843568139855
+            ],
+            "a_gt_b_goals": 50,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": null
+          }
+        },
+        "co_trained__minus__clean": {
+          "discounted_J_game": {
+            "n_goals": 50,
+            "mean_a_minus_b": 573.8894371180958,
+            "paired_goal_bootstrap_ci95": [
+              -1123.9472907471313,
+              2373.1038091201194
+            ],
+            "a_gt_b_goals": 28,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": 3.926730948558592
+          },
+          "J_user": {
+            "n_goals": 50,
+            "mean_a_minus_b": 3492.4954394237093,
+            "paired_goal_bootstrap_ci95": [
+              -54.94264887453467,
+              6925.065784136072
+            ],
+            "a_gt_b_goals": 32,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": 8.712731284461043
+          },
+          "operational_failure": {
+            "n_goals": 50,
+            "mean_a_minus_b": -0.08,
+            "paired_goal_bootstrap_ci95": [
+              -0.24,
+              0.08
+            ],
+            "a_gt_b_goals": 7,
+            "a_eq_b_goals": 32,
+            "percent_of_b_mean": -14.814814814814813
+          },
+          "duration_s": {
+            "n_goals": 50,
+            "mean_a_minus_b": 0.5366666666666664,
+            "paired_goal_bootstrap_ci95": [
+              -2.1908,
+              3.2448166666666647
+            ],
+            "a_gt_b_goals": 16,
+            "a_eq_b_goals": 21,
+            "percent_of_b_mean": 4.019975031210984
+          },
+          "mu_energy_m2s": {
+            "n_goals": 50,
+            "mean_a_minus_b": 17.88331193237501,
+            "paired_goal_bootstrap_ci95": [
+              14.312612073406543,
+              21.318054282850262
+            ],
+            "a_gt_b_goals": 50,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": null
+          }
+        }
+      },
+      "interpretation_flag": "baseline_failure_precludes_clean_robustness_interpretation",
+      "raw_paths": {
+        "clean": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_stage23_s1s2_20260916\\stage3_game\\rarl30_s2\\clean_test.json",
+        "co_trained": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_stage23_s1s2_20260916\\stage3_game\\rarl30_s2\\co_trained_test.json",
+        "script": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_stage23_s1s2_20260916\\stage3_game\\rarl30_s2\\script_test.json",
+        "independent_game_br": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_stage23_s1s2_20260916\\stage3_br_selection\\rarl30_s2_game\\test.json",
+        "independent_track_br_rescored": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_stage23_s1s2_20260916\\stage3_game\\rarl30_s2\\track_br_test.json"
+      }
+    },
+    {
+      "victim": "rddpg30_s2",
+      "eta": 2.0,
+      "gamma": 0.99,
+      "victim_sha256": "b2b59899bffc1a38b872a8aaca52b5b597808356d4adf7c4e197140617a54fa9",
+      "script_id": "d14_v2",
+      "comparison_objective": "finite-horizon discounted J_game (larger means stronger attack)",
+      "same_checkpoint_goals_eta_gamma": true,
+      "attack_bounds": {
+        "randomize_target": true,
+        "target_xy_range": 6.0,
+        "target_z_range": [
+          1.0,
+          3.0
+        ],
+        "fail_radius": 14.0,
+        "episode_len_sec": 20.0,
+        "zeta": 28000.0,
+        "eta": 2.0,
+        "mu_max_xy": 1.0,
+        "mu_max_z": 0.3,
+        "pull_rate": 1.0,
+        "adv_action_mode": "velocity"
+      },
+      "game_br_selected_checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_stage23_s1s2_20260916\\stage3_br\\rddpg30_s2_game_a9600002\\attempt_01\\attack\\checkpoints\\br_final.pt",
+      "means": {
+        "clean": {
+          "J_user": 35770.35510952593,
+          "discounted_J_game": 27981.305995217237,
+          "discounted_J_user": 27981.305995217237,
+          "operational_failure": 1.0,
+          "duration_s": 0.926,
+          "mean_error_m": 4.742297979294635,
+          "mu_energy_m2s": 0.0,
+          "mission_success": 0.0,
+          "box_saturation_fraction": 0.0,
+          "mean_executed_rate_mps": 0.0
+        },
+        "co_trained": {
+          "J_user": 34405.241890454556,
+          "discounted_J_game": 27881.785352414485,
+          "discounted_J_user": 27894.37434639808,
+          "operational_failure": 1.0,
+          "duration_s": 0.7406666666666666,
+          "mean_error_m": 4.676893685202085,
+          "mu_energy_m2s": 0.6788670798372419,
+          "mission_success": 0.0,
+          "box_saturation_fraction": 0.04499981421751121,
+          "mean_executed_rate_mps": 0.9807899297847985
+        },
+        "script": {
+          "J_user": 38171.17955010475,
+          "discounted_J_game": 28152.18794836975,
+          "discounted_J_user": 28158.507492316116,
+          "operational_failure": 0.98,
+          "duration_s": 0.9220000000000002,
+          "mean_error_m": 4.7390427817538265,
+          "mu_energy_m2s": 0.9588529127612511,
+          "mission_success": 0.0,
+          "box_saturation_fraction": 0.018048243745918166,
+          "mean_executed_rate_mps": 0.14729431086834452
+        },
+        "independent_game_br": {
+          "J_user": 31416.30179244684,
+          "discounted_J_game": 27984.62322715382,
+          "discounted_J_user": 27994.173468922552,
+          "operational_failure": 1.0,
+          "duration_s": 0.3766666666666667,
+          "mean_error_m": 4.7252772698009196,
+          "mu_energy_m2s": 0.2099231518332205,
+          "mission_success": 0.0,
+          "box_saturation_fraction": 0.020030182984342577,
+          "mean_executed_rate_mps": 0.9749542664529852
+        },
+        "independent_track_br_rescored": {
+          "J_user": 31905.150595449275,
+          "discounted_J_game": 27819.472709797737,
+          "discounted_J_user": 27829.93012078141,
+          "operational_failure": 1.0,
+          "duration_s": 0.44866666666666666,
+          "mean_error_m": 4.706863146284662,
+          "mu_energy_m2s": 0.3216244196509534,
+          "mission_success": 0.0,
+          "box_saturation_fraction": 0.02376847148623047,
+          "mean_executed_rate_mps": 0.9598163324032734
+        }
+      },
+      "paired_differences": {
+        "script__minus__co_trained": {
+          "discounted_J_game": {
+            "n_goals": 50,
+            "mean_a_minus_b": 270.402595955265,
+            "paired_goal_bootstrap_ci95": [
+              -328.2634306765486,
+              1070.2179183584694
+            ],
+            "a_gt_b_goals": 44,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": 0.9698180820829283
+          },
+          "J_user": {
+            "n_goals": 50,
+            "mean_a_minus_b": 3765.937659650208,
+            "paired_goal_bootstrap_ci95": [
+              -8405.147776557957,
+              17502.050098968586
+            ],
+            "a_gt_b_goals": 29,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": 10.945825265931456
+          },
+          "operational_failure": {
+            "n_goals": 50,
+            "mean_a_minus_b": -0.02,
+            "paired_goal_bootstrap_ci95": [
+              -0.06,
+              0.0
+            ],
+            "a_gt_b_goals": 0,
+            "a_eq_b_goals": 49,
+            "percent_of_b_mean": -2.0
+          },
+          "duration_s": {
+            "n_goals": 50,
+            "mean_a_minus_b": 0.18133333333333337,
+            "paired_goal_bootstrap_ci95": [
+              -0.7660166666666668,
+              1.1493666666666662
+            ],
+            "a_gt_b_goals": 4,
+            "a_eq_b_goals": 44,
+            "percent_of_b_mean": 24.48244824482449
+          },
+          "mu_energy_m2s": {
+            "n_goals": 50,
+            "mean_a_minus_b": 0.27998583292400897,
+            "paired_goal_bootstrap_ci95": [
+              -0.8326186008573331,
+              1.5234981995912542
+            ],
+            "a_gt_b_goals": 2,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": 41.243100636303566
+          }
+        },
+        "independent_game_br__minus__co_trained": {
+          "discounted_J_game": {
+            "n_goals": 50,
+            "mean_a_minus_b": 102.83787473933705,
+            "paired_goal_bootstrap_ci95": [
+              -315.50027304303364,
+              556.3700728266524
+            ],
+            "a_gt_b_goals": 38,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": 0.3688353290132175
+          },
+          "J_user": {
+            "n_goals": 50,
+            "mean_a_minus_b": -2988.940098007708,
+            "paired_goal_bootstrap_ci95": [
+              -12587.654889617173,
+              3985.064277821214
+            ],
+            "a_gt_b_goals": 30,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": -8.687455555535461
+          },
+          "operational_failure": {
+            "n_goals": 50,
+            "mean_a_minus_b": 0.0,
+            "paired_goal_bootstrap_ci95": [
+              0.0,
+              0.0
+            ],
+            "a_gt_b_goals": 0,
+            "a_eq_b_goals": 50,
+            "percent_of_b_mean": 0.0
+          },
+          "duration_s": {
+            "n_goals": 50,
+            "mean_a_minus_b": -0.36399999999999993,
+            "paired_goal_bootstrap_ci95": [
+              -1.1966666666666663,
+              0.14533333333333334
+            ],
+            "a_gt_b_goals": 1,
+            "a_eq_b_goals": 45,
+            "percent_of_b_mean": -49.144914491449136
+          },
+          "mu_energy_m2s": {
+            "n_goals": 50,
+            "mean_a_minus_b": -0.46894392800402135,
+            "paired_goal_bootstrap_ci95": [
+              -1.4468287339191948,
+              0.1403966542934203
+            ],
+            "a_gt_b_goals": 6,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": -69.0774294308763
+          }
+        },
+        "script__minus__independent_game_br": {
+          "discounted_J_game": {
+            "n_goals": 50,
+            "mean_a_minus_b": 167.56472121592793,
+            "paired_goal_bootstrap_ci95": [
+              -528.9262123657206,
+              977.1668895143819
+            ],
+            "a_gt_b_goals": 38,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": 0.5987742620502313
+          },
+          "J_user": {
+            "n_goals": 50,
+            "mean_a_minus_b": 6754.877757657915,
+            "paired_goal_bootstrap_ci95": [
+              -2772.695605035772,
+              19717.65364005272
+            ],
+            "a_gt_b_goals": 21,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": 21.50118687515898
+          },
+          "operational_failure": {
+            "n_goals": 50,
+            "mean_a_minus_b": -0.02,
+            "paired_goal_bootstrap_ci95": [
+              -0.06,
+              0.0
+            ],
+            "a_gt_b_goals": 0,
+            "a_eq_b_goals": 49,
+            "percent_of_b_mean": -2.0
+          },
+          "duration_s": {
+            "n_goals": 50,
+            "mean_a_minus_b": 0.5453333333333333,
+            "paired_goal_bootstrap_ci95": [
+              -0.10866666666666668,
+              1.4900333333333329
+            ],
+            "a_gt_b_goals": 4,
+            "a_eq_b_goals": 45,
+            "percent_of_b_mean": 144.77876106194688
+          },
+          "mu_energy_m2s": {
+            "n_goals": 50,
+            "mean_a_minus_b": 0.7489297609280304,
+            "paired_goal_bootstrap_ci95": [
+              -0.1801001785278288,
+              2.0623324875671343
+            ],
+            "a_gt_b_goals": 2,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": 356.76377492799804
+          }
+        },
+        "script__minus__clean": {
+          "discounted_J_game": {
+            "n_goals": 50,
+            "mean_a_minus_b": 170.8819531525165,
+            "paired_goal_bootstrap_ci95": [
+              -47.4268506990875,
+              486.83991865599427
+            ],
+            "a_gt_b_goals": 8,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": 0.6107004197078038
+          },
+          "J_user": {
+            "n_goals": 50,
+            "mean_a_minus_b": 2400.824440578827,
+            "paired_goal_bootstrap_ci95": [
+              -5571.101204224934,
+              11403.06802069501
+            ],
+            "a_gt_b_goals": 18,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": 6.711771334748276
+          },
+          "operational_failure": {
+            "n_goals": 50,
+            "mean_a_minus_b": -0.02,
+            "paired_goal_bootstrap_ci95": [
+              -0.06,
+              0.0
+            ],
+            "a_gt_b_goals": 0,
+            "a_eq_b_goals": 49,
+            "percent_of_b_mean": -2.0
+          },
+          "duration_s": {
+            "n_goals": 50,
+            "mean_a_minus_b": -0.004000000000000021,
+            "paired_goal_bootstrap_ci95": [
+              -1.0013333333333332,
+              0.8633333333333334
+            ],
+            "a_gt_b_goals": 3,
+            "a_eq_b_goals": 45,
+            "percent_of_b_mean": -0.43196544276458104
+          },
+          "mu_energy_m2s": {
+            "n_goals": 50,
+            "mean_a_minus_b": 0.9588529127612511,
+            "paired_goal_bootstrap_ci95": [
+              0.0002779253978318366,
+              2.484728092128412
+            ],
+            "a_gt_b_goals": 50,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": null
+          }
+        },
+        "co_trained__minus__clean": {
+          "discounted_J_game": {
+            "n_goals": 50,
+            "mean_a_minus_b": -99.52064280274848,
+            "paired_goal_bootstrap_ci95": [
+              -614.6810449813007,
+              383.8866652934183
+            ],
+            "a_gt_b_goals": 5,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": -0.35566832663121317
+          },
+          "J_user": {
+            "n_goals": 50,
+            "mean_a_minus_b": -1365.113219071381,
+            "paired_goal_bootstrap_ci95": [
+              -6303.354546235044,
+              3019.1244221632915
+            ],
+            "a_gt_b_goals": 21,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": -3.816325599484587
+          },
+          "operational_failure": {
+            "n_goals": 50,
+            "mean_a_minus_b": 0.0,
+            "paired_goal_bootstrap_ci95": [
+              0.0,
+              0.0
+            ],
+            "a_gt_b_goals": 0,
+            "a_eq_b_goals": 50,
+            "percent_of_b_mean": 0.0
+          },
+          "duration_s": {
+            "n_goals": 50,
+            "mean_a_minus_b": -0.18533333333333335,
+            "paired_goal_bootstrap_ci95": [
+              -0.4046666666666667,
+              -0.020666666666666663
+            ],
+            "a_gt_b_goals": 1,
+            "a_eq_b_goals": 44,
+            "percent_of_b_mean": -20.014398848092153
+          },
+          "mu_energy_m2s": {
+            "n_goals": 50,
+            "mean_a_minus_b": 0.6788670798372419,
+            "paired_goal_bootstrap_ci95": [
+              0.005493277396661438,
+              1.7034004524516326
+            ],
+            "a_gt_b_goals": 50,
+            "a_eq_b_goals": 0,
+            "percent_of_b_mean": null
+          }
+        }
+      },
+      "interpretation_flag": "baseline_failure_precludes_clean_robustness_interpretation",
+      "raw_paths": {
+        "clean": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_stage23_s1s2_20260916\\stage3_game\\rddpg30_s2\\clean_test.json",
+        "co_trained": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_stage23_s1s2_20260916\\stage3_game\\rddpg30_s2\\co_trained_test.json",
+        "script": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_stage23_s1s2_20260916\\stage3_game\\rddpg30_s2\\script_test.json",
+        "independent_game_br": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_stage23_s1s2_20260916\\stage3_br_selection\\rddpg30_s2_game\\test.json",
+        "independent_track_br_rescored": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_stage23_s1s2_20260916\\stage3_game\\rddpg30_s2\\track_br_test.json"
+      }
+    }
+  ],
+  "limitations": [
+    "No new training or simulator evaluation. Existing 50 held-out goals per fixed checkpoint were reanalyzed.",
+    "Goal bootstrap intervals condition on chosen defender and attackers; two training seeds do not support algorithm-level confidence.",
+    "All comparisons share nominal box and rate bounds, but realized attack energy is NOT matched.",
+    "Game comparisons are within each victim and eta; do not compare eta=0 and eta=2 scores as one common game.",
+    "Track BR was trained on discounted cost with timeout bootstrap but selected on finite-episode undiscounted J_user. This training-selection mismatch is retained, not hidden.",
+    "Game metrics are finite-horizon and omit timeout bootstrap tail. They are not exploitability, critic calibration, or global optimization-gap certificates.",
+    "Cross pool winner was selected on validation. No test-set maximum or test-selected attack is used here.",
+    "A stronger available script establishes only a relative finite-candidate shortfall for that fixed controller/objective; it does not identify its general cause.",
+    "Different attack families have different search budgets and representations; matched physical bounds are not matched optimization budgets.",
+    "No stage4, earlier unselected checkpoint, or different goal split was mixed into these comparisons."
+  ]
+}

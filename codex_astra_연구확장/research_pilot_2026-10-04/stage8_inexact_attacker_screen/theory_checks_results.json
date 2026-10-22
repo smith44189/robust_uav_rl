@@ -1,0 +1,1224 @@
+{
+  "status": "completed",
+  "created_utc": "2026-10-05T07:20:32.491894+00:00",
+  "source_path": "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_pilot_2026-10-04\\stage8_inexact_attacker_screen\\theory_checks.py",
+  "source_sha256": "42a35f77cc433860ac269d4ad08b6687b3054fd96236e24011b7f491f6a1e9f1",
+  "arithmetic": "All mathematical checks use exact fractions.Fraction; decimals are display only.",
+  "scope": "Fixed analytic counterexamples and classical inequalities. No RL, new algorithm, searched grid, or novelty claim.",
+  "conventions": {
+    "loss": "L(x,q)=x^T A q, x and q probability simplexes",
+    "risk": "R(x)=max_j (A^T x)_j",
+    "oracle_gap": "epsilon=R(x)-L(x,q)",
+    "update": "x_plus=EuclideanProjection_simplex(x-eta*A*q)",
+    "counterfactual": "Hold initial x, matrix, projection, and step eta fixed; change only q."
+  },
+  "examples": {
+    "controlled_inexact_harm_without_switching": {
+      "A": [
+        [
+          {
+            "exact": "1",
+            "decimal": 1.0
+          },
+          {
+            "exact": "0",
+            "decimal": 0.0
+          }
+        ],
+        [
+          {
+            "exact": "0",
+            "decimal": 0.0
+          },
+          {
+            "exact": "1",
+            "decimal": 1.0
+          }
+        ]
+      ],
+      "x": [
+        {
+          "exact": "51/100",
+          "decimal": 0.51
+        },
+        {
+          "exact": "49/100",
+          "decimal": 0.49
+        }
+      ],
+      "eta": {
+        "exact": "1/100",
+        "decimal": 0.01
+      },
+      "exact_q": [
+        {
+          "exact": "1",
+          "decimal": 1.0
+        },
+        {
+          "exact": "0",
+          "decimal": 0.0
+        }
+      ],
+      "inexact_q": [
+        {
+          "exact": "0",
+          "decimal": 0.0
+        },
+        {
+          "exact": "1",
+          "decimal": 1.0
+        }
+      ],
+      "oracle_gap_exact": {
+        "exact": "0",
+        "decimal": 0.0
+      },
+      "oracle_gap_inexact": {
+        "exact": "1/50",
+        "decimal": 0.02
+      },
+      "risk_before": {
+        "exact": "51/100",
+        "decimal": 0.51
+      },
+      "exact_x_after": [
+        {
+          "exact": "101/200",
+          "decimal": 0.505
+        },
+        {
+          "exact": "99/200",
+          "decimal": 0.495
+        }
+      ],
+      "inexact_x_after": [
+        {
+          "exact": "103/200",
+          "decimal": 0.515
+        },
+        {
+          "exact": "97/200",
+          "decimal": 0.485
+        }
+      ],
+      "risk_after_exact": {
+        "exact": "101/200",
+        "decimal": 0.505
+      },
+      "risk_after_inexact": {
+        "exact": "103/200",
+        "decimal": 0.515
+      },
+      "exact_risk_change": {
+        "exact": "-1/200",
+        "decimal": -0.005
+      },
+      "inexact_risk_change": {
+        "exact": "1/200",
+        "decimal": 0.005
+      },
+      "inexact_minus_exact_after_risk": {
+        "exact": "1/100",
+        "decimal": 0.01
+      },
+      "active_columns_before": [
+        0
+      ],
+      "active_columns_after_exact": [
+        0
+      ],
+      "active_columns_after_inexact": [
+        0
+      ]
+    },
+    "exact_BR_overshoot_and_gap_nonmonotonicity": {
+      "A": [
+        [
+          {
+            "exact": "1",
+            "decimal": 1.0
+          },
+          {
+            "exact": "0",
+            "decimal": 0.0
+          }
+        ],
+        [
+          {
+            "exact": "0",
+            "decimal": 0.0
+          },
+          {
+            "exact": "1",
+            "decimal": 1.0
+          }
+        ]
+      ],
+      "x": [
+        {
+          "exact": "51/100",
+          "decimal": 0.51
+        },
+        {
+          "exact": "49/100",
+          "decimal": 0.49
+        }
+      ],
+      "eta": {
+        "exact": "1/10",
+        "decimal": 0.1
+      },
+      "exact_q": [
+        {
+          "exact": "1",
+          "decimal": 1.0
+        },
+        {
+          "exact": "0",
+          "decimal": 0.0
+        }
+      ],
+      "inexact_q": [
+        {
+          "exact": "1/2",
+          "decimal": 0.5
+        },
+        {
+          "exact": "1/2",
+          "decimal": 0.5
+        }
+      ],
+      "oracle_gap_exact": {
+        "exact": "0",
+        "decimal": 0.0
+      },
+      "oracle_gap_inexact": {
+        "exact": "1/100",
+        "decimal": 0.01
+      },
+      "risk_before": {
+        "exact": "51/100",
+        "decimal": 0.51
+      },
+      "exact_x_after": [
+        {
+          "exact": "23/50",
+          "decimal": 0.46
+        },
+        {
+          "exact": "27/50",
+          "decimal": 0.54
+        }
+      ],
+      "inexact_x_after": [
+        {
+          "exact": "51/100",
+          "decimal": 0.51
+        },
+        {
+          "exact": "49/100",
+          "decimal": 0.49
+        }
+      ],
+      "risk_after_exact": {
+        "exact": "27/50",
+        "decimal": 0.54
+      },
+      "risk_after_inexact": {
+        "exact": "51/100",
+        "decimal": 0.51
+      },
+      "exact_risk_change": {
+        "exact": "3/100",
+        "decimal": 0.03
+      },
+      "inexact_risk_change": {
+        "exact": "0",
+        "decimal": 0.0
+      },
+      "inexact_minus_exact_after_risk": {
+        "exact": "-3/100",
+        "decimal": -0.03
+      },
+      "active_columns_before": [
+        0
+      ],
+      "active_columns_after_exact": [
+        1
+      ],
+      "active_columns_after_inexact": [
+        0
+      ]
+    },
+    "exact_BR_tie_subgradient_choice": {
+      "A": [
+        [
+          {
+            "exact": "1",
+            "decimal": 1.0
+          },
+          {
+            "exact": "0",
+            "decimal": 0.0
+          }
+        ],
+        [
+          {
+            "exact": "0",
+            "decimal": 0.0
+          },
+          {
+            "exact": "1",
+            "decimal": 1.0
+          }
+        ]
+      ],
+      "x": [
+        {
+          "exact": "1/2",
+          "decimal": 0.5
+        },
+        {
+          "exact": "1/2",
+          "decimal": 0.5
+        }
+      ],
+      "eta": {
+        "exact": "1/10",
+        "decimal": 0.1
+      },
+      "exact_q": [
+        {
+          "exact": "1",
+          "decimal": 1.0
+        },
+        {
+          "exact": "0",
+          "decimal": 0.0
+        }
+      ],
+      "inexact_q": [
+        {
+          "exact": "1/2",
+          "decimal": 0.5
+        },
+        {
+          "exact": "1/2",
+          "decimal": 0.5
+        }
+      ],
+      "oracle_gap_exact": {
+        "exact": "0",
+        "decimal": 0.0
+      },
+      "oracle_gap_inexact": {
+        "exact": "0",
+        "decimal": 0.0
+      },
+      "risk_before": {
+        "exact": "1/2",
+        "decimal": 0.5
+      },
+      "exact_x_after": [
+        {
+          "exact": "9/20",
+          "decimal": 0.45
+        },
+        {
+          "exact": "11/20",
+          "decimal": 0.55
+        }
+      ],
+      "inexact_x_after": [
+        {
+          "exact": "1/2",
+          "decimal": 0.5
+        },
+        {
+          "exact": "1/2",
+          "decimal": 0.5
+        }
+      ],
+      "risk_after_exact": {
+        "exact": "11/20",
+        "decimal": 0.55
+      },
+      "risk_after_inexact": {
+        "exact": "1/2",
+        "decimal": 0.5
+      },
+      "exact_risk_change": {
+        "exact": "1/20",
+        "decimal": 0.05
+      },
+      "inexact_risk_change": {
+        "exact": "0",
+        "decimal": 0.0
+      },
+      "inexact_minus_exact_after_risk": {
+        "exact": "-1/20",
+        "decimal": -0.05
+      },
+      "active_columns_before": [
+        0,
+        1
+      ],
+      "active_columns_after_exact": [
+        1
+      ],
+      "active_columns_after_inexact": [
+        0,
+        1
+      ],
+      "inexact_label_caveat": "Both attacker choices are EXACT here; shared comparison schema only."
+    },
+    "vanishing_value_gap_nonvanishing_gradient_error": [
+      {
+        "delta": {
+          "exact": "1/10",
+          "decimal": 0.1
+        },
+        "epsilon": {
+          "exact": "1/5",
+          "decimal": 0.2
+        },
+        "gradient_error_squared": {
+          "exact": "2",
+          "decimal": 2.0
+        },
+        "projected_tangent_gradient_error_squared": {
+          "exact": "2",
+          "decimal": 2.0
+        }
+      },
+      {
+        "delta": {
+          "exact": "1/100",
+          "decimal": 0.01
+        },
+        "epsilon": {
+          "exact": "1/50",
+          "decimal": 0.02
+        },
+        "gradient_error_squared": {
+          "exact": "2",
+          "decimal": 2.0
+        },
+        "projected_tangent_gradient_error_squared": {
+          "exact": "2",
+          "decimal": 2.0
+        }
+      },
+      {
+        "delta": {
+          "exact": "1/1000",
+          "decimal": 0.001
+        },
+        "epsilon": {
+          "exact": "1/500",
+          "decimal": 0.002
+        },
+        "gradient_error_squared": {
+          "exact": "2",
+          "decimal": 2.0
+        },
+        "projected_tangent_gradient_error_squared": {
+          "exact": "2",
+          "decimal": 2.0
+        }
+      },
+      {
+        "delta": {
+          "exact": "1/1000000",
+          "decimal": 1e-06
+        },
+        "epsilon": {
+          "exact": "1/500000",
+          "decimal": 2e-06
+        },
+        "gradient_error_squared": {
+          "exact": "2",
+          "decimal": 2.0
+        },
+        "projected_tangent_gradient_error_squared": {
+          "exact": "2",
+          "decimal": 2.0
+        }
+      }
+    ]
+  },
+  "standard_results_not_novel": {
+    "epsilon_subgradient": {
+      "inequality": "R(z)>=R(x)+(Aq)^T(z-x)-epsilon for every z.",
+      "proof": "R(z)>=z^T A q=x^T A q+(Aq)^T(z-x)=R(x)-epsilon+(Aq)^T(z-x).",
+      "finite_checks_over_entire_2D_simplex": {
+        "controlled_inexact": {
+          "epsilon": {
+            "exact": "1/50",
+            "decimal": 0.02
+          },
+          "minimum_slack_over_entire_simplex": {
+            "exact": "0",
+            "decimal": 0.0
+          },
+          "breakpoint_evaluations": [
+            {
+              "z": [
+                {
+                  "exact": "0",
+                  "decimal": 0.0
+                },
+                {
+                  "exact": "1",
+                  "decimal": 1.0
+                }
+              ],
+              "slack": {
+                "exact": "0",
+                "decimal": 0.0
+              }
+            },
+            {
+              "z": [
+                {
+                  "exact": "1/2",
+                  "decimal": 0.5
+                },
+                {
+                  "exact": "1/2",
+                  "decimal": 0.5
+                }
+              ],
+              "slack": {
+                "exact": "0",
+                "decimal": 0.0
+              }
+            },
+            {
+              "z": [
+                {
+                  "exact": "1",
+                  "decimal": 1.0
+                },
+                {
+                  "exact": "0",
+                  "decimal": 0.0
+                }
+              ],
+              "slack": {
+                "exact": "1",
+                "decimal": 1.0
+              }
+            }
+          ]
+        },
+        "overshoot_mixture": {
+          "epsilon": {
+            "exact": "1/100",
+            "decimal": 0.01
+          },
+          "minimum_slack_over_entire_simplex": {
+            "exact": "0",
+            "decimal": 0.0
+          },
+          "breakpoint_evaluations": [
+            {
+              "z": [
+                {
+                  "exact": "0",
+                  "decimal": 0.0
+                },
+                {
+                  "exact": "1",
+                  "decimal": 1.0
+                }
+              ],
+              "slack": {
+                "exact": "1/2",
+                "decimal": 0.5
+              }
+            },
+            {
+              "z": [
+                {
+                  "exact": "1/2",
+                  "decimal": 0.5
+                },
+                {
+                  "exact": "1/2",
+                  "decimal": 0.5
+                }
+              ],
+              "slack": {
+                "exact": "0",
+                "decimal": 0.0
+              }
+            },
+            {
+              "z": [
+                {
+                  "exact": "1",
+                  "decimal": 1.0
+                },
+                {
+                  "exact": "0",
+                  "decimal": 0.0
+                }
+              ],
+              "slack": {
+                "exact": "1/2",
+                "decimal": 0.5
+              }
+            }
+          ]
+        },
+        "exact_tie": {
+          "epsilon": {
+            "exact": "0",
+            "decimal": 0.0
+          },
+          "minimum_slack_over_entire_simplex": {
+            "exact": "0",
+            "decimal": 0.0
+          },
+          "breakpoint_evaluations": [
+            {
+              "z": [
+                {
+                  "exact": "0",
+                  "decimal": 0.0
+                },
+                {
+                  "exact": "1",
+                  "decimal": 1.0
+                }
+              ],
+              "slack": {
+                "exact": "1",
+                "decimal": 1.0
+              }
+            },
+            {
+              "z": [
+                {
+                  "exact": "1/2",
+                  "decimal": 0.5
+                },
+                {
+                  "exact": "1/2",
+                  "decimal": 0.5
+                }
+              ],
+              "slack": {
+                "exact": "0",
+                "decimal": 0.0
+              }
+            },
+            {
+              "z": [
+                {
+                  "exact": "1",
+                  "decimal": 1.0
+                },
+                {
+                  "exact": "0",
+                  "decimal": 0.0
+                }
+              ],
+              "slack": {
+                "exact": "0",
+                "decimal": 0.0
+              }
+            }
+          ]
+        }
+      }
+    },
+    "projected_distance_recursion": "||x_next-xstar||^2<=||x-xstar||^2-2eta(R(x)-Rstar)+2eta*epsilon+eta^2||Aq||^2",
+    "averaged_bound": {
+      "inequality": "R(sum eta_t*x_t/sum eta_t)-Rstar <= [||x0-xstar||^2+sum eta_t^2||Aq_t||^2]/[2sum eta_t]+sum eta_t*epsilon_t/sum eta_t",
+      "assumptions": "Convex simplex, linear payoff, exact Euclidean projection, feasible q_t, positive eta_t, and exact gaps only for analysis/evaluation.",
+      "caveat": "Averaged-iterate objective guarantee is not one-step monotonic risk descent and does not certify unknown neural attacker gaps.",
+      "fixed_three_step_records": [
+        {
+          "x_before": [
+            {
+              "exact": "51/100",
+              "decimal": 0.51
+            },
+            {
+              "exact": "49/100",
+              "decimal": 0.49
+            }
+          ],
+          "q": [
+            {
+              "exact": "0",
+              "decimal": 0.0
+            },
+            {
+              "exact": "1",
+              "decimal": 1.0
+            }
+          ],
+          "eta": {
+            "exact": "1/100",
+            "decimal": 0.01
+          },
+          "epsilon": {
+            "exact": "1/50",
+            "decimal": 0.02
+          },
+          "squared_distance_after": {
+            "exact": "9/20000",
+            "decimal": 0.00045
+          },
+          "bound_rhs": {
+            "exact": "1/2000",
+            "decimal": 0.0005
+          }
+        },
+        {
+          "x_before": [
+            {
+              "exact": "103/200",
+              "decimal": 0.515
+            },
+            {
+              "exact": "97/200",
+              "decimal": 0.485
+            }
+          ],
+          "q": [
+            {
+              "exact": "3/4",
+              "decimal": 0.75
+            },
+            {
+              "exact": "1/4",
+              "decimal": 0.25
+            }
+          ],
+          "eta": {
+            "exact": "1/50",
+            "decimal": 0.02
+          },
+          "epsilon": {
+            "exact": "3/400",
+            "decimal": 0.0075
+          },
+          "squared_distance_after": {
+            "exact": "1/5000",
+            "decimal": 0.0002
+          },
+          "bound_rhs": {
+            "exact": "1/2500",
+            "decimal": 0.0004
+          }
+        },
+        {
+          "x_before": [
+            {
+              "exact": "51/100",
+              "decimal": 0.51
+            },
+            {
+              "exact": "49/100",
+              "decimal": 0.49
+            }
+          ],
+          "q": [
+            {
+              "exact": "1",
+              "decimal": 1.0
+            },
+            {
+              "exact": "0",
+              "decimal": 0.0
+            }
+          ],
+          "eta": {
+            "exact": "1/20",
+            "decimal": 0.05
+          },
+          "epsilon": {
+            "exact": "0",
+            "decimal": 0.0
+          },
+          "squared_distance_after": {
+            "exact": "9/20000",
+            "decimal": 0.00045
+          },
+          "bound_rhs": {
+            "exact": "17/10000",
+            "decimal": 0.0017
+          }
+        }
+      ],
+      "bound": {
+        "exact": "3/128",
+        "decimal": 0.0234375
+      },
+      "averaged_iterate_gap": {
+        "exact": "9/800",
+        "decimal": 0.01125
+      },
+      "weighted_value_gap": {
+        "exact": "9/800",
+        "decimal": 0.01125
+      }
+    },
+    "margin_descent": {
+      "assumptions": "Unique maximizing column jstar, margin Delta>0 to all other columns; update stays inside simplex and preserves this active column.",
+      "inactive_mass": "sum_{j!=jstar}q_j <= epsilon/Delta",
+      "gradient_error": "||P_T(Aq-a_jstar)|| <= D*epsilon/Delta, D=max_j||P_T(a_j-a_jstar)||",
+      "risk_change": "If d=-eta*P_T(Aq) stays feasible and preserves jstar, R(x+d)-R(x)=-eta*<P_T a_jstar,P_T Aq>; positive alignment suffices for descent.",
+      "sufficient_alignment": "D*epsilon/Delta < ||P_T a_jstar|| ensures positive alignment if exact tangent gradient is nonzero.",
+      "active_region_condition": "For each j, Delta_j-eta*<P_T Aq,a_jstar-a_j> > 0, plus x-eta*P_T Aq>=0.",
+      "caveat": "Delta can vanish near ties; raw loss gap alone gives no uniform gradient accuracy or finite-step descent.",
+      "exact_example": {
+        "x": [
+          {
+            "exact": "3/5",
+            "decimal": 0.6
+          },
+          {
+            "exact": "2/5",
+            "decimal": 0.4
+          }
+        ],
+        "q": [
+          {
+            "exact": "9/10",
+            "decimal": 0.9
+          },
+          {
+            "exact": "1/10",
+            "decimal": 0.1
+          }
+        ],
+        "eta": {
+          "exact": "1/10",
+          "decimal": 0.1
+        },
+        "margin": {
+          "exact": "1/5",
+          "decimal": 0.2
+        },
+        "epsilon": {
+          "exact": "1/50",
+          "decimal": 0.02
+        },
+        "inactive_mass": {
+          "exact": "1/10",
+          "decimal": 0.1
+        },
+        "gradient_error_squared": {
+          "exact": "1/50",
+          "decimal": 0.02
+        },
+        "gradient_error_bound_squared": {
+          "exact": "1/50",
+          "decimal": 0.02
+        },
+        "active_region_eta_upper_strict": {
+          "exact": "1/4",
+          "decimal": 0.25
+        },
+        "alignment": {
+          "exact": "2/5",
+          "decimal": 0.4
+        },
+        "risk_change": {
+          "exact": "-1/25",
+          "decimal": -0.04
+        }
+      }
+    },
+    "smoothness_alternative": {
+      "condition": "For a DIFFERENT L-smooth objective f and projected update d, f(x+d)-f(x)<=-(1/eta-L/2)||d||^2+||gradient_f-g||*||d||.",
+      "descent": "eta<2/L and ||gradient_f-g||<(1/eta-L/2)||d|| with d!=0 suffice.",
+      "caveat": "The unregularized maximum of affine columns generally is not smooth; this alternative is not a theorem about the raw matrix-game risk.",
+      "quadratic_example": {
+        "x": [
+          {
+            "exact": "7/10",
+            "decimal": 0.7
+          },
+          {
+            "exact": "3/10",
+            "decimal": 0.3
+          }
+        ],
+        "c": [
+          {
+            "exact": "1/2",
+            "decimal": 0.5
+          },
+          {
+            "exact": "1/2",
+            "decimal": 0.5
+          }
+        ],
+        "g": [
+          {
+            "exact": "3/20",
+            "decimal": 0.15
+          },
+          {
+            "exact": "-3/20",
+            "decimal": -0.15
+          }
+        ],
+        "eta": {
+          "exact": "1/2",
+          "decimal": 0.5
+        },
+        "risk_before": {
+          "exact": "1/25",
+          "decimal": 0.04
+        },
+        "risk_after": {
+          "exact": "1/64",
+          "decimal": 0.015625
+        },
+        "error_squared": {
+          "exact": "1/200",
+          "decimal": 0.005
+        }
+      }
+    }
+  },
+  "interpretation_limits": [
+    "Counterexamples demonstrate possible causal harm from an inexact attack under a fixed update, not its frequency in the UAV experiments.",
+    "Near-tie small gap fails to control gradient error; it DOES still give the standard epsilon-subgradient/averaged-value bound.",
+    "Even a zero-gap exact attacker need not produce one-step risk descent. Max switching, tie selection, and step size must be distinguished from attacker inexactness.",
+    "Exact BR counterfactual here is an evaluation diagnostic; feeding it into a practical method would use unavailable oracle information unless explicitly declared.",
+    "No observed attack maximum or neural critic residual is promoted to an upper bound on the unknown true attack optimization gap.",
+    "The bare bilinear game belongs to classical convex-concave optimization; these examples and bounds are not a research contribution."
+  ],
+  "primary_references": [
+    {
+      "title": "Dimitri P. Bertsekas, Convex Optimization Algorithms, Chapter 6, Sections 6.3 and 6.3.2",
+      "url": "https://www.mit.edu/~dimitrib/Chapter_6_Web_Posted.pdf",
+      "relevance": "Classical projected subgradients, epsilon-subgradients, and the distinction between objective descent and distance/averaged guarantees."
+    }
+  ],
+  "checks": [
+    {
+      "name": "controlled/exact/projection_feasible",
+      "passed": true
+    },
+    {
+      "name": "controlled/exact/projection_KKT",
+      "passed": true
+    },
+    {
+      "name": "controlled/inexact/projection_feasible",
+      "passed": true
+    },
+    {
+      "name": "controlled/inexact/projection_KKT",
+      "passed": true
+    },
+    {
+      "name": "controlled/reference_is_exact_BR",
+      "passed": true
+    },
+    {
+      "name": "controlled/exact_decreases",
+      "passed": true
+    },
+    {
+      "name": "controlled/inexact_increases",
+      "passed": true
+    },
+    {
+      "name": "controlled/same_active_column_both_steps",
+      "passed": true
+    },
+    {
+      "name": "controlled/no_projection_boundary",
+      "passed": true
+    },
+    {
+      "name": "controlled/extra_harm",
+      "passed": true
+    },
+    {
+      "name": "overshoot/exact/projection_feasible",
+      "passed": true
+    },
+    {
+      "name": "overshoot/exact/projection_KKT",
+      "passed": true
+    },
+    {
+      "name": "overshoot/inexact/projection_feasible",
+      "passed": true
+    },
+    {
+      "name": "overshoot/inexact/projection_KKT",
+      "passed": true
+    },
+    {
+      "name": "overshoot/reference_is_exact_BR",
+      "passed": true
+    },
+    {
+      "name": "overshoot/exact_BR_increases_risk",
+      "passed": true
+    },
+    {
+      "name": "overshoot/exact_changes_active_column",
+      "passed": true
+    },
+    {
+      "name": "overshoot/nonzero_gap_can_have_better_finite_step",
+      "passed": true
+    },
+    {
+      "name": "exact_tie/exact/projection_feasible",
+      "passed": true
+    },
+    {
+      "name": "exact_tie/exact/projection_KKT",
+      "passed": true
+    },
+    {
+      "name": "exact_tie/inexact/projection_feasible",
+      "passed": true
+    },
+    {
+      "name": "exact_tie/inexact/projection_KKT",
+      "passed": true
+    },
+    {
+      "name": "exact_tie/reference_is_exact_BR",
+      "passed": true
+    },
+    {
+      "name": "tie/both_attacker_choices_exact",
+      "passed": true
+    },
+    {
+      "name": "tie/arbitrary_exact_subgradient_can_ascend",
+      "passed": true
+    },
+    {
+      "name": "tie/exact_mixed_subgradient_can_stay_optimal",
+      "passed": true
+    },
+    {
+      "name": "small_gap/unique_BR_10",
+      "passed": true
+    },
+    {
+      "name": "small_gap/epsilon_10",
+      "passed": true
+    },
+    {
+      "name": "small_gap/constant_gradient_error_10",
+      "passed": true
+    },
+    {
+      "name": "small_gap/unique_BR_100",
+      "passed": true
+    },
+    {
+      "name": "small_gap/epsilon_100",
+      "passed": true
+    },
+    {
+      "name": "small_gap/constant_gradient_error_100",
+      "passed": true
+    },
+    {
+      "name": "small_gap/unique_BR_1000",
+      "passed": true
+    },
+    {
+      "name": "small_gap/epsilon_1000",
+      "passed": true
+    },
+    {
+      "name": "small_gap/constant_gradient_error_1000",
+      "passed": true
+    },
+    {
+      "name": "small_gap/unique_BR_1000000",
+      "passed": true
+    },
+    {
+      "name": "small_gap/epsilon_1000000",
+      "passed": true
+    },
+    {
+      "name": "small_gap/constant_gradient_error_1000000",
+      "passed": true
+    },
+    {
+      "name": "epsilon/controlled/all_z_breakpoint_0",
+      "passed": true
+    },
+    {
+      "name": "epsilon/controlled/slack_identity_0",
+      "passed": true
+    },
+    {
+      "name": "epsilon/controlled/all_z_breakpoint_1/2",
+      "passed": true
+    },
+    {
+      "name": "epsilon/controlled/slack_identity_1/2",
+      "passed": true
+    },
+    {
+      "name": "epsilon/controlled/all_z_breakpoint_1",
+      "passed": true
+    },
+    {
+      "name": "epsilon/controlled/slack_identity_1",
+      "passed": true
+    },
+    {
+      "name": "epsilon/mixture/all_z_breakpoint_0",
+      "passed": true
+    },
+    {
+      "name": "epsilon/mixture/slack_identity_0",
+      "passed": true
+    },
+    {
+      "name": "epsilon/mixture/all_z_breakpoint_1/2",
+      "passed": true
+    },
+    {
+      "name": "epsilon/mixture/slack_identity_1/2",
+      "passed": true
+    },
+    {
+      "name": "epsilon/mixture/all_z_breakpoint_1",
+      "passed": true
+    },
+    {
+      "name": "epsilon/mixture/slack_identity_1",
+      "passed": true
+    },
+    {
+      "name": "epsilon/tie/all_z_breakpoint_0",
+      "passed": true
+    },
+    {
+      "name": "epsilon/tie/slack_identity_0",
+      "passed": true
+    },
+    {
+      "name": "epsilon/tie/all_z_breakpoint_1/2",
+      "passed": true
+    },
+    {
+      "name": "epsilon/tie/slack_identity_1/2",
+      "passed": true
+    },
+    {
+      "name": "epsilon/tie/all_z_breakpoint_1",
+      "passed": true
+    },
+    {
+      "name": "epsilon/tie/slack_identity_1",
+      "passed": true
+    },
+    {
+      "name": "telescoping/0/projection_feasible",
+      "passed": true
+    },
+    {
+      "name": "telescoping/0/projection_KKT",
+      "passed": true
+    },
+    {
+      "name": "telescoping/one_step_bound_0",
+      "passed": true
+    },
+    {
+      "name": "telescoping/1/projection_feasible",
+      "passed": true
+    },
+    {
+      "name": "telescoping/1/projection_KKT",
+      "passed": true
+    },
+    {
+      "name": "telescoping/one_step_bound_1",
+      "passed": true
+    },
+    {
+      "name": "telescoping/2/projection_feasible",
+      "passed": true
+    },
+    {
+      "name": "telescoping/2/projection_KKT",
+      "passed": true
+    },
+    {
+      "name": "telescoping/one_step_bound_2",
+      "passed": true
+    },
+    {
+      "name": "telescoping/weighted_mean_value_bound",
+      "passed": true
+    },
+    {
+      "name": "telescoping/Jensen_and_averaged_iterate",
+      "passed": true
+    },
+    {
+      "name": "margin/inactive_mass_bound",
+      "passed": true
+    },
+    {
+      "name": "margin/tangent_gradient_bound",
+      "passed": true
+    },
+    {
+      "name": "margin/update/projection_feasible",
+      "passed": true
+    },
+    {
+      "name": "margin/update/projection_KKT",
+      "passed": true
+    },
+    {
+      "name": "margin/stays_in_same_active_region",
+      "passed": true
+    },
+    {
+      "name": "margin/positive_alignment",
+      "passed": true
+    },
+    {
+      "name": "margin/exact_risk_change_in_active_region",
+      "passed": true
+    },
+    {
+      "name": "smooth/descent_lemma_equality",
+      "passed": true
+    },
+    {
+      "name": "smooth/projection_variational_inequality",
+      "passed": true
+    },
+    {
+      "name": "smooth/error_small_enough_for_descent",
+      "passed": true
+    },
+    {
+      "name": "smooth/actual_descent",
+      "passed": true
+    }
+  ],
+  "checks_total": 78,
+  "checks_passed": 78
+}

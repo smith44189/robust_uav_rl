@@ -1,0 +1,38 @@
+{
+  "client_date": "2026-10-14",
+  "gamma": 0.6,
+  "ell": 0.7071067811865475,
+  "high": 0.9,
+  "eta": 0.003,
+  "performance_epsilon": 0.02,
+  "bounded_reward_scale": 0.1,
+  "seeds": 8,
+  "seed_base": 27445000,
+  "row_budgets": [
+    512,
+    4096,
+    32768
+  ],
+  "inference_grid_points": 33,
+  "evaluation_grid_points": 129,
+  "critical_defect_targets": [
+    -0.0001,
+    0.0,
+    0.0001,
+    0.01
+  ],
+  "methods": [
+    "reference",
+    "fixed_nominal_ray",
+    "estimated_max_ray",
+    "estimated_scaled_ray",
+    "estimated_constrained_regret",
+    "estimated_constrained_regret_full"
+  ],
+  "estimated_safety_budget_fraction": 0.5,
+  "sampling": "Independent categorical next-state observations for each row; shared prefix data across methods and budgets.",
+  "budgets_are_empirical_screen_not_theorem_sufficient_budgets": true,
+  "evaluation": "Numerically guarded LP dual and supporting-plane envelopes plus explicit full-continuum grid allowance.",
+  "neural_training": false,
+  "GPU_training": false
+}

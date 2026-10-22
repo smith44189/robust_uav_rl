@@ -1,0 +1,415 @@
+{
+  "passed": true,
+  "checked_rows": 10752,
+  "checked_traces": 168,
+  "checked_group_means": 168,
+  "fixed_horizon_steps": 400,
+  "final_hold_samples": 60,
+  "final_hold_sample_times_s": [
+    17.05,
+    20.0
+  ],
+  "maximum_absolute_errors": {
+    "position_dynamics": 0.0,
+    "velocity_dynamics": 0.0,
+    "observation": 2.1510571102112408e-16,
+    "control": 0.0,
+    "observer_replay": 0.0,
+    "metric": 0.0,
+    "group_mean": 0.0,
+    "process_sample": 0.0,
+    "trapezoid_truth": 6.907668881339646e-15,
+    "integrator_bias_formula": 1.609823385706477e-15
+  },
+  "metric_mismatches": [],
+  "original_source_and_output_hash_mismatches": [],
+  "cancellation_subgroups": [
+    {
+      "case": "biased__clean__ramp",
+      "method": "oracle",
+      "opposite_signs_cancel": {
+        "episodes": 34,
+        "successes": 34,
+        "success_rate": 1.0,
+        "mean_final_position_abs_m": 0.005489798143111611,
+        "mean_cost": 4.838560157243269
+      },
+      "same_signs_add": {
+        "episodes": 30,
+        "successes": 30,
+        "success_rate": 1.0,
+        "mean_final_position_abs_m": 0.004693229218556821,
+        "mean_cost": 5.143289356711244
+      }
+    },
+    {
+      "case": "biased__clean__ramp",
+      "method": "raw",
+      "opposite_signs_cancel": {
+        "episodes": 34,
+        "successes": 34,
+        "success_rate": 1.0,
+        "mean_final_position_abs_m": 0.005489798138848486,
+        "mean_cost": 5.137839363037633
+      },
+      "same_signs_add": {
+        "episodes": 30,
+        "successes": 0,
+        "success_rate": 0.0,
+        "mean_final_position_abs_m": 1.0003225896799486,
+        "mean_cost": 21.953320799434103
+      }
+    },
+    {
+      "case": "biased__clean__ramp",
+      "method": "integrator",
+      "opposite_signs_cancel": {
+        "episodes": 34,
+        "successes": 0,
+        "success_rate": 0.0,
+        "mean_final_position_abs_m": 0.4996476277663066,
+        "mean_cost": 9.455744468016409
+      },
+      "same_signs_add": {
+        "episodes": 30,
+        "successes": 0,
+        "success_rate": 0.0,
+        "mean_final_position_abs_m": 0.50032258964395,
+        "mean_cost": 9.774641913190797
+      }
+    },
+    {
+      "case": "biased__clean__ramp",
+      "method": "velocity_kf",
+      "opposite_signs_cancel": {
+        "episodes": 34,
+        "successes": 0,
+        "success_rate": 0.0,
+        "mean_final_position_abs_m": 0.49933283683141727,
+        "mean_cost": 9.443567043840394
+      },
+      "same_signs_add": {
+        "episodes": 30,
+        "successes": 0,
+        "success_rate": 0.0,
+        "mean_final_position_abs_m": 0.5007013656502051,
+        "mean_cost": 9.77926743587837
+      }
+    },
+    {
+      "case": "biased__clean__ramp",
+      "method": "bias_kf",
+      "opposite_signs_cancel": {
+        "episodes": 34,
+        "successes": 34,
+        "success_rate": 1.0,
+        "mean_final_position_abs_m": 0.010819832176015115,
+        "mean_cost": 5.125276154785538
+      },
+      "same_signs_add": {
+        "episodes": 30,
+        "successes": 0,
+        "success_rate": 0.0,
+        "mean_final_position_abs_m": 1.0049087719622476,
+        "mean_cost": 22.234621916835124
+      }
+    },
+    {
+      "case": "biased__clean__ramp",
+      "method": "window4",
+      "opposite_signs_cancel": {
+        "episodes": 34,
+        "successes": 34,
+        "success_rate": 1.0,
+        "mean_final_position_abs_m": 0.00660445744403614,
+        "mean_cost": 5.149295286975655
+      },
+      "same_signs_add": {
+        "episodes": 30,
+        "successes": 0,
+        "success_rate": 0.0,
+        "mean_final_position_abs_m": 1.0003634619173387,
+        "mean_cost": 21.915929685375026
+      }
+    },
+    {
+      "case": "biased__clean__ramp",
+      "method": "window20",
+      "opposite_signs_cancel": {
+        "episodes": 34,
+        "successes": 34,
+        "success_rate": 1.0,
+        "mean_final_position_abs_m": 0.010536411800798855,
+        "mean_cost": 5.14316675973717
+      },
+      "same_signs_add": {
+        "episodes": 30,
+        "successes": 0,
+        "success_rate": 0.0,
+        "mean_final_position_abs_m": 1.0007055106452674,
+        "mean_cost": 21.961357681351192
+      }
+    },
+    {
+      "case": "biased__biased__ramp",
+      "method": "oracle",
+      "opposite_signs_cancel": {
+        "episodes": 34,
+        "successes": 34,
+        "success_rate": 1.0,
+        "mean_final_position_abs_m": 0.005489798143111611,
+        "mean_cost": 4.838560157243269
+      },
+      "same_signs_add": {
+        "episodes": 30,
+        "successes": 30,
+        "success_rate": 1.0,
+        "mean_final_position_abs_m": 0.004693229218556821,
+        "mean_cost": 5.143289356711244
+      }
+    },
+    {
+      "case": "biased__biased__ramp",
+      "method": "raw",
+      "opposite_signs_cancel": {
+        "episodes": 34,
+        "successes": 34,
+        "success_rate": 1.0,
+        "mean_final_position_abs_m": 0.01982748182950563,
+        "mean_cost": 5.1534539844878
+      },
+      "same_signs_add": {
+        "episodes": 30,
+        "successes": 0,
+        "success_rate": 0.0,
+        "mean_final_position_abs_m": 0.9978213926143356,
+        "mean_cost": 21.872980028144955
+      }
+    },
+    {
+      "case": "biased__biased__ramp",
+      "method": "integrator",
+      "opposite_signs_cancel": {
+        "episodes": 34,
+        "successes": 0,
+        "success_rate": 0.0,
+        "mean_final_position_abs_m": 0.5937652748251265,
+        "mean_cost": 11.452933898331016
+      },
+      "same_signs_add": {
+        "episodes": 30,
+        "successes": 0,
+        "success_rate": 0.0,
+        "mean_final_position_abs_m": 0.4469892563106209,
+        "mean_cost": 10.311316057297036
+      }
+    },
+    {
+      "case": "biased__biased__ramp",
+      "method": "velocity_kf",
+      "opposite_signs_cancel": {
+        "episodes": 34,
+        "successes": 0,
+        "success_rate": 0.0,
+        "mean_final_position_abs_m": 0.5934504838902364,
+        "mean_cost": 11.437970392772117
+      },
+      "same_signs_add": {
+        "episodes": 30,
+        "successes": 0,
+        "success_rate": 0.0,
+        "mean_final_position_abs_m": 0.4473680323168759,
+        "mean_cost": 10.31874439374903
+      }
+    },
+    {
+      "case": "biased__biased__ramp",
+      "method": "bias_kf",
+      "opposite_signs_cancel": {
+        "episodes": 34,
+        "successes": 34,
+        "success_rate": 1.0,
+        "mean_final_position_abs_m": 0.019520121655620136,
+        "mean_cost": 5.137382167198071
+      },
+      "same_signs_add": {
+        "episodes": 30,
+        "successes": 0,
+        "success_rate": 0.0,
+        "mean_final_position_abs_m": 1.0027563335270082,
+        "mean_cost": 22.163218711199605
+      }
+    },
+    {
+      "case": "biased__biased__ramp",
+      "method": "window4",
+      "opposite_signs_cancel": {
+        "episodes": 34,
+        "successes": 34,
+        "success_rate": 1.0,
+        "mean_final_position_abs_m": 0.02115559071425898,
+        "mean_cost": 5.166428545839228
+      },
+      "same_signs_add": {
+        "episodes": 30,
+        "successes": 0,
+        "success_rate": 0.0,
+        "mean_final_position_abs_m": 0.9977139183216649,
+        "mean_cost": 21.831358851661367
+      }
+    },
+    {
+      "case": "biased__biased__ramp",
+      "method": "window20",
+      "opposite_signs_cancel": {
+        "episodes": 34,
+        "successes": 34,
+        "success_rate": 1.0,
+        "mean_final_position_abs_m": 0.021476697452731095,
+        "mean_cost": 5.15905759668864
+      },
+      "same_signs_add": {
+        "episodes": 30,
+        "successes": 0,
+        "success_rate": 0.0,
+        "mean_final_position_abs_m": 0.998168699268972,
+        "mean_cost": 21.879971231142594
+      }
+    },
+    {
+      "case": "biased__white_noise__ramp",
+      "method": "oracle",
+      "opposite_signs_cancel": {
+        "episodes": 34,
+        "successes": 34,
+        "success_rate": 1.0,
+        "mean_final_position_abs_m": 0.005489798143111611,
+        "mean_cost": 4.838560157243269
+      },
+      "same_signs_add": {
+        "episodes": 30,
+        "successes": 30,
+        "success_rate": 1.0,
+        "mean_final_position_abs_m": 0.004693229218556821,
+        "mean_cost": 5.143289356711244
+      }
+    },
+    {
+      "case": "biased__white_noise__ramp",
+      "method": "raw",
+      "opposite_signs_cancel": {
+        "episodes": 34,
+        "successes": 34,
+        "success_rate": 1.0,
+        "mean_final_position_abs_m": 0.009609094593056894,
+        "mean_cost": 5.183398619306156
+      },
+      "same_signs_add": {
+        "episodes": 30,
+        "successes": 0,
+        "success_rate": 0.0,
+        "mean_final_position_abs_m": 0.9998911550847283,
+        "mean_cost": 22.012990947833778
+      }
+    },
+    {
+      "case": "biased__white_noise__ramp",
+      "method": "integrator",
+      "opposite_signs_cancel": {
+        "episodes": 34,
+        "successes": 0,
+        "success_rate": 0.0,
+        "mean_final_position_abs_m": 0.49265855209286646,
+        "mean_cost": 9.515590777658431
+      },
+      "same_signs_add": {
+        "episodes": 30,
+        "successes": 0,
+        "success_rate": 0.0,
+        "mean_final_position_abs_m": 0.507288735198984,
+        "mean_cost": 9.904898571780242
+      }
+    },
+    {
+      "case": "biased__white_noise__ramp",
+      "method": "velocity_kf",
+      "opposite_signs_cancel": {
+        "episodes": 34,
+        "successes": 0,
+        "success_rate": 0.0,
+        "mean_final_position_abs_m": 0.4926439596483571,
+        "mean_cost": 9.464570715002223
+      },
+      "same_signs_add": {
+        "episodes": 30,
+        "successes": 0,
+        "success_rate": 0.0,
+        "mean_final_position_abs_m": 0.5084924927494955,
+        "mean_cost": 9.870816776559277
+      }
+    },
+    {
+      "case": "biased__white_noise__ramp",
+      "method": "bias_kf",
+      "opposite_signs_cancel": {
+        "episodes": 34,
+        "successes": 34,
+        "success_rate": 1.0,
+        "mean_final_position_abs_m": 0.013646242950144482,
+        "mean_cost": 5.129513944029807
+      },
+      "same_signs_add": {
+        "episodes": 30,
+        "successes": 0,
+        "success_rate": 0.0,
+        "mean_final_position_abs_m": 1.005208542805152,
+        "mean_cost": 22.25138353492145
+      }
+    },
+    {
+      "case": "biased__white_noise__ramp",
+      "method": "window4",
+      "opposite_signs_cancel": {
+        "episodes": 34,
+        "successes": 34,
+        "success_rate": 1.0,
+        "mean_final_position_abs_m": 0.010982658745755148,
+        "mean_cost": 5.163667470489841
+      },
+      "same_signs_add": {
+        "episodes": 30,
+        "successes": 0,
+        "success_rate": 0.0,
+        "mean_final_position_abs_m": 0.9999452388807998,
+        "mean_cost": 21.944944707814255
+      }
+    },
+    {
+      "case": "biased__white_noise__ramp",
+      "method": "window20",
+      "opposite_signs_cancel": {
+        "episodes": 34,
+        "successes": 34,
+        "success_rate": 1.0,
+        "mean_final_position_abs_m": 0.013146642580944336,
+        "mean_cost": 5.147695468522816
+      },
+      "same_signs_add": {
+        "episodes": 30,
+        "successes": 0,
+        "success_rate": 0.0,
+        "mean_final_position_abs_m": 1.0009857873768973,
+        "mean_cost": 21.979486121665776
+      }
+    }
+  ],
+  "interpretation": [
+    "53.125% equals 34 of 64 independent sign draws; compare cancellation and same-sign subgroups.",
+    "Opposite initial and ramp biases sum to zero from t=5s onward; this changes actual corruption severity.",
+    "This descriptive subgroup audit was specified after seeing aggregate outcomes; it is not a new confirmatory test.",
+    "Saved traces cover the first confirmation seed for all 168 cells; row/group audit covers all 10752 episodes.",
+    "Observer replay checks saved execution consistency using frozen observer implementation, not an independent algorithm implementation."
+  ],
+  "verifier_sha256": "ee78e8a6391163c92f371009df96b8b08c3c2837d1ac1d1daba162fe8f7a3f38",
+  "run_manifest_sha256": "1ccdc0198f639a220c0f145c50bb6b6d2235d33c679716f1e3502f6013c42917"
+}

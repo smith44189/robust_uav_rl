@@ -1,0 +1,77 @@
+{
+  "date": "2026-10-07",
+  "status": "passed",
+  "checks": 259,
+  "max_quadrature_discrepancy": 2.220446049250313e-16,
+  "rows": [
+    {
+      "selection_replicas_m": 1,
+      "jump_g_sign_z_true_gradient": -1.0,
+      "jump_bias": 0.6312536196274928,
+      "jump_bias_times_sqrt_m": 0.6312536196274928,
+      "linear_g_z_true_gradient": -0.5,
+      "linear_bias": 0.2580292754808565,
+      "linear_bias_times_m": 0.2580292754808565
+    },
+    {
+      "selection_replicas_m": 3,
+      "jump_g_sign_z_true_gradient": -1.0,
+      "jump_bias": 0.44113649608948496,
+      "jump_bias_times_sqrt_m": 0.7640708242998973,
+      "linear_g_z_true_gradient": -0.5,
+      "linear_bias": 0.14302806228659376,
+      "linear_bias_times_m": 0.4290841868597813
+    },
+    {
+      "selection_replicas_m": 7,
+      "jump_g_sign_z_true_gradient": -1.0,
+      "jump_bias": 0.3006163032962761,
+      "jump_bias_times_sqrt_m": 0.7953559785735131,
+      "linear_g_z_true_gradient": -0.5,
+      "linear_bias": 0.07036850204700383,
+      "linear_bias_times_m": 0.4925795143290268
+    },
+    {
+      "selection_replicas_m": 15,
+      "jump_g_sign_z_true_gradient": -1.0,
+      "jump_bias": 0.20600647640310776,
+      "jump_bias_times_sqrt_m": 0.7978596523201076,
+      "linear_g_z_true_gradient": -0.5,
+      "linear_bias": 0.03332653395614567,
+      "linear_bias_times_m": 0.49989800934218503
+    },
+    {
+      "selection_replicas_m": 31,
+      "jump_g_sign_z_true_gradient": -1.0,
+      "jump_bias": 0.14330429673978673,
+      "jump_bias_times_sqrt_m": 0.797884556428203,
+      "linear_g_z_true_gradient": -0.5,
+      "linear_bias": 0.01612903144903336,
+      "linear_bias_times_m": 0.4999999749200342
+    },
+    {
+      "selection_replicas_m": 63,
+      "jump_g_sign_z_true_gradient": -1.0,
+      "jump_bias": 0.10052400584868454,
+      "jump_bias_times_sqrt_m": 0.7978845608028651,
+      "linear_g_z_true_gradient": -0.5,
+      "linear_bias": 0.007936507936507901,
+      "linear_bias_times_m": 0.4999999999999978
+    },
+    {
+      "selection_replicas_m": 255,
+      "jump_g_sign_z_true_gradient": -1.0,
+      "jump_bias": 0.04996546934565603,
+      "jump_bias_times_sqrt_m": 0.7978845608028655,
+      "linear_g_z_true_gradient": -0.5,
+      "linear_bias": 0.0019607843137254906,
+      "linear_bias_times_m": 0.5000000000000001
+    }
+  ],
+  "source_sha256": "878017630adba06c55a9d7468163bfa900cef74ec57a796460c724ae393c0c89",
+  "scope": "Analytical residual bias, noisy population median and independent gradient evaluation. No new training, policy fitting, grid selection, or finite-N optimality assertion.",
+  "finite_task_lemma": "On max_i |estimated_mu_i-mu_i|<=epsilon, every membership error lies within 2epsilon of q_N=mu_(k). If ||g_i-c||<=eta+L|mu_i-q_N| there, gradient mismatch is <=(eta+2L epsilon)*empirical_boundary_mass(2epsilon)/alpha. Off this event the mismatch is <=2G when ||g_i||<=G.",
+  "subgaussian_instantiation": "m=M-1 independent selection replicas, uniformly sigma-subGaussian returns: epsilon=sigma sqrt(2 log(2N/delta)/m), with failure probability <=delta conditional on task batch. This yields a conditional bias upper bound with an additional 2G delta.",
+  "rate_interpretation": "Regular boundary mass O(epsilon) and nonzero boundary gradient heterogeneity eta permit an O(m^-1/2) bound. Strong local homogeneity eta=0 gives O(m^-1), ignoring logarithms and finite-N boundary counts. Explicit examples verify both exponents.",
+  "budget_warning": "Balancing an assumed 1/sqrt(N) outer stochastic error with 1/sqrt(M) or 1/M yields familiar T^-1/4 or T^-1/3 laws for T=NM. These are scaling heuristics under stated regularity, not a novel allocation theorem; cube-root nested-simulation allocation is classical."
+}

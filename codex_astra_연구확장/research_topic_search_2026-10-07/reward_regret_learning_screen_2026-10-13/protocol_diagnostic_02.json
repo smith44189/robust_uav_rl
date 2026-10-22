@@ -1,0 +1,179 @@
+{
+  "date": "2026-10-13",
+  "purpose": "Exploratory post-main difficulty audit: denser policy menu and fewer samples; no replacement of the main frozen gate and no tuning of allocation rules.",
+  "policy_action1_probabilities": [
+    0.0,
+    0.125,
+    0.25,
+    0.375,
+    0.5,
+    0.625,
+    0.75,
+    0.875,
+    1.0
+  ],
+  "initial_state_probability": [
+    1.0,
+    0.0,
+    0.0
+  ],
+  "raw_proxy_reward": [
+    [
+      -1.2,
+      0.3
+    ],
+    [
+      0.2,
+      1.4
+    ],
+    [
+      -0.7,
+      0.8
+    ]
+  ],
+  "reference_action1_probability": 0.5,
+  "correlation_interval": [
+    0.1,
+    0.9
+  ],
+  "dense_grid_points": 129,
+  "base_transitions": [
+    [
+      [
+        0.75,
+        0.2,
+        0.05
+      ],
+      [
+        0.05,
+        0.75,
+        0.2
+      ]
+    ],
+    [
+      [
+        0.2,
+        0.75,
+        0.05
+      ],
+      [
+        0.05,
+        0.2,
+        0.75
+      ]
+    ],
+    [
+      [
+        0.05,
+        0.2,
+        0.75
+      ],
+      [
+        0.6,
+        0.2,
+        0.2
+      ]
+    ]
+  ],
+  "cases": [
+    {
+      "name": "balanced",
+      "discount": 0.8,
+      "transitions": "base"
+    },
+    {
+      "name": "weak_action_dynamics",
+      "discount": 0.8,
+      "transitions": "within_state_action_contrast_quarter"
+    },
+    {
+      "name": "rare_visits",
+      "discount": 0.8,
+      "transitions": [
+        [
+          [
+            0.89,
+            0.109,
+            0.001
+          ],
+          [
+            0.19,
+            0.809,
+            0.001
+          ]
+        ],
+        [
+          [
+            0.79,
+            0.209,
+            0.001
+          ],
+          [
+            0.09,
+            0.909,
+            0.001
+          ]
+        ],
+        [
+          [
+            0.2,
+            0.2,
+            0.6
+          ],
+          [
+            0.6,
+            0.2,
+            0.2
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "long_horizon",
+      "discount": 0.95,
+      "transitions": "base"
+    }
+  ],
+  "budgets": [
+    48,
+    192,
+    768,
+    3072
+  ],
+  "initial_samples_per_row": 8,
+  "allocations_per_budget_extension": 24,
+  "methods": [
+    "uniform_plugin",
+    "model_variance_plugin",
+    "value_sensitive_plugin",
+    "decision_sensitive_plugin",
+    "dense_uniform_plugin"
+  ],
+  "dirichlet_pseudocount_per_successor": 0.5,
+  "finite_difference_step_cap": 0.0001,
+  "contrast_gap_regularizer": 0.01,
+  "every_nth_batch_is_least_sampled_row": 5,
+  "seeds": 32,
+  "seed_base": 27132000,
+  "workers": 4,
+  "primary_metric": "True continuum robust-regret excess above the true optimum of the same125-policy menu, integrated over log-budget and normalized by total log-budget span. Lower is better.",
+  "secondary_metrics": [
+    "true continuum regret at each budget",
+    "menu-optimal-policy selection",
+    "transition counts per row",
+    "model/utility/contrast estimation error",
+    "CPU seconds including allocations",
+    "number of full-menu model evaluations"
+  ],
+  "comparisons": "Paired decision-sensitive versus each of uniform, model-variance and value-sensitive. Dense uniform shares the same streams and has the same input data as uniform endpoint; it is a computational comparison, not an independent-data straw baseline.",
+  "uncertainty": "Familywise95% two-sided paired-t intervals with Bonferroni over4 cases times3 non-dense baseline comparisons. Descriptive pilot intervals, not an anytime stopping guarantee.",
+  "practical_margin": 0.01,
+  "performance_gate": "Exploratory descriptive diagnostic only. The original margin and performance/novelty gate remain the reported main verdict.",
+  "data_access": "Unknown categorical3 successor law for each of6 observed state-action rows. Generative row requests permitted and every sampled transition counted. Known initial distribution, discount, raw proxy, reference policy, correlation interval and policy menu. True P, true reference occupancy and hidden true rewards are unavailable to allocation or selection; true P is used by the sampler and evaluation only.",
+  "reference_geometry": "The unknown reference occupancy is estimated from the SAME estimated transition model as candidate occupancies. Proxy normalization, weighted projection and endpoint benchmarks are recomputed in that model. No oracle reference measure is supplied to the learner.",
+  "certificate_scope": "Allocation is a fixed-budget finite-difference heuristic. No valid stopping certificate, confidence coverage, asymptotic optimality, or new sample-complexity theorem is claimed. All125 policies and both benchmark endpoints use common data. Full-occupancy known-model oracle is a separate evaluation reference and does not change the finite-menu learning target.",
+  "sample_accounting": "All method logical charges include pilot64-per-row samples. Same per-row random stream prefixes are reused to pair methods. Unique physically generated transitions and sum of logical arm charges are recorded separately. No prefetch or policy-trajectory training.",
+  "tuning": "No development seed tuning. Four simulator conditions, all methods, budgets, allocation formula and gate fixed before results. Any later algorithm change requires a separate protocol and output.",
+  "frozen_before_main_computation": true,
+  "extension_reason": "The four main finite menus have uniform log-budget excess around0.000008--0.00136; a0.01 absolute gain has little/no headroom. This diagnostic tests an explicitly harder resolution and lower-data regime rather than interpreting that ceiling as a universal failure."
+}

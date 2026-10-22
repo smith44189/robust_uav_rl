@@ -1,0 +1,47 @@
+{
+  "main_episodes": 1000,
+  "yaw_control_episodes": 400,
+  "all_targets_matched": true,
+  "no_duplicate_episode_keys": true,
+  "smoke_passed": true,
+  "finite_checks_passed": true,
+  "yaw_angle_crosscheck": "yaw_crosscheck.json",
+  "repeated_episode_metrics_match": true,
+  "environment": {
+    "randomize_target": true,
+    "target_xy_range": 6.0,
+    "target_z_range": [
+      1.0,
+      3.0
+    ],
+    "fail_radius": 14.0,
+    "episode_len_sec": 20.0,
+    "zeta": 28000.0,
+    "eta": 2.0,
+    "mu_max_xy": 1.0,
+    "mu_max_z": 0.3,
+    "pull_rate": 1.0,
+    "adv_action_mode": "velocity"
+  },
+  "mission": {
+    "radius_m": 1.0,
+    "speed_mps": 0.5,
+    "hold_seconds": 3.0,
+    "min_altitude_m": 0.2
+  },
+  "python": "3.10.21 | packaged by conda-forge | (main, Aug 21 2026, 22:38:44) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "verification_source_sha256": {
+    "robust_uav_rl/eval/settling_phase6.py": "1ad92fc87454b599b8b7f6a6b8c65f0b54f8425a1d50e404d0a6731b45260f13",
+    "robust_uav_rl/tools/run_phase6_stage35.py": "af454ad827561ebafed3b8ab7fd0f70a43d6e09926d42578b11796f88402a113",
+    "robust_uav_rl/eval/mission_phase6.py": "e366ecec970f0e717e9db05eaea505ec53d56d29c816824c53a433ddc25af551",
+    "robust_uav_rl/envs/jamming_drone_env.py": "df633c701517436ccc0f47919d5ae0193d347601b69ba3fe633f313799590af7",
+    "robust_uav_rl/action_constraints.py": "c9c31e80ae3c5a74d9fd637c9de18e7d3481eef8224516a74eb81277db5c6722",
+    "robust_uav_rl/algos/networks.py": "a9b9715983341f78606dffdb9a0c70f8daa8cefb217b8f970a7e1cca731aa33e"
+  },
+  "notes": [
+    "Current source adds yaw-angle verification fields to the original main evaluator; repeated original metrics matched exactly.",
+    "20-worker attempt failed before saving episodes due Windows pagefile capacity; stable execution used 16 workers.",
+    "Existing yaw-control training configurations differ from the main current-policy configuration."
+  ]
+}

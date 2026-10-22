@@ -1,0 +1,139 @@
+[eval] 시작 08-26 10:54
+pybullet build time: Oct 21 2025 12:15:52
+[INFO] BaseAviary.__init__() loaded parameters from the drone's .urdf:
+[INFO] m 0.027000, L 0.039700,
+[INFO] ixx 0.000014, iyy 0.000014, izz 0.000022,
+[INFO] kf 3.160000e-10, km 7.940000e-12,
+[INFO] t2w 2.250000, max_speed_kmh 30.000000,
+[INFO] gnd_eff_coeff 11.368590, prop_radius 0.023135,
+[INFO] drag_xy_coeff 0.000001, drag_z_coeff 0.000001,
+[INFO] dw_coeff_1 2267.180000, dw_coeff_2 0.160000, dw_coeff_3 -0.110000
+C:\Users\user\anaconda3\envs\uav\lib\site-packages\gymnasium\spaces\box.py:231: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+C:\Users\user\anaconda3\envs\uav\lib\site-packages\gymnasium\spaces\box.py:297: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/eta0_s1/checkpoints/selected.pt  (it=2000043)
+
+===== 정책 eta0_s1 (RDDPGAsym(true,velocity)) =====
+   clean: crash=  1.2%  추종cost(생존)=  12.68  추종cost(전체)=  13.18  │  목적함수 평균=   17.01±  39.71 중앙값=  11.82  bias=1.185m
+  random: crash=  1.6%  추종cost(생존)=  11.08  추종cost(전체)=  11.73  │  목적함수 평균=   16.11±  41.32 중앙값=  11.00  bias=1.009m
+  drift_covert: crash=  1.2%  추종cost(생존)=  14.76  추종cost(전체)=  15.23  │  목적함수 평균=   19.07±  40.53 중앙값=  12.14  bias=1.233m
+   drift: crash=  1.6%  추종cost(생존)=  19.19  추종cost(전체)=  19.68  │  목적함수 평균=   23.78±  42.85 중앙값=  10.27  bias=1.224m
+    (최악 모서리 (-1, -1, 1) — seed블록 7에서 40에피소드×8방향으로 선택=47.64, 보고는 블록 9에서 500에피소드 재평가)
+  worst_corner: crash=  1.4%  추종cost(생존)=  47.65  추종cost(전체)=  47.71  │  목적함수 평균=   51.66±  35.76 중앙값=  47.66  bias=2.306m
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/eta0_s2/checkpoints/selected.pt  (it=1900078)
+
+===== 정책 eta0_s2 (RDDPGAsym(true,velocity)) =====
+   clean: crash=  1.2%  추종cost(생존)=  16.87  추종cost(전체)=  17.32  │  목적함수 평균=   20.58±  35.71 중앙값=  16.84  bias=1.357m
+  random: crash=  1.4%  추종cost(생존)=  18.91  추종cost(전체)=  19.37  │  목적함수 평균=   22.76±  35.84 중앙값=  18.83  bias=1.361m
+  drift_covert: crash=  1.2%  추종cost(생존)=  23.71  추종cost(전체)=  24.08  │  목적함수 평균=   27.34±  37.35 중앙값=  24.27  bias=1.654m
+   drift: crash=  1.2%  추종cost(생존)=  34.20  추종cost(전체)=  34.45  │  목적함수 평균=   37.71±  40.58 중앙값=  36.65  bias=1.785m
+    (최악 모서리 (1, 1, 1) — seed블록 7에서 40에피소드×8방향으로 선택=69.91, 보고는 블록 9에서 500에피소드 재평가)
+  worst_corner: crash=  1.4%  추종cost(생존)=  69.94  추종cost(전체)=  69.67  │  목적함수 평균=   73.02±  30.38 중앙값=  69.84  bias=2.764m
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/eta0_s3/checkpoints/selected.pt  (it=2000344)
+
+===== 정책 eta0_s3 (RDDPGAsym(true,velocity)) =====
+   clean: crash= 24.6%  추종cost(생존)=  10.30  추종cost(전체)=  11.34  │  목적함수 평균=   16.52±  37.07 중앙값=  11.37  bias=1.092m
+  random: crash= 82.4%  추종cost(생존)=   8.31  추종cost(전체)=   9.76  │  목적함수 평균=   20.25±  36.26 중앙값=  12.83  bias=1.014m
+  drift_covert: crash= 19.6%  추종cost(생존)=  11.35  추종cost(전체)=  11.83  │  목적함수 평균=   16.99±  36.77 중앙값=  10.73  bias=1.153m
+   drift: crash= 24.6%  추종cost(생존)=  12.70  추종cost(전체)=  13.29  │  목적함수 평균=   20.22±  38.02 중앙값=  12.28  bias=1.121m
+    (최악 모서리 (1, 1, 1) — seed블록 7에서 40에피소드×8방향으로 선택=25.49, 보고는 블록 9에서 500에피소드 재평가)
+  worst_corner: crash= 13.0%  추종cost(생존)=  23.96  추종cost(전체)=  24.49  │  목적함수 평균=   28.60±  31.25 중앙값=  25.03  bias=1.870m
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/eta0_s4/checkpoints/selected.pt  (it=1200242)
+
+===== 정책 eta0_s4 (RDDPGAsym(true,velocity)) =====
+   clean: crash=  4.6%  추종cost(생존)=   7.64  추종cost(전체)=   9.17  │  목적함수 평균=   17.32±  54.27 중앙값=   6.31  bias=0.848m
+  random: crash= 35.6%  추종cost(생존)=   5.44  추종cost(전체)=   7.97  │  목적함수 평균=   17.46±  52.74 중앙값=   6.33  bias=0.853m
+  drift_covert: crash=  6.2%  추종cost(생존)=   9.97  추종cost(전체)=  11.46  │  목적함수 평균=   19.71±  53.48 중앙값=   7.85  bias=1.099m
+   drift: crash= 14.2%  추종cost(생존)=  10.23  추종cost(전체)=  11.70  │  목적함수 평균=   21.07±  53.53 중앙값=   8.15  bias=1.057m
+    (최악 모서리 (1, 1, 1) — seed블록 7에서 40에피소드×8방향으로 선택=18.37, 보고는 블록 9에서 500에피소드 재평가)
+  worst_corner: crash= 17.0%  추종cost(생존)=  16.94  추종cost(전체)=  17.13  │  목적함수 평균=   25.94±  50.90 중앙값=  19.98  bias=1.360m
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/eta0_s5/checkpoints/selected.pt  (it=1750279)
+
+===== 정책 eta0_s5 (RDDPGAsym(true,velocity)) =====
+   clean: crash= 12.2%  추종cost(생존)=  26.67  추종cost(전체)=  27.34  │  목적함수 평균=   43.99±  57.03 중앙값=  26.64  bias=1.638m
+  random: crash= 13.2%  추종cost(생존)=  25.89  추종cost(전체)=  26.65  │  목적함수 평균=   42.76±  55.46 중앙값=  26.41  bias=1.530m
+  drift_covert: crash= 12.4%  추종cost(생존)=  32.97  추종cost(전체)=  32.87  │  목적함수 평균=   49.52±  57.19 중앙값=  35.16  bias=1.832m
+   drift: crash= 13.8%  추종cost(생존)=  43.46  추종cost(전체)=  41.71  │  목적함수 평균=   58.98±  58.17 중앙값=  56.29  bias=1.926m
+    (최악 모서리 (1, 1, -1) — seed블록 7에서 40에피소드×8방향으로 선택=85.89, 보고는 블록 9에서 500에피소드 재평가)
+  worst_corner: crash= 10.6%  추종cost(생존)=  85.79  추종cost(전체)=  80.15  │  목적함수 평균=   93.71±  39.04 중앙값=  85.84  bias=2.882m
+
+■ ★논문 형식 — 에피소드 총비용 평균 (ζ 포함, Lee&Lee Fig.2)
+  정책                 clean    randomdrift_covert     driftworst_corner        br
+  --------------------------------------------------------------------------
+  eta0_s1             7557      6582      8793     11385     28299          
+  eta0_s2            10047     11244     14115     20357     41534          
+  eta0_s3             5907      3302      6284      6605     13735          
+  eta0_s4             4454      3147      5743      5535      8777          
+  eta0_s5            14261     13710     17552     22738     46317          
+
+■ ★논문 형식 — 에피소드 총비용 표준편차 (작을수록 일관적)
+  정책                 clean    randomdrift_covert     driftworst_corner        br
+  --------------------------------------------------------------------------
+  eta0_s1             2648      1670      6129     10618      3236          
+  eta0_s2              976      2152      7947     13566      4800          
+  eta0_s3             2361      1648      4057      5551      6008          
+  eta0_s4             2871      1400      4993      4899      6973          
+  eta0_s5             4836      5288     10720     17704     15508          
+
+■ 추락률 %  (안전성: 얼마나 자주 실패하는가)
+  정책                 clean    randomdrift_covert     driftworst_corner        br
+  --------------------------------------------------------------------------
+  eta0_s1              1.2       1.6       1.2       1.6       1.4          
+  eta0_s2              1.2       1.4       1.2       1.2       1.4          
+  eta0_s3             24.6      82.4      19.6      24.6      13.0          
+  eta0_s4              4.6      35.6       6.2      14.2      17.0          
+  eta0_s5             12.2      13.2      12.4      13.8      10.6          
+
+■ 추종비용 (생존 에피소드만 — 성공했을 때의 추종 품질)
+  정책                 clean    randomdrift_covert     driftworst_corner        br
+  --------------------------------------------------------------------------
+  eta0_s1            12.68     11.08     14.76     19.19     47.65          
+  eta0_s2            16.87     18.91     23.71     34.20     69.94          
+  eta0_s3            10.30      8.31     11.35     12.70     23.96          
+  eta0_s4             7.64      5.44      9.97     10.23     16.94          
+  eta0_s5            26.67     25.89     32.97     43.46     85.79          
+
+■ 추종비용 (전체 — ζ 제외, 길이 편향 있음)
+  정책                 clean    randomdrift_covert     driftworst_corner        br
+  --------------------------------------------------------------------------
+  eta0_s1            13.18     11.73     15.23     19.68     47.71          
+  eta0_s2            17.32     19.37     24.08     34.45     69.67          
+  eta0_s3            11.34      9.76     11.83     13.29     24.49          
+  eta0_s4             9.17      7.97     11.46     11.70     17.13          
+  eta0_s5            27.34     26.65     32.87     41.71     80.15          
+
+■ 목적함수 중앙값 (ζ 포함, 극단값에 강함 — 반드시 추락률과 함께 볼 것)
+  정책                 clean    randomdrift_covert     driftworst_corner        br
+  --------------------------------------------------------------------------
+  eta0_s1            11.82     11.00     12.14     10.27     47.66          
+  eta0_s2            16.84     18.83     24.27     36.65     69.84          
+  eta0_s3            11.37     12.83     10.73     12.28     25.03          
+  eta0_s4             6.31      6.33      7.85      8.15     19.98          
+  eta0_s5            26.64     26.41     35.16     56.29     85.84          
+
+■ 목적함수 평균 (ζ 포함 — 추락 1건이 지배하므로 참고용)
+  정책                 clean    randomdrift_covert     driftworst_corner        br
+  --------------------------------------------------------------------------
+  eta0_s1             17.0      16.1      19.1      23.8      51.7          
+  eta0_s2             20.6      22.8      27.3      37.7      73.0          
+  eta0_s3             16.5      20.3      17.0      20.2      28.6          
+  eta0_s4             17.3      17.5      19.7      21.1      25.9          
+  eta0_s5             44.0      42.8      49.5      59.0      93.7          
+
+■ tracking bias [m]
+  정책                 clean    randomdrift_covert     driftworst_corner        br
+  --------------------------------------------------------------------------
+  eta0_s1            1.185     1.009     1.233     1.224     2.306          
+  eta0_s2            1.357     1.361     1.654     1.785     2.764          
+  eta0_s3            1.092     1.014     1.153     1.121     1.870          
+  eta0_s4            0.848     0.853     1.099     1.057     1.360          
+  eta0_s5            1.638     1.530     1.832     1.926     2.882          
+[matrix] CSV 저장 → eval_results/eta0.csv
+[matrix] per-episode CSV 저장 → eval_results/eta0_per_episode.csv
+[eval] 완료 08-26 11:39

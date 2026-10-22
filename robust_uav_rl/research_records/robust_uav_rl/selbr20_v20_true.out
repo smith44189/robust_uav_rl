@@ -1,0 +1,42 @@
+pybullet build time: Jan 29 2025 23:16:28
+/home/user/Minsuk/gym-pybullet-drones/gym_pybullet_drones/envs/BaseAviary.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+[INFO] BaseAviary.__init__() loaded parameters from the drone's .urdf:
+[INFO] m 0.027000, L 0.039700,
+[INFO] ixx 0.000014, iyy 0.000014, izz 0.000022,
+[INFO] kf 3.160000e-10, km 7.940000e-12,
+[INFO] t2w 2.250000, max_speed_kmh 30.000000,
+[INFO] gnd_eff_coeff 11.368590, prop_radius 0.023135,
+[INFO] drag_xy_coeff 0.000001, drag_z_coeff 0.000001,
+[INFO] dw_coeff_1 2267.180000, dw_coeff_2 0.160000, dw_coeff_3 -0.110000
+/home/user/anaconda3/envs/drones/lib/python3.10/site-packages/gymnasium/spaces/box.py:235: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/home/user/anaconda3/envs/drones/lib/python3.10/site-packages/gymnasium/spaces/box.py:305: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/v20_true/checkpoints/selected.pt  (it=1000338)
+피해자: logs/v20_true/checkpoints/selected.pt  (RDDPGAsym(true,velocity))
+BR 후보 6개, 각 60에피소드, seed=0, ζ=10000.0
+
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(c) unbiased 비대칭(x+õ)(입력 104차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/br20_v20_true/checkpoints/br_s100k.pt  (it=100555)
+  BR   100k스텝: 피해자 스텝당cost=   30.45±   6.75  bias=1.737m  crash=  1.7%
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(c) unbiased 비대칭(x+õ)(입력 104차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/br20_v20_true/checkpoints/br_s200k.pt  (it=200007)
+  BR   200k스텝: 피해자 스텝당cost=   34.70±   6.25  bias=1.973m  crash=  0.0%
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(c) unbiased 비대칭(x+õ)(입력 104차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/br20_v20_true/checkpoints/br_s300k.pt  (it=300217)
+  BR   300k스텝: 피해자 스텝당cost=   22.88±   1.82  bias=1.487m  crash=  0.0%
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(c) unbiased 비대칭(x+õ)(입력 104차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/br20_v20_true/checkpoints/br_s400k.pt  (it=400568)
+  BR   400k스텝: 피해자 스텝당cost=   38.92±   7.68  bias=2.135m  crash=  1.7%
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(c) unbiased 비대칭(x+õ)(입력 104차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/br20_v20_true/checkpoints/br_s500k.pt  (it=500507)
+  BR   500k스텝: 피해자 스텝당cost=   40.57±  19.54  bias=2.088m  crash=  5.0%
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(c) unbiased 비대칭(x+õ)(입력 104차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/br20_v20_true/checkpoints/br_s600k.pt  (it=600477)
+  BR   600k스텝: 피해자 스텝당cost=   34.84±  10.41  bias=1.940m  crash=  5.0%
+
+★ 최강 BR (step_cost 기준): logs/br20_v20_true/checkpoints/br_s500k.pt
+   스텝당cost=40.57  crash=5.0%
+   링크 생성: logs/br20_v20_true/checkpoints/br_selected.pt → br_s500k.pt

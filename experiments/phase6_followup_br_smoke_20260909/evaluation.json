@@ -1,0 +1,103 @@
+{
+  "checkpoint": "C:\\Minsuk\\robust_uav_rl\\robust_uav_rl\\logs\\long5_druni_s4\\checkpoints\\selected.pt",
+  "checkpoint_sha256": "fbbf13f73378fd605288fbb75c73393d1996511dc0a0348cc42064ccd3f6b192",
+  "training_updates": 2000174,
+  "protocol": {
+    "env": {
+      "randomize_target": true,
+      "target_xy_range": 6.0,
+      "target_z_range": [
+        1.0,
+        3.0
+      ],
+      "fail_radius": 14.0,
+      "episode_len_sec": 20.0,
+      "zeta": 28000.0,
+      "eta": 2.0,
+      "mu_max_xy": 1.0,
+      "mu_max_z": 0.3,
+      "pull_rate": 1.0,
+      "adv_action_mode": "velocity"
+    },
+    "mission": {
+      "radius_m": 1.0,
+      "speed_mps": 0.5,
+      "hold_seconds": 3.0,
+      "min_altitude_m": 0.2
+    },
+    "scenarios": [
+      "br"
+    ],
+    "seeds": [
+      830000
+    ],
+    "scenario_overrides": {
+      "box_half": [
+        0.5,
+        0.5,
+        0.15
+      ],
+      "box_double": [
+        2.0,
+        2.0,
+        0.6
+      ],
+      "box_isotropic": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "note": "Script suite is not a worst-case certificate; latency is local CPU only"
+  },
+  "attacker_sha256": "94d5eb162a83d519a10c6053f47fa28f4b92f1f19b6330fd1c2d589298f59f9a",
+  "summary": {
+    "br": {
+      "mission_success": 0.0,
+      "terminated": 0.0,
+      "took_off": 1.0,
+      "J_user": 27463.0774134752,
+      "J_game": 22919.641725866415,
+      "mean_error_m": 1.5631147380457828,
+      "final_error_m": 1.172264539815233,
+      "max_off_route_m": 1.3820522624161327,
+      "final_hold_s": 0.0,
+      "episodes": 1
+    }
+  },
+  "episodes": [
+    {
+      "mission_success": false,
+      "ever_held": false,
+      "first_hold_s": null,
+      "longest_hold_s": 1.0,
+      "final_hold_s": 0.0,
+      "terminated": false,
+      "truncated": true,
+      "took_off": true,
+      "final_error_m": 1.172264539815233,
+      "mean_error_m": 1.5631147380457828,
+      "max_error_m": 7.685010475449205,
+      "max_off_route_m": 1.3820522624161327,
+      "mean_alt_ratio": 0.9477060061491795,
+      "ground_time_after_2s": 0.0,
+      "duration_s": 20.066666666666666,
+      "scenario": "br",
+      "seed": 830000,
+      "target": [
+        -5.969648838043213,
+        -4.747035026550293,
+        1.0548635721206665
+      ],
+      "J_user": 27463.0774134752,
+      "J_game": 22919.641725866415,
+      "mu_energy_m2s": 37.861965333492684,
+      "rate_saturation_fraction": 0.011627906976744186,
+      "box_saturation_fraction": 0.9817275747508306,
+      "z_saturation_fraction": 0.9817275747508306,
+      "mean_abs_yaw_rate": 44.60907156102039,
+      "inference_p50_ms": 0.0985,
+      "inference_p95_ms": 0.2292549999999998
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "date": "2026-10-04",
+  "stage": "5_exact_query_game",
+  "decision": "Continue bounded structural screening of candidate C; no GPU training or paper-ready novelty claim",
+  "primary": {
+    "planned_and_attempted_cases": 44,
+    "completed_resource_admissible_cases": 36,
+    "horizon4_resource_censored_cases": 8,
+    "best_deterministic_fixed_equals_full_optimum": "27/36",
+    "query_only_dp_equals_full_optimum": "11/36",
+    "scope": "Known binary stochastic control game, horizon3, p=.1/.25, two cost structures, C/B0/1/2"
+  },
+  "posthoc_private_schedule_mixture": {
+    "cases": 8,
+    "scope": "Horizon3, attack budget1, both probabilities/tasks, query budget1/2",
+    "positive_remaining_gaps": 7,
+    "equal_cases": 1,
+    "uniform_task_original_gap_closed_percent_range": [82.86944045911042, 94.18544567568298],
+    "largest_full_policy_relative_reduction_vs_mixture_percent": 13.796955732439605,
+    "largest_gap_case": "h3_p10_delayed_c1_b1",
+    "largest_gap_values": {"full_history": 0.0587904761904762, "private_mixture": 0.06820000000000001},
+    "other_positive_relative_reduction_percent_range": [0.3098423364872022, 3.3729738064491364],
+    "interpretation": "Residual adaptivity gap between policy classes in tiny known games; joint mixture/control optimization is stronger than simply adding timing randomness"
+  },
+  "verification": {
+    "checks": 590710,
+    "maximum_numerical_difference": 2.6423307986078726e-14,
+    "predeclared_absolute_tolerance": 1e-7,
+    "file": "verify_game_results.json"
+  },
+  "limitations": [
+    "Full-history optimum itself uses a classical LP; no new algorithm tested",
+    "No learned policy, unknown dynamics, UAV/MuJoCo transfer, or general adaptivity theorem established",
+    "Remaining attack-budget memory has not been causally isolated from current-observation adaptation",
+    "Support-only lookahead is conservative; beating it does not establish learning necessity",
+    "Horizon4 timeouts are implementation/resource observations, not computational lower bounds",
+    "All work used local CPU; no four-GPU server access"
+  ],
+  "next_step": "Explain the selected optimal querying rule and test a simple probability-aware adaptive classical policy; isolate budget-history information before any learned-policy work",
+  "report": "정확게임_판별결과_2026-10-04.md"
+}

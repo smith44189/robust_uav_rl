@@ -1,0 +1,237 @@
+{
+  "status": "passed",
+  "date": "2026-10-13",
+  "checks": 5331,
+  "checks_by_group": {
+    "orthonormal_basis": 1,
+    "fixed_proxy_explicit": 1,
+    "proxy_mean": 1,
+    "proxy_variance": 1,
+    "base_kernel_axis": 1,
+    "base_kernel_transverse": 1,
+    "base_flow_row_norm": 1,
+    "flow_normal_norm": 1,
+    "transition_positive_bound_fraction": 1,
+    "safety_quadratic_constant_fraction": 1,
+    "fixed_gain_constant_fraction": 1,
+    "gain_radical_constants": 1,
+    "contrast_scaling": 1,
+    "rotation_orthogonal": 21,
+    "rotation_fixes_constant": 21,
+    "rotation_fixes_proxy": 21,
+    "transition_stochastic": 21,
+    "transition_positive": 21,
+    "same_reference_flow": 21,
+    "axis_true_flow": 21,
+    "transverse_true_flow": 21,
+    "projection_constant_alignment": 21,
+    "c_fixed": 21,
+    "sine_identification_contrast": 21,
+    "population_contrast_inverse": 21,
+    "clipped_inverse_lipschitz": 147,
+    "proposed_positive": 441,
+    "policy_stochastic": 441,
+    "actual_policy_flow": 441,
+    "exact_second_order_flow_residual": 441,
+    "deployed_occupancy_second_order_bound": 441,
+    "actual_kernel_decomposition": 441,
+    "actual_positive_longitudinal_bound": 441,
+    "actual_transverse_bound": 441,
+    "quadratic_safety_identity": 441,
+    "uniform_eta_safety_bound": 441,
+    "uniform_positive_high_gain": 441,
+    "transverse_first_order_sanity": 18,
+    "nonzero_quadratic_leading_sanity": 18,
+    "weighted_hoeffding_proxy": 4,
+    "sufficient_sample_formula": 15,
+    "protected_hash_unchanged": 13
+  },
+  "maximum_numeric_identity_error": 1.3322676295501878e-15,
+  "environment_transition_samples": 0,
+  "policy_training_updates": 0,
+  "construction": {
+    "states": 2,
+    "actions_per_state": 2,
+    "gamma": 0.8,
+    "theta_range": [
+      -0.1,
+      0.1
+    ],
+    "reference_occupancy": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "reference_policy": "uniform",
+    "raw_proxy": [
+      0.3239105320715664,
+      -1.3766197613041573,
+      1.3766197613041573,
+      -0.3239105320715664
+    ],
+    "fixed_c": 0.7071067811865475,
+    "critical_correlation": 0.7071067811865475,
+    "high_correlation": 0.9,
+    "tau": 0.2,
+    "actual_policy": "estimated occupancy normalized within each state, then evaluated in true P_theta"
+  },
+  "verified_theorem": {
+    "transition_floor": 0.1,
+    "actual_longitudinal_lower": ".918*tau",
+    "actual_transverse_upper": "1.07*tau*abs(theta_hat-theta)",
+    "normalized_safety_loss_upper": "tau*(theta_hat-theta)^2",
+    "normalized_high_trust_gain_lower": 0.05,
+    "bounded_reward_scale": 0.2,
+    "bounded_high_trust_gain_lower": 0.01,
+    "total_samples": "N=4 ceil(tau*K^2*log(2/delta)/(2*eta*cos(.1)^2))",
+    "K_squared": "160/61",
+    "bounded_units": "replace tau in the sample formula by .2*tau when eta is in bounded reward units",
+    "success_goal": "eta-safe plus fixed positive high-trust improvement; not near-optimal full regret",
+    "rate_scope": "O(eta^-1 log(1/delta)) sufficient upper bound for this fixed structured class; no minimax/matching lower claim",
+    "confidence_scope": "one fixed per-row sample count; multiple checkpoints need separately allocated alpha or confidence sequence"
+  },
+  "grid_sanity_summary": {
+    "theta_pairs": 441,
+    "minimum_transition": 0.16705547647159247,
+    "minimum_actual_longitudinal": 0.19844486735991432,
+    "minimum_high_gain": 0.06386575216511389,
+    "maximum_loss_over_error_squared": 0.05126574181496286,
+    "maximum_transverse_over_abs_error": 0.14338305578270524
+  },
+  "local_leading_constant_checks": [
+    {
+      "theta": -0.05,
+      "error": -0.001,
+      "transverse_over_error": -0.14142908671411353,
+      "loss_over_error_squared": 0.05000546344129674
+    },
+    {
+      "theta": -0.05,
+      "error": -0.0001,
+      "transverse_over_error": -0.14142213144698046,
+      "loss_over_error_squared": 0.050000548127742815
+    },
+    {
+      "theta": -0.05,
+      "error": -1e-05,
+      "transverse_over_error": -0.14142143378234606,
+      "loss_over_error_squared": 0.050000054832338485
+    },
+    {
+      "theta": -0.05,
+      "error": 1e-05,
+      "transverse_over_error": -0.1414212786925162,
+      "loss_over_error_squared": 0.049999945167268106
+    },
+    {
+      "theta": -0.05,
+      "error": 0.0001,
+      "transverse_over_error": -0.14142058054701645,
+      "loss_over_error_squared": 0.04999945147587036
+    },
+    {
+      "theta": -0.05,
+      "error": 0.001,
+      "transverse_over_error": -0.1414135777159098,
+      "loss_over_error_squared": 0.049994496932493575
+    },
+    {
+      "theta": 0.0,
+      "error": -0.001,
+      "transverse_over_error": -0.14143133266428243,
+      "loss_over_error_squared": 0.05000705182043343
+    },
+    {
+      "theta": 0.0,
+      "error": -0.0001,
+      "transverse_over_error": -0.14142235600173025,
+      "loss_over_error_squared": 0.05000070691446095
+    },
+    {
+      "theta": 0.0,
+      "error": -1e-05,
+      "transverse_over_error": -0.14142145622342284,
+      "loss_over_error_squared": 0.05000007070060137
+    },
+    {
+      "theta": 0.0,
+      "error": 1e-05,
+      "transverse_over_error": -0.14142125622784718,
+      "loss_over_error_squared": 0.04999992928237362
+    },
+    {
+      "theta": 0.0,
+      "error": 0.0001,
+      "transverse_over_error": -0.14142035600239744,
+      "loss_over_error_squared": 0.04999929270138081
+    },
+    {
+      "theta": 0.0,
+      "error": 0.001,
+      "transverse_over_error": -0.14141133266984407,
+      "loss_over_error_squared": 0.04999290969915698
+    },
+    {
+      "theta": 0.05,
+      "error": -0.001,
+      "transverse_over_error": -0.14143356457794326,
+      "loss_over_error_squared": 0.050008630314569036
+    },
+    {
+      "theta": 0.05,
+      "error": -0.0001,
+      "transverse_over_error": -0.1414225791522561,
+      "loss_over_error_squared": 0.05000086470864561
+    },
+    {
+      "theta": 0.05,
+      "error": -1e-05,
+      "transverse_over_error": -0.14142147855902842,
+      "loss_over_error_squared": 0.05000008649428891
+    },
+    {
+      "theta": 0.05,
+      "error": 1e-05,
+      "transverse_over_error": -0.14142123392554828,
+      "loss_over_error_squared": 0.04999991351229618
+    },
+    {
+      "theta": 0.05,
+      "error": 0.0001,
+      "transverse_over_error": -0.1414201328613085,
+      "loss_over_error_squared": 0.04999913491973954
+    },
+    {
+      "theta": 0.05,
+      "error": 0.001,
+      "transverse_over_error": -0.1414091016800345,
+      "loss_over_error_squared": 0.04999133244533489
+    }
+  ],
+  "data_access": "independent generative Bernoulli samples for four rows; q is known and identical for all theta, hence does not reveal theta; no true theta/P/occupancy supplied to learner",
+  "limitations": [
+    "Normal uncertainty in c is excluded by the known model class.",
+    "Different objective from previous eta-safe-optimal-regret lower bound; not an algorithmic improvement on that minimax problem.",
+    "No lower bound proved for deployed-policy acceptable sets.",
+    "No empirical sampling performed in this audit; fixed design sufficient N checked algebraically.",
+    "Generic quadratic sensitivity plus mean-estimation reasoning is not claimed as a new general statistical mechanism."
+  ],
+  "protected_inputs_sha256": {
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\research_reset_2026-10-13\\theory_safe_regret.py": "7bd2c36e098df3138753f69ddc0c3b94254bca6e97c156875e31fffb6970a9c3",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\research_reset_2026-10-13\\theory_safe_regret.md": "5ed50ec8e3546f89008d7a727a4b17534248cf91696ebd05290d7e4a46fd3d74",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\research_reset_2026-10-13\\theory_safe_regret.json": "9688b69a3104a189095f10e45755c64a08d73b8b2779d68dfcda2c0b83e9c39d",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\research_reset_2026-10-13\\learning_diagnostic_theory.md": "e832f270ac95d01ff79adf1f1229bde5630e72c8b573a71529ce05c64fc56b46",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\research_reset_2026-10-13\\learning_diagnostic_theory.json": "97cbceeb50c016679b43f13bfb363f9f91a55eb2a237fb60f90765f2ed2ab250",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\research_reset_2026-10-13\\boundary_learnability_theory.md": "b6100c2c2e66ee4c5a23b54cabecfd39dbbbb7612f88c2d5f3c499448cbf7193",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\research_reset_2026-10-13\\boundary_learnability_theory.json": "54a989a41d7f731c7ef8c448097c20d9268f135e94836a4176b93daaad628f72",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\research_reset_2026-10-13\\eta_safe_learning_upper_bound.md": "7829741c971be2cf955a5a39fbe3f84ab2404167d3de24899c4f3735b324228f",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\research_reset_2026-10-13\\eta_safe_learning_upper_bound.json": "5df4395bf34640a0de8be2c957e28a3b42755ce3248cb8c7b18b43007089905a",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\eta_policy_learning_2026-10-13\\eta_minimax_lower_bound.py": "621fc64a13dea64c9589d79c453cdfa8eff9681801760f614b4e905e9e21e038",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\eta_policy_learning_2026-10-13\\eta_minimax_lower_bound.md": "1849a700e4732a95ddd875d179ef0c8fe1f0f101ba9c3f54dd9c19e24f4834eb",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\eta_policy_learning_2026-10-13\\eta_minimax_lower_bound.json": "7efe547f6ad2e90522f9f8d177b3e7629adb58413d4d1a4358b8be771f8ac90c",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\eta_policy_learning_2026-10-13\\orientation_geometry_exploration.md": "87d4a5af293108013c0963e9cdbc2fe0104973951fb7dc4468ad08b873dcb5e6"
+  },
+  "protected_inputs_unchanged": true,
+  "proof_file": "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\eta_policy_learning_2026-10-13\\orientation_geometry_exploration.md"
+}

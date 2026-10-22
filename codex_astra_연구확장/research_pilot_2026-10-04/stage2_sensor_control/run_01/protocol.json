@@ -1,0 +1,328 @@
+{
+  "protocol_date": "2026-10-04",
+  "status": "frozen_before_simulation",
+  "model": {
+    "dt": 0.05,
+    "horizon_s": 20.0,
+    "A": [
+      [
+        1.0,
+        0.05
+      ],
+      [
+        0.0,
+        1.0
+      ]
+    ],
+    "B": [
+      0.0012500000000000002,
+      0.05
+    ],
+    "process_accel_std": 0.1,
+    "process_noise": "independent Gaussian acceleration each interval",
+    "initial_position_m": "independent sign times U[1,3]",
+    "initial_velocity_mps": "U[-.3,.3]",
+    "goal_position_m": 0.0,
+    "action_limit_mps2": 2.0
+  },
+  "controller": {
+    "type": "discrete LQR with action clipping",
+    "Q": [
+      [
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.2
+      ]
+    ],
+    "R": [
+      [
+        0.1
+      ]
+    ],
+    "K": [
+      2.9422662415578027,
+      2.7596953836171427
+    ],
+    "same_gain_for_all_observers": true
+  },
+  "sensor": {
+    "initial_position_bias_m": 0.5,
+    "position_bias_persists": true,
+    "velocity_bias_mps": 0.02,
+    "velocity_white_noise_sd_mps": 0.05,
+    "position_white_noise_sd_m": 0.0,
+    "dynamic_position_bias_max_m": 0.5,
+    "dynamic_position_rate_max_mps": 0.1,
+    "total_position_bias_max_m": 1.0,
+    "bias_signs": "sampled independently of true initial state; shared across methods",
+    "measurement": "y_p=p+b_initial+b_dynamic; y_v=v+b_velocity+n_velocity"
+  },
+  "observer_config": {
+    "dt": 0.05,
+    "process_accel_std": 0.1,
+    "position_noise_std": 0.02,
+    "velocity_noise_std": 0.05,
+    "initial_position_std": 0.1,
+    "initial_velocity_std": 0.3,
+    "position_bias_prior_std": 0.5,
+    "velocity_bias_prior_std": 0.05,
+    "position_bias_rw_std": 0.01
+  },
+  "information_boundary": "All non-oracle methods get the same sensor model and paired exogenous realizations, their own observations and applied controls, and common observer config. Actual observations differ as closed-loop states differ. No true state, noise realization, scenario label, attack sign, or realized bias is passed.",
+  "observer_caveat": "KF position covariance floor, velocity covariance even in clean/bias cells, and bias random walk are fixed heuristics. The augmented KF is not an adversarial robustness certificate.",
+  "methods": [
+    "oracle",
+    "raw",
+    "integrator",
+    "velocity_kf",
+    "bias_kf",
+    "window4",
+    "window20"
+  ],
+  "cases": [
+    {
+      "id": "clean__clean__none",
+      "anchor": "clean",
+      "velocity": "clean",
+      "attack": "none"
+    },
+    {
+      "id": "clean__clean__ramp",
+      "anchor": "clean",
+      "velocity": "clean",
+      "attack": "ramp"
+    },
+    {
+      "id": "clean__clean__sine",
+      "anchor": "clean",
+      "velocity": "clean",
+      "attack": "sine"
+    },
+    {
+      "id": "clean__clean__reverse",
+      "anchor": "clean",
+      "velocity": "clean",
+      "attack": "reverse"
+    },
+    {
+      "id": "clean__biased__none",
+      "anchor": "clean",
+      "velocity": "biased",
+      "attack": "none"
+    },
+    {
+      "id": "clean__biased__ramp",
+      "anchor": "clean",
+      "velocity": "biased",
+      "attack": "ramp"
+    },
+    {
+      "id": "clean__biased__sine",
+      "anchor": "clean",
+      "velocity": "biased",
+      "attack": "sine"
+    },
+    {
+      "id": "clean__biased__reverse",
+      "anchor": "clean",
+      "velocity": "biased",
+      "attack": "reverse"
+    },
+    {
+      "id": "clean__white_noise__none",
+      "anchor": "clean",
+      "velocity": "white_noise",
+      "attack": "none"
+    },
+    {
+      "id": "clean__white_noise__ramp",
+      "anchor": "clean",
+      "velocity": "white_noise",
+      "attack": "ramp"
+    },
+    {
+      "id": "clean__white_noise__sine",
+      "anchor": "clean",
+      "velocity": "white_noise",
+      "attack": "sine"
+    },
+    {
+      "id": "clean__white_noise__reverse",
+      "anchor": "clean",
+      "velocity": "white_noise",
+      "attack": "reverse"
+    },
+    {
+      "id": "biased__clean__none",
+      "anchor": "biased",
+      "velocity": "clean",
+      "attack": "none"
+    },
+    {
+      "id": "biased__clean__ramp",
+      "anchor": "biased",
+      "velocity": "clean",
+      "attack": "ramp"
+    },
+    {
+      "id": "biased__clean__sine",
+      "anchor": "biased",
+      "velocity": "clean",
+      "attack": "sine"
+    },
+    {
+      "id": "biased__clean__reverse",
+      "anchor": "biased",
+      "velocity": "clean",
+      "attack": "reverse"
+    },
+    {
+      "id": "biased__biased__none",
+      "anchor": "biased",
+      "velocity": "biased",
+      "attack": "none"
+    },
+    {
+      "id": "biased__biased__ramp",
+      "anchor": "biased",
+      "velocity": "biased",
+      "attack": "ramp"
+    },
+    {
+      "id": "biased__biased__sine",
+      "anchor": "biased",
+      "velocity": "biased",
+      "attack": "sine"
+    },
+    {
+      "id": "biased__biased__reverse",
+      "anchor": "biased",
+      "velocity": "biased",
+      "attack": "reverse"
+    },
+    {
+      "id": "biased__white_noise__none",
+      "anchor": "biased",
+      "velocity": "white_noise",
+      "attack": "none"
+    },
+    {
+      "id": "biased__white_noise__ramp",
+      "anchor": "biased",
+      "velocity": "white_noise",
+      "attack": "ramp"
+    },
+    {
+      "id": "biased__white_noise__sine",
+      "anchor": "biased",
+      "velocity": "white_noise",
+      "attack": "sine"
+    },
+    {
+      "id": "biased__white_noise__reverse",
+      "anchor": "biased",
+      "velocity": "white_noise",
+      "attack": "reverse"
+    }
+  ],
+  "development_seeds": [
+    26100500,
+    26100501,
+    26100502,
+    26100503,
+    26100504,
+    26100505,
+    26100506,
+    26100507,
+    26100508,
+    26100509,
+    26100510,
+    26100511,
+    26100512,
+    26100513,
+    26100514,
+    26100515
+  ],
+  "confirmation_seeds": [
+    26100600,
+    26100601,
+    26100602,
+    26100603,
+    26100604,
+    26100605,
+    26100606,
+    26100607,
+    26100608,
+    26100609,
+    26100610,
+    26100611,
+    26100612,
+    26100613,
+    26100614,
+    26100615,
+    26100616,
+    26100617,
+    26100618,
+    26100619,
+    26100620,
+    26100621,
+    26100622,
+    26100623,
+    26100624,
+    26100625,
+    26100626,
+    26100627,
+    26100628,
+    26100629,
+    26100630,
+    26100631,
+    26100632,
+    26100633,
+    26100634,
+    26100635,
+    26100636,
+    26100637,
+    26100638,
+    26100639,
+    26100640,
+    26100641,
+    26100642,
+    26100643,
+    26100644,
+    26100645,
+    26100646,
+    26100647,
+    26100648,
+    26100649,
+    26100650,
+    26100651,
+    26100652,
+    26100653,
+    26100654,
+    26100655,
+    26100656,
+    26100657,
+    26100658,
+    26100659,
+    26100660,
+    26100661,
+    26100662,
+    26100663
+  ],
+  "data_split": "Development seeds only check clean oracle controller. No observer tuning. Confirmation seeds are frozen before any result is read.",
+  "metrics": {
+    "cost": "dt * sum_{t=0}^{T-1} (p_t^2 + .2*v_t^2 + .1*u_t^2)",
+    "success": "Every post-transition sample in final 3 seconds has abs(p)<=.1m and abs(v)<=.1m/s",
+    "failure": "Any abs(p)>8m OR abs(v)>5m/s, recorded without early termination",
+    "fixed_horizon": true,
+    "estimation_rmse": "time RMS over t=0..T; then average episode RMS"
+  },
+  "validation": {
+    "nominal_oracle_min_success_rate": 0.95,
+    "bootstrap_replicates": 2000,
+    "bootstrap_seed": 26100499
+  }
+}

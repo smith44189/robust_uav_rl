@@ -1,0 +1,19 @@
+{
+  "date": "2026-10-13",
+  "purpose": "Population checks of exact robust-safety feasibility and local trust-region structure, with independent known-model convex references. No learning or topic acceptance claim.",
+  "random_model_seed": 27313001,
+  "states": [3, 5, 8],
+  "actions": 2,
+  "discounts": [0.5, 0.9],
+  "controlled_tangent_reward_norms": [0.25, 0.5, 0.75],
+  "models_per_shape_discount_norm": 2,
+  "transition_dirichlet_concentration": 0.8,
+  "critical_offsets": [-0.03, 0.0, 0.03],
+  "projected_ray_fraction_for_trust_region": 0.2,
+  "reference_action_probabilities": [0.5, 0.5],
+  "oracle_gap_tolerance": 0.000003,
+  "source_cases": "Four frozen reward_regret_learning_screen MDPs, not retuned",
+  "critical_value": "norm of the normalized proxy direction projected on the weighted occupancy-flow row space; same as sqrt(1-controllable_fraction_squared)",
+  "scope": "Full stationary occupancy class, full-support reference, positive proxy variance, known P for structural evaluation. Raw Pearson/moment uncertainty without an additional pointwise true-reward bound. Random parameter draws are not environment transition samples.",
+  "frozen_before_computation": true
+}

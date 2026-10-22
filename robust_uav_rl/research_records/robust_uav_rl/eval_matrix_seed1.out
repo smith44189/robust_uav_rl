@@ -1,0 +1,77 @@
+pybullet build time: Jan 29 2025 23:16:28
+/home/user/Minsuk/gym-pybullet-drones/gym_pybullet_drones/envs/BaseAviary.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+/home/user/anaconda3/envs/drones/lib/python3.10/site-packages/gymnasium/spaces/box.py:235: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/home/user/anaconda3/envs/drones/lib/python3.10/site-packages/gymnasium/spaces/box.py:305: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+[INFO] BaseAviary.__init__() loaded parameters from the drone's .urdf:
+[INFO] m 0.027000, L 0.039700,
+[INFO] ixx 0.000014, iyy 0.000014, izz 0.000022,
+[INFO] kf 3.160000e-10, km 7.940000e-12,
+[INFO] t2w 2.250000, max_speed_kmh 30.000000,
+[INFO] gnd_eff_coeff 11.368590, prop_radius 0.023135,
+[INFO] drag_xy_coeff 0.000001, drag_z_coeff 0.000001,
+[INFO] dw_coeff_1 2267.180000, dw_coeff_2 0.160000, dw_coeff_3 -0.110000
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(c) unbiased 비대칭(x+õ)(입력 104차원)
+[RDDPGAsym] Loaded checkpoint ← logs/phase2_both_slowadv/checkpoints/selected.pt  (it=1008922)
+
+===== 정책 both (RDDPGAsym(both)) =====
+   clean: 스텝당cost=   9.13± 10.95  bias=0.851m  crash=  3.0%
+  random: 스텝당cost=   8.55± 13.30  bias=0.552m  crash=  4.5%
+   drift: 스텝당cost=  12.59± 16.39  bias=0.921m  crash=  6.5%
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(c) unbiased 비대칭(x+õ)(입력 104차원)
+[RDDPGAsym] Loaded checkpoint ← logs/br_both/checkpoints/br_final.pt  (it=349646)
+      br: 스텝당cost=   9.92±  6.10  bias=0.946m  crash=  1.5%
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)
+[RDDPGAsym] Loaded checkpoint ← logs/phase2_true/checkpoints/selected.pt  (it=1138703)
+
+===== 정책 true (RDDPGAsym(true)) =====
+   clean: 스텝당cost=   4.98±  8.48  bias=0.518m  crash=  2.5%
+  random: 스텝당cost=   6.90±  4.48  bias=0.638m  crash=  3.0%
+   drift: 스텝당cost=  18.28±  8.29  bias=1.444m  crash=  2.5%
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(c) unbiased 비대칭(x+õ)(입력 104차원)
+[RDDPGAsym] Loaded checkpoint ← logs/br_true/checkpoints/br_final.pt  (it=355393)
+      br: 스텝당cost=  28.42±  5.17  bias=1.790m  crash=  2.0%
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(a) 대칭(õ만)(입력 52차원)
+[RDDPGAsym] Loaded checkpoint ← logs/phase2_obs/checkpoints/selected.pt  (it=735756)
+
+===== 정책 obs (RDDPGAsym(obs)) =====
+   clean: 스텝당cost=  11.88± 23.66  bias=0.434m  crash= 16.0%
+  random: 스텝당cost=  17.51± 34.01  bias=0.666m  crash= 19.5%
+   drift: 스텝당cost=  22.89± 21.65  bias=1.319m  crash= 16.5%
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(c) unbiased 비대칭(x+õ)(입력 104차원)
+[RDDPGAsym] Loaded checkpoint ← logs/br_obs/checkpoints/br_final.pt  (it=322031)
+      br: 스텝당cost=  23.92± 23.12  bias=1.394m  crash= 16.0%
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/phase2_td3_none/checkpoints/selected.pt  (it=1115719)
+
+===== 정책 td3 (TD3) =====
+   clean: 스텝당cost=   1.64±  0.71  bias=0.121m  crash=  0.0%
+  random: 스텝당cost=   5.11±  1.20  bias=0.551m  crash=  0.0%
+   drift: 스텝당cost=  15.33±  3.54  bias=1.364m  crash=  0.0%
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(c) unbiased 비대칭(x+õ)(입력 104차원)
+[RDDPGAsym] Loaded checkpoint ← logs/br_td3/checkpoints/br_final.pt  (it=361895)
+      br: 스텝당cost=  19.80±  0.94  bias=1.499m  crash=  0.5%
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/phase2_td3_random/checkpoints/selected.pt  (it=1155834)
+
+===== 정책 dr (TD3) =====
+   clean: 스텝당cost=   2.25±  0.83  bias=0.199m  crash=  0.0%
+  random: 스텝당cost=   4.42±  1.24  bias=0.499m  crash=  0.0%
+   drift: 스텝당cost=  14.41±  3.75  bias=1.376m  crash=  0.0%
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(c) unbiased 비대칭(x+õ)(입력 104차원)
+[RDDPGAsym] Loaded checkpoint ← logs/br_dr/checkpoints/br_final.pt  (it=363000)
+      br: 스텝당cost=  20.85±  1.07  bias=1.598m  crash=  0.0%
+
+====================================================================================================
+정책      │            clean           │           random           │            drift           │             br             
+        │ 스텝당cost / bias / crash%  │ 스텝당cost / bias / crash%  │ 스텝당cost / bias / crash%  │ 스텝당cost / bias / crash%  
+----------------------------------------------------------------------------------------------------
+both    │    9.13 / 0.851 /   3.0 │    8.55 / 0.552 /   4.5 │   12.59 / 0.921 /   6.5 │    9.92 / 0.946 /   1.5 
+true    │    4.98 / 0.518 /   2.5 │    6.90 / 0.638 /   3.0 │   18.28 / 1.444 /   2.5 │   28.42 / 1.790 /   2.0 
+obs     │   11.88 / 0.434 /  16.0 │   17.51 / 0.666 /  19.5 │   22.89 / 1.319 /  16.5 │   23.92 / 1.394 /  16.0 
+td3     │    1.64 / 0.121 /   0.0 │    5.11 / 0.551 /   0.0 │   15.33 / 1.364 /   0.0 │   19.80 / 1.499 /   0.5 
+dr      │    2.25 / 0.199 /   0.0 │    4.42 / 0.499 /   0.0 │   14.41 / 1.376 /   0.0 │   20.85 / 1.598 /   0.0 
+====================================================================================================
+[matrix] CSV 저장 → eval_results/phase2_matrix_seed1.csv

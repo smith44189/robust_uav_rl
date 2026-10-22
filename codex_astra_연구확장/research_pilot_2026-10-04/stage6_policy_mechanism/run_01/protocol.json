@@ -1,0 +1,59 @@
+{
+  "date": "2026-10-05",
+  "status_at_creation": "frozen_before_stage6_main_outcomes",
+  "purpose": "Posthoc mechanism diagnosis of stage5: simple observation-triggered queries and explicit use of certified attack exhaustion",
+  "not_a_new_benchmark_claim": "Rules are motivated by stage5 outcomes. No learned policy, preregistered novelty claim, or statistical generalization claim.",
+  "model": "Unchanged stage5 binary stochastic game, exact initial post-state0, chance before cheap sensor, attacker commits flip before query, query before control, known pathwise C/B, evaluation costs hidden",
+  "main_cases": {
+    "horizon": 3,
+    "p": [0.1, 0.25],
+    "tasks": {"uniform": [1, 1, 1], "delayed": [0.2, 0.2, 1]},
+    "attack_budget": 1,
+    "query_budgets": [1, 2],
+    "count": 8,
+    "reference": "Reuse verified stage5 full-history and optimal private fixed-schedule mixture values"
+  },
+  "new_parameter_checks": {
+    "horizon": 3,
+    "p": [0.05, 0.15, 0.35],
+    "early_weights": [0.1, 0.2, 0.5],
+    "weights": "[early_weight,early_weight,1]",
+    "attack_budget": 1,
+    "query_budget": 1,
+    "count": 9,
+    "reference": "Compute full-history and optimal private fixed-schedule mixture in the new known model",
+    "interpretation": "Pre-fixed neighboring parameter cases, not independent training seeds or a guarantee outside this finite family"
+  },
+  "query_rules": {
+    "alarm": "If b=0 then q=0. Else if b>=H-t then q=1. Else q=1 iff current cheap y=1.",
+    "late_alarm": "If b=0 then q=0. Else if b>=H-t then q=1. Else q=1 iff t>=1 and current cheap y=1.",
+    "alarm_stop_certified": "If b=0 or at least C past queried discrepancies y!=x have been seen, q=0. Otherwise use alarm. Queries are at most B, so leaving unused queries is legal.",
+    "off_path": "Forced query uses b>=H-t so every full-game information set has a legal action. Main B1 rules cannot use a prior trusted result before their only query."
+  },
+  "control_comparisons_per_query_rule": {
+    "optimal_control": "Fix only the declared query probabilities via linear realization equalities and optimize all full-history control decisions by exact LP. This is not a simple deployed controller or a history-free whole policy.",
+    "simple_certificate_control": "If current query returned x, choose u=x. Otherwise if the count of past queried discrepancies reaches C, use u=current y. Otherwise use u=0.",
+    "simple_drop_certificate": "If current query returned x, choose u=x; otherwise u=0. Same information/game/query-rule formula; deliberately ignore the exhaustion certificate in control only.",
+    "ablation_interpretation": "Drop-certificate is an explicit information-use ablation, not a fair new-algorithm superiority baseline. Under alarm_stop_certified the query module still uses its certificate in BOTH control variants.",
+    "nominal_action_zero": "An explicit heuristic action, not asserted to be the robust/Bayesian optimal control after adaptive query selection."
+  },
+  "critical_logical_check": "For B=1, no trusted observation exists before the stopping time and no query budget remains afterward. Thus the largest stage5 gap cannot demonstrate query-derived budget information improving subsequent query allocation. A future CONTROL effect remains possible.",
+  "evaluation": {
+    "fixed_policy": "Exact recursive attacker best response, fixed chance probabilities, maximize attack outside the expectation over the not-yet-drawn defender actions",
+    "optimized_control": "Original perfect-recall game and numerical primal/dual certificate, tolerance1e-7",
+    "no_unsafe_compression": "Do not merge infosets or equate raw realization children to optimize a compressed policy; that would impose the wrong probability constraints.",
+    "within_case_interpretation": "Compare each policy to the same case's full optimum and private-mixture reference. Do not interpret posthoc best-rule selection as a preselected deployable algorithm.",
+    "lp_solver_time_limit_seconds": 90,
+    "workers": 3,
+    "compute_scope": "H3 only; no repeat of stage5 H4 timeouts or GPU work. Timing is operational, not an algorithm speed comparison."
+  },
+  "checks": [
+    "All query rules and certificate counts use only authorized observations and own history",
+    "For B1, alarm and alarm_stop_certified are identical before query and cannot query again afterward",
+    "H3 B2 late_alarm is fixed schedule[1,2]",
+    "Optimized-control value under a fixed query rule is at least the full optimum and no greater than any explicit controller with that query rule",
+    "Reconstruct explicit policies and compute independent rational or numerical worst-case values",
+    "Validate pathwise query/attack budgets, source hashes, LP primal/dual residuals"
+  ],
+  "decision_rule": "If a short fixed query rule plus known classical control explains the gain, characterize it as a simple classical effect; do not launch RL based on that gap. Pursue a new theorem only if a distinct structural statement survives primary-literature comparison. No arbitrary new percentage investment threshold."
+}

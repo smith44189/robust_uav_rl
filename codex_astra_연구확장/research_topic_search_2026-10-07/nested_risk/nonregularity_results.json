@@ -1,0 +1,79 @@
+{
+  "date": "2026-10-07",
+  "status": "passed",
+  "checks": 17,
+  "source_sha256": "bdccecd3902e1fd2d45876920877e5b14e221aeec1500f9a9d8c326cf8a0c995",
+  "rows": [
+    {
+      "epsilon": 1.0,
+      "bump_value_at_boundary": 1.5687375497513916,
+      "mean_square_bump": 0.9999999999999997,
+      "observation_score_L2_squared": 1.3719409747424394,
+      "analytic_gradient_functional_derivative": -0.26145625829189856,
+      "derivative_over_score_norm": -0.22321908735635354,
+      "finite_difference_t": 6.374552583116766e-05,
+      "numerical_derivative": -0.2614559445453971,
+      "relative_difference": 1.1999961427866523e-06
+    },
+    {
+      "epsilon": 0.25,
+      "bump_value_at_boundary": 3.137475099502783,
+      "mean_square_bump": 0.9999999999999997,
+      "observation_score_L2_squared": 1.3666272488879727,
+      "analytic_gradient_functional_derivative": -0.5229125165837971,
+      "derivative_over_score_norm": -0.44730525408539695,
+      "finite_difference_t": 7.968190728895958e-06,
+      "numerical_derivative": -0.5229118890907942,
+      "relative_difference": 1.1999961427866523e-06
+    },
+    {
+      "epsilon": 0.0625,
+      "bump_value_at_boundary": 6.274950199005566,
+      "mean_square_bump": 0.9999999999999997,
+      "observation_score_L2_squared": 1.3662989014170561,
+      "analytic_gradient_functional_derivative": -1.0458250331675942,
+      "derivative_over_score_norm": -0.8947179976270261,
+      "finite_difference_t": 9.960238411119948e-07,
+      "numerical_derivative": -1.0458237781815884,
+      "relative_difference": 1.1999961427866523e-06
+    },
+    {
+      "epsilon": 0.015625,
+      "bump_value_at_boundary": 12.549900398011133,
+      "mean_square_bump": 0.9999999999999997,
+      "observation_score_L2_squared": 1.3662783941330596,
+      "analytic_gradient_functional_derivative": -2.0916500663351885,
+      "derivative_over_score_norm": -1.7894494245575556,
+      "finite_difference_t": 1.2450298013899934e-07,
+      "numerical_derivative": -2.091647556363177,
+      "relative_difference": 1.1999961427866523e-06
+    },
+    {
+      "epsilon": 0.00390625,
+      "bump_value_at_boundary": 25.099800796022265,
+      "mean_square_bump": 0.9999999999999997,
+      "observation_score_L2_squared": 1.3662771124841067,
+      "analytic_gradient_functional_derivative": -4.183300132670377,
+      "derivative_over_score_norm": -3.5789005277243935,
+      "finite_difference_t": 1.5562872517374918e-08,
+      "numerical_derivative": -4.183295112726354,
+      "relative_difference": 1.1999961427866523e-06
+    }
+  ],
+  "exact_bump_squared_integral": "256/315",
+  "uniform_score_norm_squared_bounds": [
+    "4/3",
+    "100/63"
+  ],
+  "functional": "At policy theta=0, mu=.5+cZ1, v=(d/2)Z2, alpha=.5. Common action-reward perturbation t h_epsilon(Z1)Z2 keeps v fixed; derivative of the hard task-CVaR policy gradient is -d*h_epsilon(0)/(6c).",
+  "conclusion": "For this bounded Bernoulli contextual-bandit model with a rich conditional-reward nuisance, the gradient functional has no finite-L2 influence function: a bounded observation-score norm can yield an arbitrarily large functional derivative. Hence no regular asymptotically linear root-n estimator exists in that model.",
+  "contrast": "Task-CVaR value has the bounded influence function q-V + I{mu<=q}(R-q)/alpha at this on-policy distribution; the hard-gradient functional is different.",
+  "limits": [
+    "This is local semiparametric nonregularity, not a universal finite-sample minimax lower bound or a statement that no pointwise/superefficient estimator can exist.",
+    "The result does not cover a restricted finite-dimensional correctly specified reward model; such a model can admit root-n estimators.",
+    "It does not prohibit root-n gradient estimation when exact task means are given, when task gradients agree along the boundary, or under different observation oracles.",
+    "General necessity/sufficiency of zero conditional boundary variance requires additional regularity and is not established by this one witness.",
+    "The common reward perturbation is local within each fixed-epsilon regular submodel; the permitted neighborhood shrinks with epsilon, which is legitimate for the influence-function contradiction.",
+    "Novelty relative to semiparametric policy-gradient and conditional-risk literature remains unverified."
+  ]
+}

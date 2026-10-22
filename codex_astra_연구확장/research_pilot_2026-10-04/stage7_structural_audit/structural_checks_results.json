@@ -1,0 +1,1616 @@
+{
+  "status": "passed",
+  "created_utc": "2026-10-04T15:27:08.846567+00:00",
+  "checks": 165,
+  "model_scope": "Structural engineering only, no extra benchmark case or game optimal-value solve. H3 supplies the witness and H2 checks the requested boundary; general H>=3 is an analytical prefix argument. No H4 game is built or optimized.",
+  "counterexample": "B=1; t0: q=0,u=0 for both y0. At t1: q=y0, independent of y1. At intermediate later stages do not query; query at the final stage if budget remains. All controls are zero.",
+  "bit_order": [
+    "f(0,0)",
+    "f(0,1)",
+    "f(1,0)",
+    "f(1,1)"
+  ],
+  "signature_features": [
+    "query0_y0",
+    "query0_y1",
+    "R0",
+    "R1",
+    "Q00",
+    "Q01",
+    "Q10",
+    "Q11"
+  ],
+  "independent_normal_form": {
+    "projected_joint_pure_types": 64,
+    "query_types": 16,
+    "first_noquery_control_maps": 4,
+    "types": [
+      {
+        "trigger": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "no_query_controls": [
+          0,
+          0
+        ],
+        "signature": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "trigger": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "no_query_controls": [
+          0,
+          1
+        ],
+        "signature": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "trigger": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "no_query_controls": [
+          1,
+          0
+        ],
+        "signature": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "trigger": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "no_query_controls": [
+          1,
+          1
+        ],
+        "signature": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "trigger": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "no_query_controls": [
+          0,
+          0
+        ],
+        "signature": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "trigger": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "no_query_controls": [
+          0,
+          1
+        ],
+        "signature": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "trigger": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "no_query_controls": [
+          1,
+          0
+        ],
+        "signature": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "trigger": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "no_query_controls": [
+          1,
+          1
+        ],
+        "signature": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "trigger": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "no_query_controls": [
+          0,
+          0
+        ],
+        "signature": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "trigger": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "no_query_controls": [
+          0,
+          1
+        ],
+        "signature": [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "trigger": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "no_query_controls": [
+          1,
+          0
+        ],
+        "signature": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "trigger": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "no_query_controls": [
+          1,
+          1
+        ],
+        "signature": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "trigger": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "no_query_controls": [
+          0,
+          0
+        ],
+        "signature": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "trigger": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "no_query_controls": [
+          0,
+          1
+        ],
+        "signature": [
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "trigger": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "no_query_controls": [
+          1,
+          0
+        ],
+        "signature": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "trigger": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "no_query_controls": [
+          1,
+          1
+        ],
+        "signature": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "trigger": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "no_query_controls": [
+          0,
+          0
+        ],
+        "signature": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "trigger": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "no_query_controls": [
+          0,
+          1
+        ],
+        "signature": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "trigger": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "no_query_controls": [
+          1,
+          0
+        ],
+        "signature": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "trigger": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "no_query_controls": [
+          1,
+          1
+        ],
+        "signature": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "trigger": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "no_query_controls": [
+          0,
+          0
+        ],
+        "signature": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "trigger": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "no_query_controls": [
+          0,
+          1
+        ],
+        "signature": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "trigger": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "no_query_controls": [
+          1,
+          0
+        ],
+        "signature": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "trigger": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "no_query_controls": [
+          1,
+          1
+        ],
+        "signature": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "trigger": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "no_query_controls": [
+          0,
+          0
+        ],
+        "signature": [
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "trigger": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "no_query_controls": [
+          0,
+          1
+        ],
+        "signature": [
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "trigger": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "no_query_controls": [
+          1,
+          0
+        ],
+        "signature": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "trigger": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "no_query_controls": [
+          1,
+          1
+        ],
+        "signature": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "trigger": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "no_query_controls": [
+          0,
+          0
+        ],
+        "signature": [
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "trigger": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "no_query_controls": [
+          0,
+          1
+        ],
+        "signature": [
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "trigger": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "no_query_controls": [
+          1,
+          0
+        ],
+        "signature": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "trigger": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "no_query_controls": [
+          1,
+          1
+        ],
+        "signature": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "trigger": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "no_query_controls": [
+          0,
+          0
+        ],
+        "signature": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "trigger": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "no_query_controls": [
+          0,
+          1
+        ],
+        "signature": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "trigger": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "no_query_controls": [
+          1,
+          0
+        ],
+        "signature": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "trigger": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "no_query_controls": [
+          1,
+          1
+        ],
+        "signature": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "trigger": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "no_query_controls": [
+          0,
+          0
+        ],
+        "signature": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "trigger": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "no_query_controls": [
+          0,
+          1
+        ],
+        "signature": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "trigger": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "no_query_controls": [
+          1,
+          0
+        ],
+        "signature": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "trigger": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "no_query_controls": [
+          1,
+          1
+        ],
+        "signature": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "trigger": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "no_query_controls": [
+          0,
+          0
+        ],
+        "signature": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "trigger": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "no_query_controls": [
+          0,
+          1
+        ],
+        "signature": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "trigger": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "no_query_controls": [
+          1,
+          0
+        ],
+        "signature": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "trigger": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "no_query_controls": [
+          1,
+          1
+        ],
+        "signature": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "trigger": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "no_query_controls": [
+          0,
+          0
+        ],
+        "signature": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "trigger": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "no_query_controls": [
+          0,
+          1
+        ],
+        "signature": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "trigger": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "no_query_controls": [
+          1,
+          0
+        ],
+        "signature": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "trigger": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "no_query_controls": [
+          1,
+          1
+        ],
+        "signature": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "trigger": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "no_query_controls": [
+          0,
+          0
+        ],
+        "signature": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "trigger": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "no_query_controls": [
+          0,
+          1
+        ],
+        "signature": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "trigger": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "no_query_controls": [
+          1,
+          0
+        ],
+        "signature": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "trigger": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "no_query_controls": [
+          1,
+          1
+        ],
+        "signature": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "trigger": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "no_query_controls": [
+          0,
+          0
+        ],
+        "signature": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "trigger": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "no_query_controls": [
+          0,
+          1
+        ],
+        "signature": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "trigger": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "no_query_controls": [
+          1,
+          0
+        ],
+        "signature": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "trigger": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "no_query_controls": [
+          1,
+          1
+        ],
+        "signature": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "trigger": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "no_query_controls": [
+          0,
+          0
+        ],
+        "signature": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "trigger": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "no_query_controls": [
+          0,
+          1
+        ],
+        "signature": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "trigger": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "no_query_controls": [
+          1,
+          0
+        ],
+        "signature": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "trigger": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "no_query_controls": [
+          1,
+          1
+        ],
+        "signature": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "trigger": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "no_query_controls": [
+          0,
+          0
+        ],
+        "signature": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "trigger": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "no_query_controls": [
+          0,
+          1
+        ],
+        "signature": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "trigger": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "no_query_controls": [
+          1,
+          0
+        ],
+        "signature": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "trigger": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "no_query_controls": [
+          1,
+          1
+        ],
+        "signature": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "target_signature": [
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1
+    ],
+    "solver_status": 2,
+    "solver_message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+    "exact_integer_farkas_vector": [
+      1,
+      0,
+      0,
+      -1,
+      0,
+      1,
+      0,
+      -1,
+      0
+    ],
+    "all_column_slacks": [
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "target_slack": -1
+  },
+  "analytical_certificate": {
+    "inequalities": [
+      "Q1-Q0+R0<=1",
+      "Q0-Q1+R1<=1"
+    ],
+    "definitions": "For one fixed current y1, Rh is the own realization of q0=0,u0=0 after y0=h; Qh is its child realization for q1=1.",
+    "proof": "In type k, 0<=Rh_k<=lambda_k and Qh_k=f_k(1,y1)*Rh_k. Therefore Q1-Q0 <= sum_k f_k(1,y1)*(lambda_k-R0_k) <= 1-R0. Swap labels for the second inequality.",
+    "target_face_equality": "When R0=R1=1, nonnegativity forces Rh_k=lambda_k in every positive-mass type. Hence Q0=Q1 for the same current y1. The counterexample has Q0=0,Q1=1.",
+    "equality_face_signatures": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    "equality_farkas_vector": [
+      -1,
+      0,
+      1,
+      0
+    ]
+  },
+  "no_attack_history_probabilities_at_p_point_one": {
+    "y0=0,y1=0": "81/100",
+    "y0=0,y1=1": "9/100",
+    "y0=1,y1=0": "1/100",
+    "y0=1,y1=1": "9/100"
+  },
+  "finite_embedding_checks": [
+    {
+      "horizon": 3,
+      "current_y1": 0,
+      "realization_values": {
+        "R0": "1",
+        "Q0": "0",
+        "R1": "1",
+        "Q1": "1"
+      },
+      "inequality_left": "2",
+      "allowed_upper_bound": "1"
+    },
+    {
+      "horizon": 3,
+      "current_y1": 1,
+      "realization_values": {
+        "R0": "1",
+        "Q0": "0",
+        "R1": "1",
+        "Q1": "1"
+      },
+      "inequality_left": "2",
+      "allowed_upper_bound": "1"
+    }
+  ],
+  "general_horizon_statement": "For every H>=3, embed the same t0/t1 choices and postpone any unused single query until the final stage. Any mixture of f(t,y) triggers obeys the same inequality on this prefix, irrespective of its later trigger bits. The witness therefore remains outside the restricted class.",
+  "h2_boundary": {
+    "exact_realization_examples": 75,
+    "trigger_types": 4,
+    "general_representation": "For any two first-query probabilities p0,p1 choose lambda(b0,b1)=product_y p_y^b_y*(1-p_y)^(1-b_y). In every type copy the original full-history conditional control policy. Only one nonfinal query occurs, so the aggregate realization equals the original policy.",
+    "normalization_caveat": "This is an exact behavior representation only after forcing an unused query at the final stage. Before normalization, the original game also permits omitting that query.",
+    "value_preserving_normalization": "At the final stage with remaining budget, replace original query probability beta by q=1 and use beta*pi(u|queried answer x)+(1-beta)*pi(u|no query). This preserves conditional control and loss against every attacker, because the attacker already committed, information is free, and there is no future action."
+  },
+  "conclusion": "The private-trigger/full-history-control mixture is representationally strict for H>=3. This does not prove a positive optimal-value gap for the specified physical loss, nor necessity of a particular memory representation or a new research contribution.",
+  "original_source_hashes": {
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_pilot_2026-10-04\\stage5_exact_query_game\\game.py": "a15ef2fe37ca67cb45a8ee7232d803ca4a11777a340b1ec0be04e001309a1811",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_pilot_2026-10-04\\stage5_exact_query_game\\verify_game.py": "1bbae55c07d41a121458662c49b67c39ef0766c253af3cf27d78fa6ec70b3eff",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_pilot_2026-10-04\\stage7_structural_audit\\protocol.json": "39ad714f90db34bb86d22992c30f302fe02f67320eefaabcb5a40a8323207feb"
+  },
+  "verifier_sha256": "f9c15782eb31179bc9622242db830e4967d0453cc34ce3f350e962ae29d69f70"
+}

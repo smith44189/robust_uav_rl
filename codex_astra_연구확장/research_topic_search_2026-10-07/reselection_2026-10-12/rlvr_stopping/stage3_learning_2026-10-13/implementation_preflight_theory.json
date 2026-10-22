@@ -1,0 +1,77 @@
+{
+  "date": "2026-10-13",
+  "role": "Independent read-only implementation preflight; no learning executed by this audit",
+  "status": "passed_no_material_blocker_identified",
+  "checks": 448,
+  "maximum_error_by_check": {
+    "opposite_features": 0.0,
+    "unit_nuisance": 1.1102230246251565e-16,
+    "initial_mean": 5.551115123125783e-17,
+    "binary_subgroup_tables": 4.440892098500626e-16,
+    "absent_level_zero": 0.0,
+    "independent_objective": 2.7755575615628914e-17,
+    "finite_difference_gradient": 5.5737345294737395e-11,
+    "fresh_ratio_min": 0.0,
+    "fresh_ratio_max": 0.0,
+    "fresh_suppression": 0.0,
+    "binary_repeat_pointwise_loss": 2.42861286636753e-17,
+    "rloo_true_gradient": 3.608224830031759e-16
+  },
+  "source_hashes": {
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\reselection_2026-10-12\\rlvr_stopping\\stage3_learning_2026-10-13\\protocol.json": "06b6f4fbb251b1c371ff59e18527f970f7853fd1af893681145087e344411322",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\reselection_2026-10-12\\rlvr_stopping\\stage3_learning_2026-10-13\\learning_screen.py": "cecbea7475cb31e518734b8aef63b2ff543ae85ae91187e4a3c8bd90b34eec66",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\reselection_2026-10-12\\rlvr_stopping\\stage3_learning_2026-10-13\\freeze_selection.py": "51f113c16f02e1341788f052509a9eb176e9bceed2b2a8bcf75c6a4abe5bf54d",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\reselection_2026-10-12\\rlvr_stopping\\stage2_structure\\subgroup_loss.py": "df804e4b099d77dc7cde7629bc93e1446006bcf839e871cae80d56372c05ce8e"
+  },
+  "source_hashes_unchanged": true,
+  "test_details": {
+    "binary_coefficients": "Independent focal-response hypergeometric enumeration for n16/n32,K8.",
+    "gradient": "Central differences of an independently written Bernoulli-times-Gaussian full joint clipped objective, all ten methods, c0/1.5, fresh and displaced theta; absolute tolerance 1e-7.",
+    "clip": "Fresh ratios1 and no suppression; displaced policies exercise nonzero suppression. Exact clip-kink subgradient selection is not targeted by finite differences.",
+    "repeat_partition": "Explicit average of each randomized partition clipped loss agrees with clipped average binary advantages.",
+    "rloo": "Exact Binomial(32,p) expectation gives p*(1-p) fresh reward-gradient coefficient.",
+    "selection": "Read-only logic review, not execution of freeze_selection.py or confirmation."
+  },
+  "costs_original_protocol": {
+    "responses_per_arm": 32768,
+    "optimizer_updates_per_arm": 256,
+    "development_arms": 1600,
+    "development_responses": 52428800,
+    "confirmation_arms": 1280,
+    "confirmation_responses": 41943040,
+    "composite_response": "One Bernoulli and one Gaussian draw, including c0. Coupling between arms does not make responses free."
+  },
+  "verified_design": [
+    "Rank-three shared parameters with opposite prompt vectors rule out improving both members of a prompt pair by changing their common logit.",
+    "The nuisance is a sampled policy factor with correct Gaussian likelihood ratio and score, inside the same reward-sensitive parameter space.",
+    "Every method uses all32 responses, four inner updates and64 batches. Homogeneous groups remain in denominators and generation costs.",
+    "Old policy probabilities, rewards, advantages and partition membership remain frozen through all four inner updates.",
+    "Adam uses ascent, bias-corrected moments, then radial theta projection. Moment states remain unchanged by projection; this is the declared optimizer, not a constrained-Adam guarantee.",
+    "Method-specific LR tuning and non-U comparator selection use development seeds only; confirmation seeds are disjoint.",
+    "Four primary comparisons, paired seed differences and Bonferroni alpha=.05/4 are predeclared; Student t uncertainty is correctly labeled approximate.",
+    "Exact reward labels policies and selects on development; it does not determine sampled within-run updates or confirmation selection."
+  ],
+  "scope_caveats": [
+    "Gaussian scores and importance ratios are unbounded despite radius2. No bounded-score/ratio theorem is licensed; none is asserted.",
+    "Binary signs are fixed, so no separate signed-clipping benefit can be tested. The task screens practical utility of the existing subgroup reference.",
+    "First fresh gradient has all ratios1; clipped stale-data gradients at later inner epochs are not fresh unbiased reward gradients.",
+    "Fixed-K8 U-statistic target preservation is neither true reward-gradient preservation nor equality to ordinary partition Adam.",
+    "Aggregate reward gains may sacrifice opposite or difficult prompts. Report bottom-four and initial-hard-four metrics without uniform-robustness language.",
+    "Best tested LR/comparator is not a globally optimized method. Report grid-boundary selections and projection saturation.",
+    "Bonferroni protects the four predeclared approximate comparisons; extra candidates/endpoints or repeated outcome-dependent confirmation need separate treatment.",
+    "Local array-processing timings with concurrent workers do not establish LLM/GPU/token speedups. Lookup preprocessing is separate.",
+    "Passing the small-model gate licenses a stronger benchmark and novelty review, not an automatic publication topic."
+  ],
+  "development_grid_extension_review": {
+    "request": "After original1600 development runs, all Adam methods chose largest LR .1 and many c0 SGD methods chose3. Proposed addition for every method: Adam .3,1; SGD10,30, same8 development seeds; no confirmation outcomes seen.",
+    "verdict": "Acceptable exploratory development amendment before confirmation; preserve original protocol/results/selection and freeze v2 before confirmation.",
+    "fairness": "All candidate and comparator methods receive the same two additional rates; final selection is among seven tested rates, retaining all prior development data.",
+    "projection": "Large rates can make nearly every update hit radius2. Then results reflect direction, momentum and time-to-boundary as well as estimator variance. Report projection frequency, final norm, final reward and AUC. A shared boundary/ceiling is not evidence of a variance mechanism.",
+    "scope": "This JSON did not inspect the yet-to-be-provided v2 runner/protocol. Any remaining best-rate grid boundary must be reported rather than silently extending selected methods."
+  },
+  "minor_provenance_observation": "references.json is not in producer source_hashes. Freeze/check it in the independent artifact manifest before confirmation; source/protocol/development-results are already checked.",
+  "engineering_note": "The initial audit shell invocation failed before reading scientific sources because PowerShell pipeline encoding replaced Korean path characters. The successful invocation resolves the same directory using an ASCII glob; no scientific values/tolerances changed.",
+  "files_written": [
+    "implementation_preflight_theory.json"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "date": "2026-10-05",
+  "stage": 8,
+  "status_at_creation": "frozen_before_experimental_outcomes",
+  "question": "Does attacker optimization error cause harmful defender updates, and is the observed problem already addressed by standard learning dynamics in a small controlled setting?",
+  "scope": "Formula-level exact-gradient checks of finite fully observed zero-sum games. Not official-code reproduction, sampled RL, PPO, UAV, or a novel algorithm.",
+  "objective": "min_x max_y (1-gamma) E_rho sum_t gamma^t R(s_t,a_t,b_t)",
+  "games": [
+    {"id": "matrix_matching", "states": 1, "gamma": 0, "matrix": [[1,-1],[-1,1]]},
+    {"id": "matrix_biased", "states": 1, "gamma": 0, "matrix": [[0.7,-0.8],[-0.3,0.6]]},
+    {"id": "markov_dense_1701", "states": 3, "gamma": 0.9, "seed": 1701, "sticky": 0},
+    {"id": "markov_dense_1702", "states": 3, "gamma": 0.9, "seed": 1702, "sticky": 0},
+    {"id": "markov_sticky_2701", "states": 3, "gamma": 0.9, "seed": 2701, "sticky": 0.8},
+    {"id": "markov_sticky_2702", "states": 3, "gamma": 0.9, "seed": 2702, "sticky": 0.8}
+  ],
+  "random_game_generation": "NumPy default_rng(seed); R uniform[-1,1] shape(S,2,2), P Dirichlet(ones(S)) shape(S,2,2,S), P=(1-sticky)*P+sticky*self_transition; rho uniform.",
+  "initializations": [{"id":"uniform","probabilities":"both policies [0.5,0.5] in each state"},{"id":"perturbed","seed":901,"probabilities":"independent uniform[0.15,0.85] first-action probabilities, reinitialized same seed per game"}],
+  "defender_step_sizes": [0.02,0.1,0.5],
+  "methods": [
+    {"id":"gda_r1","kind":"simultaneous","attacker_rate_ratio":1,"oracle_calls_per_round":1},
+    {"id":"gda_r4","kind":"simultaneous","attacker_rate_ratio":4,"oracle_calls_per_round":1},
+    {"id":"gda_r16","kind":"simultaneous","attacker_rate_ratio":16,"oracle_calls_per_round":1},
+    {"id":"alternating_k4","kind":"four_attacker_updates_then_one_defender_update","attacker_rate_ratio":1,"oracle_calls_per_round":5},
+    {"id":"eg_r1","kind":"extragradient","attacker_rate_ratio":1,"oracle_calls_per_round":2},
+    {"id":"eg_r4","kind":"extragradient","attacker_rate_ratio":4,"oracle_calls_per_round":2}
+  ],
+  "budget": {"joint_policy_gradient_calls":600,"checkpoint_every_calls":30,"each_call":"one forward value solve plus one adjoint occupancy solve, returns gradients for both players; unused gradient in alternating counted honestly", "not_matched":"wall time, projections, environment interactions, optimized one-sided oracle cost; H1 permits cached inner gradient and cheap exact BR"},
+  "planned_runs":216,
+  "projection": "Euclidean row-simplex projection; for two actions new first probability clip(p0 + sign*eta*(g0-g1)/2,0,1).",
+  "reference": "2x2 Shapley contraction with residual/(1-gamma) error bound; exact attacker BR by exhaustive deterministic stationary policies, checked independently by Bellman optimality.",
+  "primary_metric": "mean exact robust risk minus minimax reference over all PRE-update defender iterates (uniform random iterate, sampled policy known to attacker). Also final robust risk. These are separate from robust risk of arithmetic mean stationary policy.",
+  "secondary_metric": "robust risk of mean pre-update per-state policy; general Markov games have no asserted policy-average guarantee.",
+  "diagnosis": "At each common checkpoint, compare a proposed same-size defender step under current attacker and under exact BR at the SAME defender policy; positive approximate-risk delta and nonpositive exact-risk delta is lag-specific harmful-step witness. Both increasing is not assigned to lag alone.",
+  "diagnostic_threshold": 1e-10,
+  "evaluation_only": "BR enumeration, game value, oracle gaps, counterfactual steps and checkpoint evaluations cannot affect training, stopping, step sizes, or method choice.",
+  "analysis": "Report every game, start, step size, method. No significance claims across hand-chosen games, no post-hoc hyperparameter winner as new method, no nominal reward-only selection.",
+  "decision_gate": "Existence of lag is insufficient for novelty. Proceed to sampled multi-step RL only if a precise gap beyond known time-scale/extragradient/adaptive-inexact optimization results and a non-oracle implementable mechanism are articulated. Otherwise mark broad adaptive-attacker idea insufficient, preserving narrow unresolved questions.",
+  "upstream": "All stages1-7 immutable; no original UAV code edits; no server or GPU jobs."
+}

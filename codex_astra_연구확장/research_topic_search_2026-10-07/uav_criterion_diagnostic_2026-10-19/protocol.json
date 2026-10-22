@@ -1,0 +1,40 @@
+{
+  "stage": "UAV fixed policy bank criterion diagnostic",
+  "created_date": "2026-10-19",
+  "status": "frozen before computing selection scores",
+  "policy_bank": "All 20 selected checkpoints from phase6_fourarm_full_s{1..5}_20260911/evaluation_operational/selection.json; no failed seed exclusion and no legacy policy pooling",
+  "development_data": "Previously reported test episodes; now development data for this new question, not a new holdout",
+  "scenarios": ["clean", "uniform", "delayed", "reverse"],
+  "features": ["mission_miss", "operational_failure", "bounded_failure_corrected_cost"],
+  "operational_failure": "terminated OR NOT took_off",
+  "bounded_failure_corrected_cost": "1 for operational failure; otherwise J_user / (J_user + cost_scale). This defines a new bounded episode loss, not reconstructed full-horizon J_user.",
+  "main_cost_scale": 28000.0,
+  "cost_scale_rationale": "The existing simulator's termination penalty; not fitted to selection results",
+  "sensitivity_cost_scales": [14000.0, 28000.0, 56000.0],
+  "weight_sets": {
+    "balanced": [[0.6,0.2,0.2],[0.2,0.6,0.2],[0.2,0.2,0.6]],
+    "full_simplex": [[1,0,0],[0,1,0],[0,0,1]]
+  },
+  "weight_set_interpretation": "Explicit diagnostic assumptions. No expert elicitation or established raw Pearson correlation uncertainty set is claimed. Maximizing a linear expression over these convex hulls is attained at a listed vertex.",
+  "main_weight_set": "balanced",
+  "loss": "L(i,s,w) = w dot mean_target(feature(i,s,target))",
+  "maximin_loss": "max_(s,w) L(i,s,w)",
+  "common_reward_regret": "max_(s,w) [L(i,s,w) - min_j L(j,s,w)] with same scenario and reward weights for candidate and comparator",
+  "selectors": ["proxy_mean_J", "failure_corrected_mean_cost", "maximin", "common_reward_regret", "mission_first"],
+  "mission_first": "highest scenario-average mission success, then lowest operational failure, then lowest mean J_user",
+  "numeric_tie_rule": "Among objective ties within 1e-12, lowest mean J_user then lexicographic policy id",
+  "policy_class": "20 pure policies, not policy mixtures and not all continuous UAV policies",
+  "fresh_evaluation": {
+    "gate": "Run fresh evaluation only if main selectors differ. Evaluate all unique policies selected by the five main selectors, without retraining.",
+    "seed_start": 19610000,
+    "target_count": 20,
+    "same_targets_and_scripted_attacks": true,
+    "source": "Frozen evaluator and environment under experiments/phase6_fourarm_full_s1_20260911/source",
+    "primary_comparison": "common_reward_regret versus mission_first, paired by target across the four scenarios",
+    "scope": "Selected-policy held-out check. It does not estimate the full-bank held-out oracle regret.",
+    "interval": "Paired target-cluster percentile bootstrap, 10000 resamples, seed 20261019; 20 independent target clusters, four scenarios per cluster",
+    "descriptive_gate": "At least +5 percentage points mission success versus mission_first and no higher operational failure is a practically promising signal; intervals and all other metrics must also be reported. This gate alone is not proof of superiority."
+  },
+  "no_go": "Same selection as simple mission-first, unstable selection over predeclared sensitivity, benefit explained by early-failure cost or no practically promising held-out difference. Do not tune weights or train a combined H_inf/barrier agent to rescue a negative diagnostic.",
+  "nonclaims": ["No UAV safety certificate", "No H_inf gain certificate", "No log-barrier benefit", "No validation of the raw-Pearson R-versus-G theorem in this task", "No new training seeds"]
+}

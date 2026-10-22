@@ -1,0 +1,61 @@
+pybullet build time: Jan 29 2025 23:16:28
+/home/user/Minsuk/gym-pybullet-drones/gym_pybullet_drones/envs/BaseAviary.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+[INFO] BaseAviary.__init__() loaded parameters from the drone's .urdf:
+[INFO] m 0.027000, L 0.039700,
+[INFO] ixx 0.000014, iyy 0.000014, izz 0.000022,
+[INFO] kf 3.160000e-10, km 7.940000e-12,
+[INFO] t2w 2.250000, max_speed_kmh 30.000000,
+[INFO] gnd_eff_coeff 11.368590, prop_radius 0.023135,
+[INFO] drag_xy_coeff 0.000001, drag_z_coeff 0.000001,
+[INFO] dw_coeff_1 2267.180000, dw_coeff_2 0.160000, dw_coeff_3 -0.110000
+/home/user/anaconda3/envs/drones/lib/python3.10/site-packages/gymnasium/spaces/box.py:235: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/home/user/anaconda3/envs/drones/lib/python3.10/site-packages/gymnasium/spaces/box.py:305: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/v20_true/checkpoints/selected.pt  (it=1000338)
+
+=== RDDPG_s1 ===
+  모서리                 비용     정상상태 yaw[°]    |yaw|표준편차  bias[m]  초과(bias−‖μ‖)
+  (1, 1, 1)        24.30         39343.0       1117.0    1.475         0.029
+  (1, 1, -1)       25.39         39074.1        879.1    1.553         0.107
+  (1, -1, 1)       39.49         36054.9       4137.1    2.112         0.666
+  (1, -1, -1)      39.63         36229.8       3985.2    2.160         0.715
+  (-1, 1, 1)       10.14         38170.0       1783.5    0.673        -0.773
+  (-1, 1, -1)      10.96         37820.1       1957.5    0.772        -0.674
+  (-1, -1, 1)      23.46         33421.7       3328.1    1.783         0.337
+  (-1, -1, -1)     23.51         33555.7       3908.3    1.799         0.353
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/v20_true_s3/checkpoints/selected.pt  (it=850220)
+
+=== RDDPG_s3 ===
+  모서리                 비용     정상상태 yaw[°]    |yaw|표준편차  bias[m]  초과(bias−‖μ‖)
+  (1, 1, 1)        33.10         49643.1        832.0    1.890         0.444
+  (1, 1, -1)       29.74         49364.1       1026.6    1.781         0.335
+  (1, -1, 1)       35.93         49444.0        715.6    2.039         0.593
+  (1, -1, -1)      30.43         48990.2       1181.4    1.954         0.509
+  (-1, 1, 1)       15.84         51327.9        943.3    1.141        -0.305
+  (-1, 1, -1)      11.78         51498.8       1139.5    0.913        -0.533
+  (-1, -1, 1)      22.38         51297.9        827.9    1.377        -0.069
+  (-1, -1, -1)     19.36         51196.9       1089.2    1.254        -0.191
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/v20_td3/checkpoints/selected.pt  (it=1000529)
+
+=== TD3_s1 ===
+  모서리                 비용     정상상태 yaw[°]    |yaw|표준편차  bias[m]  초과(bias−‖μ‖)
+  (1, 1, 1)        18.44          -224.5        617.8    1.352        -0.094
+  (1, 1, -1)       19.76          -113.5        384.0    1.417        -0.029
+  (1, -1, 1)       12.78           -55.1        208.9    1.091        -0.355
+  (1, -1, -1)      14.76           -50.9        202.5    1.183        -0.263
+  (-1, 1, 1)       29.24          -252.6       1027.6    1.805         0.359
+  (-1, 1, -1)      28.59           -79.3        393.9    1.765         0.319
+  (-1, -1, 1)      24.32           -42.4        200.3    1.615         0.169
+  (-1, -1, -1)     25.58            -3.2          1.9    1.646         0.200
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/phase1_rddpg_v3/checkpoints/rddpg_final.pt  (it=425935)
+
+=== phase1_RDDPG(학습전) ===
+  모서리                 비용     정상상태 yaw[°]    |yaw|표준편차  bias[m]  초과(bias−‖μ‖)
+  (1, 1, 1)        23.94         50479.6        924.1    1.430        -0.016
+  (1, 1, -1)       24.90         50269.3        921.9    1.453         0.007

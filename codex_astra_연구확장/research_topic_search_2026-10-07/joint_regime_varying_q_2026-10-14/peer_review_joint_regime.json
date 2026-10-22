@@ -1,0 +1,85 @@
+{
+  "date": "2026-10-15",
+  "reviewer": "/root/literature",
+  "status": "passed",
+  "document": "anisotropic_transfer.md",
+  "proof_sha256": "bbdd995ac83ad3da249d412c9b39eeb9a36ff60c829be4d881f272447cb8ef3c",
+  "material_blockers": [],
+  "read_scope": "Entire analytic proof, Sections 1-6; independent algebra, comparator and statistical-scope review. Existing nearcritical proof dependencies were independently reviewed in the prior stage. The current numerical checker was read as supporting metadata, not rerun.",
+  "upper_review": [
+    {
+      "section": "1",
+      "assessment": "epsilon_g is correctly defined as ambient row-L1 model error, not an orthogonal tangent coordinate. e_n is the intrinsic difference of the critical scalar. Bounds for actual occupancy, whitening, normalization, axis and transverse displacement are explicitly inherited. The theorem does not grant the learner access to true q or s."
+    },
+    {
+      "section": "2",
+      "assessment": "For positive alpha, the scalar representation f(s,alpha,e) is valid. The alpha derivative is bounded by kappa/c_minus plus 2*B_ell*norm(e)/a0; the e derivative by 2*B_ell*norm(e)/(s_minus*a0). Including c=sqrt(1-s^2), the s derivative is at most alpha*(ell*s/c+B_ell)<=Z/c_minus. This justifies a first-order e_n term without treating c as fixed."
+    },
+    {
+      "section": "2",
+      "assessment": "Integration along the scalar-coordinate segment is legitimate even when that segment is not itself a feasible model. Endpoint displacement bounds retain the positive-alpha region. The kappa*L_alpha*epsilon_g/c_minus term equals (L_alpha/Z)*b*epsilon_g and is absorbed using b<=sqrt(t+b) for t+b<=1. Taking the minimum with uniform L_F*epsilon_g is valid. Both errors vanish for identical models."
+    },
+    {
+      "section": "3",
+      "assessment": "The forward nominal beta-optimum and reverse true eta-optimum transfers have the needed global-optimum axial floors. Delta<=eta-b makes beta>=b, the occupancy mixing weight 2*Delta/(eta+Delta-b) valid, and eta+Delta+b<=2*eta<=1. Convexity of full regret and concavity of safety retain R_eta^*(P), without substituting a ray comparator or mixing action probabilities as if they were occupancies."
+    },
+    {
+      "section": "4",
+      "assessment": "With b<=rho*eta and Delta<=rho_D*eta, the mixing cost is bounded by H*Delta/sqrt(eta). The epsilon_g^2 term reduces to k_t*sqrt(eta)*epsilon_g, yielding C_t*epsilon_g+H*C_n*e_n/sqrt(eta)+xi. The stated root-sample sufficient resolutions and prior-width threshold follow conditionally. Using shared observations needs one joint confidence event, not independent data for the two errors."
+    }
+  ],
+  "lower_review": [
+    {
+      "section": "5",
+      "assessment": "The parameter construction obeys 0<phi2<phi1<=eta/100 when epsilon<=3*sqrt(eta)/40000. Its class depends on eta and its hard pair depends on eta and epsilon. The unknown-model, adaptive-row-query and almost-sure stopping assumptions are stated."
+    },
+    {
+      "section": "5.1",
+      "assessment": "The two-dimensional occupancy kernel representation and fourth-coordinate facet imply alpha<=tau*(1+e). For positive alpha, squaring the lower-endpoint safety inequality gives the stated W_phi exactly; full-interval safety is equivalent here because x>0 makes F_r increasing for positive r. W_phi is increasing on the needed range."
+    },
+    {
+      "section": "5.1",
+      "assessment": "H has a negative constant and positive quadratic leading coefficient, so it has one positive root. The declared numerical envelopes imply H(sqrt(eta))<0<H(2*sqrt(eta)). The facet root and the e=.1 witness satisfy all occupancy-coordinate inequalities. The derivative bounds f_h'>.2 on [0,e_star] and >.15 on [0,.1] follow from a_h>.3, tau>.8 and s>.70."
+    },
+    {
+      "section": "5.1",
+      "assessment": "For every safe policy with alpha>tau, its e is positive; W monotonicity and the facet inequality imply H(e)<=0 and hence e<=e_star. Increasing F_h in alpha bounds its utility by f_h(e_star). For alpha<=tau, including negative alpha, F_h<=a_h*tau. This establishes h-optimality over all stationary safe occupancies rather than only the constructed facet."
+    },
+    {
+      "section": "5.1",
+      "assessment": "The root policy is Pareto efficient because greater alpha forces greater positive e and greater y. The established endpoint reduction therefore applies to this policy. V_ell=0, its low deficit is eta, and the feasible e=.1 witness gives a high deficit above .0147>eta. Together with the h-deficit lower bound for every candidate, this proves the exact full eta-safe regret optimum. No endpoint reduction is assumed for arbitrary outputs."
+    },
+      {
+      "section": "5.2",
+      "assessment": "Epsilon-optimal safe outputs must have alpha>tau and e in [e_star-5*epsilon,e_star]. At the positive root, H_phi>=1 and 0<H_e<=5*sqrt(eta), so the two roots differ by at least 20*epsilon. The transition Lipschitz and discounted-occupancy bounds give same-policy e transport at most 16*Delta_phi<=1.6*epsilon. The fixed-alternative output event thus separates all successful stationary stochastic policies, including randomized selection by the learner."
+    },
+    {
+      "section": "5.3",
+      "assessment": "Each ordered Bernoulli row KL is at most Delta_phi^2/.09<120000*eta*epsilon^2. Standard stopped adaptive change of measure yields the stated expected total-query bound in each hard model. The all-policy conclusion is analytic; a finite numerical policy mesh is not used as a substitute."
+    },
+    {
+      "section": "5.3",
+      "assessment": "The narrow tube obeys kappa<=eta/(100*sqrt(2)) and b<eta/50. The own-critical ray is already eta-safe, so the mechanism differs from the preceding unsafe-ray axial-cap family. Affine reward scale .2 changes the denominator to 15000000*eta_real*epsilon_real^2 and the tolerance ranges exactly as written."
+    }
+  ],
+  "joint_scope_verdict": "The narrow-tube lower matches the conditional upper's eta^-1*epsilon^-2 dependence in the explicitly stated regime epsilon<=3*sqrt(eta)/40000, where that term dominates eta^-2 and the ambient term. This is a class-restricted statistical comparison with optimization and valid-inference conditions, not a complete arbitrary-MDP minimax theorem or an efficient general algorithm.",
+  "prior_scope_verdict": "The derivative integration, occupancy interpolation, convex sensitivity and KL information inequality are standard. The document does not claim their novelty or a new generic exponent. The explicit proxy-functional joint-regime characterization requires further publication-novelty comparison, as recorded in literature_joint_regime.json.",
+  "numerical_metadata": {
+    "source": "anisotropic_transfer_checks.json",
+    "status": "passed",
+    "reported_checks": 49102,
+    "reported_lower_arithmetic_digits": 90,
+    "reported_lower_hard_pairs": 16,
+    "reported_additional_environment_observations": 0,
+    "checker_proof_hash_matches_reviewed_document": true,
+    "independently_rerun_in_this_review": false
+  },
+  "limits": [
+    "No new observations, experiments or optimizer runs were performed in this review.",
+    "The separate varying-q model-confidence implementation and fresh learning run are not certified by this analytic review.",
+    "The proof's inference, class-preserving model estimation, global optimization and geometric-floor conditions remain substantive requirements.",
+    "Neither history-dependent deployed policies nor hidden deployment mixtures are covered by the stated lower bound.",
+    "Publication novelty and practical usefulness of the large general upper-bound constants remain unconfirmed."
+  ],
+  "modifications": "Only this new peer_review_joint_regime.json; the proof, checker and previous artifacts were not changed."
+}

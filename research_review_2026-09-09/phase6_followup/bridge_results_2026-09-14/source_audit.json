@@ -1,0 +1,50 @@
+{
+  "caveat": "before/ is the review backup, not a proven immutable snapshot of every historical training run.",
+  "files": {
+    "train_phase2.py": {
+      "before_sha256": "3e0886e81269e776f88a13cea2fbda2cd101c09d20017fd802faec9e1c7f3bcb",
+      "snapshot_sha256": "11120caab62a485faaefbc827d2baecf91033c12547454be6c9e0f4dd2e41d9b"
+    },
+    "train_phase2_td3.py": {
+      "before_sha256": "ae1f93ce0aa35373aa8d12b9a1499070cb49ad6c37e4e58f3f5e8645f5c89487",
+      "snapshot_sha256": "2efe91b590755324b72cce6d475bc2785ccd89c1598f16d2e66b0a808a44055b"
+    },
+    "rddpg_asym.py": {
+      "before_sha256": "9f8e7bf6d9adb95dbc3eb2e16216a2a60f7c4c8a2568609453c7abd67a954f6d",
+      "snapshot_sha256": "9083e5fc0e74ea561b9a5e028cbff6c1099606fd74d2f28f6484a575bc468039"
+    },
+    "td3_baseline.py": {
+      "before_sha256": "7064364774eba4f896ea1ce8281afb8bcd43e453b5b770444f25e09b3e4d97f3",
+      "snapshot_sha256": "7ddf41cac1ed07e49a26ecac4b15f854b61dd56fdca21d9e83ba8aad4c99e26d"
+    },
+    "jamming_drone_env.py": {
+      "before_sha256": "aa3aaa0518f8c7b0fa28565b8069e7177bff3f835f338868d583c3c9a3ffb6db",
+      "snapshot_sha256": "df633c701517436ccc0f47919d5ae0193d347601b69ba3fe633f313799590af7"
+    }
+  },
+  "environment_projection": {
+    "transitions": 30000,
+    "max_abs_error": 0.0,
+    "bitwise_equal": true,
+    "scope": "saved pre-review NumPy integration vs current helper, with legacy/cube/no box"
+  },
+  "environment_changed_methods": [
+    "_integrate_mu"
+  ],
+  "inactive_residual_wrapper": {
+    "float32_max_error": 5.960464477539063e-08,
+    "nonidentical_values": 34294,
+    "total_values": 100000,
+    "scope": "synthetic actor outputs; not evidence of a performance cause"
+  },
+  "historical_final_update_ranges": {
+    "historical": [
+      2000004,
+      2000585
+    ],
+    "current": [
+      2000000,
+      2000000
+    ]
+  }
+}

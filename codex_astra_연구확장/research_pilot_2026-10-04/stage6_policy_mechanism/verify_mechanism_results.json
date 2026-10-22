@@ -1,0 +1,3273 @@
+{
+  "status": "passed",
+  "created_utc": "2026-10-04T15:06:14.294551+00:00",
+  "absolute_tolerance": 1e-07,
+  "checks": 297580,
+  "maximum_observed_numerical_difference": 2.886579864025407e-15,
+  "maximum_errors_by_check": {
+    "Independent chance-weighted terminal payoff matrix": 2.220446049250313e-16,
+    "Defender realization constraints": 0.0,
+    "Defender root flow": 0.0,
+    "Attacker realization constraints": 0.0,
+    "Attacker root flow": 0.0,
+    "Existing reference value unchanged": 0.0,
+    "Original deterministic schedule reference": 0.0,
+    "Primal realization feasibility": 9.992007221626409e-16,
+    "Dual realization feasibility": 5.273559366969494e-16,
+    "Independent primal inequality violation": 7.19910242530375e-17,
+    "Independent dual inequality violation": 1.1102230246251565e-16,
+    "Primal/dual nonnegativity violation": 0.0,
+    "Independent saddle gap": 1.1102230246251565e-16,
+    "Independent realization-plan payoff": 1.1102230246251565e-16,
+    "Saved solver value": 0.0,
+    "Behavioral probability normalization": 2.886579864025407e-15,
+    "Independent recursive full-state attacker best response": 1.1102230246251565e-16,
+    "Explicit controller retains its declared query module": 0.0,
+    "Fixed-policy defender flow": 0.0,
+    "Fixed-policy saved response flow": 0.0,
+    "Fixed-policy saved response payoff": 1.1102230246251565e-16,
+    "Fixed-policy independent recursive best response": 1.1102230246251565e-16,
+    "Reported full-optimum excess": 0.0,
+    "Non-stopping alarm rules spend exactly B queries": 0.0,
+    "B1 alarm and stop query constraints identical": 0.0,
+    "B1 alarm and stop policy values coincide": 0.0,
+    "B2 late alarm is fixed schedule [1,2] on every own-reachable history": 2.220446049250313e-16,
+    "B2 late-alarm optimized value equals fixed [1,2]": 0.0,
+    "Private-mixture weights sum to one": 0.0,
+    "Private-mixture aggregate realization": 0.0,
+    "Private-mixture weighted flow": 2.220446049250313e-16,
+    "Private-mixture schedule restrictions": 0.0,
+    "Expanded mixture ordering": 0.0,
+    "Independent mixture primal flow": 2.220446049250313e-16,
+    "Shared original attacker flow": 1.1102230246251565e-16,
+    "Independent mixture primal inequality": 1.3877787807814457e-17,
+    "Independent mixture dual inequality": 1.1102230246251565e-16,
+    "Independent mixture saddle gap": 1.1102230246251565e-16,
+    "Saved private-mixture value": 0.0,
+    "Original-game aggregate payoff": 1.1102230246251565e-16,
+    "Original-game aggregate flow": 2.220446049250313e-16,
+    "Private-mixture independent recursive best response": 5.551115123125783e-17
+  },
+  "elapsed_seconds": 1.2784313999582082,
+  "manifest_files": 181,
+  "frozen_stage5_reference": {
+    "verifier_sha256": "1bbae55c07d41a121458662c49b67c39ef0766c253af3cf27d78fa6ec70b3eff",
+    "prior_report_sha256": "2d5118748b755fff482fdd3c4237e0879ea9ed9ce8f1db2c02db1798bbf61081",
+    "game_sha256": "a15ef2fe37ca67cb45a8ee7232d803ca4a11777a340b1ec0be04e001309a1811",
+    "stage5_primary_artifacts": 328,
+    "stage5_mixture_artifacts": 22
+  },
+  "stage6_source_hashes": {
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_pilot_2026-10-04\\stage6_policy_mechanism\\rules.py": "f00c98a08e4c6f9ffb59ec6c7128b479acd509a294f44de35f9cc793aa0098a6",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_pilot_2026-10-04\\stage6_policy_mechanism\\run_mechanism.py": "fd95db5aaf1608966f6c71693a48c9d36de4243b0e00792d7d9b227bfaf50f77",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_pilot_2026-10-04\\stage6_policy_mechanism\\protocol.json": "b27648531e884f44119cf535e22754ee8b95c2a5bdd7042f7da049ebfbffbe94",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_pilot_2026-10-04\\stage5_exact_query_game\\game.py": "a15ef2fe37ca67cb45a8ee7232d803ca4a11777a340b1ec0be04e001309a1811",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_pilot_2026-10-04\\stage5_exact_query_game\\baselines.py": "2aa68df4a9fc597d56fd8296ab4144c64a28c2783b7301485ba96e472279babd",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_pilot_2026-10-04\\stage5_exact_query_game\\mixed_schedule.py": "b7dccc11bc9d579351c34adc06aa94652c6c51f8baad5fea301f67b54fdbfc24"
+  },
+  "cases": [
+    {
+      "case_id": "h3_p10_uniform_c1_b1",
+      "split": "existing",
+      "spec": {
+        "horizon": 3,
+        "p": 0.1,
+        "weights": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "attack_budget": 1,
+        "query_budget": 1,
+        "control_cost": 0.05,
+        "initial_support": null,
+        "initial_observation": null
+      },
+      "information": {
+        "construction": {
+          "terminal_paths": 1024,
+          "chance_nodes": 161,
+          "defender_infos": 456,
+          "attacker_infos": 322,
+          "payoff_nonzeros": 1008
+        },
+        "certificate_information_audit": {
+          "queried_certificate_infos": 144,
+          "uncertified_infos": 312
+        }
+      },
+      "reference_checks": {
+        "full_history_optimal": {
+          "value": 0.2007599934584025,
+          "source_sha256": "167ed5e843d370a8520c5350823fb7581693c91307653aaf91c511a125063046",
+          "previously_verified": true
+        },
+        "private_fixed_mixture": {
+          "value": 0.20138396624472577,
+          "source_sha256": "9e1305f984310f57ddfe78912caa3eedfc72b147968a325ab648853534d76b5f",
+          "previously_verified": true
+        }
+      },
+      "full_history_optimum": 0.2007599934584025,
+      "private_fixed_mixture": 0.20138396624472577,
+      "methods": {
+        "alarm": {
+          "optimal_control": {
+            "upper": 0.20355238095238098,
+            "lower": 0.20355238095238098,
+            "independent_best_response": 0.20355238095238098,
+            "primal_inequality_violation": 2.0816681711721685e-17,
+            "dual_inequality_violation": 4.163336342344337e-17,
+            "recursive_stats": {
+              "cached_subproblems": 58,
+              "node_visits": 58,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.13652295700889053,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_certificate_control": {
+            "independent_best_response": 0.21165,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.19,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_drop_certificate": {
+            "independent_best_response": 0.36555000000000004,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 1.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          }
+        },
+        "late_alarm": {
+          "optimal_control": {
+            "upper": 0.2761348119369643,
+            "lower": 0.2761348119369643,
+            "independent_best_response": 0.2761348119369644,
+            "primal_inequality_violation": 6.591949208711867e-17,
+            "dual_inequality_violation": 2.7755575615628914e-17,
+            "recursive_stats": {
+              "cached_subproblems": 73,
+              "node_visits": 73,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.9827675011533885,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_certificate_control": {
+            "independent_best_response": 0.2922,
+            "recursive_stats": {
+              "cached_subproblems": 45,
+              "node_visits": 45,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.18000000000000002,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_drop_certificate": {
+            "independent_best_response": 0.3701,
+            "recursive_stats": {
+              "cached_subproblems": 45,
+              "node_visits": 45,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 1.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          }
+        },
+        "alarm_stop_certified": {
+          "optimal_control": {
+            "upper": 0.20355238095238098,
+            "lower": 0.20355238095238098,
+            "independent_best_response": 0.20355238095238098,
+            "primal_inequality_violation": 2.0816681711721685e-17,
+            "dual_inequality_violation": 4.163336342344337e-17,
+            "recursive_stats": {
+              "cached_subproblems": 58,
+              "node_visits": 58,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.13652295700889053,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_certificate_control": {
+            "independent_best_response": 0.21165,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.19,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_drop_certificate": {
+            "independent_best_response": 0.36555000000000004,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 1.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          }
+        }
+      },
+      "values": {
+        "alarm": {
+          "optimal_control": 0.20355238095238098,
+          "simple_certificate_control": 0.21165000000000003,
+          "simple_drop_certificate": 0.3655500000000001
+        },
+        "late_alarm": {
+          "optimal_control": 0.2761348119369643,
+          "simple_certificate_control": 0.29220000000000007,
+          "simple_drop_certificate": 0.3701000000000001
+        },
+        "alarm_stop_certified": {
+          "optimal_control": 0.20355238095238098,
+          "simple_certificate_control": 0.21165000000000003,
+          "simple_drop_certificate": 0.3655500000000001
+        }
+      },
+      "simple_certificate_fraction_of_mixture_gap_closed": {
+        "alarm": -16.452694701265095,
+        "late_alarm": -145.54486308674674,
+        "alarm_stop_certified": -16.452694701265095
+      },
+      "diagnostic_caveat": "Within-case posthoc mechanism decomposition; a negative recovered fraction is retained, and a zero reference gap has no defined recovery fraction."
+    },
+    {
+      "case_id": "h3_p10_uniform_c1_b2",
+      "split": "existing",
+      "spec": {
+        "horizon": 3,
+        "p": 0.1,
+        "weights": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "attack_budget": 1,
+        "query_budget": 2,
+        "control_cost": 0.05,
+        "initial_support": null,
+        "initial_observation": null
+      },
+      "information": {
+        "construction": {
+          "terminal_paths": 1792,
+          "chance_nodes": 209,
+          "defender_infos": 864,
+          "attacker_infos": 418,
+          "payoff_nonzeros": 1764
+        },
+        "certificate_information_audit": {
+          "queried_certificate_infos": 344,
+          "uncertified_infos": 520
+        }
+      },
+      "reference_checks": {
+        "full_history_optimal": {
+          "value": 0.09472592612934978,
+          "source_sha256": "08310f262c4711c4733f9c0e6c398c87f1c92982c00bc49d9b48e2fdf2b292c1",
+          "previously_verified": true
+        },
+        "private_fixed_mixture": {
+          "value": 0.0958984374999999,
+          "source_sha256": "0303330ac0d8f115570ce1855b37f76e2f5871de79486d1eb69480358cf4be77",
+          "previously_verified": true
+        }
+      },
+      "full_history_optimum": 0.09472592612934978,
+      "private_fixed_mixture": 0.0958984374999999,
+      "methods": {
+        "alarm": {
+          "optimal_control": {
+            "upper": 0.11400000000000002,
+            "lower": 0.11400000000000002,
+            "independent_best_response": 0.11400000000000002,
+            "primal_inequality_violation": 1.3877787807814457e-17,
+            "dual_inequality_violation": 1.3877787807814457e-17,
+            "recursive_stats": {
+              "cached_subproblems": 57,
+              "node_visits": 57,
+              "expected_queries_under_chosen_worst_response": 2.0,
+              "expected_attacks_under_chosen_worst_response": 0.007493723849372385,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_certificate_control": {
+            "independent_best_response": 0.11400000000000002,
+            "recursive_stats": {
+              "cached_subproblems": 49,
+              "node_visits": 49,
+              "expected_queries_under_chosen_worst_response": 2.0,
+              "expected_attacks_under_chosen_worst_response": 0.1,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_drop_certificate": {
+            "independent_best_response": 0.12255000000000002,
+            "recursive_stats": {
+              "cached_subproblems": 49,
+              "node_visits": 49,
+              "expected_queries_under_chosen_worst_response": 2.0,
+              "expected_attacks_under_chosen_worst_response": 1.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          }
+        },
+        "late_alarm": {
+          "optimal_control": {
+            "upper": 0.11400000000000002,
+            "lower": 0.11400000000000002,
+            "independent_best_response": 0.11400000000000002,
+            "primal_inequality_violation": 1.3877787807814457e-17,
+            "dual_inequality_violation": 1.3877787807814457e-17,
+            "recursive_stats": {
+              "cached_subproblems": 49,
+              "node_visits": 49,
+              "expected_queries_under_chosen_worst_response": 2.0,
+              "expected_attacks_under_chosen_worst_response": 0.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_certificate_control": {
+            "independent_best_response": 0.11400000000000002,
+            "recursive_stats": {
+              "cached_subproblems": 49,
+              "node_visits": 49,
+              "expected_queries_under_chosen_worst_response": 2.0,
+              "expected_attacks_under_chosen_worst_response": 0.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_drop_certificate": {
+            "independent_best_response": 0.11400000000000002,
+            "recursive_stats": {
+              "cached_subproblems": 49,
+              "node_visits": 49,
+              "expected_queries_under_chosen_worst_response": 2.0,
+              "expected_attacks_under_chosen_worst_response": 0.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          }
+        },
+        "alarm_stop_certified": {
+          "optimal_control": {
+            "upper": 0.11400000000000005,
+            "lower": 0.11400000000000002,
+            "independent_best_response": 0.11400000000000005,
+            "primal_inequality_violation": 3.469446951953614e-18,
+            "dual_inequality_violation": 1.3877787807814457e-17,
+            "recursive_stats": {
+              "cached_subproblems": 57,
+              "node_visits": 57,
+              "expected_queries_under_chosen_worst_response": 2.0,
+              "expected_attacks_under_chosen_worst_response": 0.007493723849372386,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_certificate_control": {
+            "independent_best_response": 0.11400000000000002,
+            "recursive_stats": {
+              "cached_subproblems": 49,
+              "node_visits": 49,
+              "expected_queries_under_chosen_worst_response": 2.0,
+              "expected_attacks_under_chosen_worst_response": 0.1,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_drop_certificate": {
+            "independent_best_response": 0.3570000000000001,
+            "recursive_stats": {
+              "cached_subproblems": 49,
+              "node_visits": 49,
+              "expected_queries_under_chosen_worst_response": 1.1,
+              "expected_attacks_under_chosen_worst_response": 1.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          }
+        }
+      },
+      "values": {
+        "alarm": {
+          "optimal_control": 0.11400000000000002,
+          "simple_certificate_control": 0.11400000000000003,
+          "simple_drop_certificate": 0.12255000000000003
+        },
+        "late_alarm": {
+          "optimal_control": 0.11400000000000002,
+          "simple_certificate_control": 0.11400000000000003,
+          "simple_drop_certificate": 0.11400000000000003
+        },
+        "alarm_stop_certified": {
+          "optimal_control": 0.11400000000000005,
+          "simple_certificate_control": 0.11400000000000003,
+          "simple_drop_certificate": 0.3570000000000001
+        }
+      },
+      "simple_certificate_fraction_of_mixture_gap_closed": {
+        "alarm": -15.43828311870728,
+        "late_alarm": -15.43828311870728,
+        "alarm_stop_certified": -15.43828311870728
+      },
+      "diagnostic_caveat": "Within-case posthoc mechanism decomposition; a negative recovered fraction is retained, and a zero reference gap has no defined recovery fraction."
+    },
+    {
+      "case_id": "h3_p10_delayed_c1_b1",
+      "split": "existing",
+      "spec": {
+        "horizon": 3,
+        "p": 0.1,
+        "weights": [
+          0.2,
+          0.2,
+          1.0
+        ],
+        "attack_budget": 1,
+        "query_budget": 1,
+        "control_cost": 0.05,
+        "initial_support": null,
+        "initial_observation": null
+      },
+      "information": {
+        "construction": {
+          "terminal_paths": 1024,
+          "chance_nodes": 161,
+          "defender_infos": 456,
+          "attacker_infos": 322,
+          "payoff_nonzeros": 1008
+        },
+        "certificate_information_audit": {
+          "queried_certificate_infos": 144,
+          "uncertified_infos": 312
+        }
+      },
+      "reference_checks": {
+        "full_history_optimal": {
+          "value": 0.0587904761904762,
+          "source_sha256": "c4a635ccb5e9d8393e41c368a43fbb7f434857ebaaabe2627843f4e4699722d8",
+          "previously_verified": true
+        },
+        "private_fixed_mixture": {
+          "value": 0.06820000000000001,
+          "source_sha256": "b9777ccc8765a8b93ccb5f03b634dbe84893339218d2af70428975333ad37866",
+          "previously_verified": true
+        }
+      },
+      "full_history_optimum": 0.0587904761904762,
+      "private_fixed_mixture": 0.06820000000000001,
+      "methods": {
+        "alarm": {
+          "optimal_control": {
+            "upper": 0.05879047619047621,
+            "lower": 0.0587904761904762,
+            "independent_best_response": 0.058790476190476205,
+            "primal_inequality_violation": 8.673617379884035e-18,
+            "dual_inequality_violation": 2.0816681711721685e-17,
+            "recursive_stats": {
+              "cached_subproblems": 53,
+              "node_visits": 53,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.1,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_certificate_control": {
+            "independent_best_response": 0.05965000000000001,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.19,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_drop_certificate": {
+            "independent_best_response": 0.21355000000000002,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 1.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          }
+        },
+        "late_alarm": {
+          "optimal_control": {
+            "upper": 0.067202226487524,
+            "lower": 0.067202226487524,
+            "independent_best_response": 0.06720222648752404,
+            "primal_inequality_violation": 3.686287386450715e-17,
+            "dual_inequality_violation": 5.204170427930421e-18,
+            "recursive_stats": {
+              "cached_subproblems": 73,
+              "node_visits": 73,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.9876660268714011,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_certificate_control": {
+            "independent_best_response": 0.06820000000000001,
+            "recursive_stats": {
+              "cached_subproblems": 45,
+              "node_visits": 45,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.18000000000000002,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_drop_certificate": {
+            "independent_best_response": 0.1461,
+            "recursive_stats": {
+              "cached_subproblems": 45,
+              "node_visits": 45,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 1.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          }
+        },
+        "alarm_stop_certified": {
+          "optimal_control": {
+            "upper": 0.05879047619047621,
+            "lower": 0.0587904761904762,
+            "independent_best_response": 0.058790476190476205,
+            "primal_inequality_violation": 8.673617379884035e-18,
+            "dual_inequality_violation": 2.0816681711721685e-17,
+            "recursive_stats": {
+              "cached_subproblems": 53,
+              "node_visits": 53,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.1,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_certificate_control": {
+            "independent_best_response": 0.05965000000000001,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.19,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_drop_certificate": {
+            "independent_best_response": 0.21355000000000002,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 1.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          }
+        }
+      },
+      "values": {
+        "alarm": {
+          "optimal_control": 0.05879047619047621,
+          "simple_certificate_control": 0.059650000000000016,
+          "simple_drop_certificate": 0.21355000000000005
+        },
+        "late_alarm": {
+          "optimal_control": 0.067202226487524,
+          "simple_certificate_control": 0.06820000000000002,
+          "simple_drop_certificate": 0.1461
+        },
+        "alarm_stop_certified": {
+          "optimal_control": 0.05879047619047621,
+          "simple_certificate_control": 0.059650000000000016,
+          "simple_drop_certificate": 0.21355000000000005
+        }
+      },
+      "simple_certificate_fraction_of_mixture_gap_closed": {
+        "alarm": 0.9086538461538454,
+        "late_alarm": -1.4748661131786615e-15,
+        "alarm_stop_certified": 0.9086538461538454
+      },
+      "diagnostic_caveat": "Within-case posthoc mechanism decomposition; a negative recovered fraction is retained, and a zero reference gap has no defined recovery fraction."
+    },
+    {
+      "case_id": "h3_p10_delayed_c1_b2",
+      "split": "existing",
+      "spec": {
+        "horizon": 3,
+        "p": 0.1,
+        "weights": [
+          0.2,
+          0.2,
+          1.0
+        ],
+        "attack_budget": 1,
+        "query_budget": 2,
+        "control_cost": 0.05,
+        "initial_support": null,
+        "initial_observation": null
+      },
+      "information": {
+        "construction": {
+          "terminal_paths": 1792,
+          "chance_nodes": 209,
+          "defender_infos": 864,
+          "attacker_infos": 418,
+          "payoff_nonzeros": 1764
+        },
+        "certificate_information_audit": {
+          "queried_certificate_infos": 344,
+          "uncertified_infos": 520
+        }
+      },
+      "reference_checks": {
+        "full_history_optimal": {
+          "value": 0.03227872266574107,
+          "source_sha256": "8efbabb24435ad91413a1e631c2dce5bd55f27039833eb329b0866af0935bbc9",
+          "previously_verified": true
+        },
+        "private_fixed_mixture": {
+          "value": 0.03283171521035598,
+          "source_sha256": "ed330074ae6b6248e7cf7b918c22dfa5d82bc8f467ddbcb7d652a5cd23de6594",
+          "previously_verified": true
+        }
+      },
+      "full_history_optimum": 0.03227872266574107,
+      "private_fixed_mixture": 0.03283171521035598,
+      "methods": {
+        "alarm": {
+          "optimal_control": {
+            "upper": 0.034,
+            "lower": 0.034,
+            "independent_best_response": 0.034,
+            "primal_inequality_violation": 3.469446951953614e-18,
+            "dual_inequality_violation": 3.469446951953614e-18,
+            "recursive_stats": {
+              "cached_subproblems": 49,
+              "node_visits": 49,
+              "expected_queries_under_chosen_worst_response": 2.0,
+              "expected_attacks_under_chosen_worst_response": 0.1,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_certificate_control": {
+            "independent_best_response": 0.034,
+            "recursive_stats": {
+              "cached_subproblems": 49,
+              "node_visits": 49,
+              "expected_queries_under_chosen_worst_response": 2.0,
+              "expected_attacks_under_chosen_worst_response": 0.1,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_drop_certificate": {
+            "independent_best_response": 0.042550000000000004,
+            "recursive_stats": {
+              "cached_subproblems": 49,
+              "node_visits": 49,
+              "expected_queries_under_chosen_worst_response": 2.0,
+              "expected_attacks_under_chosen_worst_response": 1.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          }
+        },
+        "late_alarm": {
+          "optimal_control": {
+            "upper": 0.034,
+            "lower": 0.034,
+            "independent_best_response": 0.034,
+            "primal_inequality_violation": 3.469446951953614e-18,
+            "dual_inequality_violation": 2.7755575615628914e-17,
+            "recursive_stats": {
+              "cached_subproblems": 49,
+              "node_visits": 49,
+              "expected_queries_under_chosen_worst_response": 2.0,
+              "expected_attacks_under_chosen_worst_response": 0.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_certificate_control": {
+            "independent_best_response": 0.034,
+            "recursive_stats": {
+              "cached_subproblems": 49,
+              "node_visits": 49,
+              "expected_queries_under_chosen_worst_response": 2.0,
+              "expected_attacks_under_chosen_worst_response": 0.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_drop_certificate": {
+            "independent_best_response": 0.034,
+            "recursive_stats": {
+              "cached_subproblems": 49,
+              "node_visits": 49,
+              "expected_queries_under_chosen_worst_response": 2.0,
+              "expected_attacks_under_chosen_worst_response": 0.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          }
+        },
+        "alarm_stop_certified": {
+          "optimal_control": {
+            "upper": 0.034,
+            "lower": 0.034,
+            "independent_best_response": 0.034,
+            "primal_inequality_violation": 3.469446951953614e-18,
+            "dual_inequality_violation": 3.469446951953614e-18,
+            "recursive_stats": {
+              "cached_subproblems": 49,
+              "node_visits": 49,
+              "expected_queries_under_chosen_worst_response": 2.0,
+              "expected_attacks_under_chosen_worst_response": 0.1,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_certificate_control": {
+            "independent_best_response": 0.034,
+            "recursive_stats": {
+              "cached_subproblems": 49,
+              "node_visits": 49,
+              "expected_queries_under_chosen_worst_response": 2.0,
+              "expected_attacks_under_chosen_worst_response": 0.1,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_drop_certificate": {
+            "independent_best_response": 0.20500000000000002,
+            "recursive_stats": {
+              "cached_subproblems": 49,
+              "node_visits": 49,
+              "expected_queries_under_chosen_worst_response": 1.1,
+              "expected_attacks_under_chosen_worst_response": 1.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          }
+        }
+      },
+      "values": {
+        "alarm": {
+          "optimal_control": 0.034,
+          "simple_certificate_control": 0.03400000000000001,
+          "simple_drop_certificate": 0.04255000000000001
+        },
+        "late_alarm": {
+          "optimal_control": 0.034,
+          "simple_certificate_control": 0.03400000000000001,
+          "simple_drop_certificate": 0.03400000000000001
+        },
+        "alarm_stop_certified": {
+          "optimal_control": 0.034,
+          "simple_certificate_control": 0.03400000000000001,
+          "simple_drop_certificate": 0.20500000000000004
+        }
+      },
+      "simple_certificate_fraction_of_mixture_gap_closed": {
+        "alarm": -2.1126592049402606,
+        "late_alarm": -2.1126592049402606,
+        "alarm_stop_certified": -2.1126592049402606
+      },
+      "diagnostic_caveat": "Within-case posthoc mechanism decomposition; a negative recovered fraction is retained, and a zero reference gap has no defined recovery fraction."
+    },
+    {
+      "case_id": "h3_p25_uniform_c1_b1",
+      "split": "existing",
+      "spec": {
+        "horizon": 3,
+        "p": 0.25,
+        "weights": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "attack_budget": 1,
+        "query_budget": 1,
+        "control_cost": 0.05,
+        "initial_support": null,
+        "initial_observation": null
+      },
+      "information": {
+        "construction": {
+          "terminal_paths": 1024,
+          "chance_nodes": 161,
+          "defender_infos": 456,
+          "attacker_infos": 322,
+          "payoff_nonzeros": 1008
+        },
+        "certificate_information_audit": {
+          "queried_certificate_infos": 144,
+          "uncertified_infos": 312
+        }
+      },
+      "reference_checks": {
+        "full_history_optimal": {
+          "value": 0.46688988095238093,
+          "source_sha256": "38b187ff4e22af376b418a7113f1f51183d5d7eb4097de38810e7ed1ccefd9e3",
+          "previously_verified": true
+        },
+        "private_fixed_mixture": {
+          "value": 0.47577380952380954,
+          "source_sha256": "c6d8f97602bc3c0a080a0d757b92d0403c2cb6431a2e6a838060436a20a840e5",
+          "previously_verified": true
+        }
+      },
+      "full_history_optimum": 0.46688988095238093,
+      "private_fixed_mixture": 0.47577380952380954,
+      "methods": {
+        "alarm": {
+          "optimal_control": {
+            "upper": 0.46688988095238093,
+            "lower": 0.46688988095238093,
+            "independent_best_response": 0.466889880952381,
+            "primal_inequality_violation": 1.734723475976807e-17,
+            "dual_inequality_violation": 1.1102230246251565e-16,
+            "recursive_stats": {
+              "cached_subproblems": 58,
+              "node_visits": 58,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.25,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_certificate_control": {
+            "independent_best_response": 0.50859375,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.4375,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_drop_certificate": {
+            "independent_best_response": 0.77578125,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 1.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          }
+        },
+        "late_alarm": {
+          "optimal_control": {
+            "upper": 0.5656666743841453,
+            "lower": 0.5656666743841452,
+            "independent_best_response": 0.5656666743841453,
+            "primal_inequality_violation": 6.938893903907228e-18,
+            "dual_inequality_violation": 2.7755575615628914e-17,
+            "recursive_stats": {
+              "cached_subproblems": 73,
+              "node_visits": 73,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.3469971290979811,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_certificate_control": {
+            "independent_best_response": 0.6468750000000001,
+            "recursive_stats": {
+              "cached_subproblems": 45,
+              "node_visits": 45,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.375,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_drop_certificate": {
+            "independent_best_response": 0.7953125000000001,
+            "recursive_stats": {
+              "cached_subproblems": 45,
+              "node_visits": 45,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 1.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          }
+        },
+        "alarm_stop_certified": {
+          "optimal_control": {
+            "upper": 0.46688988095238093,
+            "lower": 0.46688988095238093,
+            "independent_best_response": 0.466889880952381,
+            "primal_inequality_violation": 1.734723475976807e-17,
+            "dual_inequality_violation": 1.1102230246251565e-16,
+            "recursive_stats": {
+              "cached_subproblems": 58,
+              "node_visits": 58,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.25,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_certificate_control": {
+            "independent_best_response": 0.50859375,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.4375,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_drop_certificate": {
+            "independent_best_response": 0.77578125,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 1.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          }
+        }
+      },
+      "values": {
+        "alarm": {
+          "optimal_control": 0.46688988095238093,
+          "simple_certificate_control": 0.50859375,
+          "simple_drop_certificate": 0.77578125
+        },
+        "late_alarm": {
+          "optimal_control": 0.5656666743841453,
+          "simple_certificate_control": 0.646875,
+          "simple_drop_certificate": 0.7953125000000001
+        },
+        "alarm_stop_certified": {
+          "optimal_control": 0.46688988095238093,
+          "simple_certificate_control": 0.50859375,
+          "simple_drop_certificate": 0.77578125
+        }
+      },
+      "simple_certificate_fraction_of_mixture_gap_closed": {
+        "alarm": -3.6943048576214164,
+        "late_alarm": -19.25963149078718,
+        "alarm_stop_certified": -3.6943048576214164
+      },
+      "diagnostic_caveat": "Within-case posthoc mechanism decomposition; a negative recovered fraction is retained, and a zero reference gap has no defined recovery fraction."
+    },
+    {
+      "case_id": "h3_p25_uniform_c1_b2",
+      "split": "existing",
+      "spec": {
+        "horizon": 3,
+        "p": 0.25,
+        "weights": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "attack_budget": 1,
+        "query_budget": 2,
+        "control_cost": 0.05,
+        "initial_support": null,
+        "initial_observation": null
+      },
+      "information": {
+        "construction": {
+          "terminal_paths": 1792,
+          "chance_nodes": 209,
+          "defender_infos": 864,
+          "attacker_infos": 418,
+          "payoff_nonzeros": 1764
+        },
+        "certificate_information_audit": {
+          "queried_certificate_infos": 344,
+          "uncertified_infos": 520
+        }
+      },
+      "reference_checks": {
+        "full_history_optimal": {
+          "value": 0.1977245169968897,
+          "source_sha256": "284b7a1b01b3acd73114357a3018c19bb9b00894d442d87c956c8263044a2ae0",
+          "previously_verified": true
+        },
+        "private_fixed_mixture": {
+          "value": 0.20221774193548392,
+          "source_sha256": "6facc3adb3110bb3f529da61763f58624452d972fb2ccf9c6e664ec86d625d86",
+          "previously_verified": true
+        }
+      },
+      "full_history_optimum": 0.1977245169968897,
+      "private_fixed_mixture": 0.20221774193548392,
+      "methods": {
+        "alarm": {
+          "optimal_control": {
+            "upper": 0.28125000000000006,
+            "lower": 0.28125000000000006,
+            "independent_best_response": 0.28125,
+            "primal_inequality_violation": 6.938893903907228e-18,
+            "dual_inequality_violation": 4.163336342344337e-17,
+            "recursive_stats": {
+              "cached_subproblems": 49,
+              "node_visits": 49,
+              "expected_queries_under_chosen_worst_response": 2.0,
+              "expected_attacks_under_chosen_worst_response": 0.25,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_certificate_control": {
+            "independent_best_response": 0.28125,
+            "recursive_stats": {
+              "cached_subproblems": 49,
+              "node_visits": 49,
+              "expected_queries_under_chosen_worst_response": 2.0,
+              "expected_attacks_under_chosen_worst_response": 0.25,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_drop_certificate": {
+            "independent_best_response": 0.32578125,
+            "recursive_stats": {
+              "cached_subproblems": 49,
+              "node_visits": 49,
+              "expected_queries_under_chosen_worst_response": 2.0,
+              "expected_attacks_under_chosen_worst_response": 1.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          }
+        },
+        "late_alarm": {
+          "optimal_control": {
+            "upper": 0.28125000000000006,
+            "lower": 0.28125000000000006,
+            "independent_best_response": 0.28125,
+            "primal_inequality_violation": 6.938893903907228e-18,
+            "dual_inequality_violation": 4.163336342344337e-17,
+            "recursive_stats": {
+              "cached_subproblems": 49,
+              "node_visits": 49,
+              "expected_queries_under_chosen_worst_response": 2.0,
+              "expected_attacks_under_chosen_worst_response": 0.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_certificate_control": {
+            "independent_best_response": 0.28125,
+            "recursive_stats": {
+              "cached_subproblems": 49,
+              "node_visits": 49,
+              "expected_queries_under_chosen_worst_response": 2.0,
+              "expected_attacks_under_chosen_worst_response": 0.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_drop_certificate": {
+            "independent_best_response": 0.28125,
+            "recursive_stats": {
+              "cached_subproblems": 49,
+              "node_visits": 49,
+              "expected_queries_under_chosen_worst_response": 2.0,
+              "expected_attacks_under_chosen_worst_response": 0.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          }
+        },
+        "alarm_stop_certified": {
+          "optimal_control": {
+            "upper": 0.28125000000000006,
+            "lower": 0.28125000000000006,
+            "independent_best_response": 0.28125,
+            "primal_inequality_violation": 6.938893903907228e-18,
+            "dual_inequality_violation": 4.163336342344337e-17,
+            "recursive_stats": {
+              "cached_subproblems": 49,
+              "node_visits": 49,
+              "expected_queries_under_chosen_worst_response": 2.0,
+              "expected_attacks_under_chosen_worst_response": 0.25,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_certificate_control": {
+            "independent_best_response": 0.28125,
+            "recursive_stats": {
+              "cached_subproblems": 49,
+              "node_visits": 49,
+              "expected_queries_under_chosen_worst_response": 2.0,
+              "expected_attacks_under_chosen_worst_response": 0.25,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_drop_certificate": {
+            "independent_best_response": 0.73125,
+            "recursive_stats": {
+              "cached_subproblems": 49,
+              "node_visits": 49,
+              "expected_queries_under_chosen_worst_response": 1.25,
+              "expected_attacks_under_chosen_worst_response": 1.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          }
+        }
+      },
+      "values": {
+        "alarm": {
+          "optimal_control": 0.28125000000000006,
+          "simple_certificate_control": 0.28125000000000006,
+          "simple_drop_certificate": 0.32578125
+        },
+        "late_alarm": {
+          "optimal_control": 0.28125000000000006,
+          "simple_certificate_control": 0.28125000000000006,
+          "simple_drop_certificate": 0.28125000000000006
+        },
+        "alarm_stop_certified": {
+          "optimal_control": 0.28125000000000006,
+          "simple_certificate_control": 0.28125000000000006,
+          "simple_drop_certificate": 0.73125
+        }
+      },
+      "simple_certificate_fraction_of_mixture_gap_closed": {
+        "alarm": -17.5892057808356,
+        "late_alarm": -17.5892057808356,
+        "alarm_stop_certified": -17.5892057808356
+      },
+      "diagnostic_caveat": "Within-case posthoc mechanism decomposition; a negative recovered fraction is retained, and a zero reference gap has no defined recovery fraction."
+    },
+    {
+      "case_id": "h3_p25_delayed_c1_b1",
+      "split": "existing",
+      "spec": {
+        "horizon": 3,
+        "p": 0.25,
+        "weights": [
+          0.2,
+          0.2,
+          1.0
+        ],
+        "attack_budget": 1,
+        "query_budget": 1,
+        "control_cost": 0.05,
+        "initial_support": null,
+        "initial_observation": null
+      },
+      "information": {
+        "construction": {
+          "terminal_paths": 1024,
+          "chance_nodes": 161,
+          "defender_infos": 456,
+          "attacker_infos": 322,
+          "payoff_nonzeros": 1008
+        },
+        "certificate_information_audit": {
+          "queried_certificate_infos": 144,
+          "uncertified_infos": 312
+        }
+      },
+      "reference_checks": {
+        "full_history_optimal": {
+          "value": 0.14687499999999937,
+          "source_sha256": "e0a60149ff90ed342ec716fe1edd1d3bbe2457edd7c3775f7ef40f46e76a8016",
+          "previously_verified": true
+        },
+        "private_fixed_mixture": {
+          "value": 0.146875,
+          "source_sha256": "4a7d08eb73dba66ed7845075137c545c9f9c6c243d12e744f46eadb63c05e24d",
+          "previously_verified": true
+        }
+      },
+      "full_history_optimum": 0.14687499999999937,
+      "private_fixed_mixture": 0.146875,
+      "methods": {
+        "alarm": {
+          "optimal_control": {
+            "upper": 0.18203125000000003,
+            "lower": 0.18203125,
+            "independent_best_response": 0.18203125,
+            "primal_inequality_violation": 6.938893903907228e-18,
+            "dual_inequality_violation": 1.3877787807814457e-17,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_certificate_control": {
+            "independent_best_response": 0.18203125,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_drop_certificate": {
+            "independent_best_response": 0.4375,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.75,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          }
+        },
+        "late_alarm": {
+          "optimal_control": {
+            "upper": 0.1703125,
+            "lower": 0.17031250000000003,
+            "independent_best_response": 0.1703125,
+            "primal_inequality_violation": 1.3877787807814457e-17,
+            "dual_inequality_violation": 4.163336342344337e-17,
+            "recursive_stats": {
+              "cached_subproblems": 45,
+              "node_visits": 45,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_certificate_control": {
+            "independent_best_response": 0.1703125,
+            "recursive_stats": {
+              "cached_subproblems": 45,
+              "node_visits": 45,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_drop_certificate": {
+            "independent_best_response": 0.31875000000000003,
+            "recursive_stats": {
+              "cached_subproblems": 45,
+              "node_visits": 45,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.625,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          }
+        },
+        "alarm_stop_certified": {
+          "optimal_control": {
+            "upper": 0.18203125000000003,
+            "lower": 0.18203125,
+            "independent_best_response": 0.18203125,
+            "primal_inequality_violation": 6.938893903907228e-18,
+            "dual_inequality_violation": 1.3877787807814457e-17,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_certificate_control": {
+            "independent_best_response": 0.18203125,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_drop_certificate": {
+            "independent_best_response": 0.4375,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.75,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          }
+        }
+      },
+      "values": {
+        "alarm": {
+          "optimal_control": 0.18203125000000003,
+          "simple_certificate_control": 0.18203125000000003,
+          "simple_drop_certificate": 0.4375
+        },
+        "late_alarm": {
+          "optimal_control": 0.1703125,
+          "simple_certificate_control": 0.1703125,
+          "simple_drop_certificate": 0.31875000000000003
+        },
+        "alarm_stop_certified": {
+          "optimal_control": 0.18203125000000003,
+          "simple_certificate_control": 0.18203125000000003,
+          "simple_drop_certificate": 0.4375
+        }
+      },
+      "simple_certificate_fraction_of_mixture_gap_closed": {
+        "alarm": null,
+        "late_alarm": null,
+        "alarm_stop_certified": null
+      },
+      "diagnostic_caveat": "Within-case posthoc mechanism decomposition; a negative recovered fraction is retained, and a zero reference gap has no defined recovery fraction."
+    },
+    {
+      "case_id": "h3_p25_delayed_c1_b2",
+      "split": "existing",
+      "spec": {
+        "horizon": 3,
+        "p": 0.25,
+        "weights": [
+          0.2,
+          0.2,
+          1.0
+        ],
+        "attack_budget": 1,
+        "query_budget": 2,
+        "control_cost": 0.05,
+        "initial_support": null,
+        "initial_observation": null
+      },
+      "information": {
+        "construction": {
+          "terminal_paths": 1792,
+          "chance_nodes": 209,
+          "defender_infos": 864,
+          "attacker_infos": 418,
+          "payoff_nonzeros": 1764
+        },
+        "certificate_information_audit": {
+          "queried_certificate_infos": 344,
+          "uncertified_infos": 520
+        }
+      },
+      "reference_checks": {
+        "full_history_optimal": {
+          "value": 0.07270710059171598,
+          "source_sha256": "c0dbc879bc77d60c1a8d02368550c6a5857191bc47f4724f5e23e745fd8630c0",
+          "previously_verified": true
+        },
+        "private_fixed_mixture": {
+          "value": 0.0752450980392157,
+          "source_sha256": "8a258e6c1b322b175393984694473ac3c94e5d2db4c00fdab223a50bf9adbe1d",
+          "previously_verified": true
+        }
+      },
+      "full_history_optimum": 0.07270710059171598,
+      "private_fixed_mixture": 0.0752450980392157,
+      "methods": {
+        "alarm": {
+          "optimal_control": {
+            "upper": 0.08125,
+            "lower": 0.08124999999999999,
+            "independent_best_response": 0.08125,
+            "primal_inequality_violation": 8.673617379884035e-19,
+            "dual_inequality_violation": 1.3877787807814457e-17,
+            "recursive_stats": {
+              "cached_subproblems": 51,
+              "node_visits": 51,
+              "expected_queries_under_chosen_worst_response": 2.0,
+              "expected_attacks_under_chosen_worst_response": 0.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_certificate_control": {
+            "independent_best_response": 0.08125,
+            "recursive_stats": {
+              "cached_subproblems": 49,
+              "node_visits": 49,
+              "expected_queries_under_chosen_worst_response": 2.0,
+              "expected_attacks_under_chosen_worst_response": 0.25,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_drop_certificate": {
+            "independent_best_response": 0.14140625,
+            "recursive_stats": {
+              "cached_subproblems": 49,
+              "node_visits": 49,
+              "expected_queries_under_chosen_worst_response": 2.0,
+              "expected_attacks_under_chosen_worst_response": 0.9375,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          }
+        },
+        "late_alarm": {
+          "optimal_control": {
+            "upper": 0.08125,
+            "lower": 0.08124999999999999,
+            "independent_best_response": 0.08125,
+            "primal_inequality_violation": 8.673617379884035e-19,
+            "dual_inequality_violation": 1.3877787807814457e-17,
+            "recursive_stats": {
+              "cached_subproblems": 49,
+              "node_visits": 49,
+              "expected_queries_under_chosen_worst_response": 2.0,
+              "expected_attacks_under_chosen_worst_response": 0.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_certificate_control": {
+            "independent_best_response": 0.08125,
+            "recursive_stats": {
+              "cached_subproblems": 49,
+              "node_visits": 49,
+              "expected_queries_under_chosen_worst_response": 2.0,
+              "expected_attacks_under_chosen_worst_response": 0.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_drop_certificate": {
+            "independent_best_response": 0.08125,
+            "recursive_stats": {
+              "cached_subproblems": 49,
+              "node_visits": 49,
+              "expected_queries_under_chosen_worst_response": 2.0,
+              "expected_attacks_under_chosen_worst_response": 0.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          }
+        },
+        "alarm_stop_certified": {
+          "optimal_control": {
+            "upper": 0.08125,
+            "lower": 0.08124999999999999,
+            "independent_best_response": 0.08125,
+            "primal_inequality_violation": 8.673617379884035e-19,
+            "dual_inequality_violation": 1.3877787807814457e-17,
+            "recursive_stats": {
+              "cached_subproblems": 51,
+              "node_visits": 51,
+              "expected_queries_under_chosen_worst_response": 2.0,
+              "expected_attacks_under_chosen_worst_response": 0.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_certificate_control": {
+            "independent_best_response": 0.08125,
+            "recursive_stats": {
+              "cached_subproblems": 49,
+              "node_visits": 49,
+              "expected_queries_under_chosen_worst_response": 2.0,
+              "expected_attacks_under_chosen_worst_response": 0.25,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_drop_certificate": {
+            "independent_best_response": 0.396875,
+            "recursive_stats": {
+              "cached_subproblems": 49,
+              "node_visits": 49,
+              "expected_queries_under_chosen_worst_response": 1.25,
+              "expected_attacks_under_chosen_worst_response": 0.9375,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          }
+        }
+      },
+      "values": {
+        "alarm": {
+          "optimal_control": 0.08125,
+          "simple_certificate_control": 0.08124999999999999,
+          "simple_drop_certificate": 0.14140625
+        },
+        "late_alarm": {
+          "optimal_control": 0.08125,
+          "simple_certificate_control": 0.08124999999999999,
+          "simple_drop_certificate": 0.08124999999999999
+        },
+        "alarm_stop_certified": {
+          "optimal_control": 0.08125,
+          "simple_certificate_control": 0.08124999999999999,
+          "simple_drop_certificate": 0.39687500000000003
+        }
+      },
+      "simple_certificate_fraction_of_mixture_gap_closed": {
+        "alarm": -2.365999999999984,
+        "late_alarm": -2.365999999999984,
+        "alarm_stop_certified": -2.365999999999984
+      },
+      "diagnostic_caveat": "Within-case posthoc mechanism decomposition; a negative recovered fraction is retained, and a zero reference gap has no defined recovery fraction."
+    },
+    {
+      "case_id": "h3_p05_early10_c1_b1",
+      "split": "new_parameters",
+      "spec": {
+        "horizon": 3,
+        "p": 0.05,
+        "weights": [
+          0.1,
+          0.1,
+          1.0
+        ],
+        "attack_budget": 1,
+        "query_budget": 1,
+        "control_cost": 0.05,
+        "initial_support": null,
+        "initial_observation": null
+      },
+      "information": {
+        "construction": {
+          "terminal_paths": 1024,
+          "chance_nodes": 161,
+          "defender_infos": 456,
+          "attacker_infos": 322,
+          "payoff_nonzeros": 1008
+        },
+        "certificate_information_audit": {
+          "queried_certificate_infos": 144,
+          "uncertified_infos": 312
+        }
+      },
+      "reference_checks": {
+        "full_history_optimal": {
+          "upper": 0.018911309523809525,
+          "lower": 0.018911309523809525,
+          "independent_best_response": 0.018911309523809528,
+          "primal_inequality_violation": 5.285485590866834e-19,
+          "dual_inequality_violation": 1.180425115293593e-17,
+          "recursive_stats": {
+            "cached_subproblems": 82,
+            "node_visits": 82,
+            "expected_queries_under_chosen_worst_response": 0.9847968980676755,
+            "expected_attacks_under_chosen_worst_response": 0.06444294683570824,
+            "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+          }
+        },
+        "private_fixed_mixture": {
+          "independent_best_response": 0.021275000000000002,
+          "recursive_stats": {
+            "cached_subproblems": 41,
+            "node_visits": 41,
+            "expected_queries_under_chosen_worst_response": 1.0,
+            "expected_attacks_under_chosen_worst_response": 0.0,
+            "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+          },
+          "mixture_weights": [
+            -0.0,
+            -0.0,
+            1.0
+          ]
+        }
+      },
+      "full_history_optimum": 0.018911309523809525,
+      "private_fixed_mixture": 0.021275,
+      "methods": {
+        "alarm": {
+          "optimal_control": {
+            "upper": 0.018911309523809525,
+            "lower": 0.018911309523809525,
+            "independent_best_response": 0.018911309523809525,
+            "primal_inequality_violation": 5.421010862427522e-19,
+            "dual_inequality_violation": 2.7755575615628914e-17,
+            "recursive_stats": {
+              "cached_subproblems": 58,
+              "node_visits": 58,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.0975,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_certificate_control": {
+            "independent_best_response": 0.01901875,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.0975,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_drop_certificate": {
+            "independent_best_response": 0.10475625,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 1.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          }
+        },
+        "late_alarm": {
+          "optimal_control": {
+            "upper": 0.02117973611111111,
+            "lower": 0.021179736111111108,
+            "independent_best_response": 0.02117973611111116,
+            "primal_inequality_violation": 4.716279450311944e-17,
+            "dual_inequality_violation": 2.1141942363467336e-18,
+            "recursive_stats": {
+              "cached_subproblems": 73,
+              "node_visits": 73,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.9970249999999999,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_certificate_control": {
+            "independent_best_response": 0.021275000000000002,
+            "recursive_stats": {
+              "cached_subproblems": 45,
+              "node_visits": 45,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.095,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_drop_certificate": {
+            "independent_best_response": 0.0642625,
+            "recursive_stats": {
+              "cached_subproblems": 45,
+              "node_visits": 45,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 1.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          }
+        },
+        "alarm_stop_certified": {
+          "optimal_control": {
+            "upper": 0.018911309523809525,
+            "lower": 0.018911309523809525,
+            "independent_best_response": 0.018911309523809525,
+            "primal_inequality_violation": 5.421010862427522e-19,
+            "dual_inequality_violation": 2.7755575615628914e-17,
+            "recursive_stats": {
+              "cached_subproblems": 58,
+              "node_visits": 58,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.0975,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_certificate_control": {
+            "independent_best_response": 0.01901875,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.0975,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_drop_certificate": {
+            "independent_best_response": 0.10475625,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 1.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          }
+        }
+      },
+      "values": {
+        "alarm": {
+          "optimal_control": 0.018911309523809525,
+          "simple_certificate_control": 0.019018750000000004,
+          "simple_drop_certificate": 0.10475625000000001
+        },
+        "late_alarm": {
+          "optimal_control": 0.02117973611111111,
+          "simple_certificate_control": 0.021275000000000002,
+          "simple_drop_certificate": 0.06426250000000001
+        },
+        "alarm_stop_certified": {
+          "optimal_control": 0.018911309523809525,
+          "simple_certificate_control": 0.019018750000000004,
+          "simple_drop_certificate": 0.10475625000000001
+        }
+      },
+      "simple_certificate_fraction_of_mixture_gap_closed": {
+        "alarm": 0.954545454545453,
+        "late_alarm": -1.4678093375175212e-15,
+        "alarm_stop_certified": 0.954545454545453
+      },
+      "diagnostic_caveat": "Within-case posthoc mechanism decomposition; a negative recovered fraction is retained, and a zero reference gap has no defined recovery fraction."
+    },
+    {
+      "case_id": "h3_p05_early20_c1_b1",
+      "split": "new_parameters",
+      "spec": {
+        "horizon": 3,
+        "p": 0.05,
+        "weights": [
+          0.2,
+          0.2,
+          1.0
+        ],
+        "attack_budget": 1,
+        "query_budget": 1,
+        "control_cost": 0.05,
+        "initial_support": null,
+        "initial_observation": null
+      },
+      "information": {
+        "construction": {
+          "terminal_paths": 1024,
+          "chance_nodes": 161,
+          "defender_infos": 456,
+          "attacker_infos": 322,
+          "payoff_nonzeros": 1008
+        },
+        "certificate_information_audit": {
+          "queried_certificate_infos": 144,
+          "uncertified_infos": 312
+        }
+      },
+      "reference_checks": {
+        "full_history_optimal": {
+          "upper": 0.02843511904761905,
+          "lower": 0.02843511904761905,
+          "independent_best_response": 0.02843511904761905,
+          "primal_inequality_violation": 1.5178830414797062e-18,
+          "dual_inequality_violation": 2.42861286636753e-17,
+          "recursive_stats": {
+            "cached_subproblems": 73,
+            "node_visits": 73,
+            "expected_queries_under_chosen_worst_response": 0.995420250833692,
+            "expected_attacks_under_chosen_worst_response": 0.06883834966347281,
+            "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+          }
+        },
+        "private_fixed_mixture": {
+          "independent_best_response": 0.035775,
+          "recursive_stats": {
+            "cached_subproblems": 41,
+            "node_visits": 41,
+            "expected_queries_under_chosen_worst_response": 1.0,
+            "expected_attacks_under_chosen_worst_response": 0.0,
+            "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+          },
+          "mixture_weights": [
+            -0.0,
+            -0.0,
+            1.0
+          ]
+        }
+      },
+      "full_history_optimum": 0.02843511904761905,
+      "private_fixed_mixture": 0.035775,
+      "methods": {
+        "alarm": {
+          "optimal_control": {
+            "upper": 0.02843511904761905,
+            "lower": 0.02843511904761905,
+            "independent_best_response": 0.02843511904761905,
+            "primal_inequality_violation": 8.673617379884035e-19,
+            "dual_inequality_violation": 5.551115123125783e-17,
+            "recursive_stats": {
+              "cached_subproblems": 53,
+              "node_visits": 53,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.0975,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_certificate_control": {
+            "independent_best_response": 0.028768750000000003,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.0975,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_drop_certificate": {
+            "independent_best_response": 0.11450624999999999,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 1.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          }
+        },
+        "late_alarm": {
+          "optimal_control": {
+            "upper": 0.03534250914262495,
+            "lower": 0.035342509142624955,
+            "independent_best_response": 0.03534250914262499,
+            "primal_inequality_violation": 3.6917083973131426e-17,
+            "dual_inequality_violation": 6.938893903907228e-18,
+            "recursive_stats": {
+              "cached_subproblems": 70,
+              "node_visits": 70,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.9963132872815927,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_certificate_control": {
+            "independent_best_response": 0.035775,
+            "recursive_stats": {
+              "cached_subproblems": 45,
+              "node_visits": 45,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.095,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_drop_certificate": {
+            "independent_best_response": 0.0787625,
+            "recursive_stats": {
+              "cached_subproblems": 45,
+              "node_visits": 45,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 1.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          }
+        },
+        "alarm_stop_certified": {
+          "optimal_control": {
+            "upper": 0.02843511904761905,
+            "lower": 0.02843511904761905,
+            "independent_best_response": 0.02843511904761905,
+            "primal_inequality_violation": 8.673617379884035e-19,
+            "dual_inequality_violation": 5.551115123125783e-17,
+            "recursive_stats": {
+              "cached_subproblems": 53,
+              "node_visits": 53,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.0975,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_certificate_control": {
+            "independent_best_response": 0.028768750000000003,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.0975,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_drop_certificate": {
+            "independent_best_response": 0.11450624999999999,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 1.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          }
+        }
+      },
+      "values": {
+        "alarm": {
+          "optimal_control": 0.02843511904761905,
+          "simple_certificate_control": 0.028768749999999996,
+          "simple_drop_certificate": 0.11450625
+        },
+        "late_alarm": {
+          "optimal_control": 0.03534250914262495,
+          "simple_certificate_control": 0.035775,
+          "simple_drop_certificate": 0.07876250000000001
+        },
+        "alarm_stop_certified": {
+          "optimal_control": 0.02843511904761905,
+          "simple_certificate_control": 0.028768749999999996,
+          "simple_drop_certificate": 0.11450625
+        }
+      },
+      "simple_certificate_fraction_of_mixture_gap_closed": {
+        "alarm": 0.9545454545454554,
+        "late_alarm": 0.0,
+        "alarm_stop_certified": 0.9545454545454554
+      },
+      "diagnostic_caveat": "Within-case posthoc mechanism decomposition; a negative recovered fraction is retained, and a zero reference gap has no defined recovery fraction."
+    },
+    {
+      "case_id": "h3_p05_early50_c1_b1",
+      "split": "new_parameters",
+      "spec": {
+        "horizon": 3,
+        "p": 0.05,
+        "weights": [
+          0.5,
+          0.5,
+          1.0
+        ],
+        "attack_budget": 1,
+        "query_budget": 1,
+        "control_cost": 0.05,
+        "initial_support": null,
+        "initial_observation": null
+      },
+      "information": {
+        "construction": {
+          "terminal_paths": 1024,
+          "chance_nodes": 161,
+          "defender_infos": 456,
+          "attacker_infos": 322,
+          "payoff_nonzeros": 1008
+        },
+        "certificate_information_audit": {
+          "queried_certificate_infos": 144,
+          "uncertified_infos": 312
+        }
+      },
+      "reference_checks": {
+        "full_history_optimal": {
+          "upper": 0.05700654761904762,
+          "lower": 0.05700654761904762,
+          "independent_best_response": 0.057006547619047616,
+          "primal_inequality_violation": 3.2526065174565133e-18,
+          "dual_inequality_violation": 2.42861286636753e-17,
+          "recursive_stats": {
+            "cached_subproblems": 93,
+            "node_visits": 93,
+            "expected_queries_under_chosen_worst_response": 1.0,
+            "expected_attacks_under_chosen_worst_response": 0.0975,
+            "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+          }
+        },
+        "private_fixed_mixture": {
+          "independent_best_response": 0.07623832684824902,
+          "recursive_stats": {
+            "cached_subproblems": 86,
+            "node_visits": 86,
+            "expected_queries_under_chosen_worst_response": 1.0,
+            "expected_attacks_under_chosen_worst_response": 0.0475,
+            "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+          },
+          "mixture_weights": [
+            -0.0,
+            0.9260700389105059,
+            0.07392996108949412
+          ]
+        }
+      },
+      "full_history_optimum": 0.05700654761904762,
+      "private_fixed_mixture": 0.07623832684824902,
+      "methods": {
+        "alarm": {
+          "optimal_control": {
+            "upper": 0.05700654761904762,
+            "lower": 0.057006547619047616,
+            "independent_best_response": 0.057006547619047616,
+            "primal_inequality_violation": 1.3010426069826053e-18,
+            "dual_inequality_violation": 1.1102230246251565e-16,
+            "recursive_stats": {
+              "cached_subproblems": 58,
+              "node_visits": 58,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.06338622137706997,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_certificate_control": {
+            "independent_best_response": 0.058018749999999994,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.0975,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_drop_certificate": {
+            "independent_best_response": 0.14375625,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 1.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          }
+        },
+        "late_alarm": {
+          "optimal_control": {
+            "upper": 0.07747261680368958,
+            "lower": 0.0774726168036896,
+            "independent_best_response": 0.0774726168036896,
+            "primal_inequality_violation": 1.6479873021779667e-17,
+            "dual_inequality_violation": 2.42861286636753e-17,
+            "recursive_stats": {
+              "cached_subproblems": 73,
+              "node_visits": 73,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.9957232805293763,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_certificate_control": {
+            "independent_best_response": 0.07927499999999998,
+            "recursive_stats": {
+              "cached_subproblems": 45,
+              "node_visits": 45,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.095,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_drop_certificate": {
+            "independent_best_response": 0.1222625,
+            "recursive_stats": {
+              "cached_subproblems": 45,
+              "node_visits": 45,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 1.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          }
+        },
+        "alarm_stop_certified": {
+          "optimal_control": {
+            "upper": 0.05700654761904762,
+            "lower": 0.057006547619047616,
+            "independent_best_response": 0.057006547619047616,
+            "primal_inequality_violation": 1.3010426069826053e-18,
+            "dual_inequality_violation": 1.1102230246251565e-16,
+            "recursive_stats": {
+              "cached_subproblems": 58,
+              "node_visits": 58,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.06338622137706997,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_certificate_control": {
+            "independent_best_response": 0.058018749999999994,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.0975,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_drop_certificate": {
+            "independent_best_response": 0.14375625,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 1.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          }
+        }
+      },
+      "values": {
+        "alarm": {
+          "optimal_control": 0.05700654761904762,
+          "simple_certificate_control": 0.05801875000000001,
+          "simple_drop_certificate": 0.14375625
+        },
+        "late_alarm": {
+          "optimal_control": 0.07747261680368958,
+          "simple_certificate_control": 0.07927500000000001,
+          "simple_drop_certificate": 0.12226249999999998
+        },
+        "alarm_stop_certified": {
+          "optimal_control": 0.05700654761904762,
+          "simple_certificate_control": 0.05801875000000001,
+          "simple_drop_certificate": 0.14375625
+        }
+      },
+      "simple_certificate_fraction_of_mixture_gap_closed": {
+        "alarm": 0.9473682404061989,
+        "late_alarm": -0.1578987110636195,
+        "alarm_stop_certified": 0.9473682404061989
+      },
+      "diagnostic_caveat": "Within-case posthoc mechanism decomposition; a negative recovered fraction is retained, and a zero reference gap has no defined recovery fraction."
+    },
+    {
+      "case_id": "h3_p15_early10_c1_b1",
+      "split": "new_parameters",
+      "spec": {
+        "horizon": 3,
+        "p": 0.15,
+        "weights": [
+          0.1,
+          0.1,
+          1.0
+        ],
+        "attack_budget": 1,
+        "query_budget": 1,
+        "control_cost": 0.05,
+        "initial_support": null,
+        "initial_observation": null
+      },
+      "information": {
+        "construction": {
+          "terminal_paths": 1024,
+          "chance_nodes": 161,
+          "defender_infos": 456,
+          "attacker_infos": 322,
+          "payoff_nonzeros": 1008
+        },
+        "certificate_information_audit": {
+          "queried_certificate_infos": 144,
+          "uncertified_infos": 312
+        }
+      },
+      "reference_checks": {
+        "full_history_optimal": {
+          "upper": 0.056925,
+          "lower": 0.056925,
+          "independent_best_response": 0.056925,
+          "primal_inequality_violation": 3.0357660829594124e-18,
+          "dual_inequality_violation": 8.673617379884035e-18,
+          "recursive_stats": {
+            "cached_subproblems": 41,
+            "node_visits": 41,
+            "expected_queries_under_chosen_worst_response": 1.0,
+            "expected_attacks_under_chosen_worst_response": 0.0,
+            "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+          }
+        },
+        "private_fixed_mixture": {
+          "independent_best_response": 0.056925,
+          "recursive_stats": {
+            "cached_subproblems": 41,
+            "node_visits": 41,
+            "expected_queries_under_chosen_worst_response": 1.0,
+            "expected_attacks_under_chosen_worst_response": 0.0,
+            "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+          },
+          "mixture_weights": [
+            -0.0,
+            -0.0,
+            1.0
+          ]
+        }
+      },
+      "full_history_optimum": 0.056925,
+      "private_fixed_mixture": 0.05692500000000001,
+      "methods": {
+        "alarm": {
+          "optimal_control": {
+            "upper": 0.07891875000000001,
+            "lower": 0.07891875000000001,
+            "independent_best_response": 0.07891875,
+            "primal_inequality_violation": 3.469446951953614e-18,
+            "dual_inequality_violation": 6.938893903907228e-18,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_certificate_control": {
+            "independent_best_response": 0.07891875,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_drop_certificate": {
+            "independent_best_response": 0.2775,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.85,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          }
+        },
+        "late_alarm": {
+          "optimal_control": {
+            "upper": 0.07158749999999997,
+            "lower": 0.0715875,
+            "independent_best_response": 0.0715875,
+            "primal_inequality_violation": 2.0816681711721685e-17,
+            "dual_inequality_violation": 1.3877787807814457e-17,
+            "recursive_stats": {
+              "cached_subproblems": 45,
+              "node_visits": 45,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_certificate_control": {
+            "independent_best_response": 0.0715875,
+            "recursive_stats": {
+              "cached_subproblems": 45,
+              "node_visits": 45,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_drop_certificate": {
+            "independent_best_response": 0.17775,
+            "recursive_stats": {
+              "cached_subproblems": 45,
+              "node_visits": 45,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.7449999999999999,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          }
+        },
+        "alarm_stop_certified": {
+          "optimal_control": {
+            "upper": 0.07891875000000001,
+            "lower": 0.07891875000000001,
+            "independent_best_response": 0.07891875,
+            "primal_inequality_violation": 3.469446951953614e-18,
+            "dual_inequality_violation": 6.938893903907228e-18,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_certificate_control": {
+            "independent_best_response": 0.07891875,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_drop_certificate": {
+            "independent_best_response": 0.2775,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.85,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          }
+        }
+      },
+      "values": {
+        "alarm": {
+          "optimal_control": 0.07891875000000001,
+          "simple_certificate_control": 0.07891875,
+          "simple_drop_certificate": 0.27749999999999997
+        },
+        "late_alarm": {
+          "optimal_control": 0.07158749999999997,
+          "simple_certificate_control": 0.0715875,
+          "simple_drop_certificate": 0.17775000000000002
+        },
+        "alarm_stop_certified": {
+          "optimal_control": 0.07891875000000001,
+          "simple_certificate_control": 0.07891875,
+          "simple_drop_certificate": 0.27749999999999997
+        }
+      },
+      "simple_certificate_fraction_of_mixture_gap_closed": {
+        "alarm": null,
+        "late_alarm": null,
+        "alarm_stop_certified": null
+      },
+      "diagnostic_caveat": "Within-case posthoc mechanism decomposition; a negative recovered fraction is retained, and a zero reference gap has no defined recovery fraction."
+    },
+    {
+      "case_id": "h3_p15_early20_c1_b1",
+      "split": "new_parameters",
+      "spec": {
+        "horizon": 3,
+        "p": 0.15,
+        "weights": [
+          0.2,
+          0.2,
+          1.0
+        ],
+        "attack_budget": 1,
+        "query_budget": 1,
+        "control_cost": 0.05,
+        "initial_support": null,
+        "initial_observation": null
+      },
+      "information": {
+        "construction": {
+          "terminal_paths": 1024,
+          "chance_nodes": 161,
+          "defender_infos": 456,
+          "attacker_infos": 322,
+          "payoff_nonzeros": 1008
+        },
+        "certificate_information_audit": {
+          "queried_certificate_infos": 144,
+          "uncertified_infos": 312
+        }
+      },
+      "reference_checks": {
+        "full_history_optimal": {
+          "upper": 0.09114107142857143,
+          "lower": 0.09114107142857143,
+          "independent_best_response": 0.09114107142857145,
+          "primal_inequality_violation": 6.938893903907228e-18,
+          "dual_inequality_violation": 1.3877787807814457e-17,
+          "recursive_stats": {
+            "cached_subproblems": 107,
+            "node_visits": 107,
+            "expected_queries_under_chosen_worst_response": 0.7124513666712038,
+            "expected_attacks_under_chosen_worst_response": 0.9901697716695317,
+            "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+          }
+        },
+        "private_fixed_mixture": {
+          "independent_best_response": 0.097425,
+          "recursive_stats": {
+            "cached_subproblems": 41,
+            "node_visits": 41,
+            "expected_queries_under_chosen_worst_response": 1.0,
+            "expected_attacks_under_chosen_worst_response": 0.0,
+            "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+          },
+          "mixture_weights": [
+            -0.0,
+            -0.0,
+            1.0
+          ]
+        }
+      },
+      "full_history_optimum": 0.09114107142857143,
+      "private_fixed_mixture": 0.09742500000000001,
+      "methods": {
+        "alarm": {
+          "optimal_control": {
+            "upper": 0.09114107142857142,
+            "lower": 0.09114107142857143,
+            "independent_best_response": 0.09114107142857142,
+            "primal_inequality_violation": 6.938893903907228e-18,
+            "dual_inequality_violation": 2.7755575615628914e-17,
+            "recursive_stats": {
+              "cached_subproblems": 58,
+              "node_visits": 58,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.27749999999999997,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_certificate_control": {
+            "independent_best_response": 0.09200625000000001,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.27749999999999997,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_drop_certificate": {
+            "independent_best_response": 0.29791875,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 1.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          }
+        },
+        "late_alarm": {
+          "optimal_control": {
+            "upper": 0.09650721569548872,
+            "lower": 0.09650721569548873,
+            "independent_best_response": 0.09650721569548873,
+            "primal_inequality_violation": 3.382710778154774e-17,
+            "dual_inequality_violation": 2.7755575615628914e-17,
+            "recursive_stats": {
+              "cached_subproblems": 73,
+              "node_visits": 73,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.9754572368421053,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_certificate_control": {
+            "independent_best_response": 0.097425,
+            "recursive_stats": {
+              "cached_subproblems": 45,
+              "node_visits": 45,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.255,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_drop_certificate": {
+            "independent_best_response": 0.20358749999999998,
+            "recursive_stats": {
+              "cached_subproblems": 45,
+              "node_visits": 45,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 1.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          }
+        },
+        "alarm_stop_certified": {
+          "optimal_control": {
+            "upper": 0.09114107142857142,
+            "lower": 0.09114107142857143,
+            "independent_best_response": 0.09114107142857142,
+            "primal_inequality_violation": 6.938893903907228e-18,
+            "dual_inequality_violation": 2.7755575615628914e-17,
+            "recursive_stats": {
+              "cached_subproblems": 58,
+              "node_visits": 58,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.27749999999999997,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_certificate_control": {
+            "independent_best_response": 0.09200625000000001,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.27749999999999997,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_drop_certificate": {
+            "independent_best_response": 0.29791875,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 1.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          }
+        }
+      },
+      "values": {
+        "alarm": {
+          "optimal_control": 0.09114107142857142,
+          "simple_certificate_control": 0.09200625,
+          "simple_drop_certificate": 0.29791875
+        },
+        "late_alarm": {
+          "optimal_control": 0.09650721569548872,
+          "simple_certificate_control": 0.097425,
+          "simple_drop_certificate": 0.20358749999999995
+        },
+        "alarm_stop_certified": {
+          "optimal_control": 0.09114107142857142,
+          "simple_certificate_control": 0.09200625,
+          "simple_drop_certificate": 0.29791875
+        }
+      },
+      "simple_certificate_fraction_of_mixture_gap_closed": {
+        "alarm": 0.8623188405797113,
+        "late_alarm": 2.2084572811526245e-15,
+        "alarm_stop_certified": 0.8623188405797113
+      },
+      "diagnostic_caveat": "Within-case posthoc mechanism decomposition; a negative recovered fraction is retained, and a zero reference gap has no defined recovery fraction."
+    },
+    {
+      "case_id": "h3_p15_early50_c1_b1",
+      "split": "new_parameters",
+      "spec": {
+        "horizon": 3,
+        "p": 0.15,
+        "weights": [
+          0.5,
+          0.5,
+          1.0
+        ],
+        "attack_budget": 1,
+        "query_budget": 1,
+        "control_cost": 0.05,
+        "initial_support": null,
+        "initial_observation": null
+      },
+      "information": {
+        "construction": {
+          "terminal_paths": 1024,
+          "chance_nodes": 161,
+          "defender_infos": 456,
+          "attacker_infos": 322,
+          "payoff_nonzeros": 1008
+        },
+        "certificate_information_audit": {
+          "queried_certificate_infos": 144,
+          "uncertified_infos": 312
+        }
+      },
+      "reference_checks": {
+        "full_history_optimal": {
+          "upper": 0.16828392857142854,
+          "lower": 0.1682839285714286,
+          "independent_best_response": 0.16828392857142854,
+          "primal_inequality_violation": 1.9081958235744878e-17,
+          "dual_inequality_violation": 2.7755575615628914e-17,
+          "recursive_stats": {
+            "cached_subproblems": 73,
+            "node_visits": 73,
+            "expected_queries_under_chosen_worst_response": 1.0,
+            "expected_attacks_under_chosen_worst_response": 0.27749999999999997,
+            "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+          }
+        },
+        "private_fixed_mixture": {
+          "independent_best_response": 0.20983762886597937,
+          "recursive_stats": {
+            "cached_subproblems": 85,
+            "node_visits": 85,
+            "expected_queries_under_chosen_worst_response": 1.0,
+            "expected_attacks_under_chosen_worst_response": 0.0,
+            "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+          },
+          "mixture_weights": [
+            -0.0,
+            0.8041237113402062,
+            0.19587628865979378
+          ]
+        }
+      },
+      "full_history_optimum": 0.16828392857142854,
+      "private_fixed_mixture": 0.20983762886597943,
+      "methods": {
+        "alarm": {
+          "optimal_control": {
+            "upper": 0.1682839285714286,
+            "lower": 0.1682839285714286,
+            "independent_best_response": 0.1682839285714286,
+            "primal_inequality_violation": 1.0408340855860843e-17,
+            "dual_inequality_violation": 5.551115123125783e-17,
+            "recursive_stats": {
+              "cached_subproblems": 58,
+              "node_visits": 58,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.15,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_certificate_control": {
+            "independent_best_response": 0.17525624999999997,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.27749999999999997,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_drop_certificate": {
+            "independent_best_response": 0.38116875,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 1.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          }
+        },
+        "late_alarm": {
+          "optimal_control": {
+            "upper": 0.20732884767992943,
+            "lower": 0.20732884767992946,
+            "independent_best_response": 0.20732884767992954,
+            "primal_inequality_violation": 7.19910242530375e-17,
+            "dual_inequality_violation": 1.3877787807814457e-17,
+            "recursive_stats": {
+              "cached_subproblems": 70,
+              "node_visits": 70,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.9665602336603107,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_certificate_control": {
+            "independent_best_response": 0.21892499999999998,
+            "recursive_stats": {
+              "cached_subproblems": 45,
+              "node_visits": 45,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.255,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_drop_certificate": {
+            "independent_best_response": 0.3250875,
+            "recursive_stats": {
+              "cached_subproblems": 45,
+              "node_visits": 45,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 1.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          }
+        },
+        "alarm_stop_certified": {
+          "optimal_control": {
+            "upper": 0.1682839285714286,
+            "lower": 0.1682839285714286,
+            "independent_best_response": 0.1682839285714286,
+            "primal_inequality_violation": 1.0408340855860843e-17,
+            "dual_inequality_violation": 5.551115123125783e-17,
+            "recursive_stats": {
+              "cached_subproblems": 58,
+              "node_visits": 58,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.15,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_certificate_control": {
+            "independent_best_response": 0.17525624999999997,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.27749999999999997,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_drop_certificate": {
+            "independent_best_response": 0.38116875,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 1.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          }
+        }
+      },
+      "values": {
+        "alarm": {
+          "optimal_control": 0.1682839285714286,
+          "simple_certificate_control": 0.17525625,
+          "simple_drop_certificate": 0.38116875
+        },
+        "late_alarm": {
+          "optimal_control": 0.20732884767992943,
+          "simple_certificate_control": 0.218925,
+          "simple_drop_certificate": 0.32508750000000003
+        },
+        "alarm_stop_certified": {
+          "optimal_control": 0.1682839285714286,
+          "simple_certificate_control": 0.17525625,
+          "simple_drop_certificate": 0.38116875
+        }
+      },
+      "simple_certificate_fraction_of_mixture_gap_closed": {
+        "alarm": 0.8322093729523825,
+        "late_alarm": -0.21868981750374344,
+        "alarm_stop_certified": 0.8322093729523825
+      },
+      "diagnostic_caveat": "Within-case posthoc mechanism decomposition; a negative recovered fraction is retained, and a zero reference gap has no defined recovery fraction."
+    },
+    {
+      "case_id": "h3_p35_early10_c1_b1",
+      "split": "new_parameters",
+      "spec": {
+        "horizon": 3,
+        "p": 0.35,
+        "weights": [
+          0.1,
+          0.1,
+          1.0
+        ],
+        "attack_budget": 1,
+        "query_budget": 1,
+        "control_cost": 0.05,
+        "initial_support": null,
+        "initial_observation": null
+      },
+      "information": {
+        "construction": {
+          "terminal_paths": 1024,
+          "chance_nodes": 161,
+          "defender_infos": 456,
+          "attacker_infos": 322,
+          "payoff_nonzeros": 1008
+        },
+        "certificate_information_audit": {
+          "queried_certificate_infos": 144,
+          "uncertified_infos": 312
+        }
+      },
+      "reference_checks": {
+        "full_history_optimal": {
+          "upper": 0.104825,
+          "lower": 0.10482499999999997,
+          "independent_best_response": 0.104825,
+          "primal_inequality_violation": 4.163336342344337e-17,
+          "dual_inequality_violation": 1.3877787807814457e-17,
+          "recursive_stats": {
+            "cached_subproblems": 41,
+            "node_visits": 41,
+            "expected_queries_under_chosen_worst_response": 1.0,
+            "expected_attacks_under_chosen_worst_response": 0.0,
+            "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+          }
+        },
+        "private_fixed_mixture": {
+          "independent_best_response": 0.104825,
+          "recursive_stats": {
+            "cached_subproblems": 41,
+            "node_visits": 41,
+            "expected_queries_under_chosen_worst_response": 1.0,
+            "expected_attacks_under_chosen_worst_response": 0.0,
+            "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+          },
+          "mixture_weights": [
+            -0.0,
+            -0.0,
+            1.0
+          ]
+        }
+      },
+      "full_history_optimum": 0.104825,
+      "private_fixed_mixture": 0.10482499999999999,
+      "methods": {
+        "alarm": {
+          "optimal_control": {
+            "upper": 0.28739375,
+            "lower": 0.28739375,
+            "independent_best_response": 0.28739374999999995,
+            "primal_inequality_violation": 0.0,
+            "dual_inequality_violation": 3.469446951953614e-17,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_certificate_control": {
+            "independent_best_response": 0.28739374999999995,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_drop_certificate": {
+            "independent_best_response": 0.5075,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.65,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          }
+        },
+        "late_alarm": {
+          "optimal_control": {
+            "upper": 0.22653749999999997,
+            "lower": 0.2265375,
+            "independent_best_response": 0.2265375,
+            "primal_inequality_violation": 1.734723475976807e-18,
+            "dual_inequality_violation": 3.122502256758253e-17,
+            "recursive_stats": {
+              "cached_subproblems": 45,
+              "node_visits": 45,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_certificate_control": {
+            "independent_best_response": 0.2265375,
+            "recursive_stats": {
+              "cached_subproblems": 45,
+              "node_visits": 45,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_drop_certificate": {
+            "independent_best_response": 0.40774999999999995,
+            "recursive_stats": {
+              "cached_subproblems": 45,
+              "node_visits": 45,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.545,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          }
+        },
+        "alarm_stop_certified": {
+          "optimal_control": {
+            "upper": 0.28739375,
+            "lower": 0.28739375,
+            "independent_best_response": 0.28739374999999995,
+            "primal_inequality_violation": 0.0,
+            "dual_inequality_violation": 3.469446951953614e-17,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_certificate_control": {
+            "independent_best_response": 0.28739374999999995,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_drop_certificate": {
+            "independent_best_response": 0.5075,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.65,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          }
+        }
+      },
+      "values": {
+        "alarm": {
+          "optimal_control": 0.28739375,
+          "simple_certificate_control": 0.28739374999999995,
+          "simple_drop_certificate": 0.5075
+        },
+        "late_alarm": {
+          "optimal_control": 0.22653749999999997,
+          "simple_certificate_control": 0.22653749999999997,
+          "simple_drop_certificate": 0.40774999999999995
+        },
+        "alarm_stop_certified": {
+          "optimal_control": 0.28739375,
+          "simple_certificate_control": 0.28739374999999995,
+          "simple_drop_certificate": 0.5075
+        }
+      },
+      "simple_certificate_fraction_of_mixture_gap_closed": {
+        "alarm": null,
+        "late_alarm": null,
+        "alarm_stop_certified": null
+      },
+      "diagnostic_caveat": "Within-case posthoc mechanism decomposition; a negative recovered fraction is retained, and a zero reference gap has no defined recovery fraction."
+    },
+    {
+      "case_id": "h3_p35_early20_c1_b1",
+      "split": "new_parameters",
+      "spec": {
+        "horizon": 3,
+        "p": 0.35,
+        "weights": [
+          0.2,
+          0.2,
+          1.0
+        ],
+        "attack_budget": 1,
+        "query_budget": 1,
+        "control_cost": 0.05,
+        "initial_support": null,
+        "initial_observation": null
+      },
+      "information": {
+        "construction": {
+          "terminal_paths": 1024,
+          "chance_nodes": 161,
+          "defender_infos": 456,
+          "attacker_infos": 322,
+          "payoff_nonzeros": 1008
+        },
+        "certificate_information_audit": {
+          "queried_certificate_infos": 144,
+          "uncertified_infos": 312
+        }
+      },
+      "reference_checks": {
+        "full_history_optimal": {
+          "upper": 0.18532500000000002,
+          "lower": 0.185325,
+          "independent_best_response": 0.185325,
+          "primal_inequality_violation": 1.3877787807814457e-17,
+          "dual_inequality_violation": 1.3877787807814457e-17,
+          "recursive_stats": {
+            "cached_subproblems": 41,
+            "node_visits": 41,
+            "expected_queries_under_chosen_worst_response": 1.0,
+            "expected_attacks_under_chosen_worst_response": 0.0,
+            "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+          }
+        },
+        "private_fixed_mixture": {
+          "independent_best_response": 0.185325,
+          "recursive_stats": {
+            "cached_subproblems": 41,
+            "node_visits": 41,
+            "expected_queries_under_chosen_worst_response": 1.0,
+            "expected_attacks_under_chosen_worst_response": 0.0,
+            "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+          },
+          "mixture_weights": [
+            -0.0,
+            -0.0,
+            1.0
+          ]
+        }
+      },
+      "full_history_optimum": 0.18532500000000002,
+      "private_fixed_mixture": 0.185325,
+      "methods": {
+        "alarm": {
+          "optimal_control": {
+            "upper": 0.29964375,
+            "lower": 0.29964375,
+            "independent_best_response": 0.29964375,
+            "primal_inequality_violation": 1.3877787807814457e-17,
+            "dual_inequality_violation": 2.7755575615628914e-17,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_certificate_control": {
+            "independent_best_response": 0.29964375,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_drop_certificate": {
+            "independent_best_response": 0.5425,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.65,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          }
+        },
+        "late_alarm": {
+          "optimal_control": {
+            "upper": 0.2615375,
+            "lower": 0.2615375,
+            "independent_best_response": 0.2615375,
+            "primal_inequality_violation": 1.734723475976807e-18,
+            "dual_inequality_violation": 2.7755575615628914e-17,
+            "recursive_stats": {
+              "cached_subproblems": 45,
+              "node_visits": 45,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_certificate_control": {
+            "independent_best_response": 0.2615375,
+            "recursive_stats": {
+              "cached_subproblems": 45,
+              "node_visits": 45,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_drop_certificate": {
+            "independent_best_response": 0.44275,
+            "recursive_stats": {
+              "cached_subproblems": 45,
+              "node_visits": 45,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.545,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          }
+        },
+        "alarm_stop_certified": {
+          "optimal_control": {
+            "upper": 0.29964375,
+            "lower": 0.29964375,
+            "independent_best_response": 0.29964375,
+            "primal_inequality_violation": 1.3877787807814457e-17,
+            "dual_inequality_violation": 2.7755575615628914e-17,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_certificate_control": {
+            "independent_best_response": 0.29964375,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_drop_certificate": {
+            "independent_best_response": 0.5425,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.65,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          }
+        }
+      },
+      "values": {
+        "alarm": {
+          "optimal_control": 0.29964375,
+          "simple_certificate_control": 0.29964375,
+          "simple_drop_certificate": 0.5425
+        },
+        "late_alarm": {
+          "optimal_control": 0.2615375,
+          "simple_certificate_control": 0.2615375,
+          "simple_drop_certificate": 0.44275000000000003
+        },
+        "alarm_stop_certified": {
+          "optimal_control": 0.29964375,
+          "simple_certificate_control": 0.29964375,
+          "simple_drop_certificate": 0.5425
+        }
+      },
+      "simple_certificate_fraction_of_mixture_gap_closed": {
+        "alarm": null,
+        "late_alarm": null,
+        "alarm_stop_certified": null
+      },
+      "diagnostic_caveat": "Within-case posthoc mechanism decomposition; a negative recovered fraction is retained, and a zero reference gap has no defined recovery fraction."
+    },
+    {
+      "case_id": "h3_p35_early50_c1_b1",
+      "split": "new_parameters",
+      "spec": {
+        "horizon": 3,
+        "p": 0.35,
+        "weights": [
+          0.5,
+          0.5,
+          1.0
+        ],
+        "attack_budget": 1,
+        "query_budget": 1,
+        "control_cost": 0.05,
+        "initial_support": null,
+        "initial_observation": null
+      },
+      "information": {
+        "construction": {
+          "terminal_paths": 1024,
+          "chance_nodes": 161,
+          "defender_infos": 456,
+          "attacker_infos": 322,
+          "payoff_nonzeros": 1008
+        },
+        "certificate_information_audit": {
+          "queried_certificate_infos": 144,
+          "uncertified_infos": 312
+        }
+      },
+      "reference_checks": {
+        "full_history_optimal": {
+          "upper": 0.3819958333333333,
+          "lower": 0.3819958333333333,
+          "independent_best_response": 0.3819958333333334,
+          "primal_inequality_violation": 1.3877787807814457e-17,
+          "dual_inequality_violation": 2.7755575615628914e-17,
+          "recursive_stats": {
+            "cached_subproblems": 58,
+            "node_visits": 58,
+            "expected_queries_under_chosen_worst_response": 1.0,
+            "expected_attacks_under_chosen_worst_response": 0.32354772557792694,
+            "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+          }
+        },
+        "private_fixed_mixture": {
+          "independent_best_response": 0.4242484727915763,
+          "recursive_stats": {
+            "cached_subproblems": 137,
+            "node_visits": 137,
+            "expected_queries_under_chosen_worst_response": 1.0,
+            "expected_attacks_under_chosen_worst_response": 0.4513502551457065,
+            "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+          },
+          "mixture_weights": [
+            -0.0,
+            0.5830721003134797,
+            0.41692789968652033
+          ]
+        }
+      },
+      "full_history_optimum": 0.3819958333333333,
+      "private_fixed_mixture": 0.4242484727915763,
+      "methods": {
+        "alarm": {
+          "optimal_control": {
+            "upper": 0.3819958333333333,
+            "lower": 0.3819958333333333,
+            "independent_best_response": 0.3819958333333333,
+            "primal_inequality_violation": 1.3877787807814457e-17,
+            "dual_inequality_violation": 2.7755575615628914e-17,
+            "recursive_stats": {
+              "cached_subproblems": 53,
+              "node_visits": 53,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.35,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_certificate_control": {
+            "independent_best_response": 0.39668125,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.5774999999999999,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_drop_certificate": {
+            "independent_best_response": 0.6776437499999999,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 1.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          }
+        },
+        "late_alarm": {
+          "optimal_control": {
+            "upper": 0.404215391090584,
+            "lower": 0.40421539109058396,
+            "independent_best_response": 0.404215391090584,
+            "primal_inequality_violation": 4.163336342344337e-17,
+            "dual_inequality_violation": 2.7755575615628914e-17,
+            "recursive_stats": {
+              "cached_subproblems": 73,
+              "node_visits": 73,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.8662793504171633,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_certificate_control": {
+            "independent_best_response": 0.426825,
+            "recursive_stats": {
+              "cached_subproblems": 45,
+              "node_visits": 45,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.45499999999999996,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_drop_certificate": {
+            "independent_best_response": 0.6080375,
+            "recursive_stats": {
+              "cached_subproblems": 45,
+              "node_visits": 45,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 1.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          }
+        },
+        "alarm_stop_certified": {
+          "optimal_control": {
+            "upper": 0.3819958333333333,
+            "lower": 0.3819958333333333,
+            "independent_best_response": 0.3819958333333333,
+            "primal_inequality_violation": 1.3877787807814457e-17,
+            "dual_inequality_violation": 2.7755575615628914e-17,
+            "recursive_stats": {
+              "cached_subproblems": 53,
+              "node_visits": 53,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.35,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_certificate_control": {
+            "independent_best_response": 0.39668125,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 0.5774999999999999,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          },
+          "simple_drop_certificate": {
+            "independent_best_response": 0.6776437499999999,
+            "recursive_stats": {
+              "cached_subproblems": 47,
+              "node_visits": 47,
+              "expected_queries_under_chosen_worst_response": 1.0,
+              "expected_attacks_under_chosen_worst_response": 1.0,
+              "count_interpretation": "Conditional on this deterministic maximizing response; tied best responses can have different query/attack usage"
+            }
+          }
+        }
+      },
+      "values": {
+        "alarm": {
+          "optimal_control": 0.3819958333333333,
+          "simple_certificate_control": 0.39668124999999993,
+          "simple_drop_certificate": 0.67764375
+        },
+        "late_alarm": {
+          "optimal_control": 0.404215391090584,
+          "simple_certificate_control": 0.42682499999999995,
+          "simple_drop_certificate": 0.6080374999999999
+        },
+        "alarm_stop_certified": {
+          "optimal_control": 0.3819958333333333,
+          "simple_certificate_control": 0.39668124999999993,
+          "simple_drop_certificate": 0.67764375
+        }
+      },
+      "simple_certificate_fraction_of_mixture_gap_closed": {
+        "alarm": 0.6524378866039889,
+        "late_alarm": -0.060979082998352495,
+        "alarm_stop_certified": 0.6524378866039889
+      },
+      "diagnostic_caveat": "Within-case posthoc mechanism decomposition; a negative recovered fraction is retained, and a zero reference gap has no defined recovery fraction."
+    }
+  ],
+  "verifier_sha256": "b1a5f6516910687e1959cb0693ce322b268cf5abe5cb5a0df3b538ff6784cfaa",
+  "numerical_scope": "Finite stochastic expectations and floating-point LP certificates, no sampling or rational-arithmetic claim for main-grid optima.",
+  "independent_scope": "Full physical-tree/flow/payoff reconstruction; deterministic policies and query constraints independently reconstructed; fixed-policy recursive attacker best responses use no LP payoff matrix.",
+  "causal_scope": "B1 permits no future query allocation after its only trusted result. Certificate use can affect subsequent control. Drop-certificate changes the explicit control rule only; stop-certified query logic is retained.",
+  "query_usage_caveat": "Expected query counts are conditional on the verifier-selected loss-maximizing attack response; tied responses can yield different counts.",
+  "theory_extension_scope": "Separate one-coin analytical extension is not part of this 17-case main-grid verification."
+}

@@ -1,0 +1,45 @@
+{
+  "date": "2026-10-15",
+  "priority_certification": false,
+  "sources": [
+    {
+      "title": "Robust Optimization for Mitigating Reward Hacking with Correlated Proxies",
+      "url": "https://arxiv.org/html/2604.12086v1",
+      "location": "Appendix I, A min-max regret approach",
+      "established": "The robust-value regret criterion used by the previous draft is explicitly proposed.",
+      "scope": "Does not make that objective common-realized-reward regret; inspected passage does not state the loss-cap identity."
+    },
+    {
+      "title": "Regret-based Reward Elicitation for Markov Decision Processes",
+      "url": "https://www.cs.toronto.edu/~cebly/Papers/Regan_Boutilier_uai09.pdf",
+      "year": 2009,
+      "location": "Section 2.2 equations 4-6; Section 3 equation 8 and constraint generation",
+      "established": "Common realized reward, unrestricted policy comparator, minimax regret, adversarial reward-policy cuts.",
+      "scope": "Reward uncertainty there is polyhedral. Current support oracle specializes the raw correlation/moment set; criterion and cut idea are not new."
+    },
+    {
+      "title": "Minmax regret combinatorial optimization problems with ellipsoidal uncertainty sets",
+      "url": "https://eprints.lancs.ac.uk/id/eprint/82586/1/source.pdf",
+      "year": 2017,
+      "location": "Theorem 3, PDF page 5; Table 1, PDF page 7",
+      "established": "PARTITION reduction for fixed-candidate ellipsoidal regret evaluation; evaluation hardness does not automatically imply solution hardness.",
+      "scope": "Current reduction is an adaptation to a restricted correlated-proxy moment set, uniform-reference contextual bandit and randomized candidate q; not a new general hardness principle."
+    },
+    {
+      "title": "STARC: A General Framework For Quantifying Differences Between Reward Functions",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/20bd42d82998bc61732c00452228e814-Paper-Conference.pdf",
+      "year": 2024,
+      "location": "Proposition 10",
+      "established": "Weighted orthogonal reward canonicalization.",
+      "scope": "Projection itself is established; current ellipsoid calculation retains and pushes forward the specified raw-moment ambiguity."
+    },
+    {
+      "title": "Goodhart's Law in Reinforcement Learning",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/6ad68a54eaa8f9bf6ac698b02ec05048-Paper-Conference.pdf",
+      "year": 2024,
+      "location": "Proposition 4",
+      "established": "Projected angular uncertainty with fixed projected reward norm.",
+      "scope": "The raw-moment pushforward couples direction and norm; replacing it by a fixed-norm angular cap changes the model."
+    }
+  ]
+}

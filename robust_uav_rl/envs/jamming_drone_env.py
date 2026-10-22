@@ -47,6 +47,8 @@ Phase 2 위치 기만(GPS spoofing) 드론 환경 — 비대칭 RDDPG 학습용.
 """
 
 import numpy as np
+from robust_uav_rl.action_constraints import integrate_velocity_numpy
+import pybullet as p          # 쿼터니언→회전행렬 (기체 좌표계 바이어스)
 from collections import deque  # 프레임 스태킹용 고정 길이 큐
 
 from gymnasium import spaces   # 관측/행동 공간 정의(Box)
@@ -155,9 +157,152 @@ class JammingDroneEnv(BaseRLAviary):
         episode_len_sec: float = 8.0,  # 에피소드 최대 길이 [초]
         mu_max_xy: float = None,  # 수평 왜곡 한계. None이면 MU_MAX_XY
         mu_max_z: float  = None,  # 수직 왜곡 한계. None이면 MU_MAX_Z
+        # ★상자(축별 크기 한계) 적용 여부 — 2026-09-08 추가. 기본 True = 기존 동작.
+        #   False 면 적대자의 μ 에 **크기 상한을 걸지 않는다.** 다만 무제한이 아니다:
+        #   rate 한계(pull_rate·Δt)가 그대로 살아 있으므로
+        #     도달 가능 최대 = pull_rate × episode_len_sec  (기본 1.0×20 = 20 m),
+        #   그리고 임무 자체가 fail_radius 에서 먼저 끝난다.
+        #   ★mu_max_xy/z 는 그대로 남는다 — 대본 공격자(RandomSpoofer /
+        #     SlowDriftSpoofer / CornerSpoofer / IntermittentSpoofer)의 진폭
+        #     단위이자 추정기 clip 한계로 계속 쓰인다. 이 둘을 분리하지 않고
+        #     mu_max 를 키우면 평가 공격까지 같은 배율로 세져서 "상자 제거"가
+        #     아니라 "공격 증폭"이 된다 (실제로 SlowDriftSpoofer 는 상자가 곧
+        #     진폭이고, CornerSpoofer 는 target = sign × 상자다).
+        mu_clip: bool = True,
         pull_rate: float = None,  # 왜곡 변화 속도 한계. None이면 PULL_RATE
         eta: float       = None,  # H∞ 왜곡항 계수. None이면 ETA(=10, 논문값).
                                   # μ 스케일에선 과대하므로 학습 시 2.0 권장 (위 주석 참조)
+        # ★μ̇ 벌점 (2026-09-01 추가, 기본 0 = 기존 동작과 완전 동일) ─────────
+        #   비용에서 −η_d²‖μ̇‖² 를 뺀다. η(μ 벌점)와 달리 **내부 최적**을 만든다.
+        #
+        #   ■ 왜 필요한가 — η 는 크기를 정하지 못한다 (실측, 5 seed)
+        #       피해   ≈ α·∫‖μ‖²dt        벌점 = η²·∫‖μ‖²dt   ← **같은 적분**
+        #       J_adv = (α − η²)·∫‖μ‖²dt  → 계수의 부호만 남는다.
+        #       η<√α 면 항상 최대 속도, 넘으면 공격 포기. 중간이 없다.
+        #       요청 ‖μ̇‖ 중앙값 1.73, 1.0 미만이 0%.
+        #
+        #   ■ μ̇ 를 벌하면 왜 중간이 생기나 — 상자 포화 덕분이다
+        #       등속 v 로 밀면 t_s = B/v 에 상자에 닿고 그 뒤 μ̇ = 0 이다.
+        #           피해 = α[B²T − (2/3)B³/v]   v↑ → **포화**(상자가 상한)
+        #           벌점 = η_d²·v·B             v↑ → **선형 증가**
+        #       하나는 포화하고 하나는 아니므로 사이에 봉우리가 생긴다:
+        #           v* = B·k·√(2α/3) / η_d          (수치해와 4자리까지 일치)
+        #       η_d =  3.7 → v*=1.00      η_d = 24.9 → v*=0.15 (포화 9.7초)
+        #       η_d = 12.4 → v*=0.30      η_d ≥ 38.7 → 공격 포기
+        #
+        #   ■ 이론적으로도 이쪽이 표준이다
+        #       velocity 모드에서 적대자의 **행동이 곧 μ̇** 이다. H∞ 는 외란
+        #       입력의 에너지 ∫‖w‖²dt 를 구속하는 이론인데, η 는 적분기의
+        #       *상태* μ 를 벌하고 있었다. η_d 는 w = μ̇ 인 정규 H∞ 게임이 된다.
+        #
+        #   ■ 한계 (정직하게)
+        #       ⓐ 상자가 여전히 필요하다 — 상자가 없으면 J ∝ v² 로 다시 부호
+        #         문제가 된다. 내부 최적은 상자 포화가 만든다.
+        #       ⓑ μ 는 결국 상자에 도달한다(늦게). η_d=25 에서 시간평균
+        #         ‖μ‖ = 0.76×B. "μ 가 적당히" 는 절반만 달성이다.
+        #       ⓒ μ 벌점(η)을 함께 키워도 ⓑ 는 안 풀린다 — η 는 피해와 같은
+        #         적분이라 α 를 깎을 뿐이고, η²≥α 에서 포기 절벽이 돌아온다.
+        #       ⓓ 은밀 속도 0.05 m/s 는 도달 불가(η_d≈75 필요, 38.7 에서 포기).
+        eta_dot: float   = 0.0,   # μ̇ 벌점 계수 η_d. 0 이면 항 자체가 없다.
+        # ★적대자 에너지 예산 (2026-09-02 추가, 기본 0 = 무제한 = 기존 동작)
+        #   ∫‖μ̇‖²dt ≤ E 를 【벌점이 아니라 한도】로 강제한다.
+        #   소진되면 μ̇ = 0 으로 강제되어 μ 가 그자리에 얼어붙는다.
+        #
+        #   ■ 왜 벌점이 아니라 한도인가
+        #     벌점(η, η_d)은 "비쌀도 사면 그만" 이라 RL 이 교환점을 못 찾으면
+        #     그냥 최대로 밀어버린다(실측: η_d=10,25 에서 v*=1.000, 0.961).
+        #     한도는 구조적으로 막는다 — E=0.105 에서 최대속도(1.0)로 밀면
+        #     0.13초 만에 예산이 끝나 기만이 0.133 m 에서 멈춘다(피해 106).
+        #     최적 v*=0.084 의 피해 4739 의 1/45 다. 못 찾아도 최대는 배제된다.
+        #
+        #   ■ 해석해 (주차는 공짜이므로 "d 까지 등속 후 정지" 가 최적)
+        #       피해(d) = α d² (T − 2d²/(3E))
+        #       d* = √(3ET/4),   v* = √(4E/(3T))
+        #     실측 검증: E=0.105, T=20 → 해석해 v*=0.084, 시뮬레이션 v*=0.084 일치.
+        #
+        #   ■ ★상자를 가정할 필요가 없어진다
+        #     Cauchy-Schwarz:  ‖μ(t)‖ ≤ √(t·∫‖μ̇‖²) ≤ √(TE)
+        #     예산이 크기의 상한을 자동으로 준다. E=0.105 면 √(TE)=1.449 로
+        #     현재 상자 대각(1.446)과 같다 — 상자가 가정이 아니라 결과가 된다.
+        #
+        #   ■ 소진 후 μ 를 0 으로 돌리지 않고 【얼린다】
+        #     스푸퍼가 멈춰도 수신기가 이미 가짜 신호를 추적 중이므로 오프셋은
+        #     남는다는 해석. 해석해의 "주차는 공짜" 가정과도 일치한다.
+        adv_budget: float = 0.0,  # ∫‖μ̇‖²dt 의 한도 E. 0 = 무제한(기존 동작)
+        # ★관측 모델 자기정합화 (2026-09-04 추가, 기본 OFF = 기존 동작과 완전 동일)
+        #   Phase4_사양 §8 의 1·2·4·5 를 **묶어서** 도입한다. 따로 넣으면 무의미하다:
+        #     1만  → 증거가 0 이 되어 k ≡ 1, 지금보다 나빠진다
+        #     2만  → μ 가 이미 관측 가능하므로 추정기가 압도, 게임이 반대로 붕괴
+        #     4만  → 새 정보 없음        5만  → 드론이 그냥 못 난다
+        #
+        #   ■ 무엇이 바뀌나
+        #     지금  õ = [e^p+μ, e^v(깨끗), q, ω]                     13차원
+        #     이후  õ = [e^p+μ+n_p, e^v+μ̇+n_v, q, ω, μ̂]            16차원
+        #                            ^^^^^^^^^        ^^^
+        #                            ①속도 기만       ②추정기 출력
+        #
+        #   ■ 기압계·IMU 는 관측에 넣지 않는다
+        #     환경 내부에서 추정기가 쓰고, 정책은 결과 μ̂ 만 본다.
+        #     실제 오토파일럿도 EKF 출력을 제어기에 주지 원시 센서를 주지 않는다.
+        #     그리고 4프레임(0.1초) MLP 는 적분을 못 하므로 원시 채널을 줘봐야
+        #     쓰지 못한다 — 순환망을 도입하지 않으려면 이 구조가 필요하다.
+        #
+        #   ■ 왜 μ̂ 만으로 충분한가 (산술)
+        #       (e^p + μ) − μ̂ = e^p + (μ − μ̂)
+        #     남는 오차가 정확히 추정기 오차다. 기억 없는 정책도 추정기의 거부율을
+        #     그대로 달성한다.
+        #
+        #   ■ 사후 분석으로 미리 잰 거부율 k = ‖μ−μ̂‖/‖μ‖  (분기점 0.632)
+        #     추정기        v=0.05  v=0.15  v=1.0   기울기
+        #     적분          2.729   1.332   1.268   2.2배
+        #     적분+상자     1.543   0.622   0.542   2.8배
+        #     칼만+상자     1.348   0.451   0.123   11배   ← 0.632 를 가로지른다
+        #     → 느린 공격은 못 잡고 빠른 공격은 잡으므로 **속도에 봉우리가 생긴다**.
+        #       η_d(속도 벌점)·에너지 예산이 억지로 만들려다 실패한 구조가
+        #       벌점 설계 없이 물리에서 나온다.
+        sensor_noise_p: float = 0.0,   # GPS 위치 잡음 σ_p [m].   0 = 센서 모델 OFF
+        sensor_noise_v: float = 0.05,  # GPS 속도(도플러) 잡음 σ_v [m/s]
+        imu_noise:      float = 0.02,  # 관성 속도 백색잡음 σ_i [m/s]
+        imu_bias_sd:    float = 0.02,  # 가속도계 바이어스 표준편차 [m/s²] (에피소드 상수)
+        imu_bias_frame: str   = "body",# ★바이어스를 어느 좌표계에 고정하는가
+                                       #   "body" : 기체 좌표계 (물리적으로 옳다.
+                                       #            가속도계는 기체에 나사로 고정되어
+                                       #            있으므로 결함도 기체와 함께 회전한다)
+                                       #   "nav"  : 항법 좌표계 상수 (옛 구현. 드론이
+                                       #            자세를 전혀 안 바꿀 때만 참이다)
+        baro_noise:     float = 0.2,   # 기압계 고도 잡음 σ_a [m]
+        spoof_velocity=True,           # 속도 채널 기만 비율 ρ.  bool | float[0,1] | "random"
+        estimator:      str   = "kf",  # "kf" | "rhofree" | "int" | "none"
+                                       # ★"rhofree" — ρ 를 관측 모형에서 없앤 필터.
+                                       #   w ≡ ∫r_v dt + Z 를 **하나의 측정**으로 쓴다:
+                                       #     ∫r_v dt = ρ·μ − ∫드리프트 dt + ∫(n_v−n_i)
+                                       #     Z       = e^p(0) + (1−ρ)·μ + n_p − ∫n_v
+                                       #     w       = μ + [e^p(0) − ∫드리프트 dt] + 잡음
+                                       #               └─ ρ 가 완전히 상쇄된다 ─┘
+                                       #   실측 확증: w−μ 가 ρ=0 과 ρ=1 에서 소수점까지
+                                       #   동일하고(2.891/2.891 … 5.008/5.008) 공격 종류에도
+                                       #   무관하다.  단 방해항 ν=e^p(0)−∫드리프트 dt 는
+                                       #   바이어스의 **이중적분**이라 t² 로 자라 3~5 m 에
+                                       #   이르므로 2차([ν, ν̇])로 모형화해야 한다.
+                                       #   상태 [μ, μ̇, ν, ν̇],  측정 w = μ + ν + n_p
+        q_nu_ddot:      float = 3e-1, # rhofree 방해항 ν̈ 의 과정잡음
+                                       # ★(q_μ̇, q_ν̈) = (1e0, 3e-1) 이 환경 안 2차원
+                                       #   조율의 최적이다 (공격 4종 × n=40, 최악 0.823).
+                                       #   내부 최적점이며 3e0 은 0.873 으로 더 나쁘다.
+                                       #   ※rhofree 는 kf 와 다른 q_μ̇ 를 쓴다 —
+                                       #     kf 는 1e-2, rhofree 는 1e0.  런처에서
+                                       #     --kf_q_mudot 을 함께 지정할 것.
+        estimator_box:  bool  = True,  # 추정치를 clip 할지
+        estimator_clip=None,           # ★clip 반경 [m].  None 이면 기만 상자를 그대로 씀.
+                                       #   숫자를 주면 위협 상자와 **분리**된다 —
+                                       #   "항법 필터의 타당성 한계" 로 정당화되며
+                                       #   공격자의 상자를 아는 것과 무관해진다.
+        kf_q_mudot:     float = 1e-2,  # ★칼만 μ̇ 공정잡음.  기존 1e-4 는 3자리수 오조율이었다
+        fuse_position:  bool  = True,  # ★검사 B(위치 채널)를 융합할지.  끄면 이득이 0 이 된다
+        pos_window:     int   = 60,    # 검사 B 이동평균 창 [스텝]  (60 = 2.0초)
+        pos_ref_window: int   = 10,    # 검사 B 기준 구간 [스텝]    (μ≈0 으로 보는 초반)
+        baro_weight:    float = 1.0,   # ★z축을 창평균 기압계 잔차로 대체하는 비중
+        baro_window:    int   = 60,    # ★기압계 잔차 이동평균 창 [스텝] (60 = 2.0초)
         # ★적대자 배리어 (2026-08-19 추가, 기본 OFF — 0이면 기존 동작과 완전 동일)
         #   비용에 + η_b·log(1 − ‖μ‖²/R²) 를 더한다 (R = mu_barrier_radius × 박스대각).
         #   적대자는 비용 최대화자이므로 이 항(≤0, 경계에서 −∞)을 피해 안으로 들어온다.
@@ -197,6 +342,23 @@ class JammingDroneEnv(BaseRLAviary):
         #   ★평가 지표는 영향받지 않는다★ — 배리어는 _last_c_bar에 따로 담고
         #   _last_c_user(= cp+cv+cro+ctr)에는 넣지 않는다. η와 같은 규약이므로
         #   기존 매트릭스·스윕 수치와 그대로 비교 가능하다.
+        eps_yaw_rate: float      = 0.0,   # ★요 각속도 벌점 ε_ω.  0 = 기존 동작
+                                          #   비용에 ε_ω·ω_z² 를 더한다.
+                                          # ■ 새 선호가 아니라 기존 항의 결함 수정이다.
+                                          #   비용에 이미 자세 항 ε‖rpy‖² 가 있는데 rpy[2]=yaw
+                                          #   가 [−π,π] 로 wrap 되어, 초당 10회전과 90° 틀어져
+                                          #   정지한 것의 비용이 같다 (Phase3.5 §8 실측 3.55
+                                          #   대 0.16).  자세 항이 의도한 것을 못 담는다.
+                                          # ■ 실측(2026-09-07): long5_* 정책 14개 전부
+                                          #   1,900~5,300 °/s 로 자전한다.  1초 안에 평형이므로
+                                          #   무한적분이 아니라 잔여 요 토크 대 pybullet 기본
+                                          #   감쇠의 균형점이다.  BaseAviary._drag 는 힘만 가하고
+                                          #   토크를 안 가해 요 감쇠가 없다.
+                                          # ■ 값 교정: Crazyflie 최대 요 회전율 ≈800°/s=14 rad/s
+                                          #   를 위치오차 1 m(α=10) 와 같게 놓으면 10/14²=0.051
+                                          # ■ 한계: 진짜 이유는 실제 비행제어기가 요 각속도를
+                                          #   제한한다는 것이고, 우리 행동공간(모터 RPM 4개)이
+                                          #   그 제어기를 우회한다.  이 벌점은 그 대리물이다.
         mu_barrier: float        = 0.0,   # η_b. 0이면 배리어 없음 (기본)
         mu_barrier_radius: float = 1.2,   # R = 이 값 × 박스 대각
         zeta: float      = None,  # 추락 페널티. None이면 ZETA(=10000). ★Phase 2 모델을
@@ -245,19 +407,97 @@ class JammingDroneEnv(BaseRLAviary):
         # --- μ 제약 파라미터 ---
         self._mu_max_xy = self.MU_MAX_XY if mu_max_xy is None else float(mu_max_xy)
         self._mu_max_z  = self.MU_MAX_Z  if mu_max_z  is None else float(mu_max_z)
+        self._mu_clip   = bool(mu_clip)   # False 면 축별 크기 clip 을 건너뛴다
         self._pull_rate = self.PULL_RATE if pull_rate is None else float(pull_rate)
         self._eta       = self.ETA       if eta       is None else float(eta)
+        self._eta_dot   = float(eta_dot)
+        self._adv_budget  = float(adv_budget)
+        self._budget_used = 0.0
+        # --- 센서 모델 (sensor_noise_p > 0 이면 켜진다) ---
+        self._sensor_on   = float(sensor_noise_p) > 0.0
+        self._sig_p       = float(sensor_noise_p)
+        self._sig_v       = float(sensor_noise_v)
+        self._sig_i       = float(imu_noise)
+        self._sig_b       = float(imu_bias_sd)
+        assert estimator in ("kf", "rhofree", "int", "none"), estimator
+        assert imu_bias_frame in ("body", "nav"), imu_bias_frame
+        self._bias_frame  = str(imu_bias_frame)
+        self._sig_a       = float(baro_noise)
+        # ★조용한 오설정 방지 — 문자열은 "random" 만 허용한다.  아니면 오타가
+        #   말없이 무작위 모드가 되어 다른 실험이 된다 (전례 있음).
+        if isinstance(spoof_velocity, str):
+            assert spoof_velocity == "random", (
+                f'spoof_velocity 문자열은 "random" 만 허용 — 받은 값: {spoof_velocity!r}')
+        else:
+            assert 0.0 <= float(spoof_velocity) <= 1.0, (
+                f"spoof_velocity(ρ) 는 [0,1] 이어야 한다 — 받은 값: {spoof_velocity!r}")
+        self._spoof_cfg   = spoof_velocity     # 원본 설정 (bool | float | "random")
+        self._spoof_vel   = (1.0 if isinstance(spoof_velocity, str)
+                             else float(spoof_velocity))   # 에피소드별 실제 ρ
+        self._estimator   = str(estimator)
+        self._est_box     = bool(estimator_box)
+        self._est_clip    = (None if estimator_clip is None
+                             else np.asarray(np.broadcast_to(
+                                 np.asarray(estimator_clip, dtype=np.float32), (3,)),
+                                 dtype=np.float32).copy())
+        self._kf_q_mudot  = float(kf_q_mudot)
+        self._q_nudd      = float(q_nu_ddot)
+        self._fuse_pos    = bool(fuse_position)
+        self._pos_W       = int(pos_window)
+        self._pos_W0      = int(pos_ref_window)
+        self._baro_w      = float(baro_weight)
+        self._baro_W      = int(baro_window)
+        # ★조용한 오설정 방지 — _Zbuf 의 maxlen 이 W 이므로 W0 > W 면 기준점이
+        #   영원히 안 잡히고 위치 채널이 소리 없이 꺼진다(실측 확인).
+        #   과거 인자 누락으로 조용히 다른 실험이 된 전례가 두 번 있어 막는다.
+        # ★옛 확률적 탐지(detect_pfa)와 센서 모델은 "드론이 기만을 알아챈다"는
+        #   같은 현상의 두 모형이다. 동시에 켜면 이중 계산이 된다.
+        assert not (self._sensor_on and self._detect_pfa > 0.0), (
+            "sensor_noise_p>0 (센서 모델) 과 detect_pfa>0 (확률적 탐지) 을 "
+            "동시에 켤 수 없다 — 같은 현상을 두 번 세게 된다")
+        if self._sensor_on and self._fuse_pos:
+            assert 1 <= self._pos_W0 <= self._pos_W, (
+                f"pos_ref_window({self._pos_W0}) 는 1 이상이고 "
+                f"pos_window({self._pos_W}) 이하여야 한다 — 아니면 위치 채널이 꺼진다")
+        # ★조용한 오설정 방지 — 상자를 껐는데(mu_clip=False) 추정기 clip 한계를
+        #   그 상자로 두면 μ 는 20 m 까지 가는데 μ̂ 는 1 m 에서 포화한다(실측).
+        #   그러면 드론은 큰 기만을 원리적으로 보상할 수 없고, "추정기가 무력하다"는
+        #   결론이 설정 탓인지 모델 탓인지 구분되지 않는다.
+        if self._sensor_on and not self._mu_clip:
+            assert not (self._est_box and self._est_clip is None), (
+                "mu_clip=False (상자 제거) 인데 estimator_box=True 이고 "
+                "estimator_clip 이 None 이다 — 추정기가 제거된 상자에서 포화한다. "
+                "estimator_box=False 로 두거나 estimator_clip 을 명시할 것")
+        # ★STATE_DIM 을 인스턴스 값으로 승격한다 — 센서 모드면 μ̂ 3칸이 붙어 16.
+        #   모든 평가 스크립트가 env.observation_space.shape[0] 을 읽으므로
+        #   **다른 파일은 하나도 고칠 필요가 없다.**
+        # 센서 모드면 μ̂ 3칸 + 속도채널 기만비율 ρ 1칸이 붙어 17.
+        # ★ρ 는 **진짜 상태 x 에만** 들어가고 관측 õ 에서는 0 으로 가려진다
+        #   (드론은 속도 채널이 기만됐는지 알 수 없다).  적대자·크리틱만 본다.
+        # ★기호 주의: 이 파일에서 s 는 **상태 벡터**를 가리킨다(step 참조).
+        #   기만 비율은 ρ 로 쓴다 — 두 뜻으로 겹쳐 쓰지 않는다.
+        self.STATE_DIM    = 17 if self._sensor_on else 13
+        self._imu_bias    = np.zeros(3, dtype=np.float64)
+        self._mu_hat      = np.zeros(3, dtype=np.float32)
+        self._est_t       = 0.0
+        self._kf_x        = np.zeros((3, 3))   # 축별 상태 [μ, μ̇, b]
+        self._kf_P        = np.zeros((3, 3, 3))
         self._zeta      = self.ZETA      if zeta      is None else float(zeta)
         # 축별 크기 한계 벡터 [xy, xy, z] — np.clip이 배열 경계를 지원하므로 벡터로 보관.
         self._mu_max_vec = np.array(
             [self._mu_max_xy, self._mu_max_xy, self._mu_max_z], dtype=np.float32)
 
         # --- 적대자 배리어 (기본 OFF) ---
+        self._eps_yaw    = float(eps_yaw_rate)
         self._mu_barrier = float(mu_barrier)
         box_diag = float(np.linalg.norm(self._mu_max_vec))
         # R² 를 미리 계산해 보관 (매 스텝 제곱근을 피한다).
         self._mu_bar_r2 = (float(mu_barrier_radius) * box_diag) ** 2
         if self._mu_barrier > 0.0:
+            # 배리어 반경 R 은 박스 대각의 배수로 정의된다 → 박스를 끄면 근거가 없다.
+            assert self._mu_clip, (
+                "mu_barrier>0 과 mu_clip=False 는 함께 쓸 수 없다 — 배리어 반경 R 이 "
+                "박스 대각의 배수로 정의되므로 박스를 끄면 R 의 정의가 사라진다")
             # 도달 가능 최대점(박스 대각)에서 배리어가 유한한지 확인 — R > 박스대각 필수.
             assert self._mu_bar_r2 > box_diag ** 2 + 1e-9, (
                 f"배리어 반경 R({np.sqrt(self._mu_bar_r2):.3f})이 박스 대각"
@@ -279,6 +519,7 @@ class JammingDroneEnv(BaseRLAviary):
         self._mu      = np.zeros(3, dtype=np.float32)
         # 직전 스텝의 μ — rate clip의 기준점. reset 시 0으로 초기화.
         self._mu_prev = np.zeros(3, dtype=np.float32)
+        self._budget_used = 0.0
         # 마지막 스텝 비용 성분 (평가에서 추종 비용만 따로 읽기 위함 — Phase 1과 동일).
         self._last_c_user  = 0.0
         self._last_c_track = 0.0   # ζ를 뺀 순수 추종 비용 (평가 지표 분해용)
@@ -364,14 +605,20 @@ class JammingDroneEnv(BaseRLAviary):
         # μ 상태 초기화 — rate clip 기준점도 0에서 시작.
         self._mu      = np.zeros(3, dtype=np.float32)
         self._mu_prev = np.zeros(3, dtype=np.float32)
+        self._budget_used = 0.0
         self._detected = False       # 탐지 상태도 에피소드마다 초기화
+        if self._sensor_on:
+            self._sensor_reset()
 
         # 초기 상태 13차원을 구해, 두 큐를 같은 상태 4개로 가득 채운다.
         # (시작 시점엔 과거 프레임이 없으므로 현재 상태를 복제해 채우는 관례.)
         s0 = self._rddpg_state()
+        o0 = s0.copy()
+        if self._sensor_on:
+            o0[16] = 0.0                 # ★관측에서는 s 를 가린다 (step 과 동일 규약)
         for _ in range(self._n_frames):
             self._state_queue.append(s0.copy())  # copy로 참조 공유 방지
-            self._obs_queue.append(s0.copy())    # 아직 기만 전이므로 õ = x
+            self._obs_queue.append(o0.copy())    # 아직 기만 전이므로 나머지는 õ = x
 
         return self._stacked_state(), self._stacked_obs(), info
 
@@ -402,10 +649,18 @@ class JammingDroneEnv(BaseRLAviary):
         if self._detected:
             # 이미 들켰다 — 수신기가 진짜 신호를 재획득했으므로 스푸핑은 없다.
             self._mu = np.zeros(3, dtype=np.float32)
+        elif self._adv_budget > 0.0 and self._budget_used >= self._adv_budget:
+            # 예산 소진 — μ̇=0 강제. μ 는 그자리에 얼어붙는다(주차는 공짜).
+            pass                              # self._mu 를 그대로 둔다
         elif self.adv_action_mode == "velocity":
             self._mu = self._integrate_mu(np.asarray(adv_action, dtype=np.float32))
         else:
             self._mu = self._constrain_mu(np.asarray(adv_action, dtype=np.float32))
+
+        # 예산 차감은 **실제 실행된** μ̇ 로 한다 (상자 clip 을 통과한 뒤 값).
+        if self._adv_budget > 0.0:
+            _md = (self._mu - self._mu_prev) / self._ctrl_dt
+            self._budget_used += float(np.dot(_md, _md)) * self._ctrl_dt
 
         # --- 스푸핑 탐지 (기본 OFF: detect_pfa=0 이면 아래가 통째로 건너뛴다) ---
         # ■ 왜 필요한가
@@ -441,8 +696,20 @@ class JammingDroneEnv(BaseRLAviary):
 
         # --- 진행 후의 새 프레임을 두 큐에 각각 push ---
         s = self._rddpg_state()          # 진짜 상태 x_{t+1}
-        o = s.copy()
-        o[0:3] += self._mu               # 관측 õ_{t+1}: 위치오차 3칸에만 μ_t 가산
+        if not self._sensor_on:
+            o = s.copy()
+            o[0:3] += self._mu           # 기존: 위치오차 3칸에만 μ_t 가산
+        else:
+            # 센서 모드: 잡음·속도기만을 넣고 추정기를 갱신한다.
+            # ★_sensor_update 가 μ̂ 를 갱신하므로 반드시 _rddpg_state() **뒤에**
+            #   불러야 s 와 o 의 μ̂ 칸이 같은 시점 값이 된다.
+            obs_ep, obs_ev = self._sensor_update(s[0:3], s[3:6])
+            o = s.copy()
+            o[0:3] = obs_ep              # e^p + μ + n_p
+            o[3:6] = obs_ev              # e^v + μ̇ + n_v   ← ①속도 기만
+            o[13:16] = self._mu_hat      # ②추정기 출력
+            s[13:16] = self._mu_hat      # x 도 같은 값 (차원 일치)
+            o[16]    = 0.0               # ★ρ 는 드론에게 숨긴다 (x 에만 남는다)
         self._state_queue.append(s)      # (copy 불필요 — s는 새로 만든 배열)
         self._obs_queue.append(o)
 
@@ -467,7 +734,9 @@ class JammingDroneEnv(BaseRLAviary):
         박스 안에 있다 → 크기 clip을 다시 할 필요가 없다.
         """
         # 1) 축별 크기 clip (np.clip은 배열 경계를 지원).
-        mu = np.clip(mu_raw, -self._mu_max_vec, self._mu_max_vec)
+        #    mu_clip=False 면 이 단계를 건너뛴다 (rate 한계만 남는다).
+        mu = (np.clip(mu_raw, -self._mu_max_vec, self._mu_max_vec)
+              if self._mu_clip else np.asarray(mu_raw, dtype=np.float32))
 
         # 2) rate clip: 직전 μ로부터의 변위를 한 스텝 허용치로 제한.
         delta    = mu - self._mu_prev            # 이번 스텝 요청 변위
@@ -490,13 +759,247 @@ class JammingDroneEnv(BaseRLAviary):
         액터 출력이 이미 [−pull_rate, pull_rate] 범위이므로 1)은 대각선 방향
         요청에서만 걸리고, 2)는 경계에 닿았을 때만 걸린다.
         """
-        md = np.asarray(mu_dot_raw, dtype=np.float32)
-        n  = float(np.linalg.norm(md))
-        if n > self._pull_rate:
-            md = md * (self._pull_rate / n)
-        mu = np.clip(self._mu + md * self._ctrl_dt,
-                     -self._mu_max_vec, self._mu_max_vec)
-        return mu.astype(np.float32)
+        _, mu = integrate_velocity_numpy(
+            self._mu, mu_dot_raw, self._ctrl_dt, self._pull_rate,
+            self._mu_max_vec if self._mu_clip else None)
+        return mu
+
+    # ------------------------------------------------------------------ #
+    # 센서 모델과 μ 추정기 (sensor_noise_p > 0 일 때만 동작)
+    # ------------------------------------------------------------------ #
+
+    def _sensor_reset(self):
+        """에피소드 시작: 가속도계 바이어스를 새로 뽑고 추정기를 비운다."""
+        self._imu_bias = (self.np_random.normal(0.0, self._sig_b, 3)
+                          if self._sig_b > 0 else np.zeros(3))
+        # 속도 채널 기만 비율 ρ.  "random" 일 때만 난수를 소비한다 —
+        # 고정값이면 RNG 스트림이 종전과 완전히 같아 재현성이 유지된다.
+        if isinstance(self._spoof_cfg, str):
+            self._spoof_vel = float(self.np_random.uniform(0.0, 1.0))
+        self._mu_hat = np.zeros(3, dtype=np.float32)
+        self._est_t = 0.0
+        self._kf_x = np.zeros((3, 3))
+        for ax in range(3):
+            self._kf_P[ax] = np.diag([1e-4, 1.0, 1e-2])
+        # --- 검사 B(위치 채널) 상태 -------------------------------------
+        self._Vint     = np.zeros(3)              # ∫ẽ^v dt (관측 속도의 누적)
+        self._Zbuf     = deque(maxlen=self._pos_W)
+        self._Zref     = None                     # 초반 W0 스텝 평균 (μ≈0 기준점)
+        self._Zref_acc = np.zeros(3)
+        self._last_pos_hat = np.zeros(3, dtype=np.float32)
+        self._RZbuf = deque(maxlen=self._baro_W)  # 검사 C(기압계) 창
+        self._imu_drift = np.zeros(3)             # ∫R(t)·b_기체 dt  (항법 좌표계)
+        # --- ρ 무관 필터 상태 ---------------------------------------------
+        self._rv_int = np.zeros(3)                # ∫r_v dt
+        self._rf_x   = np.zeros((3, 4))           # 축별 [μ, μ̇, ν, ν̇]
+        self._rf_P   = np.zeros((3, 4, 4))
+        self._rf_init = False                     # 첫 스텝에 x0·P0 를 잡는다
+
+    def _sensor_update(self, ep_true, ev_true):
+        """관측 잔차를 만들고 μ̂ 를 한 스텝 갱신한다.
+
+        드론이 실제로 계산할 수 있는 두 잔차만 쓴다:
+            r_v = GPS속도 − 관성속도 = μ̇ − b·t + (n_v − n_i)
+            r_z = GPS고도 − 기압고도 = μ_z + (n_p − n_a)     ← z 는 뺄셈 한 번
+        반환: (관측용 위치오차, 관측용 속도오차)
+        """
+        dt = self._ctrl_dt
+        t  = self._est_t
+        mu = self._mu.astype(np.float64)
+        mud = (self._mu - self._mu_prev) / dt
+
+        n_p = self.np_random.normal(0.0, self._sig_p, 3) if self._sig_p > 0 else np.zeros(3)
+        n_v = self.np_random.normal(0.0, self._sig_v, 3) if self._sig_v > 0 else np.zeros(3)
+        n_i = self.np_random.normal(0.0, self._sig_i, 3) if self._sig_i > 0 else np.zeros(3)
+        n_a = self.np_random.normal(0.0, self._sig_a)    if self._sig_a > 0 else 0.0
+
+        obs_ep = ep_true + mu + n_p                              # GPS 위치오차
+        obs_ev = ev_true + self._spoof_vel * mud + n_v            # GPS 속도오차 ①
+        # ── 관성 속도오차 ④ ────────────────────────────────────────
+        #   ★가속도계는 기체에 고정되어 있으므로 결함(바이어스)도 기체 좌표계에
+        #     고정이다. 항법 좌표계로 본 오차 벡터는 상수가 아니라 자세에 따라
+        #     회전한다:   드리프트(t) = ∫ R(τ)·b_기체 dτ
+        #     R = getMatrixFromQuaternion(q) 는 기체→세계 변환이다
+        #     (BaseAviary.py:594 에서 기체 전방 [1000,0,0] 을 세계 목표점으로
+        #      바꾸는 데 쓰고, :774 에서 전치로 세계→기체 를 쓴다).
+        #   ★왜 중요한가: "nav" 로 두면 드리프트가 b·t 로 시간에 정비례하고,
+        #     시간에 정비례하는 기만 속도(μ̇ = c·t)와 **수학적으로 구별 불가**가
+        #     된다. 즉 칼만의 바이어스 상태가 그 공격을 통째로 흡수해 눈이 먼다.
+        #     기체 좌표계면 자세와 함께 흔들리므로(드론은 자기 자세를 안다)
+        #     두 원인이 분리된다 — 항법 분야의 "바이어스는 기동 중에만
+        #     관측 가능하다" 는 사실 그대로다.
+        #   ★이름 주의: 이 함수 아래쪽 칼만 블록이 측정잡음을 R 로 쓴다.
+        #     회전 행렬은 R_bw (body→world) 로 구분해 이름 충돌을 피한다.
+        #   ★한 스텝 차이: "body" 는 이번 스텝의 증분을 포함하므로 첫 측정에서
+        #     drift ≈ b·dt 이고, "nav" 는 t=0 이라 0 이다. 측정은 물리가 dt 만큼
+        #     진행된 **뒤에** 일어나므로 "body" 쪽이 옳다. "nav" 는 옛 거동을
+        #     그대로 재현하기 위한 절제용이므로 고치지 않고 남긴다.
+        if self._bias_frame == "body":
+            q = self._getDroneStateVector(0)[3:7]
+            R_bw = np.array(p.getMatrixFromQuaternion(q)).reshape(3, 3)
+            self._imu_drift = self._imu_drift + (R_bw @ self._imu_bias) * dt
+            drift = self._imu_drift
+        else:
+            drift = self._imu_bias * t          # 옛 거동 (한 스텝 늦음)
+        imu_ev = ev_true + drift + n_i
+        baro_z = ep_true[2] + n_a                                 # 기압 고도오차 ④
+
+        r_v = obs_ev - imu_ev
+        r_z = obs_ep[2] - baro_z
+        # 진단용 노출 — 대입만 하므로 거동에 영향이 없다.  Q 조율 등
+        # 외부 추정기 실험이 같은 잔차 스트림을 쓸 수 있게 한다.
+        self._last_r_v = r_v.copy()
+        self._last_r_z = float(r_z)
+
+        # ── 검사 B(위치 채널) ───────────────────────────────────────
+        #   Z ≡ ẽ^p − ∫ẽ^v dt
+        #     = [e^p(t) − ∫e^v dt] + (1−ρ)·μ(t) + n_p(t) − ∫n_v
+        #     = e^p(0) + (1−ρ)·μ(t) + 잡음        ← 궤적 항이 상쇄된다
+        #   (이산화 오차는 실측 RMS 0.017~0.025 m 로 무시 가능)
+        #   따라서 초반 W0 스텝 평균(그때 μ≈0)을 빼면 (1−ρ)·μ 가 남는다.
+        #   검사 A(r_v)가 ρ·μ̇ 를 주므로 **둘을 더하면 ρ 와 무관하게 μ 가 된다.**
+        #   위치 잡음(σ_p)이 커서 창 W 이동평균이 필수다.
+        # ★(Q_μ̇, W, W0) 는 140개 격자를 훑어 정했다 — 공격자가 (파형 6 × 속도기만
+        #   비율 ρ 3) 중 최악을 고르고 방어자가 신뢰도 λ 를 최적화한 뒤의 최악 잔차².
+        #     기준선(추정기 폐기) 2.0900
+        #     융합 (1e-2, 60, 10)  1.3292  이득 36.4%   ← 채택
+        #     융합 (3e-2, 60,  5)  1.4872  이득 28.8%
+        #     속도채널 단독        2.0822~2.0897  이득 0.0~0.4%  (Q 1e-4~1e0 전 구간)
+        #   최악 공격은 일관되게 "램프 + 속도 무기만(ρ=0)" 이다.
+        self._Vint = self._Vint + obs_ev * dt
+        Z = obs_ep - self._Vint
+        self._Zbuf.append(Z)
+        if self._Zref is None:
+            self._Zref_acc = self._Zref_acc + Z
+            if len(self._Zbuf) >= self._pos_W0:
+                self._Zref = self._Zref_acc / float(self._pos_W0)
+        pos_hat = (np.mean(self._Zbuf, axis=0) - self._Zref
+                   if self._Zref is not None else np.zeros(3))
+        self._last_pos_hat = pos_hat.astype(np.float32)
+
+        # ── 검사 C(기압계) ─────────────────────────────────────────
+        #   r_z = ẽ^p_z − 기압고도 = μ_z + (n_p,z − n_a)
+        #   ★μ_z 를 **직접** 준다 — ρ 와 완전히 무관하다(실측: ρ=0/0.5/1.0 에서
+        #     r_z − μ_z 의 표준편차가 1.0162 로 동일). 즉 공격자의 채널 선택에
+        #     면역인 제3의 채널이다.  단 z 축에 한한다.
+        #   잡음은 hypot(σ_p, σ_a)=1.02 로 **GPS 위치잡음이 지배**하므로
+        #   한 스텝 원값은 쓸 수 없고 창평균이 필수다.
+        #   실측(λ 최적화 후 최악 잔차², 기준선 2.0900):
+        #     기압계 안 씀            1.3292  36.4%
+        #     원값 0.05 혼합(구버전)   1.3275  36.5%
+        #     창평균 W=60 만 사용     1.2655  39.4%   ← 채택
+        #     창평균 W=120 만 사용    1.2624  39.6%   (차이 0.3%, 창을 길게 안 잡음)
+        self._RZbuf.append(float(r_z))
+        baro_z_hat = float(np.mean(self._RZbuf))
+
+        if self._estimator == "rhofree":
+            # w = ∫r_v dt + Z.   Z 는 위 검사 B 의 원값(창평균 전) 이어야 한다 —
+            # 항등식이 원값 수준에서 성립하므로 여기서 평활하면 μ 까지 뭉갠다.
+            self._rv_int = self._rv_int + r_v * dt
+            w = self._rv_int + Z                       # (3,)  = μ + ν + 잡음
+            Rw = max(self._sig_p, 1e-3) ** 2
+            Rz = max(float(np.hypot(self._sig_p, self._sig_a)), 1e-3) ** 2
+            A = np.array([[1.0, dt, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0],
+                          [0.0, 0.0, 1.0, dt], [0.0, 0.0, 0.0, 1.0]])
+            Q = np.diag([1e-10, self._kf_q_mudot, 1e-10, self._q_nudd])
+            Hw = np.array([1.0, 0.0, 1.0, 0.0])
+            if not self._rf_init:
+                # μ(0)=0 은 확실(에피소드 시작에 기만이 없다) → P[μ,μ] 작게.
+                # ν 는 e^p(0) 을 포함해 전혀 모른다 → 크게.
+                for ax in range(3):
+                    self._rf_x[ax] = np.array([0.0, 0.0, float(w[ax]), 0.0])
+                    self._rf_P[ax] = np.diag([1e-6, 1.0, self._sig_p ** 2 * 3.0, 0.5])
+                self._rf_init = True
+            for ax in range(3):
+                x = A @ self._rf_x[ax]
+                P = A @ self._rf_P[ax] @ A.T + Q
+                S = float(Hw @ P @ Hw) + Rw
+                K = (P @ Hw) / S
+                x = x + K * (float(w[ax]) - float(Hw @ x))
+                P = P - np.outer(K, Hw @ P)
+                if ax == 2 and self._baro_w > 0.0:
+                    # 검사 C 를 z 축의 **두 번째 측정**으로.  ρ 와 무관하다.
+                    Hz = np.array([1.0, 0.0, 0.0, 0.0])
+                    S = float(Hz @ P @ Hz) + Rz
+                    K = (P @ Hz) / S
+                    x = x + K * (float(r_z) - float(Hz @ x))
+                    P = P - np.outer(K, Hz @ P)
+                self._rf_x[ax] = x
+                self._rf_P[ax] = P
+            self._mu_hat = self._rf_x[:, 0].astype(np.float32)
+        elif self._estimator == "int":
+            self._mu_hat = (self._mu_hat + (r_v * dt)).astype(np.float32)
+        elif self._estimator == "kf":
+            # 축별 [μ, μ̇, b],  관측 r_v = μ̇ − b·t
+            R = max(float(np.hypot(self._sig_v, self._sig_i)), 1e-3) ** 2
+            A = np.array([[1.0, dt, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]])
+            Q = np.diag([1e-10, self._kf_q_mudot, 1e-8])
+            H = np.array([0.0, 1.0, -t])
+            for ax in range(3):
+                x = A @ self._kf_x[ax]
+                Pm = A @ self._kf_P[ax] @ A.T + Q
+                S = float(H @ Pm @ H) + R
+                K = (Pm @ H) / S
+                x = x + K * (float(r_v[ax]) - float(H @ x))
+                self._kf_P[ax] = Pm - np.outer(K, H @ Pm)
+                self._kf_x[ax] = x
+            self._mu_hat = self._kf_x[:, 0].astype(np.float32)
+        # ── 두 채널 융합 ────────────────────────────────────────────
+        #   μ̂ = KF(r_v)  +  위치채널(pos_hat)
+        #      → ρ·μ     +   (1−ρ)·μ        = μ    (ρ 와 무관)
+        # ★단일 채널만 쓰면 공격자가 ρ 를 바꿔 무력화한다.
+        #   실측(이 환경의 내부 추정기, n=60, 같은 seed 로 짝지음,
+        #        ζ포함 임무총비용의 **최악 공격** 값 ± 표준오차):
+        #     추정기 폐기      25450 ± 803   (최악 = 기만 램프)
+        #     속도채널 단독    24202 ± 1026  차이 1248 ± 1303,  t=0.96  → **유의하지 않음**
+        #     두 채널 융합     20600 ±  708  차이 4850 ± 1070,  t=4.53  → 19.1% ★유의
+        #   조건별 대응비교(기준선 − 융합)를 보면 구조가 분명하다:
+        #     기만 램프  +8312 ± 336 (t=24.8)   무기만 램프 +4546 ± 492 (t=9.3)
+        #     기만 P8      +38 ± 356 (t=0.1)    무기만 P8    +969 ± 350 (t=2.8)
+        #     공격없음   −1737 ± 411 (t=−4.2)  ← 평상시 비용은 오히려 는다
+        #   즉 융합은 P8(진동)을 덜 아프게 만드는 것이 아니라 **램프를 무력화**해서
+        #   공격자의 최선을 램프에서 P8 로 밀어내고, 그 결과 최악값이 내려간다.
+        #   오프라인 잔차² 기준으로도 단일 채널은 Q 1e-4~1e0 전 구간에서 0.0~0.4%.
+        if self._estimator == "rhofree":
+            # ★검사 B·C 를 이미 필터 **안에서** 측정으로 썼다.  밖에서 또 더하면
+            #   같은 정보를 두 번 세게 된다.  clip 만 적용한다.
+            if self._est_box:
+                lim = (self._mu_max_vec if self._est_clip is None else self._est_clip)
+                self._mu_hat = np.clip(self._mu_hat, -lim, lim).astype(np.float32)
+        elif self._estimator != "none":
+            if self._fuse_pos:
+                self._mu_hat = (self._mu_hat + pos_hat).astype(np.float32)
+            # z 축: 검사 C(창평균 기압계 잔차)로 대체·혼합한다.
+            # baro_weight=1.0 이면 z 를 통째로 검사 C 로 바꾼다(실측 최선).
+            if self._baro_w > 0.0:
+                self._mu_hat[2] = np.float32(
+                    (1.0 - self._baro_w) * self._mu_hat[2]
+                    + self._baro_w * baro_z_hat)
+            if self._est_box:
+                lim = (self._mu_max_vec if self._est_clip is None else self._est_clip)
+                self._mu_hat = np.clip(self._mu_hat, -lim, lim).astype(np.float32)
+        self._est_t = t + dt
+        return obs_ep.astype(np.float32), obs_ev.astype(np.float32)
+
+    def adv_aux(self) -> np.ndarray:
+        """적대자 신경망 입력에 붙일 보조 벡터 — 환경이 유일한 출처다.
+
+        예산이 꺼져 있으면 μ(3차원) 만, 켜져 있으면 [μ, 잔량비](4차원).
+
+        ★왜 환경이 만드는가
+            호출부(train_phase2 / train_best_response / evaluation_matrix /
+            mu_rate …)가 각자 조립하면 한 곳만 놓쳐도 조용히 다른 실험이 된다.
+            실제로 로더 통합 지점을 두 번 놓친 전례가 있다. 여기 한 곳만 보면
+            되도록 만든다. 차원은 adv_aux_dim() 로 물어본다.
+        """
+        if self._adv_budget <= 0.0:
+            return self._mu.copy()
+        frac = max(0.0, 1.0 - self._budget_used / self._adv_budget)
+        return np.concatenate([self._mu, [frac]]).astype(np.float32)
+
+    def adv_aux_dim(self) -> int:
+        """adv_aux() 가 내는 벡터의 차원 (에이전트 생성 시 필요)."""
+        return 3 if self._adv_budget <= 0.0 else 4
 
     def mu_dot_from_target(self, mu_desired: np.ndarray) -> np.ndarray:
         """
@@ -653,7 +1156,14 @@ class JammingDroneEnv(BaseRLAviary):
         ev    = self.target_vel - sv[10:13]    # 속도 오차 (3)
         q     = sv[3:7]                         # 자세 쿼터니언 (4)
         omega = sv[13:16]                       # 각속도 (3)
-        return np.concatenate([ep, ev, q, omega]).astype(np.float32)
+        base = np.concatenate([ep, ev, q, omega]).astype(np.float32)
+        if not self._sensor_on:
+            return base
+        # 센서 모드: 진짜 상태 x 에도 같은 자리를 만들어 차원을 맞춘다.
+        # x 는 크리틱·적대자 전용이므로 μ̂(드론의 추정치)를 그대로 넣는다 —
+        # 적대자가 "드론이 무엇을 믿는지" 를 아는 것은 god-view 규약과 일관된다.
+        return np.concatenate([base, self._mu_hat,
+                               [self._spoof_vel]]).astype(np.float32)
 
     def _stacked_state(self) -> np.ndarray:
         """진짜 상태 큐를 이어 붙여 (52,) 크리틱용 스택 생성."""
@@ -687,11 +1197,23 @@ class JammingDroneEnv(BaseRLAviary):
                 or abs(rpy[1]) >= np.pi / 2)
         ctr = self._zeta if fail else 0.0   # 실패 시 큰 페널티 부과
 
-        c_user = cp + cv + cro + ctr
+        # ★요 각속도 벌점 (기본 0 = 기존 동작). wrap 된 yaw 각도가 못 보는 것을 본다.
+        c_yaw = self._eps_yaw * float(sv[15] ** 2) if self._eps_yaw > 0.0 else 0.0
+        c_user = cp + cv + cro + c_yaw + ctr
 
         # η²‖μ‖² 항 (음부호로 빠짐 → 적의 과도한 왜곡을 스스로 억제하게 함).
         mu2    = float(np.dot(self._mu, self._mu))
         c_dist = (self._eta ** 2) * mu2
+
+        # η_d²‖μ̇‖² 항 (기본 OFF). 생성자 주석 참조 — 이 항이 내부 최적을 만든다.
+        # ★_mu_prev 는 이 스텝의 적대자 행동을 적용하기 **전** 값으로 이미
+        #   갱신돼 있다(step 앞부분). 따라서 아래는 실제 실행된 μ̇ 다.
+        if self._eta_dot > 0.0:
+            md = (self._mu - self._mu_prev) / self._ctrl_dt
+            c_ddot = (self._eta_dot ** 2) * float(np.dot(md, md))
+            c_dist = c_dist + c_ddot
+        else:
+            c_ddot = 0.0
 
         # 배리어 항 (기본 OFF). 비용에 그대로 **더한다** — 값이 ≤0이고 경계에서
         # −∞이므로 최대화자인 적대자가 경계를 피해 안쪽으로 들어온다.
@@ -706,8 +1228,11 @@ class JammingDroneEnv(BaseRLAviary):
         #   (evaluation_matrix의 ep_cost·track_cost 등)가 배리어와 무관하게 유지되고
         #   배리어 유무 실험을 같은 자로 비교할 수 있다.
         self._last_c_user  = c_user          # 추종 비용 + 추락 페널티
-        self._last_c_track = cp + cv + cro   # ★ζ 제외한 순수 추종 비용
-        self._last_c_dist  = c_dist          # 적대자 페널티 항 η²‖μ‖²
+        self._last_c_track = cp + cv + cro + c_yaw   # ★ζ 제외한 순수 추종 비용
+        # 진단용 분해 노출 (대입만 — 거동 영향 없음). β·ε 재조정 검토용.
+        self._last_cp, self._last_cv, self._last_cro = cp, cv, cro
+        self._last_c_dist  = c_dist          # 적대자 페널티 = η²‖μ‖² + η_d²‖μ̇‖²
+        self._last_c_ddot  = c_ddot          # 그 중 μ̇ 몫 (진단용)
         self._last_c_bar   = c_bar           # 적대자 배리어 항 η_b·log(1−‖μ‖²/R²)
         self._last_fail    = bool(fail)
 
@@ -788,6 +1313,8 @@ class JammingDroneEnv(BaseRLAviary):
             "mu_prev": self._mu_prev.tolist(),
             # 실제 적용된 μ̇ [m/s] — 박스에 걸리면 요청보다 작다. 버퍼에 저장할 값.
             "mu_dot": ((self._mu - self._mu_prev) / self._ctrl_dt).tolist(),
+            "budget_frac": (1.0 if self._adv_budget <= 0.0 else
+                            max(0.0, 1.0 - self._budget_used / self._adv_budget)),
             # 이번 스텝에 "실제 적용된"(제약 통과 후) 왜곡 벡터.
             # ★ 학습 루프는 버퍼에 네트워크 출력이 아닌 이 값을 저장해야 한다
             #   (크리틱은 환경에 실제로 가해진 행동으로 학습해야 하므로).

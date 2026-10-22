@@ -1,0 +1,34 @@
+{
+  "conditions": [
+    "positive_boundary",
+    "conflicting_boundary"
+  ],
+  "epsilons": [
+    0.03,
+    0.01,
+    0.003
+  ],
+  "tasks": 4,
+  "tail_count": 2,
+  "seeds": 64,
+  "seed_base": 261012101,
+  "initial_samples_per_task": 256,
+  "max_total_samples": 1000000,
+  "delta": 0.05,
+  "block_budget": 4096,
+  "workers": 4,
+  "date": "2026-10-12",
+  "stage": "Post-confirmation additional stronger-baseline audit on the same 64 seeds",
+  "frozen_before_sampling": true,
+  "post_confirmation_additional_comparator": true,
+  "methods": [
+    "support_pruned_schedule"
+  ],
+  "source_confirmation_protocol": "protocol_stage2_confirmation_2026-10-12.json",
+  "source_confirmation_protocol_sha256": "34b7c0db0a9965a6cb033b6650686e0aa5ac3d5faac61c8727516be7ae5385c1",
+  "selection_rule": "Before any observation, enumerate every weak tail subset compatible with public return supports. Assign equal weight to its union and zero weight outside, then integer-allocate a4096block with minimum1/task.",
+  "inference": "Same scheduled bounded-confidence construction as both Stage2 scheduled comparators: pilot256/task paid and excluded from score inference; pooled all-count meansdelta/2; all6fresh-score subsets/allprecommittedcheckpointsdelta/2. Full schedule including final partial round fixed before pilot.",
+  "sampling": "Same namespace0 SeedSequence([seed,task]) genuine3-transition streams. Logical sample costs include pilot and inactive-task minima. Actual unique generation records4096read-ahead separately.",
+  "comparison_scope": "Same64seed identities as the completed confirmation run. This comparator was requested after those results and is not independently held-out validation of a new algorithm. No hyperparameter or seed selection.",
+  "limitations": "Known support pruning is a classical structural baseline. Fixedtheta0/direction and the same six constructed environments. No finite-step or learned-policy benefit claim."
+}

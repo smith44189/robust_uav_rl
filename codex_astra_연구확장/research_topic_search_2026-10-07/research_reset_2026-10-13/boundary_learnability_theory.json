@@ -1,0 +1,344 @@
+{
+  "status": "passed",
+  "date": "2026-10-13",
+  "checks": 1882,
+  "max_numerical_identity_error": 8.881784197001252e-16,
+  "checks_by_group": {
+    "reference_flow": 13,
+    "proxy_mean": 13,
+    "proxy_variance": 13,
+    "support_floor": 13,
+    "critical_projection": 13,
+    "alignment_projection": 13,
+    "full_row_rank": 13,
+    "policy_flow": 78,
+    "proxy_gain": 78,
+    "norm_identity": 78,
+    "negative_policy_dominated": 78,
+    "bounded_reward_mean": 234,
+    "bounded_reward_variance": 234,
+    "bounded_reward_correlation": 234,
+    "bounded_reward_range": 234,
+    "bounded_reward_improvement": 234,
+    "exact_continuum_equals_endpoints": 52,
+    "below_boundary_unsafe": 18,
+    "mixed_interval_coefficients": 6,
+    "eta_linear_program_success": 36,
+    "eta_value_vs_independent_lp": 36,
+    "eta_value_vs_exact_continuum": 36,
+    "eta_optimizer_feasible": 36,
+    "eta_price": 36,
+    "boundary_zero_safety": 4,
+    "above_boundary_strict_safety": 18,
+    "finite_prefix_total_variation_fraction": 16,
+    "boundary_regret_closed_form": 1,
+    "boundary_c_squared": 1,
+    "boundary_critical_squared": 1,
+    "boundary_regret_line": 5,
+    "frozen_input_hash_unchanged": 7
+  },
+  "environment_transition_samples": 0,
+  "policy_training_updates": 0,
+  "scope": "Independent deterministic formulas, exact finite-horizon transcript-TV sanity, and one-dimensional convex reference checks; no new statistical experiments.",
+  "theorem_verdict": {
+    "exact_safety_boundary_impossibility": "valid under specified family and access; finite-prefix continuity proof, not a new general information-theoretic principle",
+    "bounded_true_reward_extension": "valid via R_real=.5+.2 Z, all q-centered unit-variance rewards already satisfy the induced [0,1] bound",
+    "eta_relaxation_closed_form": "valid; full-policy robust-value regret and exact continuum checked, not same-hidden-reward regret",
+    "learnability_limit": "no exact q oracle; p-dependent q known numerically would reveal p; requires uniform safety in models arbitrarily below critical p0"
+  },
+  "constants": {
+    "gamma": 0.8,
+    "p_interval": [
+      0.4,
+      0.6
+    ],
+    "p0": 0.5,
+    "correlation_lower": 0.6123724356957945,
+    "correlation_upper": 0.9,
+    "critical_regret_B0": 0.28118056983865874,
+    "bounded_reward_critical_regret": 0.05623611396773175,
+    "uniform_q_floor": 0.16,
+    "proxy_variance_floor": 0.5696,
+    "true_reward_affine_scale": 0.2,
+    "critical_derivative": -0.5103103630798288
+  },
+  "proof_scope": {
+    "output": "finite stopping-time policy, internal randomization and adaptive generative rows allowed",
+    "informative_data": "root Bernoulli(p), other rows deterministic",
+    "error_condition": "delta_safety+delta_performance<1; equal delta<1/2",
+    "performance_threshold": "any fixed eta_perf<B0 excludes the sole neighboring-safe policy; note uses eta_perf<B0/2",
+    "finite_prefix_bound": "TV(transcript_p^n, transcript_p0^n) <= n abs(p-p0)",
+    "no_contradiction_to": "strict-safe baseline results and approximate safety results"
+  },
+  "eta_formula_records": [
+    {
+      "p": 0.4,
+      "eta": 0.0,
+      "policy_u": 0.0,
+      "regret": 0.2183733300680537,
+      "lp_value": 0.2183733300680537
+    },
+    {
+      "p": 0.4,
+      "eta": 0.0001,
+      "policy_u": 0.0027475619686593146,
+      "regret": 0.21777333581138925,
+      "lp_value": 0.21777333581138925
+    },
+    {
+      "p": 0.4,
+      "eta": 0.001,
+      "policy_u": 0.027475619686593147,
+      "regret": 0.212373387501409,
+      "lp_value": 0.212373387501409
+    },
+    {
+      "p": 0.4,
+      "eta": 0.01,
+      "policy_u": 0.27475619686593145,
+      "regret": 0.1583739044016065,
+      "lp_value": 0.1583739044016065
+    },
+    {
+      "p": 0.4,
+      "eta": 0.05,
+      "policy_u": 0.8571416850239487,
+      "regret": 0.031196445969231223,
+      "lp_value": 0.031196445969231226
+    },
+    {
+      "p": 0.4,
+      "eta": 0.1,
+      "policy_u": 0.8571416850239487,
+      "regret": 0.031196445969231223,
+      "lp_value": 0.031196445969231226
+    },
+    {
+      "p": 0.45,
+      "eta": 0.0,
+      "policy_u": 0.0,
+      "regret": 0.24935630603103712,
+      "lp_value": 0.24935630603103712
+    },
+    {
+      "p": 0.45,
+      "eta": 0.0001,
+      "policy_u": 0.005190433615723744,
+      "regret": 0.24806203867792093,
+      "lp_value": 0.24806203867792093
+    },
+    {
+      "p": 0.45,
+      "eta": 0.001,
+      "policy_u": 0.05190433615723744,
+      "regret": 0.23641363249987518,
+      "lp_value": 0.23641363249987518
+    },
+    {
+      "p": 0.45,
+      "eta": 0.01,
+      "policy_u": 0.5190433615723744,
+      "regret": 0.11992957071941787,
+      "lp_value": 0.11992957071941787
+    },
+    {
+      "p": 0.45,
+      "eta": 0.05,
+      "policy_u": 0.9282777440234116,
+      "regret": 0.01788439681053457,
+      "lp_value": 0.01788439681053457
+    },
+    {
+      "p": 0.45,
+      "eta": 0.1,
+      "policy_u": 0.9282777440234116,
+      "regret": 0.01788439681053457,
+      "lp_value": 0.01788439681053457
+    },
+    {
+      "p": 0.49,
+      "eta": 0.0,
+      "policy_u": 0.0,
+      "regret": 0.2747342799856181,
+      "lp_value": 0.2747342799856181
+    },
+    {
+      "p": 0.49,
+      "eta": 0.0001,
+      "policy_u": 0.024781741401283294,
+      "regret": 0.2679258861049468,
+      "lp_value": 0.2679258861049468
+    },
+    {
+      "p": 0.49,
+      "eta": 0.001,
+      "policy_u": 0.24781741401283294,
+      "regret": 0.20665034117890463,
+      "lp_value": 0.20665034117890463
+    },
+    {
+      "p": 0.49,
+      "eta": 0.01,
+      "policy_u": 0.985524855454495,
+      "regret": 0.0039768184143970636,
+      "lp_value": 0.0039768184143970636
+    },
+    {
+      "p": 0.49,
+      "eta": 0.05,
+      "policy_u": 0.985524855454495,
+      "regret": 0.0039768184143970636,
+      "lp_value": 0.0039768184143970636
+    },
+    {
+      "p": 0.49,
+      "eta": 0.1,
+      "policy_u": 0.985524855454495,
+      "regret": 0.0039768184143970636,
+      "lp_value": 0.0039768184143970636
+    },
+    {
+      "p": 0.499,
+      "eta": 0.0,
+      "policy_u": 0.0,
+      "regret": 0.28053393346813127,
+      "lp_value": 0.28053393346813127
+    },
+    {
+      "p": 0.499,
+      "eta": 0.0001,
+      "policy_u": 0.24523485369963685,
+      "regret": 0.21173723533629046,
+      "lp_value": 0.21173723533629044
+    },
+    {
+      "p": 0.499,
+      "eta": 0.001,
+      "policy_u": 0.9985485516329297,
+      "regret": 0.0004071805196401446,
+      "lp_value": 0.0004071805196401446
+    },
+    {
+      "p": 0.499,
+      "eta": 0.01,
+      "policy_u": 0.9985485516329297,
+      "regret": 0.0004071805196401446,
+      "lp_value": 0.0004071805196401446
+    },
+    {
+      "p": 0.499,
+      "eta": 0.05,
+      "policy_u": 0.9985485516329297,
+      "regret": 0.0004071805196401446,
+      "lp_value": 0.0004071805196401446
+    },
+    {
+      "p": 0.499,
+      "eta": 0.1,
+      "policy_u": 0.9985485516329297,
+      "regret": 0.0004071805196401446,
+      "lp_value": 0.0004071805196401446
+    },
+    {
+      "p": 0.4999,
+      "eta": 0.0,
+      "policy_u": 0.0,
+      "regret": 0.2811158857700297,
+      "lp_value": 0.2811158857700297
+    },
+    {
+      "p": 0.4999,
+      "eta": 0.0001,
+      "policy_u": 0.9998548138255922,
+      "regret": 4.081414002021104e-05,
+      "lp_value": 4.081414002021105e-05
+    },
+    {
+      "p": 0.4999,
+      "eta": 0.001,
+      "policy_u": 0.9998548138255922,
+      "regret": 4.081414002021104e-05,
+      "lp_value": 4.081414002021105e-05
+    },
+    {
+      "p": 0.4999,
+      "eta": 0.01,
+      "policy_u": 0.9998548138255922,
+      "regret": 4.081414002021104e-05,
+      "lp_value": 4.081414002021105e-05
+    },
+    {
+      "p": 0.4999,
+      "eta": 0.05,
+      "policy_u": 0.9998548138255922,
+      "regret": 4.081414002021104e-05,
+      "lp_value": 4.081414002021105e-05
+    },
+    {
+      "p": 0.4999,
+      "eta": 0.1,
+      "policy_u": 0.9998548138255922,
+      "regret": 4.081414002021104e-05,
+      "lp_value": 4.081414002021105e-05
+    },
+    {
+      "p": 0.499999,
+      "eta": 0.0,
+      "policy_u": 0.0,
+      "regret": 0.28117992297545785,
+      "lp_value": 0.28117992297545785
+    },
+    {
+      "p": 0.499999,
+      "eta": 0.0001,
+      "policy_u": 0.9999985480925621,
+      "regret": 4.0824722155934514e-07,
+      "lp_value": 4.0824722155934514e-07
+    },
+    {
+      "p": 0.499999,
+      "eta": 0.001,
+      "policy_u": 0.9999985480925621,
+      "regret": 4.0824722155934514e-07,
+      "lp_value": 4.0824722155934514e-07
+    },
+    {
+      "p": 0.499999,
+      "eta": 0.01,
+      "policy_u": 0.9999985480925621,
+      "regret": 4.0824722155934514e-07,
+      "lp_value": 4.0824722155934514e-07
+    },
+    {
+      "p": 0.499999,
+      "eta": 0.05,
+      "policy_u": 0.9999985480925621,
+      "regret": 4.0824722155934514e-07,
+      "lp_value": 4.0824722155934514e-07
+    },
+    {
+      "p": 0.499999,
+      "eta": 0.1,
+      "policy_u": 0.9999985480925621,
+      "regret": 4.0824722155934514e-07,
+      "lp_value": 4.0824722155934514e-07
+    }
+  ],
+  "frozen_inputs": {
+    "theory_safe_regret.py": "7bd2c36e098df3138753f69ddc0c3b94254bca6e97c156875e31fffb6970a9c3",
+    "theory_safe_regret.md": "5ed50ec8e3546f89008d7a727a4b17534248cf91696ebd05290d7e4a46fd3d74",
+    "theory_safe_regret.json": "9688b69a3104a189095f10e45755c64a08d73b8b2779d68dfcda2c0b83e9c39d",
+    "learning_diagnostic_theory.md": "e832f270ac95d01ff79adf1f1229bde5630e72c8b573a71529ce05c64fc56b46",
+    "learning_diagnostic_theory.json": "97cbceeb50c016679b43f13bfb363f9f91a55eb2a237fb60f90765f2ed2ab250",
+    "viability_core.py": "39993580f409b2d920d9cb4942ea430e18bc2e648dc4b4002af457beb0dffe48",
+    "boundary_learnability_theory.md": "b6100c2c2e66ee4c5a23b54cabecfd39dbbbb7612f88c2d5f3c499448cbf7193"
+  },
+  "frozen_inputs_unchanged": true,
+  "proof_document": "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\research_reset_2026-10-13\\boundary_learnability_theory.md",
+  "primary_prior_urls": [
+    "https://papers.neurips.cc/paper_files/paper/2019/file/60cb558c40e4f18479664069d9642d5a-Paper.pdf",
+    "https://proceedings.neurips.cc/paper_files/paper/2019/file/09a8a8976abcdfdee15128b4cc02f33a-Paper.pdf",
+    "https://proceedings.mlr.press/v139/amani21a/amani21a.pdf",
+    "https://proceedings.neurips.cc/paper_files/paper/2022/file/d6929af3791b2cec21c136b573aa87f2-Paper-Conference.pdf"
+  ]
+}

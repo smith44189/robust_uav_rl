@@ -1,0 +1,89 @@
+{
+  "status": "passed",
+  "date": "2026-10-12",
+  "checks": 4781,
+  "maximum_absolute_comparison_error": 4.107825191113079e-15,
+  "elapsed_seconds": 4.627007899995078,
+  "structure": {
+    "oracle_rows": 54,
+    "subgroup_rows": 72,
+    "negative_A_rows": 22,
+    "maximum_oracle_KKT_violation": 7.91033905045424e-16,
+    "maximum_numerical_oracle_ratio_gap": 2.220446049250313e-16,
+    "explicit_binary_path_cases": 4256,
+    "oracle_scope": "restricted single-prefix roulette family, not an implementable true-p method"
+  },
+  "clipping": {
+    "torch_objective_and_gradient_cases": 64,
+    "max_loss_error": 1.1102230246251565e-16,
+    "max_gradient_error": 4.163336342344337e-17,
+    "naive_averaged_advantage_counterexample": {
+      "rewards": [
+        0.0,
+        1.0,
+        2.0,
+        2.0
+      ],
+      "k": 2,
+      "ratios": [
+        1.0,
+        1.5,
+        1.0,
+        1.0
+      ],
+      "middle_positive": 0.3333333333333333,
+      "middle_negative": -0.6666666666666666,
+      "middle_mean": -0.3333333333333333,
+      "explicit_objective": -0.06666666666666667,
+      "naive_objective": -0.041666666666666685,
+      "explicit_gradient": [
+        -0.24999999999999997,
+        -0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666
+      ],
+      "naive_gradient": [
+        -0.25,
+        -0.08333333333333333,
+        0.16666666666666666,
+        0.16666666666666666
+      ]
+    },
+    "token_contract": "Per-response token means, then equal response average; no subgroup-dependent random token denominator"
+  },
+  "score_noise": {
+    "rows": 288,
+    "explicit_coefficient_cases": 64,
+    "balanced_n64_ddof0": [
+      {
+        "c": 0.0,
+        "variance_ratio": 0.10262139812506928
+      },
+      {
+        "c": 0.25,
+        "variance_ratio": 0.6375867957777951
+      },
+      {
+        "c": 1.0,
+        "variance_ratio": 0.8598948928886082
+      },
+      {
+        "c": 4.0,
+        "variance_ratio": 0.8800874366914807
+      }
+    ],
+    "interpretation": "Independent reward-irrelevant score noise reduces the binary count-only variance advantage; no learning or token claim."
+  },
+  "input_hashes_before_and_after": {
+    "structure_probe.py": "19647d5c03cdeead2a355dfb2ec00aab1e0e9af5d2863bc9ea884942f0da5f9a",
+    "protocol_structure.json": "10686684c28a4ea441f1358009814a77c2cc57fa01f136e81b78d3f65d0459ca",
+    "subgroup_loss.py": "e349e18e7821fe331b578dd3e75f993bef6d586f482c171474b7e5e568bc008f",
+    "run_structure_01/results.json": "db1ea5944af45cdd7d3aa480db4cd6cc45e7e5bdcfca6f2bca78327059c72afd",
+    "score_noise_probe.py": "33302e3c4c67f2fd548519af48766e3a74519ec342d64bedbb996e2e8d5c3f13",
+    "protocol_score_noise.json": "0182b7ab9b02e4f190d6bfd7dbfa72af9f9913aa00c1a6a93ba5cf20979015cd",
+    "run_score_noise_01/results.json": "cbcec8ec19d738c9a66254898d6f3a345b441870fedb83b798ec06c213c209f1"
+  },
+  "inputs_unchanged": true,
+  "verifier_sha256": "c0ad00fae7fd01e68dcd9f1ab5bf080ff601f782613f4b6088e4273f8c2b1543",
+  "scope": "Exact/statistical reference and objective/gradient identities only. No learning benefit, novelty, GPU, token or wall-clock throughput conclusion."
+}

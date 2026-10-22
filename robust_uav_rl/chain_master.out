@@ -1,0 +1,34 @@
+[chain] RARL 완료 대기… 09-02 22:45
+run_chain_final.sh: line 13: $'\234\354\204\270\354\212\244\352\260\200': command not found
+[chain] RARL 완료 09-03 03:33
+[chain] 발산 검사 09-03 03:33
+정상: [('long5_rarl_s1', '4.37e+04'), ('long5_rarl_s2', '3.39e+04'), ('long5_rarl_s3', '4.26e+04'), ('long5_rarl_s4', '8.07e+04'), ('long5_rarl_s5', '6.02e+04')]
+발산: []
+[chain] 정상 seed 5/5 09-03 03:33
+[chain] RARL 체크포인트 선택 09-03 03:33
+★ 모델별 최선 체크포인트
+  long5_rarl_s1          → rddpg_asym_s1500k.pt     crash평균= 15.0%  cost평균= 184.62
+                           저장: logs\long5_rarl_s1\checkpoints\selected.pt
+  long5_rarl_s2          → rddpg_asym_s1000k.pt     crash평균=  0.0%  cost평균=  36.93
+                           저장: logs\long5_rarl_s2\checkpoints\selected.pt
+  long5_rarl_s3          → rddpg_asym_s1000k.pt     crash평균=  1.0%  cost평균=  43.61
+                           저장: logs\long5_rarl_s3\checkpoints\selected.pt
+  long5_rarl_s4          → rddpg_asym_final.pt      crash평균=  0.0%  cost평균=  33.74
+                           저장: logs\long5_rarl_s4\checkpoints\selected.pt
+  long5_rarl_s5          → rddpg_asym_s1700k.pt     crash평균=  0.0%  cost평균=  37.00
+                           저장: logs\long5_rarl_s5\checkpoints\selected.pt
+[chain] TD3 seed 2~5 체크포인트 선택 09-03 04:02
+★ 모델별 최선 체크포인트
+  long5_td3_s2           → td3_s1300k.pt            crash평균= 13.0%  cost평균=  87.97
+                           저장: logs\long5_td3_s2\checkpoints\selected.pt
+  long5_td3_s3           → td3_final.pt             crash평균= 13.0%  cost평균=  60.95
+                           저장: logs\long5_td3_s3\checkpoints\selected.pt
+  long5_td3_s4           → td3_s1200k.pt            crash평균= 11.0%  cost평균= 143.77
+                           저장: logs\long5_td3_s4\checkpoints\selected.pt
+  long5_td3_s5           → td3_s1100k.pt            crash평균=  6.0%  cost평균=  56.89
+                           저장: logs\long5_td3_s5\checkpoints\selected.pt
+[chain] 최종 격자 — 4팔 × 5 seed, 5프로세스 분할 09-03 04:26
+[chain] 격자 완료 09-03 04:46
+[chain] BR 학습 — 8 피해자 × 600k 스텝, 4개씩 2회차 09-03 04:46
+[chain] BR 1회차 완료 09-03 06:43
+[chain] BR 2회차 완료 — 다음: eval/select_br.py 로 최강 공격자 선택 후 피해자 측 비교 09-03 08:41

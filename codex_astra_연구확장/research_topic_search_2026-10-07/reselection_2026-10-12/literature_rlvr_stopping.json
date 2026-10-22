@@ -1,0 +1,136 @@
+{
+  "audit_date": "2026-10-12",
+  "owner": "/root/literature",
+  "scope": "Primary-source audit of adaptive RLVR group sizes and within-group stopping, against the target E[g_K] of a specified fixed-K GRPO update. Read-only literature work; no model training or paper-reproduction claim.",
+  "decision": {
+    "novelty_established": false,
+    "status": "Only a bounded structural/cost falsification test is justified; do not select generic unbiased adaptive stopping as a new three-month topic.",
+    "reason": "The four RLVR papers analyze different targets or intentionally change sampling/composition. However, randomized telescoping, prefix-dependent continuation, inverse-probability correction and conditional second-moment/cost tuning are already established. A GRPO-specific variance/cost separation or implementable improvement beyond these generic mechanisms remains to be demonstrated.",
+    "not_claimed": "This audit neither proves absence of all directly matching literature nor proves that preserving fixed-K GRPO updates is useful for learning. A mathematical difference between objectives is not automatically a practical defect in adaptive methods."
+  },
+  "core_papers": [
+    {
+      "title": "Early Verdicts, Better Budgets: Sequential Adaptive Rollout Allocation for Compute-Efficient RLVR",
+      "short_name": "SARA",
+      "status": "arXiv preprint 2607.26253v1, submitted 2026-07-28; final venue not verified.",
+      "url": "https://arxiv.org/html/2607.26253v1",
+      "metadata_url": "https://arxiv.org/abs/2607.26253",
+      "read": "Sections 2-3, Theorems 1-4, Appendix C.6 and variable-group Appendix D.",
+      "mechanism": "Binary rewards; Beta posterior predicts whether a currently saturated prefix will become mixed by k. Continue, abandon or commit subject to a minimum group size. Default commit_min=k; commit_min=4 is an ablation, not the default.",
+      "exact_scope": "The abandonment guarantee is posterior under its model. Savings/yield results concern effective groups. The squared-gradient lower bound additionally assumes positive conditional effective-group energy and nonnegative expected cross-group alignment; it does not establish preservation of the full fixed-k vector expectation.",
+      "comparison": "Abandonment changes the retained sample distribution. Early mixed-prefix commitment can additionally change group normalization, but a first-mixed counterexample must not be labelled a counterexample to SARA's default commitment rule.",
+      "gap_limit": "No fixed-K unbiased adaptive-stopping theorem was found in the inspected sections. This is a scoped reading result, not an absence proof or evidence that SARA must learn worse."
+    },
+    {
+      "title": "Adaptive Rollout Allocation for Online Reinforcement Learning with Verifiable Rewards",
+      "short_name": "VIP",
+      "status": "ICLR 2026; arXiv first submitted 2026-02-02. Official final proceedings PDF and arXiv v1 were inspected separately.",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/dc62cd4ec77f3bbec8e6245d0bd91d08-Paper-Conference.pdf",
+      "publication_url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/dc62cd4ec77f3bbec8e6245d0bd91d08-Abstract-Conference.html",
+      "preprint_url": "https://arxiv.org/html/2602.01601v1",
+      "code_url": "https://github.com/HieuNT91/VIP",
+      "read": "Sections 4-5, Assumption 4.1, variance formulas and allocation theorems; repository landing page only.",
+      "mechanism": "Historical GP success predictions choose per-prompt rollout counts before current rollouts, with a fixed total budget and lower/upper bounds. DrGRPO and RLOO are analyzed.",
+      "exact_scope": "Final paper uses scalar proxy n^-1 sum_j A_j ||H_j||_2, not the full gradient covariance. ArXiv v1 instead projects H onto the all-ones direction. Reward/score-norm cross-moment covariance restrictions are additional assumptions, not consequences of independent rollouts.",
+      "formulas": "For rewards in {-1,1}, proxy variances are 4 sigma_Z^2 p(1-p)(n-1)/n^2 for DrGRPO and 4 sigma_Z^2 p(1-p)/(n-1) for RLOO. RLOO's continuous optimum has clipped square-root allocation.",
+      "comparison": "This is pre-rollout allocation rather than reward-prefix optional stopping. RLOO with predictable allocation is an essential strong comparator; standard deviation-normalized fixed-K GRPO is a distinct target."
+    },
+    {
+      "title": "Train Less, Learn More: Adaptive Efficient Rollout Optimization for Group-Based Reinforcement Learning",
+      "short_name": "AERO",
+      "status": "arXiv preprint 2602.14338v1, submitted 2026-02-15; final venue not verified.",
+      "url": "https://arxiv.org/html/2602.14338v1",
+      "metadata_url": "https://arxiv.org/abs/2602.14338",
+      "read": "Section 4 and Appendix A gradient/composition analysis.",
+      "mechanism": "Probe and stratify prompts, rescue selected prompts until a success or a budget limit, use posterior estimates for saturated groups, and retain all correct while downsampling incorrect responses.",
+      "exact_scope": "The composition analysis assumes equal lengths, no KL term and an unclipped/small-step setting. Its gradient-norm bound depends on correct/incorrect counts and conditional gradient differences; it is not an unbiased fixed-K update theorem.",
+      "comparison": "Both data selection and advantages change. Treat AERO as an alternative efficient learning algorithm, not as a failed estimator of a target it does not claim to preserve.",
+      "gap_limit": "Adding a correction to preserve a specified fixed-K update is a different estimator objective, but benefit over AERO must be demonstrated under measured training cost."
+    },
+    {
+      "title": "Reinforcement Learning with Verifiable Rewards: GRPO's Loss, Dynamics, and Success Amplification",
+      "authors": ["Youssef Mroueh"],
+      "status": "ICML 2026, PMLR 306:90821-90847. Official venue/title verified. Mathematical definitions inspected in arXiv 2503.06639v4, dated 2025-10-20; final PDF could not be retrieved in this audit.",
+      "url": "https://proceedings.mlr.press/v306/mroueh26a.html",
+      "inspected_version_url": "https://arxiv.org/html/2503.06639v4",
+      "read": "Section 2, exact policy optimizer and mirror-descent success-probability recursion.",
+      "definition": "Advantages use population reward mean and variance. Optimization is over policies with KL regularization, yielding an exact exponential tilt and success-probability dynamics.",
+      "exact_scope": "For the mirror variant the population logit increment is 1/[beta sqrt(p(1-p)+epsilon)]. This is not a finite-K sample-normalized gradient formula or a neural optimizer's exact trajectory.",
+      "comparison": "It establishes important population dynamics but does not automatically analyze adaptive finite-group optional stopping. Do not cite it as an exact finite-K GRPO preservation result."
+    }
+  ],
+  "direct_generic_novelty_threats": [
+    {
+      "title": "Efficient optimization of loops and limits with randomized telescoping sums",
+      "authors": ["Alex Beatson", "Ryan P. Adams"],
+      "status": "ICML 2019, PMLR 97.",
+      "url": "https://proceedings.mlr.press/v97/beatson19a.html",
+      "full_text_url": "https://proceedings.mlr.press/v97/beatson19a/beatson19a.pdf",
+      "code_url": "https://github.com/PrincetonLIPS/randomized_telescopes",
+      "read": "Sections 2-6, especially Theorems 5.1-5.4 and online tuning.",
+      "overlap": "Finite/infinite telescoping gradient estimators, unbiased random truncation, Russian roulette and single-term variants, plus online tuning for expected improvement per computation are existing ideas.",
+      "exact_scope": "The unbiased weight condition is sum_{N>=n} q(N) W(n,N)=1. Russian-roulette optimality uses uncorrelated increments; the square-root survival/cost result imposes stronger covariance assumptions. Coupled nested GRPO prefixes need not satisfy them.",
+      "limit": "The inspected optimization results do not establish GRPO-specific conditional increment laws, arbitrary within-prefix continuation optimality, or GPU token-time savings. These limitations do not make the basic estimator new."
+    },
+    {
+      "title": "Lazy ABC",
+      "authors": ["Dennis Prangle"],
+      "status": "Statistics and Computing 2016, confirmed by author's publication list; preprint first submitted 2014-05-30. Inspected arXiv v3 dated 2014-12-04.",
+      "url": "https://arxiv.org/pdf/1405.7867",
+      "publication_verification_url": "https://dennisprangle.github.io/publications/",
+      "read": "Section 3, Section 4, Appendix B multiple stopping and Appendix C Theorem 2.",
+      "overlap": "Partial simulation determines a random continuation probability; inverse-probability reweighting preserves the original target. Multiple stopping and general random-weight extensions are explicit. Prefix adaptation is therefore not new merely because it conditions on observed partial outcomes.",
+      "exact_scope": "Continuation must remain positive wherever a nonzero contribution is possible. Theorem 2 optimizes asymptotic ESS per CPU time using a clipped square root of conditional weighted second moment divided by remaining expected cost. Its objective is importance-sampling efficiency, not neural policy improvement.",
+      "limit": "A signed vector gradient and nonlinear training pipeline require an explicit mapping; nevertheless conditional unbiasedness and the conditional moment/cost tradeoff are direct generic predecessors."
+    }
+  ],
+  "additional_close_checks": [
+    {
+      "title": "Selective Rollout: Mid-Trajectory Termination for Multi-Sample Agent RL",
+      "status": "arXiv 2605.05802v1, May 2026 preprint; final venue not verified.",
+      "url": "https://arxiv.org/html/2605.05802v1",
+      "read": "Method overview, Section 4.4 and Appendix D.1.",
+      "finding": "Predicted zero-variance groups are terminated and dropped. The manuscript discusses denominator-driven update amplification and asserts unchanged expectation in that discussion. This is not a formal full-vector unbiasedness result with prediction errors and random normalization; it should not be silently adopted as one."
+    },
+    {
+      "title": "Learn from the Gap: Differential-Aware Advantage Pruning with Adaptive Rollout Sampling for GRPO",
+      "short_name": "FastRL",
+      "status": "arXiv 2609.36932v1, submitted 2026-09-29; preprint.",
+      "url": "https://arxiv.org/html/2609.36932v1",
+      "read": "Sections 3.2-3.3 only, not all proofs or implementation.",
+      "finding": "Uses gradient/advantage diversity pruning and historical retained-count statistics to choose later rollout sizes. These sections do not provide a fixed-K expected-update correction."
+    }
+  ],
+  "reference_target_and_validity_notes": {
+    "target": "Condition on one frozen sampling policy, evaluation parameter and prompt distribution; specify the exact finite-K update g_K, including epsilon, standard-deviation convention, token weighting, clipping, KL handling and zero-variance behavior.",
+    "generic_identity": "For nested prefixes and positive predictable continuation probabilities, g_m0 + sum_{m=m0+1}^K 1{survive to m}(g_m-g_{m-1})/S_m preserves E[g_K], with S_m the product of continuation probabilities along that realized prefix. This is a standard randomized-estimation identity, not a novelty claim.",
+    "sufficient_conditions": [
+      "Continuation coins are conditionally independent given the available prefix and do not see future rollout outcomes.",
+      "Continuation probability is positive wherever an omitted future increment can contribute; integrability and second moments must be checked separately.",
+      "Sampling and evaluation policies remain fixed while the coupled group estimator is formed.",
+      "Do not differentiate through sampling/survival weights when the defined target is the original numerical update estimator.",
+      "A fixed-prompt average cannot be replaced by an uncorrected random accepted-group denominator. Outer prompt selection requires its own target accounting."
+    ],
+    "not_preserved_automatically": [
+      "The expected reward policy gradient: standard finite-K normalized GRPO can have a different prompt-dependent weighting.",
+      "Adam or gradient-clipping expected parameter steps, whose nonlinearities do not commute with expectation.",
+      "A complete training trajectory, clipping-active multi-epoch behavior, or performance under a changed variance distribution."
+    ]
+  },
+  "minimum_remaining_claim_and_kill_tests": {
+    "claim_to_be_proved_not_established": "A GRPO-specific coupling/continuation rule has controlled covariance and achieves a reproducible error-per-measured-compute advantage for a justified reference update, beyond generic randomized telescopes and predictable RLOO allocation.",
+    "baseline_requirements": [
+      "Ordinary fixed-K GRPO, matched by both generation budget and actual wall time where possible.",
+      "Strong lower-cost fixed group sizes and generic independent-truncation/single-term/RR estimators, tuned only on an independent pilot.",
+      "RLOO with predictable variable group allocation, including VIP-style allocation when implementable.",
+      "Relevant adaptive GRPO methods evaluated for learning utility, without falsely treating their different objective as an unbiasedness failure."
+    ],
+    "bounded_falsification": [
+      "Enumerate binary finite groups to distinguish fixed-K expectation from first-mixed and abandonment mechanisms; freeze which mechanism is actually compared.",
+      "Compare covariance or directional MSE times generation and gradient cost across a preregistered success-probability range, including rare success, balanced outcomes and saturation. Include prefix-score correlations and random sequence lengths before inferring relevance to language models.",
+      "Reject the generic direction if improvements depend only on biased prompt weighting that a simpler baseline matches, or if corrected estimators lose under strong fixed-size/RLOO cost frontiers.",
+      "No substantial GPU expansion unless a structural theorem or robust small-model separation survives these comparisons. Realistic synchronization, padding, extra gradient evaluations and continuation latency count toward cost."
+    ],
+    "three_month_assessment": "A small exact diagnostic is feasible and useful. Implementing a generic random continuation estimator in RLVR alone is not yet a defensible top-conference contribution. No remaining specific theorem has been established by this audit."
+  }
+}

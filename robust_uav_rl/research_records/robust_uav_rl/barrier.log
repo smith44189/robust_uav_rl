@@ -1,0 +1,41 @@
+[bar] ════ 학습 8런 시작 (2M 스텝, 8병렬) ════ 08-19 21:01
+[bar] ════ 학습 완료 ════ 08-20 05:35
+[bar] 관문 ① 포화/그래디언트 (logit_drift) 08-20 05:35
+[bar] 관문 ① 완료 08-20 05:36
+[bar] 관문 ③-a 이륙/수렴 (select_checkpoint — bar_* 만) 08-20 05:36
+★ 모델별 최선 체크포인트
+==========================================================================================
+  bar_e8_s1              → rddpg_asym_s650k.pt      crash평균=  0.0%  cost평균=   7.85
+                           저장: logs/bar_e8_s1/checkpoints/selected.pt
+  bar_e8_s2              → rddpg_asym_s1500k.pt     crash평균=  0.0%  cost평균=   8.21
+                           저장: logs/bar_e8_s2/checkpoints/selected.pt
+  bar_e14_s1             → rddpg_asym_s1850k.pt     crash평균=  0.0%  cost평균=   7.76
+                           저장: logs/bar_e14_s1/checkpoints/selected.pt
+  bar_e14_s2             → rddpg_asym_s400k.pt      crash평균=  0.0%  cost평균=   7.91
+                           저장: logs/bar_e14_s2/checkpoints/selected.pt
+  bar_e17_s1             → rddpg_asym_s950k.pt      crash평균=  0.0%  cost평균=   7.95
+                           저장: logs/bar_e17_s1/checkpoints/selected.pt
+  bar_e14_dr_s1          → rddpg_asym_s700k.pt      crash평균=  0.0%  cost평균=   8.37
+                           저장: logs/bar_e14_dr_s1/checkpoints/selected.pt
+  bar_e14_dr_s2          → rddpg_asym_s550k.pt      crash평균=  0.0%  cost평균=   7.60
+                           저장: logs/bar_e14_dr_s2/checkpoints/selected.pt
+  bar_e8_dr_s1           → rddpg_asym_s1850k.pt     crash평균=  0.0%  cost평균=   5.79
+                           저장: logs/bar_e8_dr_s1/checkpoints/selected.pt
+==========================================================================================
+주의: 이 선택에 쓴 seed와 다른 seed로 최종 평가(evaluation_matrix)를 돌려야 선택 편향이 없다.
+[bar] 관문 ③-a 완료 08-20 06:47
+[bar] 관문 ② 적대자 ‖μ‖ vs 예측 m* (adv_J) 08-20 06:47
+[bar] 관문 ② 완료 08-20 06:49
+[bar] 관문 ③-b 거부 능력 (mu_sweep, 배리어 없는 표준 환경에서) 08-20 06:49
+[bar] 관문 ③-b 완료 08-20 06:54
+[bar] ════ 전체 종료 ════ 08-20 06:54
+
+결과 파일:
+  bar_gate1_logit.out   관문① 포화/그래디언트 배율 (배리어 vs 대조)
+  bar_gate2_advJ.out    관문② 적대자 ‖μ‖ 와 J
+  bar_gate3_select.out  관문③-a 이륙/수렴 실패율
+  bar_gate3_sweep.out   관문③-b 거부 능력(bias 기울기)
+  logs_bar_*.out        학습 로그 8개
+
+★기존 결과 무영향 확인: logs/{dr_,f_}*/checkpoints/selected.pt 미변경,
+  eval_results/*.csv 미변경, Phase3.5_결과정리.md 미변경

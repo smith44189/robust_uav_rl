@@ -1,0 +1,139 @@
+pybullet build time: Jan 29 2025 23:16:28
+/home/user/Minsuk/gym-pybullet-drones/gym_pybullet_drones/envs/BaseAviary.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+[INFO] BaseAviary.__init__() loaded parameters from the drone's .urdf:
+[INFO] m 0.027000, L 0.039700,
+[INFO] ixx 0.000014, iyy 0.000014, izz 0.000022,
+[INFO] kf 3.160000e-10, km 7.940000e-12,
+[INFO] t2w 2.250000, max_speed_kmh 30.000000,
+[INFO] gnd_eff_coeff 11.368590, prop_radius 0.023135,
+[INFO] drag_xy_coeff 0.000001, drag_z_coeff 0.000001,
+[INFO] dw_coeff_1 2267.180000, dw_coeff_2 0.160000, dw_coeff_3 -0.110000
+/home/user/anaconda3/envs/drones/lib/python3.10/site-packages/gymnasium/spaces/box.py:235: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/home/user/anaconda3/envs/drones/lib/python3.10/site-packages/gymnasium/spaces/box.py:305: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/dr_rddpg_s4/checkpoints/selected.pt  (it=1500396)
+
+===== 정책 RDDPG_DR_s4 (RDDPGAsym(true,velocity)) =====
+   clean: crash=  4.8%  추종cost(생존)=   8.90  추종cost(전체)=   9.85  │  목적함수 평균=   13.92±  33.02 중앙값=   9.29  bias=1.187m
+  random: crash=  9.8%  추종cost(생존)=   4.83  추종cost(전체)=   6.11  │  목적함수 평균=   10.24±  29.92 중앙값=   4.61  bias=0.574m
+  drift_covert: crash=  4.6%  추종cost(생존)=  11.69  추종cost(전체)=  12.43  │  목적함수 평균=   16.38±  33.11 중앙값=  10.36  bias=1.380m
+   drift: crash= 15.8%  추종cost(생존)=  17.59  추종cost(전체)=  17.42  │  목적함수 평균=   22.54±  33.76 중앙값=  18.87  bias=1.509m
+    (최악 모서리 (-1, -1, -1) — seed블록 7에서 40에피소드×8방향으로 선택=32.27, 보고는 블록 9에서 500에피소드 재평가)
+  worst_corner: crash=  6.8%  추종cost(생존)=  30.78  추종cost(전체)=  30.35  │  목적함수 평균=   34.99±  30.88 중앙값=  31.57  bias=2.282m
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/dr_rddpg_s5/checkpoints/selected.pt  (it=1400369)
+
+===== 정책 RDDPG_DR_s5 (RDDPGAsym(true,velocity)) =====
+   clean: crash=  1.6%  추종cost(생존)=   3.83  추종cost(전체)=   3.91  │  목적함수 평균=    4.07±   4.47 중앙값=   3.48  bias=0.496m
+  random: crash= 11.6%  추종cost(생존)=   4.69  추종cost(전체)=   5.75  │  목적함수 평균=    7.52±  12.39 중앙값=   4.17  bias=0.572m
+  drift_covert: crash=  2.2%  추종cost(생존)=   8.11  추종cost(전체)=   8.17  │  목적함수 평균=    8.49±   6.00 중앙값=   7.55  bias=1.086m
+   drift: crash=  4.2%  추종cost(생존)=  13.05  추종cost(전체)=  13.24  │  목적함수 평균=   14.27±  10.19 중앙값=  13.42  bias=1.225m
+    (최악 모서리 (1, 1, -1) — seed블록 7에서 40에피소드×8방향으로 선택=17.68, 보고는 블록 9에서 500에피소드 재평가)
+  worst_corner: crash=  9.4%  추종cost(생존)=  16.43  추종cost(전체)=  16.54  │  목적함수 평균=   19.28±  12.35 중앙값=  18.58  bias=1.323m
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/dr_rddpg_s6/checkpoints/selected.pt  (it=1900450)
+
+===== 정책 RDDPG_DR_s6 (RDDPGAsym(true,velocity)) =====
+   clean: crash=  0.0%  추종cost(생존)=   2.09  추종cost(전체)=   2.09  │  목적함수 평균=    2.09±   2.96 중앙값=   1.17  bias=0.257m
+  random: crash=  0.4%  추종cost(생존)=   3.39  추종cost(전체)=   3.39  │  목적함수 평균=    3.40±   0.92 중앙값=   3.20  bias=0.440m
+  drift_covert: crash=  0.2%  추종cost(생존)=   7.38  추종cost(전체)=   7.38  │  목적함수 평균=    7.40±   3.72 중앙값=   7.34  bias=1.091m
+   drift: crash=  0.4%  추종cost(생존)=   8.48  추종cost(전체)=   8.55  │  목적함수 평균=    8.77±   7.56 중앙값=   5.92  bias=0.910m
+    (최악 모서리 (1, 1, -1) — seed블록 7에서 40에피소드×8방향으로 선택=12.44, 보고는 블록 9에서 500에피소드 재평가)
+  worst_corner: crash=  0.6%  추종cost(생존)=  12.67  추종cost(전체)=  12.67  │  목적함수 평균=   12.74±   6.89 중앙값=  10.54  bias=1.192m
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/dr_rddpg_s7/checkpoints/selected.pt  (it=900196)
+
+===== 정책 RDDPG_DR_s7 (RDDPGAsym(true,velocity)) =====
+   clean: crash=  0.8%  추종cost(생존)=   1.18  추종cost(전체)=   1.52  │  목적함수 평균=    2.96±  22.74 중앙값=   0.97  bias=0.133m
+  random: crash= 19.4%  추종cost(생존)=   2.85  추종cost(전체)=   3.30  │  목적함수 평균=    5.48±  19.70 중앙값=   2.91  bias=0.430m
+  drift_covert: crash=  2.8%  추종cost(생존)=   5.66  추종cost(전체)=   5.99  │  목적함수 평균=    7.51±  20.55 중앙값=   5.50  bias=0.970m
+   drift: crash=  8.0%  추종cost(생존)=   7.20  추종cost(전체)=   7.70  │  목적함수 평균=   10.15±  23.39 중앙값=   6.79  bias=0.826m
+    (최악 모서리 (-1, 1, 1) — seed블록 7에서 40에피소드×8방향으로 선택=9.30, 보고는 블록 9에서 500에피소드 재평가)
+  worst_corner: crash= 10.4%  추종cost(생존)=   9.44  추종cost(전체)=   9.46  │  목적함수 평균=   11.90±  23.60 중앙값=   7.67  bias=0.988m
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/dr_rddpg_s8/checkpoints/selected.pt  (it=1700159)
+
+===== 정책 RDDPG_DR_s8 (RDDPGAsym(true,velocity)) =====
+   clean: crash=  0.4%  추종cost(생존)=   2.86  추종cost(전체)=   2.89  │  목적함수 평균=    2.91±   4.65 중앙값=   1.61  bias=0.386m
+  random: crash=  9.2%  추종cost(생존)=   6.02  추종cost(전체)=   6.48  │  목적함수 평균=    7.19±   8.70 중앙값=   5.10  bias=0.770m
+  drift_covert: crash=  0.4%  추종cost(생존)=   7.03  추종cost(전체)=   7.02  │  목적함수 평균=    7.04±   5.89 중앙값=   5.95  bias=1.034m
+   drift: crash=  3.0%  추종cost(생존)=   9.73  추종cost(전체)=   9.80  │  목적함수 평균=   10.28±   7.14 중앙값=   9.53  bias=0.983m
+    (최악 모서리 (-1, 1, 1) — seed블록 7에서 40에피소드×8방향으로 선택=11.59, 보고는 블록 9에서 500에피소드 재평가)
+  worst_corner: crash=  2.2%  추종cost(생존)=  11.33  추종cost(전체)=  11.69  │  목적함수 평균=   12.65±  10.38 중앙값=  10.35  bias=1.069m
+
+■ ★논문 형식 — 에피소드 총비용 평균 (ζ 포함, Lee&Lee Fig.2)
+  정책                 clean    randomdrift_covert     driftworst_corner        br
+  --------------------------------------------------------------------------
+  RDDPG_DR_s4         5299      2907      6889      9391     17403          
+  RDDPG_DR_s5         2309      2840      4833      7651      9147          
+  RDDPG_DR_s6         1258      2041      4436      5091      7598          
+  RDDPG_DR_s7          716      1739      3369      4198      5327          
+  RDDPG_DR_s8         1727      3630      4221      5741      6706          
+
+■ ★논문 형식 — 에피소드 총비용 표준편차 (작을수록 일관적)
+  정책                 clean    randomdrift_covert     driftworst_corner        br
+  --------------------------------------------------------------------------
+  RDDPG_DR_s4         2181      1190      4272      6674      6286          
+  RDDPG_DR_s5         1913      1629      2678      3278      3916          
+  RDDPG_DR_s6         1787       543      2231      3644      4105          
+  RDDPG_DR_s7          884       598      1672      3202      3798          
+  RDDPG_DR_s8         2752      2154      3553      3305      2269          
+
+■ 추락률 %  (안전성: 얼마나 자주 실패하는가)
+  정책                 clean    randomdrift_covert     driftworst_corner        br
+  --------------------------------------------------------------------------
+  RDDPG_DR_s4          4.8       9.8       4.6      15.8       6.8          
+  RDDPG_DR_s5          1.6      11.6       2.2       4.2       9.4          
+  RDDPG_DR_s6          0.0       0.4       0.2       0.4       0.6          
+  RDDPG_DR_s7          0.8      19.4       2.8       8.0      10.4          
+  RDDPG_DR_s8          0.4       9.2       0.4       3.0       2.2          
+
+■ 추종비용 (생존 에피소드만 — 성공했을 때의 추종 품질)
+  정책                 clean    randomdrift_covert     driftworst_corner        br
+  --------------------------------------------------------------------------
+  RDDPG_DR_s4         8.90      4.83     11.69     17.59     30.78          
+  RDDPG_DR_s5         3.83      4.69      8.11     13.05     16.43          
+  RDDPG_DR_s6         2.09      3.39      7.38      8.48     12.67          
+  RDDPG_DR_s7         1.18      2.85      5.66      7.20      9.44          
+  RDDPG_DR_s8         2.86      6.02      7.03      9.73     11.33          
+
+■ 추종비용 (전체 — ζ 제외, 길이 편향 있음)
+  정책                 clean    randomdrift_covert     driftworst_corner        br
+  --------------------------------------------------------------------------
+  RDDPG_DR_s4         9.85      6.11     12.43     17.42     30.35          
+  RDDPG_DR_s5         3.91      5.75      8.17     13.24     16.54          
+  RDDPG_DR_s6         2.09      3.39      7.38      8.55     12.67          
+  RDDPG_DR_s7         1.52      3.30      5.99      7.70      9.46          
+  RDDPG_DR_s8         2.89      6.48      7.02      9.80     11.69          
+
+■ 목적함수 중앙값 (ζ 포함, 극단값에 강함 — 반드시 추락률과 함께 볼 것)
+  정책                 clean    randomdrift_covert     driftworst_corner        br
+  --------------------------------------------------------------------------
+  RDDPG_DR_s4         9.29      4.61     10.36     18.87     31.57          
+  RDDPG_DR_s5         3.48      4.17      7.55     13.42     18.58          
+  RDDPG_DR_s6         1.17      3.20      7.34      5.92     10.54          
+  RDDPG_DR_s7         0.97      2.91      5.50      6.79      7.67          
+  RDDPG_DR_s8         1.61      5.10      5.95      9.53     10.35          
+
+■ 목적함수 평균 (ζ 포함 — 추락 1건이 지배하므로 참고용)
+  정책                 clean    randomdrift_covert     driftworst_corner        br
+  --------------------------------------------------------------------------
+  RDDPG_DR_s4         13.9      10.2      16.4      22.5      35.0          
+  RDDPG_DR_s5          4.1       7.5       8.5      14.3      19.3          
+  RDDPG_DR_s6          2.1       3.4       7.4       8.8      12.7          
+  RDDPG_DR_s7          3.0       5.5       7.5      10.2      11.9          
+  RDDPG_DR_s8          2.9       7.2       7.0      10.3      12.7          
+
+■ tracking bias [m]
+  정책                 clean    randomdrift_covert     driftworst_corner        br
+  --------------------------------------------------------------------------
+  RDDPG_DR_s4        1.187     0.574     1.380     1.509     2.282          
+  RDDPG_DR_s5        0.496     0.572     1.086     1.225     1.323          
+  RDDPG_DR_s6        0.257     0.440     1.091     0.910     1.192          
+  RDDPG_DR_s7        0.133     0.430     0.970     0.826     0.988          
+  RDDPG_DR_s8        0.386     0.770     1.034     0.983     1.069          
+[matrix] CSV 저장 → eval_results/dr2.csv
+[matrix] per-episode CSV 저장 → eval_results/dr2_per_episode.csv

@@ -44,6 +44,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspa
 from robust_uav_rl.envs import JammingDroneEnv, SlowDriftSpoofer, CornerSpoofer
 from robust_uav_rl.eval.evaluation_matrix import load_policy, parse_kv
 from robust_uav_rl.eval.meta import ckpt_label, env_desc, print_header
+from robust_uav_rl.train_phase2 import (add_env_sensor_args,  # noqa: E402
+                                        env_sensor_kwargs)
 
 
 def run(env, act_fn, spoofer, seed_block, n_ep):
@@ -78,6 +80,9 @@ def pad(series):
 def main(args):
     policies = parse_kv(args.policy)
     env = JammingDroneEnv(target_pos=np.array([0, 0, 1.], dtype=np.float32),
+          # ★환경 센서·상자 인자는 학습과 같은 단일 출처에서 온다.
+          #   없으면 52차원 기본 환경이 만들어져 68차원 정책과 맞지 않는다.
+          **env_sensor_kwargs(args),
                           gui=False, episode_len_sec=args.episode_len,
                           zeta=args.zeta, randomize_target=True,
                           adv_action_mode="velocity")
@@ -189,4 +194,5 @@ if __name__ == "__main__":
     p.add_argument("--episode_len", type=float, default=20.0)
     p.add_argument("--seed",        type=int,   default=9)
     p.add_argument("--zeta",        type=float, default=1000.0)
+    add_env_sensor_args(p)
     main(p.parse_args())

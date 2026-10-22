@@ -1,0 +1,2542 @@
+{
+  "created_utc": "2026-09-16T02:36:22.934767+00:00",
+  "profile": "full",
+  "source": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_stage23_s1s2_20260916\\source",
+  "source_sha256": {
+    "robust_uav_rl\\action_constraints.py": "c9c31e80ae3c5a74d9fd637c9de18e7d3481eef8224516a74eb81277db5c6722",
+    "robust_uav_rl\\algos\\__init__.py": "c7223b7b2b06622bbe7b46213ba222fbbd1fde072516433b3e108d719c004450",
+    "robust_uav_rl\\algos\\networks.py": "a9b9715983341f78606dffdb9a0c70f8daa8cefb217b8f970a7e1cca731aa33e",
+    "robust_uav_rl\\algos\\rddpg.py": "3446d22ef538294f3804d73165b6a8c627551a7b06f4688853653aed8ff1c0c5",
+    "robust_uav_rl\\algos\\rddpg_asym.py": "85ab757c3059fb1f802fd241ded5688ea78f445f14236bed004f624ce204433d",
+    "robust_uav_rl\\algos\\replay_buffer.py": "d420dcedc8e7b93af316cb4d494749a828dcc1cfa8744c682695b77a3a555a92",
+    "robust_uav_rl\\algos\\td3_baseline.py": "7ddf41cac1ed07e49a26ecac4b15f854b61dd56fdca21d9e83ba8aad4c99e26d",
+    "robust_uav_rl\\envs\\__init__.py": "a2ae7f7a68478f58b6dcf3b9c80447821e378eaa96218ba40f1f06a45dd83580",
+    "robust_uav_rl\\envs\\adversarial_drone_env.py": "fe58097ebc52710180cd26e773cb55ee3a19b9a3e2ee97d741af294c4299343d",
+    "robust_uav_rl\\envs\\jamming_drone_env.py": "df633c701517436ccc0f47919d5ae0193d347601b69ba3fe633f313799590af7",
+    "robust_uav_rl\\eval\\adv_J.py": "eeaccd8851047f512c32edb19ed9914e16b0a39b6e59156772fe233234bbe643",
+    "robust_uav_rl\\eval\\attack_grid.py": "f278f0486f3b247d4bee3a98140da059b0a3fece928e02f8bb25169c6dba82f2",
+    "robust_uav_rl\\eval\\br_eval.py": "12b7379b4c267c245aa479b1ffbb323798aeb85eba751881e4da7fda6f554cdd",
+    "robust_uav_rl\\eval\\clean_drift.py": "4ede4af09516dbded5aa8e7516ef04c1459e0e66741d3fd076af3e072e659fda",
+    "robust_uav_rl\\eval\\dr30_dr100_common.py": "da0b0bfd2d965af5b1912ce0762953390531df0c287f5b74449fe88c038bed5d",
+    "robust_uav_rl\\eval\\drift_strength_probe.py": "48b4def9e1bea06ada060a65ac21b8d3bc1a5ef9d493a7b02ddc7cf44267932c",
+    "robust_uav_rl\\eval\\eta_sweep.py": "575386690b69d9be09e598bc36707e69e3620aef0e9eea2d226ac71baf2aca55",
+    "robust_uav_rl\\eval\\evaluation_matrix.py": "ee92d3849fc3dc860f4fd0af4b1d699cb63ac80dea62bfe0b8be6716c6bd9f81",
+    "robust_uav_rl\\eval\\followup_pipeline.py": "6b2f52c60ff5105217e0f53c5afac2276f44d39d30e0214fb635dc8a27cf06a9",
+    "robust_uav_rl\\eval\\jamming_robustness.py": "1473791acce32951ea1ee3b18772e394bdd38d3a1fa47318c77e0f36c61cc43a",
+    "robust_uav_rl\\eval\\logit_drift.py": "ebbbe35d21191c2248837ce14c3fbea4521d588edc966c0aa0a02e7dbfe2370c",
+    "robust_uav_rl\\eval\\make_phase6_charts.py": "893cfa6c0322b491317dd8a4aae99fc0a4fc4d4f21b7bde7436277ffe3a8a4b1",
+    "robust_uav_rl\\eval\\meta.py": "01dd0ad35eba2678b4f1253b023cc0a242b21fad62a797ebbe11cbf357568cd1",
+    "robust_uav_rl\\eval\\mission_phase6.py": "e366ecec970f0e717e9db05eaea505ec53d56d29c816824c53a433ddc25af551",
+    "robust_uav_rl\\eval\\mu_direction.py": "09f4b264b2bc4e6dfa7164a520c4d45cecb6b2cd6b7bea03696316835750a9b7",
+    "robust_uav_rl\\eval\\mu_profile.py": "5522ac6b4301a819ebf321d7852f0b75c3d0621bc2aca9497651133c12ea1824",
+    "robust_uav_rl\\eval\\mu_rate.py": "6aa7f409a82cd9e563e37fb3ca527c5faab3ee6700f06ba83644f6f8e9597d2f",
+    "robust_uav_rl\\eval\\mu_sweep.py": "d79b8b90826039d6524a0f5a5b9fae741d7b5d71dd2fe7af29fa1512e0f9f306",
+    "robust_uav_rl\\eval\\pfa_map.py": "e41947dddae29e6d2da632c02c817d2047514229b0968f6d08092de62f254355",
+    "robust_uav_rl\\eval\\plot_mu_traj.py": "ada85bf4c1a6a375aeb33c90b1915077c21e427748352487ed945cfe4798cb04",
+    "robust_uav_rl\\eval\\plot_traj.py": "f25b782fb6cdb4941df85c32828aed3918d573919c8b3cdd2974cb3e065ed108",
+    "robust_uav_rl\\eval\\plot_traj3d.py": "14a332978b4fb425acb4ffb6145e9fb7a8808e55aa7ad73be6503acc10f75e00",
+    "robust_uav_rl\\eval\\rej_trace.py": "9a9a866807f743e377adbbd52783c5af95f87c9338840a1681b8be6855a15213",
+    "robust_uav_rl\\eval\\reselect_saved_validation.py": "5c49a197cdca73c0d7c1beaf42bef38372f54a4edab04e401ea76af5192c2bcb",
+    "robust_uav_rl\\eval\\robustness_compare.py": "1525a35a5255c5266369aa20296c504fae30567012be15429957eab3311bd68f",
+    "robust_uav_rl\\eval\\select_br.py": "96b7a09691b616b5094f09503502d222441b4e090aee85d799d765873289bd33",
+    "robust_uav_rl\\eval\\select_checkpoint.py": "9acd31a708fc7d2fd67a6587a02a087d09aa989ddfdee8c3c26f597b67e22d88",
+    "robust_uav_rl\\eval\\select_initializer.py": "3289ff4d0de49a87c78c4bf585cb602cd2abde9ce029036105eefe4b6924681d",
+    "robust_uav_rl\\eval\\train_curves.py": "f79fd8855abedb34c5d865a1b90a9a97c9eb2aba034ecdb7dd95f9abbd47ce6a",
+    "robust_uav_rl\\eval\\value_bias.py": "4501d4239f4c9b3951ac08f1f5e3b85838a840b7c5dfab037bae39e294bfec70",
+    "robust_uav_rl\\eval\\worst_script_phase6.py": "c749fc97393ffafd8b50999aa2a36b97f9df653b4ab36332e3e20f3288d7ed5f",
+    "robust_uav_rl\\tools\\analyze_boxfree.py": "4d76348016909bc7c0b4b07a719b383533a7af5727e079bac78b098e12f5e36d",
+    "robust_uav_rl\\tools\\argdrift.py": "1a635008b2720cbe60aa2c2cc1f58c1ea713fc66de129b4aabe4749440cfb13c",
+    "robust_uav_rl\\tools\\br_phase6_followup.py": "178b4cf328b92e4c97566881c4badb556af5e657be76a85b68a831bc5f21aa8d",
+    "robust_uav_rl\\tools\\check_phase6_followup.py": "8bb25ea403d93cfcef0435de90901aa5ef93cc5fe58da7d2152c79090ce0de91",
+    "robust_uav_rl\\tools\\check_phase6_stage23.py": "f3d4bdfaefbaee8654ea0927192188960285cef8125dc9092f193fefc5835070",
+    "robust_uav_rl\\tools\\check_phase6_worst_script.py": "c6e596451e05a2f7845a2aa9be2956b1c2a40929d2c8460572a51e121d95a825",
+    "robust_uav_rl\\tools\\regression.py": "5a99b1f51ca598cc73a23856ea2ad4885a94ebc2b49056363220cfefc41fbbf7",
+    "robust_uav_rl\\tools\\run_phase6_dr100.py": "d2e15d1433971d14a5510e0252648fde7869889a10f6ed16b68ea3c257d81349",
+    "robust_uav_rl\\tools\\run_phase6_followup.py": "ba768a3bef720f23caf564a333a8ebd2e10efed52164d266ff52c5f1a613b151",
+    "robust_uav_rl\\tools\\run_phase6_qwarmup.py": "34a2c3464d9cb65e1bb6ab35f74fc971ec8b3e11f84a295f781c429cd0be8b33",
+    "robust_uav_rl\\tools\\run_phase6_stage23.py": "38165490f775c84516960983b9f877407cef994eb5dea9896718ddcc049f911d",
+    "robust_uav_rl\\train_best_response.py": "e61211c6bc9690789c0753c6b5817232bd4f7270f5e28a4597e0c734c221f450",
+    "robust_uav_rl\\train_phase1.py": "84a0e878f6c084d2e87b73ca562332dc85e52e27c1bcc6c1bb9755ab0deab3f3",
+    "robust_uav_rl\\train_phase2.py": "f3b99d1c7ab187a23b026bf0b65c7ba02e86a01b6d9ba7a9054478f8f56f2a38",
+    "robust_uav_rl\\train_phase2_td3.py": "2efe91b590755324b72cce6d475bc2785ccd89c1598f16d2e66b0a808a44055b",
+    "robust_uav_rl\\train_td3_baseline.py": "5035c064443c00786b527c5df3236d6836e0addc70b2017b180ac25a5e9bb6af",
+    "robust_uav_rl\\training_dr.py": "21f32105b61add8e1b78ee7c66883c00891d1b36c0335b48128ea77a274ce78d",
+    "robust_uav_rl\\utils\\__init__.py": "05601564ab00f81e11245f318c901ae50029e785989078d19fd56b97d93450df",
+    "robust_uav_rl\\utils\\logger.py": "c5af5f73fb8a9028637940fa45dfdd80ce896e7e208e39cd39d1d5ac0b71fe97",
+    "robust_uav_rl\\utils\\run_manifest.py": "37c79c1e405458544c1f62f18c145d197c7a39b0e436e5aaf034b5498e7ac9b7"
+  },
+  "workers": 2,
+  "env": {
+    "randomize_target": true,
+    "target_xy_range": 6.0,
+    "target_z_range": [
+      1.0,
+      3.0
+    ],
+    "fail_radius": 14.0,
+    "episode_len_sec": 20.0,
+    "zeta": 28000.0,
+    "eta": 2.0,
+    "mu_max_xy": 1.0,
+    "mu_max_z": 0.3,
+    "pull_rate": 1.0,
+    "adv_action_mode": "velocity"
+  },
+  "mission": {
+    "radius_m": 1.0,
+    "speed_mps": 0.5,
+    "hold_seconds": 3.0,
+    "min_altitude_m": 0.2
+  },
+  "scenarios": [
+    "clean",
+    "uniform",
+    "delayed",
+    "reverse"
+  ],
+  "runs": [
+    {
+      "run": "clean_sq_s1",
+      "arm": "clean_sq",
+      "seed": 1,
+      "training_manifest": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\experiment.json",
+      "training_manifest_sha256": "dbb52aeed91d49225351e780d80bdcfd49f4eb2453f4fce6dccdf4fb4b1cebd8",
+      "candidates": [
+        {
+          "step": 0,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\clean_sq_s1\\checkpoints\\td3_init.pt",
+          "checkpoint_sha256": "ffe3130db985220fb017456e730645cd156260e068e95500f234c6c4a1fc2073"
+        },
+        {
+          "step": 100000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\clean_sq_s1\\checkpoints\\td3_s100k.pt",
+          "checkpoint_sha256": "ecda97d7eb695d06faa000a0ef7e29079f3a38090576f555119904c152e33c3e"
+        },
+        {
+          "step": 200000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\clean_sq_s1\\checkpoints\\td3_s200k.pt",
+          "checkpoint_sha256": "ca58fc4cfd145d6a4955c8d52c10707fb870438ed50ff8f6c1bc692b23c4d041"
+        },
+        {
+          "step": 300000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\clean_sq_s1\\checkpoints\\td3_s300k.pt",
+          "checkpoint_sha256": "03391a0f3259d54add3129b8a2036aa53cfa77557d98af778434017e95abe423"
+        },
+        {
+          "step": 400000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\clean_sq_s1\\checkpoints\\td3_s400k.pt",
+          "checkpoint_sha256": "7b58bc5c26d74384b891d03c98591be4843e05a8ab50834bfe2431062fde3675"
+        },
+        {
+          "step": 500000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\clean_sq_s1\\checkpoints\\td3_s500k.pt",
+          "checkpoint_sha256": "81b07ab2d44e52ff996aa101c5ac24bf4d6df494d998c4a242b37170694583d2"
+        },
+        {
+          "step": 600000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\clean_sq_s1\\checkpoints\\td3_s600k.pt",
+          "checkpoint_sha256": "0add3aa511e6565c1b0316a7fa64a9dccf870633eff57c06e1bfbda1f680bd70"
+        },
+        {
+          "step": 700000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\clean_sq_s1\\checkpoints\\td3_s700k.pt",
+          "checkpoint_sha256": "6a31ffdd17b0e1d95563af40d8487b6c4b5af4886e7663b459b87df310540a0a"
+        },
+        {
+          "step": 800000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\clean_sq_s1\\checkpoints\\td3_s800k.pt",
+          "checkpoint_sha256": "fd318c9ff93f3c0f4018dabfb72a01b60c9e7f067dfa206e3adb7c3957b1e878"
+        },
+        {
+          "step": 900000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\clean_sq_s1\\checkpoints\\td3_s900k.pt",
+          "checkpoint_sha256": "5fb73a40ce2ca9783a71ea2e6b62c4cf2ed64b7c7596e8c24818cb30b4fe2df8"
+        },
+        {
+          "step": 1000000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\clean_sq_s1\\checkpoints\\td3_s1000k.pt",
+          "checkpoint_sha256": "db00060e00792fb378f15b6f2500d5f43ef68bf71c859de0bb51a4f80d2a644a"
+        },
+        {
+          "step": 1100000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\clean_sq_s1\\checkpoints\\td3_s1100k.pt",
+          "checkpoint_sha256": "2e9c32baf195880e8dd63e5efff92502cfcef35eaefb9bf0a02cbbf37d95e0a3"
+        },
+        {
+          "step": 1200000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\clean_sq_s1\\checkpoints\\td3_s1200k.pt",
+          "checkpoint_sha256": "d80f4184c189349cda1e93d1eaa5dec50923229fa9dce184be797744dd60b19a"
+        },
+        {
+          "step": 1300000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\clean_sq_s1\\checkpoints\\td3_s1300k.pt",
+          "checkpoint_sha256": "60ba873e5dac4a97c9492e99c79269289d1dc2aa12b2ebb3b84dd80cb4f74fb7"
+        },
+        {
+          "step": 1400000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\clean_sq_s1\\checkpoints\\td3_s1400k.pt",
+          "checkpoint_sha256": "c5ba77239c39dc9db0a34fea01e90c7d4136b0efe28f5e1297bb9012620c9bd2"
+        },
+        {
+          "step": 1500000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\clean_sq_s1\\checkpoints\\td3_s1500k.pt",
+          "checkpoint_sha256": "af95c886699d3896031a6520512593f943c4e88f6d66f9d5598f648f08b07b39"
+        },
+        {
+          "step": 1600000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\clean_sq_s1\\checkpoints\\td3_s1600k.pt",
+          "checkpoint_sha256": "583d705632fcfc4359107258a1a6ebf60ac05669ebbeb5c8bb1ff30c26dbd227"
+        },
+        {
+          "step": 1700000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\clean_sq_s1\\checkpoints\\td3_s1700k.pt",
+          "checkpoint_sha256": "9c7e3294db454f642cea297ada17b882e40381c719229f296d0ec7dbd563181e"
+        },
+        {
+          "step": 1800000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\clean_sq_s1\\checkpoints\\td3_s1800k.pt",
+          "checkpoint_sha256": "3bd2979faf73aecdaa9b23f2c24101eefaccbc384f196913d747815b3669dd99"
+        },
+        {
+          "step": 1900000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\clean_sq_s1\\checkpoints\\td3_s1900k.pt",
+          "checkpoint_sha256": "f92498ab2587b8fe217048e33abddd4c1cfe70b72ce43825bf5b220f5780633b"
+        },
+        {
+          "step": 2000000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\clean_sq_s1\\checkpoints\\td3_s2000k.pt",
+          "checkpoint_sha256": "aabb2ad4445be8e79fe9512074dbfd99f6194d4b3e475b0b3c0d12a881febc5a"
+        }
+      ]
+    },
+    {
+      "run": "dr30_sq_s1",
+      "arm": "dr30_sq",
+      "seed": 1,
+      "training_manifest": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\experiment.json",
+      "training_manifest_sha256": "dbb52aeed91d49225351e780d80bdcfd49f4eb2453f4fce6dccdf4fb4b1cebd8",
+      "candidates": [
+        {
+          "step": 0,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\dr30_sq_s1\\checkpoints\\td3_init.pt",
+          "checkpoint_sha256": "ffe3130db985220fb017456e730645cd156260e068e95500f234c6c4a1fc2073"
+        },
+        {
+          "step": 100000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\dr30_sq_s1\\checkpoints\\td3_s100k.pt",
+          "checkpoint_sha256": "2d29db7a94669fd52a359ac1405dde85ca969ba88018172ebff0a8e9efd931c1"
+        },
+        {
+          "step": 200000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\dr30_sq_s1\\checkpoints\\td3_s200k.pt",
+          "checkpoint_sha256": "b261da4d593075b5e6be7cfa64ad9bbc79531b285a9c49fb581a37ab1e06d29d"
+        },
+        {
+          "step": 300000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\dr30_sq_s1\\checkpoints\\td3_s300k.pt",
+          "checkpoint_sha256": "3f20edf525ed66085099fdac86258f74ba0d295b69fd9ef9d205d16807d25e7d"
+        },
+        {
+          "step": 400000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\dr30_sq_s1\\checkpoints\\td3_s400k.pt",
+          "checkpoint_sha256": "ea46427c3c0490fc4b8070de364825860c5c96dcfeba5a7c853ea8b57360f774"
+        },
+        {
+          "step": 500000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\dr30_sq_s1\\checkpoints\\td3_s500k.pt",
+          "checkpoint_sha256": "d7406632b386b1c81f5a7e1e717a219402bd72a3eefb96c270dedbfc147048ac"
+        },
+        {
+          "step": 600000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\dr30_sq_s1\\checkpoints\\td3_s600k.pt",
+          "checkpoint_sha256": "17b1b33267511e6f7a9bf3bb3817d24e7e862e5786da50c54bfac85c510dc103"
+        },
+        {
+          "step": 700000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\dr30_sq_s1\\checkpoints\\td3_s700k.pt",
+          "checkpoint_sha256": "4d5f4bf697201ca80be79a44dbe504dd5849cf40d33c5dfa18afee5d0719675e"
+        },
+        {
+          "step": 800000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\dr30_sq_s1\\checkpoints\\td3_s800k.pt",
+          "checkpoint_sha256": "95d5325b1e106460511d7c7b7c5ad59827c8ce63baea3d895a66ea6a377ede80"
+        },
+        {
+          "step": 900000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\dr30_sq_s1\\checkpoints\\td3_s900k.pt",
+          "checkpoint_sha256": "a7c92b29ae86ddf5a446c42cf51f444d5a2b0f2afb0120fb28e1ff86a94228a8"
+        },
+        {
+          "step": 1000000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\dr30_sq_s1\\checkpoints\\td3_s1000k.pt",
+          "checkpoint_sha256": "826888030836518723a5cd66f54ae33081649bf9c0b96daa4ff7900ddcc1701b"
+        },
+        {
+          "step": 1100000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\dr30_sq_s1\\checkpoints\\td3_s1100k.pt",
+          "checkpoint_sha256": "271dfa0d113d195d17fd24fcc1c8edc085ef162d0b3b80b57de80ff056d34e55"
+        },
+        {
+          "step": 1200000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\dr30_sq_s1\\checkpoints\\td3_s1200k.pt",
+          "checkpoint_sha256": "f59db3ae9320c39cc07ee6a5050f6271aa664f6ad86ec50ee30c82fc5ea9dda3"
+        },
+        {
+          "step": 1300000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\dr30_sq_s1\\checkpoints\\td3_s1300k.pt",
+          "checkpoint_sha256": "ffaff38a41ac94592be6e8be71fedc2f0fd61824d80b87b0382b6cdaddfae8b5"
+        },
+        {
+          "step": 1400000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\dr30_sq_s1\\checkpoints\\td3_s1400k.pt",
+          "checkpoint_sha256": "0ba9507c8abd29471728c3ba43870d116384ac5691e6b0344fa8d47d10cd888c"
+        },
+        {
+          "step": 1500000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\dr30_sq_s1\\checkpoints\\td3_s1500k.pt",
+          "checkpoint_sha256": "35c426123694e0c3d5d147fbb2356cf7b1672ad4ae2de68b22a2a129324af394"
+        },
+        {
+          "step": 1600000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\dr30_sq_s1\\checkpoints\\td3_s1600k.pt",
+          "checkpoint_sha256": "61834cc58812bc920f16c2b3e03aed9751ac137372969e50b1565fad372546ba"
+        },
+        {
+          "step": 1700000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\dr30_sq_s1\\checkpoints\\td3_s1700k.pt",
+          "checkpoint_sha256": "434c9de2c2abaa8a5bbe60a49e4af5c922e8386a3c07ccc3bf26c91a1f1d80a6"
+        },
+        {
+          "step": 1800000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\dr30_sq_s1\\checkpoints\\td3_s1800k.pt",
+          "checkpoint_sha256": "a592d60b95c821a08bab0b4e1f7bbfb91dee904e3faa1eb5c3ac90ba6ed757fc"
+        },
+        {
+          "step": 1900000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\dr30_sq_s1\\checkpoints\\td3_s1900k.pt",
+          "checkpoint_sha256": "894cd947282673068cee7e8dc06f8c401bc211d1c488710df4d83de85a8cde16"
+        },
+        {
+          "step": 2000000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\dr30_sq_s1\\checkpoints\\td3_s2000k.pt",
+          "checkpoint_sha256": "2fde532215ae7575d0047bf94a0fde183c48111dbbe5ba70e88eb81f9c84bfb5"
+        }
+      ]
+    },
+    {
+      "run": "dr100_sq_s1",
+      "arm": "dr100_sq",
+      "seed": 1,
+      "training_manifest": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_dr100_s1s2_20260915\\experiment.json",
+      "training_manifest_sha256": "dbea6ef5443bcf524c2f00f5da9d957e88fc909eef24f73924a6c8dcb58325ca",
+      "candidates": [
+        {
+          "step": 0,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_dr100_s1s2_20260915\\runs\\dr100_sq_s1\\checkpoints\\td3_init.pt",
+          "checkpoint_sha256": "ffe3130db985220fb017456e730645cd156260e068e95500f234c6c4a1fc2073"
+        },
+        {
+          "step": 100000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_dr100_s1s2_20260915\\runs\\dr100_sq_s1\\checkpoints\\td3_s100k.pt",
+          "checkpoint_sha256": "b3cb24682b3aaeaefc3ce31e0a12e18d485ef6f683349c6e30781126241f071e"
+        },
+        {
+          "step": 200000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_dr100_s1s2_20260915\\runs\\dr100_sq_s1\\checkpoints\\td3_s200k.pt",
+          "checkpoint_sha256": "afe06ec361055238311fcf59b61760a97419b50701a080bb1321b4fb5ccebca6"
+        },
+        {
+          "step": 300000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_dr100_s1s2_20260915\\runs\\dr100_sq_s1\\checkpoints\\td3_s300k.pt",
+          "checkpoint_sha256": "4f520dd129d30577c6bbd387e51849897ab3b0ffb45067236f9c2301620f2866"
+        },
+        {
+          "step": 400000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_dr100_s1s2_20260915\\runs\\dr100_sq_s1\\checkpoints\\td3_s400k.pt",
+          "checkpoint_sha256": "7597c70ec188291aa1925a36fb61bf870667dce6c2cee8bb7fc1c7df4171fb83"
+        },
+        {
+          "step": 500000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_dr100_s1s2_20260915\\runs\\dr100_sq_s1\\checkpoints\\td3_s500k.pt",
+          "checkpoint_sha256": "9907cf53d0a9cea5066d6a2154d5c33de57dad94426c892bc7dc03475db9e3b4"
+        },
+        {
+          "step": 600000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_dr100_s1s2_20260915\\runs\\dr100_sq_s1\\checkpoints\\td3_s600k.pt",
+          "checkpoint_sha256": "8e1fd466578c19c1c64279bd17a2db7946a49e34f82e140c8cda883a858c971c"
+        },
+        {
+          "step": 700000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_dr100_s1s2_20260915\\runs\\dr100_sq_s1\\checkpoints\\td3_s700k.pt",
+          "checkpoint_sha256": "84d59988860a973d0b3c4ff01c137498c9cfa0a0dd66b0c298b30fec3aa13cc7"
+        },
+        {
+          "step": 800000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_dr100_s1s2_20260915\\runs\\dr100_sq_s1\\checkpoints\\td3_s800k.pt",
+          "checkpoint_sha256": "680ddabea8652084a525e729cb57729e85e3075774d72344b76b445625f17c37"
+        },
+        {
+          "step": 900000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_dr100_s1s2_20260915\\runs\\dr100_sq_s1\\checkpoints\\td3_s900k.pt",
+          "checkpoint_sha256": "a626b78db37ea03469fb9e1275b9aa3f1c3bea0b5e7810ff9efaa72b3a059ea1"
+        },
+        {
+          "step": 1000000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_dr100_s1s2_20260915\\runs\\dr100_sq_s1\\checkpoints\\td3_s1000k.pt",
+          "checkpoint_sha256": "27a82200c6dfb5e49112d258df7c34383fb2fa6b0a8f5de2700953ac47fee5a4"
+        },
+        {
+          "step": 1100000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_dr100_s1s2_20260915\\runs\\dr100_sq_s1\\checkpoints\\td3_s1100k.pt",
+          "checkpoint_sha256": "aebb607d9bda3d0d0c8661af4fa1033fb2bce7bcb74bb5baf0128e046954e620"
+        },
+        {
+          "step": 1200000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_dr100_s1s2_20260915\\runs\\dr100_sq_s1\\checkpoints\\td3_s1200k.pt",
+          "checkpoint_sha256": "730f3c8a991bf270831ee63609da48fcdca8e6cc569465f4fb36e23f308e3f49"
+        },
+        {
+          "step": 1300000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_dr100_s1s2_20260915\\runs\\dr100_sq_s1\\checkpoints\\td3_s1300k.pt",
+          "checkpoint_sha256": "2340552d1ad66f8421776ab68cd7f2b590930d39f21491a5ac2254aa9027270a"
+        },
+        {
+          "step": 1400000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_dr100_s1s2_20260915\\runs\\dr100_sq_s1\\checkpoints\\td3_s1400k.pt",
+          "checkpoint_sha256": "10b11604465786f9ce84963863aeb7c1926ead1ad8705d5c94b52fbc77a4bc66"
+        },
+        {
+          "step": 1500000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_dr100_s1s2_20260915\\runs\\dr100_sq_s1\\checkpoints\\td3_s1500k.pt",
+          "checkpoint_sha256": "af62a7a479ec86389e42356f9f05f101bff16c0cf127931fd76887e2115bb55b"
+        },
+        {
+          "step": 1600000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_dr100_s1s2_20260915\\runs\\dr100_sq_s1\\checkpoints\\td3_s1600k.pt",
+          "checkpoint_sha256": "38b1d1eddb983398b4569e01166e1e2b99fdc4386c0977e05d070044e41e0cdf"
+        },
+        {
+          "step": 1700000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_dr100_s1s2_20260915\\runs\\dr100_sq_s1\\checkpoints\\td3_s1700k.pt",
+          "checkpoint_sha256": "e629b92828433f4593792fe7fb5a25674dcc731695b57eb08273347a5b08b05d"
+        },
+        {
+          "step": 1800000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_dr100_s1s2_20260915\\runs\\dr100_sq_s1\\checkpoints\\td3_s1800k.pt",
+          "checkpoint_sha256": "b71df9d571df546bf22b09c92f1db894d72f88564fbc2553384f6eaefe612d0b"
+        },
+        {
+          "step": 1900000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_dr100_s1s2_20260915\\runs\\dr100_sq_s1\\checkpoints\\td3_s1900k.pt",
+          "checkpoint_sha256": "3e8c10eb171499b74242e52e970de2c4390bcce64c2b93cb555b7db7a74c1657"
+        },
+        {
+          "step": 2000000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_dr100_s1s2_20260915\\runs\\dr100_sq_s1\\checkpoints\\td3_s2000k.pt",
+          "checkpoint_sha256": "3c952148dd15f8d2fb1f95eed75001d8ed46ea0d982106c91ec846dbeecc913b"
+        }
+      ]
+    },
+    {
+      "run": "rarl30_s1",
+      "arm": "rarl30",
+      "seed": 1,
+      "training_manifest": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\experiment.json",
+      "training_manifest_sha256": "dbb52aeed91d49225351e780d80bdcfd49f4eb2453f4fce6dccdf4fb4b1cebd8",
+      "candidates": [
+        {
+          "step": 0,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\rarl30_s1\\checkpoints\\rddpg_asym_init.pt",
+          "checkpoint_sha256": "6ef3c35b78ca4ae50f08637e59e7849793c10cd32694608e1ea253e59276fa86"
+        },
+        {
+          "step": 100000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\rarl30_s1\\checkpoints\\rddpg_asym_s100k.pt",
+          "checkpoint_sha256": "57f37440b71a9eef2a6ebcef7f6c798e1a41b1d7c907ce8449b3fa446cbf9984"
+        },
+        {
+          "step": 200000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\rarl30_s1\\checkpoints\\rddpg_asym_s200k.pt",
+          "checkpoint_sha256": "0cb31de02a143e00d88f67f5eb9497f46c5fbe0db308aa59b6fddfc2350a8197"
+        },
+        {
+          "step": 300000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\rarl30_s1\\checkpoints\\rddpg_asym_s300k.pt",
+          "checkpoint_sha256": "ff05964bc75413494e2dc203b3270e506625196ce2488dbad1063c14983f9661"
+        },
+        {
+          "step": 400000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\rarl30_s1\\checkpoints\\rddpg_asym_s400k.pt",
+          "checkpoint_sha256": "d2908ece1b267eede77a8a035d7c1d34044808ab747aab2d1a39246a76a00d4d"
+        },
+        {
+          "step": 500000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\rarl30_s1\\checkpoints\\rddpg_asym_s500k.pt",
+          "checkpoint_sha256": "c027a33d7890480cae69bc00c4cbceee8d2013d7f5aba8917a4088205516ab61"
+        },
+        {
+          "step": 600000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\rarl30_s1\\checkpoints\\rddpg_asym_s600k.pt",
+          "checkpoint_sha256": "230878df7a8dfdcf15676e92ee5140eb177285a8db7258ecd4dc0472d3f2a8a2"
+        },
+        {
+          "step": 700000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\rarl30_s1\\checkpoints\\rddpg_asym_s700k.pt",
+          "checkpoint_sha256": "9c5cfac0df059b92cf1c0fbac34181b003b688f5748bdf2fb6f7e56cb586b280"
+        },
+        {
+          "step": 800000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\rarl30_s1\\checkpoints\\rddpg_asym_s800k.pt",
+          "checkpoint_sha256": "a15a6c8fccbab82015fbdbe03ee3ba97254530d328d77143c15ce137a33ed650"
+        },
+        {
+          "step": 900000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\rarl30_s1\\checkpoints\\rddpg_asym_s900k.pt",
+          "checkpoint_sha256": "10a2aa8062545ca6c60e2a3cb2787a925481ae0ff15f583e6ed2c9fadf42c5de"
+        },
+        {
+          "step": 1000000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\rarl30_s1\\checkpoints\\rddpg_asym_s1000k.pt",
+          "checkpoint_sha256": "16eb6c82fcfeb8cbeac787b626804cceb420b61a1ded0740e61088e6111a7ce6"
+        },
+        {
+          "step": 1100000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\rarl30_s1\\checkpoints\\rddpg_asym_s1100k.pt",
+          "checkpoint_sha256": "e0d8de946e019191d47d4631a2a71bd93151f6380664eccde52ca19b2a6a3e40"
+        },
+        {
+          "step": 1200000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\rarl30_s1\\checkpoints\\rddpg_asym_s1200k.pt",
+          "checkpoint_sha256": "6073ffb370eb3841b9e6bcb9f293ccb1ad6b97e76770fec79ea88af4dd83284c"
+        },
+        {
+          "step": 1300000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\rarl30_s1\\checkpoints\\rddpg_asym_s1300k.pt",
+          "checkpoint_sha256": "6fbbddf575719b3b367a2fee5ed496e949a30e8d9e75e2a80868ebca629d3f82"
+        },
+        {
+          "step": 1400000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\rarl30_s1\\checkpoints\\rddpg_asym_s1400k.pt",
+          "checkpoint_sha256": "509eca15a9afb28fdd8d588d0aad2b00e5666cc697bec41639c441d5e7d2108c"
+        },
+        {
+          "step": 1500000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\rarl30_s1\\checkpoints\\rddpg_asym_s1500k.pt",
+          "checkpoint_sha256": "9b1d3cb2455faff626c7d4aa736332a8d0dc1143d6ed9ffc7806f83c67d5a6f4"
+        },
+        {
+          "step": 1600000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\rarl30_s1\\checkpoints\\rddpg_asym_s1600k.pt",
+          "checkpoint_sha256": "bad6ea5ca95c5b37df8a7d0c5d32d4181b30989b8561269ee2449e7e2633c72d"
+        },
+        {
+          "step": 1700000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\rarl30_s1\\checkpoints\\rddpg_asym_s1700k.pt",
+          "checkpoint_sha256": "03b2360f639fd53b950a53c83ffb8979f52e165b99edbac323806d23e5db6d04"
+        },
+        {
+          "step": 1800000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\rarl30_s1\\checkpoints\\rddpg_asym_s1800k.pt",
+          "checkpoint_sha256": "e896dd51c409b0aa177f2f443f52bc99608f3c6f3cb52040be28858d038c9010"
+        },
+        {
+          "step": 1900000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\rarl30_s1\\checkpoints\\rddpg_asym_s1900k.pt",
+          "checkpoint_sha256": "857aa6e3b8d4e13d114e3621a54a8188ad1b414cb586f059e9cdaa2b3065a57d"
+        },
+        {
+          "step": 2000000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\rarl30_s1\\checkpoints\\rddpg_asym_final.pt",
+          "checkpoint_sha256": "30bcf1d9f9f6c2479c78df792473e0e0705f9c4394796ce9802561e369c97e67"
+        }
+      ]
+    },
+    {
+      "run": "rddpg30_s1",
+      "arm": "rddpg30",
+      "seed": 1,
+      "training_manifest": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\experiment.json",
+      "training_manifest_sha256": "dbb52aeed91d49225351e780d80bdcfd49f4eb2453f4fce6dccdf4fb4b1cebd8",
+      "candidates": [
+        {
+          "step": 0,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\rddpg30_s1\\checkpoints\\rddpg_asym_init.pt",
+          "checkpoint_sha256": "6ef3c35b78ca4ae50f08637e59e7849793c10cd32694608e1ea253e59276fa86"
+        },
+        {
+          "step": 100000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\rddpg30_s1\\checkpoints\\rddpg_asym_s100k.pt",
+          "checkpoint_sha256": "05f6439a342ec8b51afc52395dc59e75fe367572e5c8689f04e528c5136a46fe"
+        },
+        {
+          "step": 200000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\rddpg30_s1\\checkpoints\\rddpg_asym_s200k.pt",
+          "checkpoint_sha256": "91bd46c8b80c728374f5c0ed42276626c19a580f0d6be42379cac9bb996a4f6a"
+        },
+        {
+          "step": 300000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\rddpg30_s1\\checkpoints\\rddpg_asym_s300k.pt",
+          "checkpoint_sha256": "8b7bf05d351bb16759e70c84be7fbbfe437c410c1f82e22195c85d10e376067d"
+        },
+        {
+          "step": 400000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\rddpg30_s1\\checkpoints\\rddpg_asym_s400k.pt",
+          "checkpoint_sha256": "d837e26c0d018c96114decfc98e8abbd863cf7c8df81c347e5b3dde2a4578d4b"
+        },
+        {
+          "step": 500000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\rddpg30_s1\\checkpoints\\rddpg_asym_s500k.pt",
+          "checkpoint_sha256": "1f6888e97e7a7feaef54ce40dd5e376cbf55d60dbe3145d798de7e4fd0e05146"
+        },
+        {
+          "step": 600000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\rddpg30_s1\\checkpoints\\rddpg_asym_s600k.pt",
+          "checkpoint_sha256": "d3bd3a8ab541d0558dc9c7c4cf7f9f0b52713bc0c2defed0289d2f36e62b1e1b"
+        },
+        {
+          "step": 700000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\rddpg30_s1\\checkpoints\\rddpg_asym_s700k.pt",
+          "checkpoint_sha256": "711464a4330f3c4907e7272f03883b0053e8490c6e7d83ab5d992aa4ffb41586"
+        },
+        {
+          "step": 800000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\rddpg30_s1\\checkpoints\\rddpg_asym_s800k.pt",
+          "checkpoint_sha256": "453fd639d1884ed8194b3f1a37975d0471536ba75ed7166f465a33f44de9f6cf"
+        },
+        {
+          "step": 900000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\rddpg30_s1\\checkpoints\\rddpg_asym_s900k.pt",
+          "checkpoint_sha256": "37fd729e5bc93ddac329763a174532274ace8162e7a4816bc58b5affc0d232a4"
+        },
+        {
+          "step": 1000000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\rddpg30_s1\\checkpoints\\rddpg_asym_s1000k.pt",
+          "checkpoint_sha256": "eea12d40d95471f383f2072bda1eabc63ed8793ef1643696c20d63f2531fdb8a"
+        },
+        {
+          "step": 1100000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\rddpg30_s1\\checkpoints\\rddpg_asym_s1100k.pt",
+          "checkpoint_sha256": "bad4f6c7a82ffbcacc1f48564876f03b3be9b0cdc47b629f800b74cfd0068d71"
+        },
+        {
+          "step": 1200000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\rddpg30_s1\\checkpoints\\rddpg_asym_s1200k.pt",
+          "checkpoint_sha256": "293f58e4220f8782b5d3bcfb8b85fb72c8a92e6d4b104fd86ea2736dd072da43"
+        },
+        {
+          "step": 1300000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\rddpg30_s1\\checkpoints\\rddpg_asym_s1300k.pt",
+          "checkpoint_sha256": "4e82d7e720e8997a829f38f7e69e00bf1f54fbb2cfb9d075eddc41c012922cda"
+        },
+        {
+          "step": 1400000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\rddpg30_s1\\checkpoints\\rddpg_asym_s1400k.pt",
+          "checkpoint_sha256": "9c8a4d8d7b524e946f6a676348e7076fbd5d45d5d39b78fc27d9b18bdec644f0"
+        },
+        {
+          "step": 1500000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\rddpg30_s1\\checkpoints\\rddpg_asym_s1500k.pt",
+          "checkpoint_sha256": "e111b2eaaa74a935913bab9a8560114b5daf6735f7b3a1eec719a01dec449920"
+        },
+        {
+          "step": 1600000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\rddpg30_s1\\checkpoints\\rddpg_asym_s1600k.pt",
+          "checkpoint_sha256": "8a4b823492a1423eec27b000d80dc9f85af9bf906a79a34f2f8dbb73f95afc23"
+        },
+        {
+          "step": 1700000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\rddpg30_s1\\checkpoints\\rddpg_asym_s1700k.pt",
+          "checkpoint_sha256": "f6468a9d3848602665dac367db60b877ea80701ef64f4143f239f8b22c3b56e8"
+        },
+        {
+          "step": 1800000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\rddpg30_s1\\checkpoints\\rddpg_asym_s1800k.pt",
+          "checkpoint_sha256": "2986a43e962ccf5ee57d3c60a4f763da739389cd2e221b6e1b25fa578ae63344"
+        },
+        {
+          "step": 1900000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\rddpg30_s1\\checkpoints\\rddpg_asym_s1900k.pt",
+          "checkpoint_sha256": "efb4f3712475b5a772b70a6c761fc2197946520254d57848a0fa81131618a569"
+        },
+        {
+          "step": 2000000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\rddpg30_s1\\checkpoints\\rddpg_asym_final.pt",
+          "checkpoint_sha256": "f43d6fc8fce87176342b89f1b237d8163041ab02b0364af119df950a08b94b59"
+        }
+      ]
+    },
+    {
+      "run": "clean_sq_s2",
+      "arm": "clean_sq",
+      "seed": 2,
+      "training_manifest": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\experiment.json",
+      "training_manifest_sha256": "20f534e481833748d9905350a5c6ac0c8cddfe5611a721cd4be2f840cfce1e07",
+      "candidates": [
+        {
+          "step": 0,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\clean_sq_s2\\checkpoints\\td3_init.pt",
+          "checkpoint_sha256": "dac657033886bd2001ba424816bcc04da1c4ff2e2a3bdbe569dc00fcb1206dfb"
+        },
+        {
+          "step": 100000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\clean_sq_s2\\checkpoints\\td3_s100k.pt",
+          "checkpoint_sha256": "b63d4a58b55fb756a4046713106a804c75930fb607365a0b75da45343b8a78b5"
+        },
+        {
+          "step": 200000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\clean_sq_s2\\checkpoints\\td3_s200k.pt",
+          "checkpoint_sha256": "b3c39f127c480e609783fff30b4e6b58dec476c88195168e023e426ea7a05e05"
+        },
+        {
+          "step": 300000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\clean_sq_s2\\checkpoints\\td3_s300k.pt",
+          "checkpoint_sha256": "0fd15d7a0ecbb41b6739e0799a640c31ea10ebb318982df9dd02afbf54dbc0fd"
+        },
+        {
+          "step": 400000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\clean_sq_s2\\checkpoints\\td3_s400k.pt",
+          "checkpoint_sha256": "eb8b466fe18347a597fd11afb6627fb924e3443fc06daa8d4f47da51ac2162fa"
+        },
+        {
+          "step": 500000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\clean_sq_s2\\checkpoints\\td3_s500k.pt",
+          "checkpoint_sha256": "f88b5cc0d4daea22afb190b801e97069826a647bb13c2c85e1cb6c423aaa55f1"
+        },
+        {
+          "step": 600000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\clean_sq_s2\\checkpoints\\td3_s600k.pt",
+          "checkpoint_sha256": "4da5cf1986dd21b057d512a5d7056b8556dc35c42834e724812919c9d80df599"
+        },
+        {
+          "step": 700000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\clean_sq_s2\\checkpoints\\td3_s700k.pt",
+          "checkpoint_sha256": "e43eff67c214053fa31c79f89db985bd7ea88141cc589923557877309f61eec5"
+        },
+        {
+          "step": 800000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\clean_sq_s2\\checkpoints\\td3_s800k.pt",
+          "checkpoint_sha256": "d789054651e3baf528194689c959779e8dc2a7649d83bed0535e305a8c03aaff"
+        },
+        {
+          "step": 900000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\clean_sq_s2\\checkpoints\\td3_s900k.pt",
+          "checkpoint_sha256": "ad9830da51e8ce318ac2b821a87bda8253d3d504e9427ebafa1348d681497fe6"
+        },
+        {
+          "step": 1000000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\clean_sq_s2\\checkpoints\\td3_s1000k.pt",
+          "checkpoint_sha256": "5b80819f2262884583245fea212eb19dd8b16468f14b682817b95d7c8b85db2d"
+        },
+        {
+          "step": 1100000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\clean_sq_s2\\checkpoints\\td3_s1100k.pt",
+          "checkpoint_sha256": "7fe24dfff7ff2b06d168063d40712c427f9cf411fa7de06b44795cbfcc5d282a"
+        },
+        {
+          "step": 1200000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\clean_sq_s2\\checkpoints\\td3_s1200k.pt",
+          "checkpoint_sha256": "0514f284b5421bd8fd560896df26a5d0e38f2972b70701489a663c1595c4cbb2"
+        },
+        {
+          "step": 1300000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\clean_sq_s2\\checkpoints\\td3_s1300k.pt",
+          "checkpoint_sha256": "491fdba4cd84d66f112dfc53882395e4533b92ccc16511fd1b950ca1d58b891b"
+        },
+        {
+          "step": 1400000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\clean_sq_s2\\checkpoints\\td3_s1400k.pt",
+          "checkpoint_sha256": "63ecfae69b72bf3e49fff241a42b0ec1b1d25daa28096467017ed99cf9163b5f"
+        },
+        {
+          "step": 1500000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\clean_sq_s2\\checkpoints\\td3_s1500k.pt",
+          "checkpoint_sha256": "d0c379c4d59c027bab32bacede25064b5dd17252bf0b997fa61b4aecb9a65df5"
+        },
+        {
+          "step": 1600000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\clean_sq_s2\\checkpoints\\td3_s1600k.pt",
+          "checkpoint_sha256": "36857a33fbcbef8c55c53d5a35aa95ebbd6233eede831ba2178325d71c9a6414"
+        },
+        {
+          "step": 1700000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\clean_sq_s2\\checkpoints\\td3_s1700k.pt",
+          "checkpoint_sha256": "b2a9dacb27576107568f72528a777fd9490dce9e564fb6d620e2698eb1f75bf6"
+        },
+        {
+          "step": 1800000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\clean_sq_s2\\checkpoints\\td3_s1800k.pt",
+          "checkpoint_sha256": "1edd03bf9a3324e5a62090bf164c481bf1468c6a676effd926e7e008ae01f87a"
+        },
+        {
+          "step": 1900000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\clean_sq_s2\\checkpoints\\td3_s1900k.pt",
+          "checkpoint_sha256": "45d4d3464815ecb3bbdde13929e4d758ed6128256fd4cdafc3296b2440c302b7"
+        },
+        {
+          "step": 2000000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\clean_sq_s2\\checkpoints\\td3_s2000k.pt",
+          "checkpoint_sha256": "a7b63a2957d8e910a3b9b8d4bdbbf4af59287c7a839e026aea09bf11ace153da"
+        }
+      ]
+    },
+    {
+      "run": "dr30_sq_s2",
+      "arm": "dr30_sq",
+      "seed": 2,
+      "training_manifest": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\experiment.json",
+      "training_manifest_sha256": "20f534e481833748d9905350a5c6ac0c8cddfe5611a721cd4be2f840cfce1e07",
+      "candidates": [
+        {
+          "step": 0,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\dr30_sq_s2\\checkpoints\\td3_init.pt",
+          "checkpoint_sha256": "dac657033886bd2001ba424816bcc04da1c4ff2e2a3bdbe569dc00fcb1206dfb"
+        },
+        {
+          "step": 100000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\dr30_sq_s2\\checkpoints\\td3_s100k.pt",
+          "checkpoint_sha256": "84cdbcd1204da4e9221b1169f86e2b60522add7df7f41765147b8771ccfa2cdd"
+        },
+        {
+          "step": 200000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\dr30_sq_s2\\checkpoints\\td3_s200k.pt",
+          "checkpoint_sha256": "fac2289b37106215a1be2af4b559e1e5c763aa0fff9247d0f70c9554bfa1eb0d"
+        },
+        {
+          "step": 300000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\dr30_sq_s2\\checkpoints\\td3_s300k.pt",
+          "checkpoint_sha256": "1285d605b827b1b6c801bc88fc1c1e2764f6df556dde93704a39014fc8f1d742"
+        },
+        {
+          "step": 400000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\dr30_sq_s2\\checkpoints\\td3_s400k.pt",
+          "checkpoint_sha256": "402b6b8b62d600bcf56af1cd28d467a5c9e408fa1c2036fc454e225ac8812b9b"
+        },
+        {
+          "step": 500000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\dr30_sq_s2\\checkpoints\\td3_s500k.pt",
+          "checkpoint_sha256": "714bc3e86296b6084503b3f44d908086ca76b904cb672f6577dccceb73643e27"
+        },
+        {
+          "step": 600000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\dr30_sq_s2\\checkpoints\\td3_s600k.pt",
+          "checkpoint_sha256": "715eca2ed63c4f334d035b491cd5359bf8c4bb399dd09c7a015d64b9e3366307"
+        },
+        {
+          "step": 700000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\dr30_sq_s2\\checkpoints\\td3_s700k.pt",
+          "checkpoint_sha256": "6677cc62ea3ac879858280b0519dccad449b27c74bea42cf3d33af6f82f88936"
+        },
+        {
+          "step": 800000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\dr30_sq_s2\\checkpoints\\td3_s800k.pt",
+          "checkpoint_sha256": "b800522fa98f7a9bb0f7ab5e7cb49f1678dc49cf0871c366f096435b0f17d001"
+        },
+        {
+          "step": 900000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\dr30_sq_s2\\checkpoints\\td3_s900k.pt",
+          "checkpoint_sha256": "c013ec9f8dcfbc86466e0f8126af892ef0e983e0d5f188d909f80d20eb682b67"
+        },
+        {
+          "step": 1000000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\dr30_sq_s2\\checkpoints\\td3_s1000k.pt",
+          "checkpoint_sha256": "bd2fd295ed3aa3563c54d199ff5c2245169a5ebe6ce587917ad62cba5d64502e"
+        },
+        {
+          "step": 1100000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\dr30_sq_s2\\checkpoints\\td3_s1100k.pt",
+          "checkpoint_sha256": "58897e648b2b4b4e683fc9aef1eb046729ee12f6190d9e9e96cf2ab90b8a89d9"
+        },
+        {
+          "step": 1200000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\dr30_sq_s2\\checkpoints\\td3_s1200k.pt",
+          "checkpoint_sha256": "500f0d8946fc55741e41193f7ae918e9766cea5d2c2185ada4589cdc58fc1c8b"
+        },
+        {
+          "step": 1300000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\dr30_sq_s2\\checkpoints\\td3_s1300k.pt",
+          "checkpoint_sha256": "1bac993d504c127b26ebe9a375f9d93e9abc9763b2974a44920f2923cc8d4d6b"
+        },
+        {
+          "step": 1400000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\dr30_sq_s2\\checkpoints\\td3_s1400k.pt",
+          "checkpoint_sha256": "cc8f5ae0f49fb2d1ffe1f6b289029c66dec36939b8935983e48b0e8bc99ae43d"
+        },
+        {
+          "step": 1500000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\dr30_sq_s2\\checkpoints\\td3_s1500k.pt",
+          "checkpoint_sha256": "fb040f7adf8f8284cf6e1c3926ad61e89e484c712e2d5bfa7744cdc5459ed5e0"
+        },
+        {
+          "step": 1600000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\dr30_sq_s2\\checkpoints\\td3_s1600k.pt",
+          "checkpoint_sha256": "1320b1ec5b6fa6c970b12fc8dc97fafc9d7a435c9b14ef6ee5f8f725492f6586"
+        },
+        {
+          "step": 1700000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\dr30_sq_s2\\checkpoints\\td3_s1700k.pt",
+          "checkpoint_sha256": "95e4f212bcb285776141455d6618d0cc5c2eb3c24515ea79ed8833aa68a4c749"
+        },
+        {
+          "step": 1800000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\dr30_sq_s2\\checkpoints\\td3_s1800k.pt",
+          "checkpoint_sha256": "9999cd253a0f58950f8779199a1fdd253998fe7eaef9995666b36ec45072d491"
+        },
+        {
+          "step": 1900000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\dr30_sq_s2\\checkpoints\\td3_s1900k.pt",
+          "checkpoint_sha256": "818f68f6147c2f79bf4586d92eb27356dffca445ff0f385424aef362db6ccf81"
+        },
+        {
+          "step": 2000000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\dr30_sq_s2\\checkpoints\\td3_s2000k.pt",
+          "checkpoint_sha256": "8e25106533f4ad34717756d7aa1d1b82b8e313e7d1089d726f2e83c06426e63e"
+        }
+      ]
+    },
+    {
+      "run": "dr100_sq_s2",
+      "arm": "dr100_sq",
+      "seed": 2,
+      "training_manifest": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_dr100_s1s2_20260915\\experiment.json",
+      "training_manifest_sha256": "dbea6ef5443bcf524c2f00f5da9d957e88fc909eef24f73924a6c8dcb58325ca",
+      "candidates": [
+        {
+          "step": 0,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_dr100_s1s2_20260915\\runs\\dr100_sq_s2\\checkpoints\\td3_init.pt",
+          "checkpoint_sha256": "dac657033886bd2001ba424816bcc04da1c4ff2e2a3bdbe569dc00fcb1206dfb"
+        },
+        {
+          "step": 100000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_dr100_s1s2_20260915\\runs\\dr100_sq_s2\\checkpoints\\td3_s100k.pt",
+          "checkpoint_sha256": "d5b1963dd6bd3231c465f2d1ecc7c9a9ca5ecaa19a0add64392d34dcf523128e"
+        },
+        {
+          "step": 200000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_dr100_s1s2_20260915\\runs\\dr100_sq_s2\\checkpoints\\td3_s200k.pt",
+          "checkpoint_sha256": "6157d36688b01e1f4717a801a1d6fe30e5c2678f5fc84265e1dfb90c9bfa634a"
+        },
+        {
+          "step": 300000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_dr100_s1s2_20260915\\runs\\dr100_sq_s2\\checkpoints\\td3_s300k.pt",
+          "checkpoint_sha256": "2ca0897fa81e962b8ba3e238f834bdc9abebd2807a4c4cf14521b92dc3cae2c0"
+        },
+        {
+          "step": 400000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_dr100_s1s2_20260915\\runs\\dr100_sq_s2\\checkpoints\\td3_s400k.pt",
+          "checkpoint_sha256": "9b86b48c952881b3ab8daa4dfb55f11e3d4233fd113882c25eed04ed52f9ba8b"
+        },
+        {
+          "step": 500000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_dr100_s1s2_20260915\\runs\\dr100_sq_s2\\checkpoints\\td3_s500k.pt",
+          "checkpoint_sha256": "cc610dedfadb7d1df94045f0c0636233a1e363abfd1d3869e0fdcb3ef9b88f3c"
+        },
+        {
+          "step": 600000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_dr100_s1s2_20260915\\runs\\dr100_sq_s2\\checkpoints\\td3_s600k.pt",
+          "checkpoint_sha256": "046c8ff74b8e45a3684731d44bcb5c379d5f25d13260bd73c343fc91c754d329"
+        },
+        {
+          "step": 700000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_dr100_s1s2_20260915\\runs\\dr100_sq_s2\\checkpoints\\td3_s700k.pt",
+          "checkpoint_sha256": "15e142c7493047b722eabbb4d2d9e3a8993d3d045508d7e502471fa109b88421"
+        },
+        {
+          "step": 800000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_dr100_s1s2_20260915\\runs\\dr100_sq_s2\\checkpoints\\td3_s800k.pt",
+          "checkpoint_sha256": "cc747202d10b2d0b9a870f0d224e424290ba07c36db918ba45e3596528cd7826"
+        },
+        {
+          "step": 900000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_dr100_s1s2_20260915\\runs\\dr100_sq_s2\\checkpoints\\td3_s900k.pt",
+          "checkpoint_sha256": "f8b1bedd0a1ff0f011456982910bc44555a4ed3de71852b53ebc61e0fe0b25ae"
+        },
+        {
+          "step": 1000000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_dr100_s1s2_20260915\\runs\\dr100_sq_s2\\checkpoints\\td3_s1000k.pt",
+          "checkpoint_sha256": "10ff5ef278a1d8974e1ff605a8cc4251d4fd22a3fb662db1cfee28e507776d36"
+        },
+        {
+          "step": 1100000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_dr100_s1s2_20260915\\runs\\dr100_sq_s2\\checkpoints\\td3_s1100k.pt",
+          "checkpoint_sha256": "5139bb8508c0c470ee3121d7a137ddee9984cf1700a0ebb9d021c4cacf4be250"
+        },
+        {
+          "step": 1200000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_dr100_s1s2_20260915\\runs\\dr100_sq_s2\\checkpoints\\td3_s1200k.pt",
+          "checkpoint_sha256": "8fb74ecc696436cfd3779dfa861c8d07b6081d870c49799f41f0a3ae61113a65"
+        },
+        {
+          "step": 1300000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_dr100_s1s2_20260915\\runs\\dr100_sq_s2\\checkpoints\\td3_s1300k.pt",
+          "checkpoint_sha256": "18aab0cc6bc087cfd75342c0fd66004b1b3aa0e16fc207031410261ca6ef9323"
+        },
+        {
+          "step": 1400000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_dr100_s1s2_20260915\\runs\\dr100_sq_s2\\checkpoints\\td3_s1400k.pt",
+          "checkpoint_sha256": "fbff8522a2b03c2fa1eb6e419caaa31a402acc07beae3a9e40e44f0f99c8eed2"
+        },
+        {
+          "step": 1500000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_dr100_s1s2_20260915\\runs\\dr100_sq_s2\\checkpoints\\td3_s1500k.pt",
+          "checkpoint_sha256": "9a84c89d124b9490737e3908634605817050b2eff0fd905b045b1d4163007204"
+        },
+        {
+          "step": 1600000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_dr100_s1s2_20260915\\runs\\dr100_sq_s2\\checkpoints\\td3_s1600k.pt",
+          "checkpoint_sha256": "1d70dce6dfdcd013ee4d59033b1d37fd76f6bd8208cd29295620e3225ee90a0f"
+        },
+        {
+          "step": 1700000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_dr100_s1s2_20260915\\runs\\dr100_sq_s2\\checkpoints\\td3_s1700k.pt",
+          "checkpoint_sha256": "717a03b8577a8b030a9eccb1b26a424b52c507bbde24e83dd3b2c99b13a2107a"
+        },
+        {
+          "step": 1800000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_dr100_s1s2_20260915\\runs\\dr100_sq_s2\\checkpoints\\td3_s1800k.pt",
+          "checkpoint_sha256": "461c24b2cedfc634aec7ca85833e3e5a4e59350a2fd9b10bf34b53e2eab7d1ab"
+        },
+        {
+          "step": 1900000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_dr100_s1s2_20260915\\runs\\dr100_sq_s2\\checkpoints\\td3_s1900k.pt",
+          "checkpoint_sha256": "2e9ee6c0673fbb203e6d2bcfb77ab62be2fd2bf507b2bfc62d915bf5f3ad59c5"
+        },
+        {
+          "step": 2000000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_dr100_s1s2_20260915\\runs\\dr100_sq_s2\\checkpoints\\td3_s2000k.pt",
+          "checkpoint_sha256": "56c10a37550088f44c8e5b4c69258b0a32df171cf1adf6f0d0697a39f6a98398"
+        }
+      ]
+    },
+    {
+      "run": "rarl30_s2",
+      "arm": "rarl30",
+      "seed": 2,
+      "training_manifest": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\experiment.json",
+      "training_manifest_sha256": "20f534e481833748d9905350a5c6ac0c8cddfe5611a721cd4be2f840cfce1e07",
+      "candidates": [
+        {
+          "step": 0,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\rarl30_s2\\checkpoints\\rddpg_asym_init.pt",
+          "checkpoint_sha256": "8502fd9b66a57747f12d34cde10d0a57ffdf754d35531e787166beb568457bf5"
+        },
+        {
+          "step": 100000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\rarl30_s2\\checkpoints\\rddpg_asym_s100k.pt",
+          "checkpoint_sha256": "3ed0d7cd5f2c109565d735b3a1e9e7dc3574d3caf0c2317bbbb01edc5c99abe3"
+        },
+        {
+          "step": 200000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\rarl30_s2\\checkpoints\\rddpg_asym_s200k.pt",
+          "checkpoint_sha256": "f4c69a42eeb6fde2dc0c673454b387599cb3aea03759bff72726d8350c5296c3"
+        },
+        {
+          "step": 300000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\rarl30_s2\\checkpoints\\rddpg_asym_s300k.pt",
+          "checkpoint_sha256": "1db35b18ee2b0933ab4085b3f9d9e2c9a3f9b457c925e13afafeabcb4511ee7b"
+        },
+        {
+          "step": 400000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\rarl30_s2\\checkpoints\\rddpg_asym_s400k.pt",
+          "checkpoint_sha256": "1c63296c34e6fe71c4162e03257010d820231997dd40f9038f01372641af6c83"
+        },
+        {
+          "step": 500000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\rarl30_s2\\checkpoints\\rddpg_asym_s500k.pt",
+          "checkpoint_sha256": "3903543694bfa25c9b57dc428f12964d89da19a99827ee6960f2653ccd76211c"
+        },
+        {
+          "step": 600000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\rarl30_s2\\checkpoints\\rddpg_asym_s600k.pt",
+          "checkpoint_sha256": "b709812b25b32c1ebbf6ca1ebab4a99b8aeaf23198914a610f3eff3974060163"
+        },
+        {
+          "step": 700000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\rarl30_s2\\checkpoints\\rddpg_asym_s700k.pt",
+          "checkpoint_sha256": "620f1f5539eef86713fef43355fdce8265bac693c36f52b10a5110f1eaad88ac"
+        },
+        {
+          "step": 800000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\rarl30_s2\\checkpoints\\rddpg_asym_s800k.pt",
+          "checkpoint_sha256": "6c60558782bd14ed4f7161cc8ae21345dd79fa56e2bce870701f7c7628308fe0"
+        },
+        {
+          "step": 900000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\rarl30_s2\\checkpoints\\rddpg_asym_s900k.pt",
+          "checkpoint_sha256": "344b371350442aa67ac13d6ed09dbe64c2fc9f13332dbd55310c9cdab03f3660"
+        },
+        {
+          "step": 1000000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\rarl30_s2\\checkpoints\\rddpg_asym_s1000k.pt",
+          "checkpoint_sha256": "9b7e4be353e4aa6ab53f20698937438114f9e923b1ffa0e1b43b5d95a0296a9c"
+        },
+        {
+          "step": 1100000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\rarl30_s2\\checkpoints\\rddpg_asym_s1100k.pt",
+          "checkpoint_sha256": "45ca4d652ce9787bd1b7d0e38e70c1fc6bed094e61099b601726de9e5cdaffcb"
+        },
+        {
+          "step": 1200000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\rarl30_s2\\checkpoints\\rddpg_asym_s1200k.pt",
+          "checkpoint_sha256": "5fba01e984374d03fc2a12e6272cd7b21bbc8a0f5176ef5c4953b1ee0d18f325"
+        },
+        {
+          "step": 1300000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\rarl30_s2\\checkpoints\\rddpg_asym_s1300k.pt",
+          "checkpoint_sha256": "d5ffcf32c44a196457db14488bde1d8685e9794224175e671dc9584621f5a5f3"
+        },
+        {
+          "step": 1400000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\rarl30_s2\\checkpoints\\rddpg_asym_s1400k.pt",
+          "checkpoint_sha256": "19052d355ae8f7c9940275c31bd1c9e8f7a9809fa36255c6c0edd4be81259bb2"
+        },
+        {
+          "step": 1500000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\rarl30_s2\\checkpoints\\rddpg_asym_s1500k.pt",
+          "checkpoint_sha256": "aee83dfd94d16142cee33266444ee24e4bd0725a8bd905ad2d49723a5e3717d8"
+        },
+        {
+          "step": 1600000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\rarl30_s2\\checkpoints\\rddpg_asym_s1600k.pt",
+          "checkpoint_sha256": "91928f32ca7f027747cff2e3987ed2041d165d358aba464bf5fc7272b1507958"
+        },
+        {
+          "step": 1700000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\rarl30_s2\\checkpoints\\rddpg_asym_s1700k.pt",
+          "checkpoint_sha256": "77445a8176c47e2d0236dc70b69077f4615ea583a7e29f3d8a3f39f51913a531"
+        },
+        {
+          "step": 1800000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\rarl30_s2\\checkpoints\\rddpg_asym_s1800k.pt",
+          "checkpoint_sha256": "685523b37c905c1bc6c29f595abd00f72279cbfbdf1e2ef6a1e9eaee0e44f9d3"
+        },
+        {
+          "step": 1900000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\rarl30_s2\\checkpoints\\rddpg_asym_s1900k.pt",
+          "checkpoint_sha256": "421ee944b36fc84269bb54c5e2feaf842e30d0fe27313f6e8bc02171af45657c"
+        },
+        {
+          "step": 2000000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\rarl30_s2\\checkpoints\\rddpg_asym_final.pt",
+          "checkpoint_sha256": "a96c0c6797a492f2fefb41029f0b24870f07aa0885ee1f0f66d4e28d22eb0bc9"
+        }
+      ]
+    },
+    {
+      "run": "rddpg30_s2",
+      "arm": "rddpg30",
+      "seed": 2,
+      "training_manifest": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\experiment.json",
+      "training_manifest_sha256": "20f534e481833748d9905350a5c6ac0c8cddfe5611a721cd4be2f840cfce1e07",
+      "candidates": [
+        {
+          "step": 0,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\rddpg30_s2\\checkpoints\\rddpg_asym_init.pt",
+          "checkpoint_sha256": "8502fd9b66a57747f12d34cde10d0a57ffdf754d35531e787166beb568457bf5"
+        },
+        {
+          "step": 100000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\rddpg30_s2\\checkpoints\\rddpg_asym_s100k.pt",
+          "checkpoint_sha256": "a17ebf388c5322b0f68949290cadc68a921ef763124ca9c61958ea56485815dd"
+        },
+        {
+          "step": 200000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\rddpg30_s2\\checkpoints\\rddpg_asym_s200k.pt",
+          "checkpoint_sha256": "bfd4b8ce83c880112cc6ec36469240c98671d498fded97b0920420de7c960087"
+        },
+        {
+          "step": 300000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\rddpg30_s2\\checkpoints\\rddpg_asym_s300k.pt",
+          "checkpoint_sha256": "f94237dfc51f8229568251d3a27a5a35b118855002f39d9d9aa9fbe91cd86f0d"
+        },
+        {
+          "step": 400000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\rddpg30_s2\\checkpoints\\rddpg_asym_s400k.pt",
+          "checkpoint_sha256": "24574021895992cb3991da7c5b824a7344a21fb79c3a502ba142d3f6b822eb6f"
+        },
+        {
+          "step": 500000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\rddpg30_s2\\checkpoints\\rddpg_asym_s500k.pt",
+          "checkpoint_sha256": "fd4d8eb9e58ffa3f8e13a17723a76f7586f9f74f1f84f9c8b8cf2ff310516ba3"
+        },
+        {
+          "step": 600000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\rddpg30_s2\\checkpoints\\rddpg_asym_s600k.pt",
+          "checkpoint_sha256": "8932361b78419302e8b8f12f0453d840f22bacbd28bcddcfbc6c5c188dfd2a50"
+        },
+        {
+          "step": 700000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\rddpg30_s2\\checkpoints\\rddpg_asym_s700k.pt",
+          "checkpoint_sha256": "7defc8ccafce0e9474c998f1c9a48586ae943f8ceb805d979bf352ca74d6ddda"
+        },
+        {
+          "step": 800000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\rddpg30_s2\\checkpoints\\rddpg_asym_s800k.pt",
+          "checkpoint_sha256": "fd6d2e17ea0eca1547f35b56d562415bb074874e2338c4410f28884e28778283"
+        },
+        {
+          "step": 900000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\rddpg30_s2\\checkpoints\\rddpg_asym_s900k.pt",
+          "checkpoint_sha256": "f919ed82757823275bf806846ee64e9f1f541e5d992c5f251da37afed7167e57"
+        },
+        {
+          "step": 1000000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\rddpg30_s2\\checkpoints\\rddpg_asym_s1000k.pt",
+          "checkpoint_sha256": "899d85cb9d7313bfbf8f920da004ba37e5d47b1bad112122fb4beb93810e5587"
+        },
+        {
+          "step": 1100000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\rddpg30_s2\\checkpoints\\rddpg_asym_s1100k.pt",
+          "checkpoint_sha256": "6a3a6044030c30491086a0f8d3c1b35b12ad6d73e60a60ebab949d0ae137843e"
+        },
+        {
+          "step": 1200000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\rddpg30_s2\\checkpoints\\rddpg_asym_s1200k.pt",
+          "checkpoint_sha256": "a3b5f35136e6ebc92be91df9538b03bcceaa461e72848f7945971e59b20c1903"
+        },
+        {
+          "step": 1300000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\rddpg30_s2\\checkpoints\\rddpg_asym_s1300k.pt",
+          "checkpoint_sha256": "965e644bc10d53694669e794048b8353870c43d439067d1bdae8c1974fa4bbf8"
+        },
+        {
+          "step": 1400000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\rddpg30_s2\\checkpoints\\rddpg_asym_s1400k.pt",
+          "checkpoint_sha256": "01074e0ce4bdb72d04e37ca2f0f122a917e3e08fb9531dfd1071cc764095fb4c"
+        },
+        {
+          "step": 1500000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\rddpg30_s2\\checkpoints\\rddpg_asym_s1500k.pt",
+          "checkpoint_sha256": "1db638d62f23603a239f2d9fc21e0327ae302da3411a7e8f30354b349da6c4e3"
+        },
+        {
+          "step": 1600000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\rddpg30_s2\\checkpoints\\rddpg_asym_s1600k.pt",
+          "checkpoint_sha256": "3ae7bccf916fbce46d2ce3c5642583c0bc0889a28cee21a9111c259c8ea04129"
+        },
+        {
+          "step": 1700000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\rddpg30_s2\\checkpoints\\rddpg_asym_s1700k.pt",
+          "checkpoint_sha256": "f1064181b91fb7908859842dc9a59f8fe4c1a1fc366b2e3d352b1b5d4a920124"
+        },
+        {
+          "step": 1800000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\rddpg30_s2\\checkpoints\\rddpg_asym_s1800k.pt",
+          "checkpoint_sha256": "b2b59899bffc1a38b872a8aaca52b5b597808356d4adf7c4e197140617a54fa9"
+        },
+        {
+          "step": 1900000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\rddpg30_s2\\checkpoints\\rddpg_asym_s1900k.pt",
+          "checkpoint_sha256": "1bc6b0574bba25e0762302581c678a86bd671c8adb56154050c8ad06f76ee0ae"
+        },
+        {
+          "step": 2000000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\rddpg30_s2\\checkpoints\\rddpg_asym_final.pt",
+          "checkpoint_sha256": "80b31f43e598ac2179d7b0b9ec9a81f62c516acf52da6ee50f30cb41006a4e2e"
+        }
+      ]
+    }
+  ],
+  "policy_validation_seeds": [
+    9100000,
+    9100001,
+    9100002,
+    9100003,
+    9100004,
+    9100005,
+    9100006,
+    9100007,
+    9100008,
+    9100009,
+    9100010,
+    9100011,
+    9100012,
+    9100013,
+    9100014,
+    9100015,
+    9100016,
+    9100017,
+    9100018,
+    9100019,
+    9100020,
+    9100021,
+    9100022,
+    9100023,
+    9100024,
+    9100025,
+    9100026,
+    9100027,
+    9100028,
+    9100029,
+    9100030,
+    9100031,
+    9100032,
+    9100033,
+    9100034,
+    9100035,
+    9100036,
+    9100037,
+    9100038,
+    9100039,
+    9100040,
+    9100041,
+    9100042,
+    9100043,
+    9100044,
+    9100045,
+    9100046,
+    9100047,
+    9100048,
+    9100049
+  ],
+  "policy_test_seeds": [
+    9200000,
+    9200001,
+    9200002,
+    9200003,
+    9200004,
+    9200005,
+    9200006,
+    9200007,
+    9200008,
+    9200009,
+    9200010,
+    9200011,
+    9200012,
+    9200013,
+    9200014,
+    9200015,
+    9200016,
+    9200017,
+    9200018,
+    9200019,
+    9200020,
+    9200021,
+    9200022,
+    9200023,
+    9200024,
+    9200025,
+    9200026,
+    9200027,
+    9200028,
+    9200029,
+    9200030,
+    9200031,
+    9200032,
+    9200033,
+    9200034,
+    9200035,
+    9200036,
+    9200037,
+    9200038,
+    9200039,
+    9200040,
+    9200041,
+    9200042,
+    9200043,
+    9200044,
+    9200045,
+    9200046,
+    9200047,
+    9200048,
+    9200049
+  ],
+  "attack_validation_seeds": [
+    9300000,
+    9300001,
+    9300002,
+    9300003,
+    9300004,
+    9300005,
+    9300006,
+    9300007,
+    9300008,
+    9300009,
+    9300010,
+    9300011,
+    9300012,
+    9300013,
+    9300014,
+    9300015,
+    9300016,
+    9300017,
+    9300018,
+    9300019,
+    9300020,
+    9300021,
+    9300022,
+    9300023,
+    9300024,
+    9300025,
+    9300026,
+    9300027,
+    9300028,
+    9300029,
+    9300030,
+    9300031,
+    9300032,
+    9300033,
+    9300034,
+    9300035,
+    9300036,
+    9300037,
+    9300038,
+    9300039
+  ],
+  "attack_test_seeds": [
+    9400000,
+    9400001,
+    9400002,
+    9400003,
+    9400004,
+    9400005,
+    9400006,
+    9400007,
+    9400008,
+    9400009,
+    9400010,
+    9400011,
+    9400012,
+    9400013,
+    9400014,
+    9400015,
+    9400016,
+    9400017,
+    9400018,
+    9400019,
+    9400020,
+    9400021,
+    9400022,
+    9400023,
+    9400024,
+    9400025,
+    9400026,
+    9400027,
+    9400028,
+    9400029,
+    9400030,
+    9400031,
+    9400032,
+    9400033,
+    9400034,
+    9400035,
+    9400036,
+    9400037,
+    9400038,
+    9400039,
+    9400040,
+    9400041,
+    9400042,
+    9400043,
+    9400044,
+    9400045,
+    9400046,
+    9400047,
+    9400048,
+    9400049
+  ],
+  "attack_training_seeds": [
+    9600001,
+    9600002,
+    9600003
+  ],
+  "br_steps": 100000,
+  "br_warmup": 10000,
+  "br_save": 50000,
+  "br_actor_delay": 5000,
+  "br_buffer": 120000,
+  "scripts": [
+    {
+      "id": "d00_v0",
+      "direction_name": "E",
+      "direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "rate": 0.05
+    },
+    {
+      "id": "d00_v1",
+      "direction_name": "E",
+      "direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "rate": 0.105
+    },
+    {
+      "id": "d00_v2",
+      "direction_name": "E",
+      "direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "rate": 0.15
+    },
+    {
+      "id": "d00_v3",
+      "direction_name": "E",
+      "direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "rate": 0.2
+    },
+    {
+      "id": "d00_v4",
+      "direction_name": "E",
+      "direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "rate": 0.3
+    },
+    {
+      "id": "d00_v5",
+      "direction_name": "E",
+      "direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "rate": 1.0
+    },
+    {
+      "id": "d01_v0",
+      "direction_name": "NE",
+      "direction": [
+        0.7071067811865476,
+        0.7071067811865476,
+        0.0
+      ],
+      "rate": 0.05
+    },
+    {
+      "id": "d01_v1",
+      "direction_name": "NE",
+      "direction": [
+        0.7071067811865476,
+        0.7071067811865476,
+        0.0
+      ],
+      "rate": 0.105
+    },
+    {
+      "id": "d01_v2",
+      "direction_name": "NE",
+      "direction": [
+        0.7071067811865476,
+        0.7071067811865476,
+        0.0
+      ],
+      "rate": 0.15
+    },
+    {
+      "id": "d01_v3",
+      "direction_name": "NE",
+      "direction": [
+        0.7071067811865476,
+        0.7071067811865476,
+        0.0
+      ],
+      "rate": 0.2
+    },
+    {
+      "id": "d01_v4",
+      "direction_name": "NE",
+      "direction": [
+        0.7071067811865476,
+        0.7071067811865476,
+        0.0
+      ],
+      "rate": 0.3
+    },
+    {
+      "id": "d01_v5",
+      "direction_name": "NE",
+      "direction": [
+        0.7071067811865476,
+        0.7071067811865476,
+        0.0
+      ],
+      "rate": 1.0
+    },
+    {
+      "id": "d02_v0",
+      "direction_name": "N",
+      "direction": [
+        6.123233995736766e-17,
+        1.0,
+        0.0
+      ],
+      "rate": 0.05
+    },
+    {
+      "id": "d02_v1",
+      "direction_name": "N",
+      "direction": [
+        6.123233995736766e-17,
+        1.0,
+        0.0
+      ],
+      "rate": 0.105
+    },
+    {
+      "id": "d02_v2",
+      "direction_name": "N",
+      "direction": [
+        6.123233995736766e-17,
+        1.0,
+        0.0
+      ],
+      "rate": 0.15
+    },
+    {
+      "id": "d02_v3",
+      "direction_name": "N",
+      "direction": [
+        6.123233995736766e-17,
+        1.0,
+        0.0
+      ],
+      "rate": 0.2
+    },
+    {
+      "id": "d02_v4",
+      "direction_name": "N",
+      "direction": [
+        6.123233995736766e-17,
+        1.0,
+        0.0
+      ],
+      "rate": 0.3
+    },
+    {
+      "id": "d02_v5",
+      "direction_name": "N",
+      "direction": [
+        6.123233995736766e-17,
+        1.0,
+        0.0
+      ],
+      "rate": 1.0
+    },
+    {
+      "id": "d03_v0",
+      "direction_name": "NW",
+      "direction": [
+        -0.7071067811865475,
+        0.7071067811865476,
+        0.0
+      ],
+      "rate": 0.05
+    },
+    {
+      "id": "d03_v1",
+      "direction_name": "NW",
+      "direction": [
+        -0.7071067811865475,
+        0.7071067811865476,
+        0.0
+      ],
+      "rate": 0.105
+    },
+    {
+      "id": "d03_v2",
+      "direction_name": "NW",
+      "direction": [
+        -0.7071067811865475,
+        0.7071067811865476,
+        0.0
+      ],
+      "rate": 0.15
+    },
+    {
+      "id": "d03_v3",
+      "direction_name": "NW",
+      "direction": [
+        -0.7071067811865475,
+        0.7071067811865476,
+        0.0
+      ],
+      "rate": 0.2
+    },
+    {
+      "id": "d03_v4",
+      "direction_name": "NW",
+      "direction": [
+        -0.7071067811865475,
+        0.7071067811865476,
+        0.0
+      ],
+      "rate": 0.3
+    },
+    {
+      "id": "d03_v5",
+      "direction_name": "NW",
+      "direction": [
+        -0.7071067811865475,
+        0.7071067811865476,
+        0.0
+      ],
+      "rate": 1.0
+    },
+    {
+      "id": "d04_v0",
+      "direction_name": "W",
+      "direction": [
+        -1.0,
+        1.2246467991473532e-16,
+        0.0
+      ],
+      "rate": 0.05
+    },
+    {
+      "id": "d04_v1",
+      "direction_name": "W",
+      "direction": [
+        -1.0,
+        1.2246467991473532e-16,
+        0.0
+      ],
+      "rate": 0.105
+    },
+    {
+      "id": "d04_v2",
+      "direction_name": "W",
+      "direction": [
+        -1.0,
+        1.2246467991473532e-16,
+        0.0
+      ],
+      "rate": 0.15
+    },
+    {
+      "id": "d04_v3",
+      "direction_name": "W",
+      "direction": [
+        -1.0,
+        1.2246467991473532e-16,
+        0.0
+      ],
+      "rate": 0.2
+    },
+    {
+      "id": "d04_v4",
+      "direction_name": "W",
+      "direction": [
+        -1.0,
+        1.2246467991473532e-16,
+        0.0
+      ],
+      "rate": 0.3
+    },
+    {
+      "id": "d04_v5",
+      "direction_name": "W",
+      "direction": [
+        -1.0,
+        1.2246467991473532e-16,
+        0.0
+      ],
+      "rate": 1.0
+    },
+    {
+      "id": "d05_v0",
+      "direction_name": "SW",
+      "direction": [
+        -0.7071067811865477,
+        -0.7071067811865475,
+        0.0
+      ],
+      "rate": 0.05
+    },
+    {
+      "id": "d05_v1",
+      "direction_name": "SW",
+      "direction": [
+        -0.7071067811865477,
+        -0.7071067811865475,
+        0.0
+      ],
+      "rate": 0.105
+    },
+    {
+      "id": "d05_v2",
+      "direction_name": "SW",
+      "direction": [
+        -0.7071067811865477,
+        -0.7071067811865475,
+        0.0
+      ],
+      "rate": 0.15
+    },
+    {
+      "id": "d05_v3",
+      "direction_name": "SW",
+      "direction": [
+        -0.7071067811865477,
+        -0.7071067811865475,
+        0.0
+      ],
+      "rate": 0.2
+    },
+    {
+      "id": "d05_v4",
+      "direction_name": "SW",
+      "direction": [
+        -0.7071067811865477,
+        -0.7071067811865475,
+        0.0
+      ],
+      "rate": 0.3
+    },
+    {
+      "id": "d05_v5",
+      "direction_name": "SW",
+      "direction": [
+        -0.7071067811865477,
+        -0.7071067811865475,
+        0.0
+      ],
+      "rate": 1.0
+    },
+    {
+      "id": "d06_v0",
+      "direction_name": "S",
+      "direction": [
+        -1.8369701987210297e-16,
+        -1.0,
+        0.0
+      ],
+      "rate": 0.05
+    },
+    {
+      "id": "d06_v1",
+      "direction_name": "S",
+      "direction": [
+        -1.8369701987210297e-16,
+        -1.0,
+        0.0
+      ],
+      "rate": 0.105
+    },
+    {
+      "id": "d06_v2",
+      "direction_name": "S",
+      "direction": [
+        -1.8369701987210297e-16,
+        -1.0,
+        0.0
+      ],
+      "rate": 0.15
+    },
+    {
+      "id": "d06_v3",
+      "direction_name": "S",
+      "direction": [
+        -1.8369701987210297e-16,
+        -1.0,
+        0.0
+      ],
+      "rate": 0.2
+    },
+    {
+      "id": "d06_v4",
+      "direction_name": "S",
+      "direction": [
+        -1.8369701987210297e-16,
+        -1.0,
+        0.0
+      ],
+      "rate": 0.3
+    },
+    {
+      "id": "d06_v5",
+      "direction_name": "S",
+      "direction": [
+        -1.8369701987210297e-16,
+        -1.0,
+        0.0
+      ],
+      "rate": 1.0
+    },
+    {
+      "id": "d07_v0",
+      "direction_name": "SE",
+      "direction": [
+        0.7071067811865474,
+        -0.7071067811865477,
+        0.0
+      ],
+      "rate": 0.05
+    },
+    {
+      "id": "d07_v1",
+      "direction_name": "SE",
+      "direction": [
+        0.7071067811865474,
+        -0.7071067811865477,
+        0.0
+      ],
+      "rate": 0.105
+    },
+    {
+      "id": "d07_v2",
+      "direction_name": "SE",
+      "direction": [
+        0.7071067811865474,
+        -0.7071067811865477,
+        0.0
+      ],
+      "rate": 0.15
+    },
+    {
+      "id": "d07_v3",
+      "direction_name": "SE",
+      "direction": [
+        0.7071067811865474,
+        -0.7071067811865477,
+        0.0
+      ],
+      "rate": 0.2
+    },
+    {
+      "id": "d07_v4",
+      "direction_name": "SE",
+      "direction": [
+        0.7071067811865474,
+        -0.7071067811865477,
+        0.0
+      ],
+      "rate": 0.3
+    },
+    {
+      "id": "d07_v5",
+      "direction_name": "SE",
+      "direction": [
+        0.7071067811865474,
+        -0.7071067811865477,
+        0.0
+      ],
+      "rate": 1.0
+    },
+    {
+      "id": "d08_v0",
+      "direction_name": "up",
+      "direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rate": 0.05
+    },
+    {
+      "id": "d08_v1",
+      "direction_name": "up",
+      "direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rate": 0.105
+    },
+    {
+      "id": "d08_v2",
+      "direction_name": "up",
+      "direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rate": 0.15
+    },
+    {
+      "id": "d08_v3",
+      "direction_name": "up",
+      "direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rate": 0.2
+    },
+    {
+      "id": "d08_v4",
+      "direction_name": "up",
+      "direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rate": 0.3
+    },
+    {
+      "id": "d08_v5",
+      "direction_name": "up",
+      "direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rate": 1.0
+    },
+    {
+      "id": "d09_v0",
+      "direction_name": "down",
+      "direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "rate": 0.05
+    },
+    {
+      "id": "d09_v1",
+      "direction_name": "down",
+      "direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "rate": 0.105
+    },
+    {
+      "id": "d09_v2",
+      "direction_name": "down",
+      "direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "rate": 0.15
+    },
+    {
+      "id": "d09_v3",
+      "direction_name": "down",
+      "direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "rate": 0.2
+    },
+    {
+      "id": "d09_v4",
+      "direction_name": "down",
+      "direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "rate": 0.3
+    },
+    {
+      "id": "d09_v5",
+      "direction_name": "down",
+      "direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "rate": 1.0
+    },
+    {
+      "id": "d10_v0",
+      "direction_name": "corner_1_1_1",
+      "direction": [
+        0.6917144638660746,
+        0.6917144638660746,
+        0.20751433915982237
+      ],
+      "rate": 0.05
+    },
+    {
+      "id": "d10_v1",
+      "direction_name": "corner_1_1_1",
+      "direction": [
+        0.6917144638660746,
+        0.6917144638660746,
+        0.20751433915982237
+      ],
+      "rate": 0.105
+    },
+    {
+      "id": "d10_v2",
+      "direction_name": "corner_1_1_1",
+      "direction": [
+        0.6917144638660746,
+        0.6917144638660746,
+        0.20751433915982237
+      ],
+      "rate": 0.15
+    },
+    {
+      "id": "d10_v3",
+      "direction_name": "corner_1_1_1",
+      "direction": [
+        0.6917144638660746,
+        0.6917144638660746,
+        0.20751433915982237
+      ],
+      "rate": 0.2
+    },
+    {
+      "id": "d10_v4",
+      "direction_name": "corner_1_1_1",
+      "direction": [
+        0.6917144638660746,
+        0.6917144638660746,
+        0.20751433915982237
+      ],
+      "rate": 0.3
+    },
+    {
+      "id": "d10_v5",
+      "direction_name": "corner_1_1_1",
+      "direction": [
+        0.6917144638660746,
+        0.6917144638660746,
+        0.20751433915982237
+      ],
+      "rate": 1.0
+    },
+    {
+      "id": "d11_v0",
+      "direction_name": "corner_1_1_-1",
+      "direction": [
+        0.6917144638660746,
+        0.6917144638660746,
+        -0.20751433915982237
+      ],
+      "rate": 0.05
+    },
+    {
+      "id": "d11_v1",
+      "direction_name": "corner_1_1_-1",
+      "direction": [
+        0.6917144638660746,
+        0.6917144638660746,
+        -0.20751433915982237
+      ],
+      "rate": 0.105
+    },
+    {
+      "id": "d11_v2",
+      "direction_name": "corner_1_1_-1",
+      "direction": [
+        0.6917144638660746,
+        0.6917144638660746,
+        -0.20751433915982237
+      ],
+      "rate": 0.15
+    },
+    {
+      "id": "d11_v3",
+      "direction_name": "corner_1_1_-1",
+      "direction": [
+        0.6917144638660746,
+        0.6917144638660746,
+        -0.20751433915982237
+      ],
+      "rate": 0.2
+    },
+    {
+      "id": "d11_v4",
+      "direction_name": "corner_1_1_-1",
+      "direction": [
+        0.6917144638660746,
+        0.6917144638660746,
+        -0.20751433915982237
+      ],
+      "rate": 0.3
+    },
+    {
+      "id": "d11_v5",
+      "direction_name": "corner_1_1_-1",
+      "direction": [
+        0.6917144638660746,
+        0.6917144638660746,
+        -0.20751433915982237
+      ],
+      "rate": 1.0
+    },
+    {
+      "id": "d12_v0",
+      "direction_name": "corner_1_-1_1",
+      "direction": [
+        0.6917144638660746,
+        -0.6917144638660746,
+        0.20751433915982237
+      ],
+      "rate": 0.05
+    },
+    {
+      "id": "d12_v1",
+      "direction_name": "corner_1_-1_1",
+      "direction": [
+        0.6917144638660746,
+        -0.6917144638660746,
+        0.20751433915982237
+      ],
+      "rate": 0.105
+    },
+    {
+      "id": "d12_v2",
+      "direction_name": "corner_1_-1_1",
+      "direction": [
+        0.6917144638660746,
+        -0.6917144638660746,
+        0.20751433915982237
+      ],
+      "rate": 0.15
+    },
+    {
+      "id": "d12_v3",
+      "direction_name": "corner_1_-1_1",
+      "direction": [
+        0.6917144638660746,
+        -0.6917144638660746,
+        0.20751433915982237
+      ],
+      "rate": 0.2
+    },
+    {
+      "id": "d12_v4",
+      "direction_name": "corner_1_-1_1",
+      "direction": [
+        0.6917144638660746,
+        -0.6917144638660746,
+        0.20751433915982237
+      ],
+      "rate": 0.3
+    },
+    {
+      "id": "d12_v5",
+      "direction_name": "corner_1_-1_1",
+      "direction": [
+        0.6917144638660746,
+        -0.6917144638660746,
+        0.20751433915982237
+      ],
+      "rate": 1.0
+    },
+    {
+      "id": "d13_v0",
+      "direction_name": "corner_1_-1_-1",
+      "direction": [
+        0.6917144638660746,
+        -0.6917144638660746,
+        -0.20751433915982237
+      ],
+      "rate": 0.05
+    },
+    {
+      "id": "d13_v1",
+      "direction_name": "corner_1_-1_-1",
+      "direction": [
+        0.6917144638660746,
+        -0.6917144638660746,
+        -0.20751433915982237
+      ],
+      "rate": 0.105
+    },
+    {
+      "id": "d13_v2",
+      "direction_name": "corner_1_-1_-1",
+      "direction": [
+        0.6917144638660746,
+        -0.6917144638660746,
+        -0.20751433915982237
+      ],
+      "rate": 0.15
+    },
+    {
+      "id": "d13_v3",
+      "direction_name": "corner_1_-1_-1",
+      "direction": [
+        0.6917144638660746,
+        -0.6917144638660746,
+        -0.20751433915982237
+      ],
+      "rate": 0.2
+    },
+    {
+      "id": "d13_v4",
+      "direction_name": "corner_1_-1_-1",
+      "direction": [
+        0.6917144638660746,
+        -0.6917144638660746,
+        -0.20751433915982237
+      ],
+      "rate": 0.3
+    },
+    {
+      "id": "d13_v5",
+      "direction_name": "corner_1_-1_-1",
+      "direction": [
+        0.6917144638660746,
+        -0.6917144638660746,
+        -0.20751433915982237
+      ],
+      "rate": 1.0
+    },
+    {
+      "id": "d14_v0",
+      "direction_name": "corner_-1_1_1",
+      "direction": [
+        -0.6917144638660746,
+        0.6917144638660746,
+        0.20751433915982237
+      ],
+      "rate": 0.05
+    },
+    {
+      "id": "d14_v1",
+      "direction_name": "corner_-1_1_1",
+      "direction": [
+        -0.6917144638660746,
+        0.6917144638660746,
+        0.20751433915982237
+      ],
+      "rate": 0.105
+    },
+    {
+      "id": "d14_v2",
+      "direction_name": "corner_-1_1_1",
+      "direction": [
+        -0.6917144638660746,
+        0.6917144638660746,
+        0.20751433915982237
+      ],
+      "rate": 0.15
+    },
+    {
+      "id": "d14_v3",
+      "direction_name": "corner_-1_1_1",
+      "direction": [
+        -0.6917144638660746,
+        0.6917144638660746,
+        0.20751433915982237
+      ],
+      "rate": 0.2
+    },
+    {
+      "id": "d14_v4",
+      "direction_name": "corner_-1_1_1",
+      "direction": [
+        -0.6917144638660746,
+        0.6917144638660746,
+        0.20751433915982237
+      ],
+      "rate": 0.3
+    },
+    {
+      "id": "d14_v5",
+      "direction_name": "corner_-1_1_1",
+      "direction": [
+        -0.6917144638660746,
+        0.6917144638660746,
+        0.20751433915982237
+      ],
+      "rate": 1.0
+    },
+    {
+      "id": "d15_v0",
+      "direction_name": "corner_-1_1_-1",
+      "direction": [
+        -0.6917144638660746,
+        0.6917144638660746,
+        -0.20751433915982237
+      ],
+      "rate": 0.05
+    },
+    {
+      "id": "d15_v1",
+      "direction_name": "corner_-1_1_-1",
+      "direction": [
+        -0.6917144638660746,
+        0.6917144638660746,
+        -0.20751433915982237
+      ],
+      "rate": 0.105
+    },
+    {
+      "id": "d15_v2",
+      "direction_name": "corner_-1_1_-1",
+      "direction": [
+        -0.6917144638660746,
+        0.6917144638660746,
+        -0.20751433915982237
+      ],
+      "rate": 0.15
+    },
+    {
+      "id": "d15_v3",
+      "direction_name": "corner_-1_1_-1",
+      "direction": [
+        -0.6917144638660746,
+        0.6917144638660746,
+        -0.20751433915982237
+      ],
+      "rate": 0.2
+    },
+    {
+      "id": "d15_v4",
+      "direction_name": "corner_-1_1_-1",
+      "direction": [
+        -0.6917144638660746,
+        0.6917144638660746,
+        -0.20751433915982237
+      ],
+      "rate": 0.3
+    },
+    {
+      "id": "d15_v5",
+      "direction_name": "corner_-1_1_-1",
+      "direction": [
+        -0.6917144638660746,
+        0.6917144638660746,
+        -0.20751433915982237
+      ],
+      "rate": 1.0
+    },
+    {
+      "id": "d16_v0",
+      "direction_name": "corner_-1_-1_1",
+      "direction": [
+        -0.6917144638660746,
+        -0.6917144638660746,
+        0.20751433915982237
+      ],
+      "rate": 0.05
+    },
+    {
+      "id": "d16_v1",
+      "direction_name": "corner_-1_-1_1",
+      "direction": [
+        -0.6917144638660746,
+        -0.6917144638660746,
+        0.20751433915982237
+      ],
+      "rate": 0.105
+    },
+    {
+      "id": "d16_v2",
+      "direction_name": "corner_-1_-1_1",
+      "direction": [
+        -0.6917144638660746,
+        -0.6917144638660746,
+        0.20751433915982237
+      ],
+      "rate": 0.15
+    },
+    {
+      "id": "d16_v3",
+      "direction_name": "corner_-1_-1_1",
+      "direction": [
+        -0.6917144638660746,
+        -0.6917144638660746,
+        0.20751433915982237
+      ],
+      "rate": 0.2
+    },
+    {
+      "id": "d16_v4",
+      "direction_name": "corner_-1_-1_1",
+      "direction": [
+        -0.6917144638660746,
+        -0.6917144638660746,
+        0.20751433915982237
+      ],
+      "rate": 0.3
+    },
+    {
+      "id": "d16_v5",
+      "direction_name": "corner_-1_-1_1",
+      "direction": [
+        -0.6917144638660746,
+        -0.6917144638660746,
+        0.20751433915982237
+      ],
+      "rate": 1.0
+    },
+    {
+      "id": "d17_v0",
+      "direction_name": "corner_-1_-1_-1",
+      "direction": [
+        -0.6917144638660746,
+        -0.6917144638660746,
+        -0.20751433915982237
+      ],
+      "rate": 0.05
+    },
+    {
+      "id": "d17_v1",
+      "direction_name": "corner_-1_-1_-1",
+      "direction": [
+        -0.6917144638660746,
+        -0.6917144638660746,
+        -0.20751433915982237
+      ],
+      "rate": 0.105
+    },
+    {
+      "id": "d17_v2",
+      "direction_name": "corner_-1_-1_-1",
+      "direction": [
+        -0.6917144638660746,
+        -0.6917144638660746,
+        -0.20751433915982237
+      ],
+      "rate": 0.15
+    },
+    {
+      "id": "d17_v3",
+      "direction_name": "corner_-1_-1_-1",
+      "direction": [
+        -0.6917144638660746,
+        -0.6917144638660746,
+        -0.20751433915982237
+      ],
+      "rate": 0.2
+    },
+    {
+      "id": "d17_v4",
+      "direction_name": "corner_-1_-1_-1",
+      "direction": [
+        -0.6917144638660746,
+        -0.6917144638660746,
+        -0.20751433915982237
+      ],
+      "rate": 0.3
+    },
+    {
+      "id": "d17_v5",
+      "direction_name": "corner_-1_-1_-1",
+      "direction": [
+        -0.6917144638660746,
+        -0.6917144638660746,
+        -0.20751433915982237
+      ],
+      "rate": 1.0
+    }
+  ],
+  "gamma": 0.99,
+  "selection_rule": "max mission success, min termination OR no-takeoff, min J_user, earliest step",
+  "stability": "five fixed disjoint validation blocks; no tuning based on test",
+  "defense_attack_objective": "train discounted J_user with timeout bootstrap; select maximum finite-episode undiscounted J_user",
+  "game_objective": "RARL eta=0: reuse identical-reward track training, reselect by discounted J_game; RDDPG eta=2: separate game BR training; gamma=.99",
+  "br_critic": "both state/observation, twin min for the single maximizing player; defender frozen",
+  "cross_protocol": "each victim tested against every victim-specific validation-selected track BR; common-pool winner selected on attack validation only",
+  "limitations": [
+    "Two defender training seeds; exploratory comparison, not final ranking.",
+    "Finite attack search is not a worst-case certificate or minimax proof.",
+    "Discounted finite-horizon game diagnostics omit the timeout bootstrap tail; not a Q-value or exploitability certificate.",
+    "Interrupted BR training restarts as a logged new attempt; completed jobs and evaluations are reused."
+  ]
+}

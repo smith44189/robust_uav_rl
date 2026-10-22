@@ -1,0 +1,77 @@
+{
+  "episodes_per_cell": 12,
+  "workers": 4,
+  "seeds": [
+    26100400,
+    26100401,
+    26100402,
+    26100403,
+    26100404,
+    26100405,
+    26100406,
+    26100407,
+    26100408,
+    26100409,
+    26100410,
+    26100411
+  ],
+  "scenarios": [
+    "clean",
+    "uniform",
+    "delayed",
+    "reverse"
+  ],
+  "modes": [
+    "raw",
+    "integrated"
+  ],
+  "env": {
+    "randomize_target": true,
+    "target_xy_range": 6.0,
+    "target_z_range": [
+      1.0,
+      3.0
+    ],
+    "fail_radius": 14.0,
+    "episode_len_sec": 20.0,
+    "zeta": 28000.0,
+    "eta": 2.0,
+    "mu_max_xy": 1.0,
+    "mu_max_z": 0.3,
+    "pull_rate": 1.0,
+    "adv_action_mode": "velocity",
+    "sensor_noise_p": 0.0,
+    "gui": false,
+    "record": false
+  },
+  "policies": [
+    {
+      "id": "current_clean_s1",
+      "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\clean_sq_s1\\checkpoints\\td3_final.pt",
+      "sha256": "cc6e1c93d82b5b4f5d1dfe81da831d1496638334137ca1156faf3cc04ad4226e",
+      "selection": "pre-existing bridge selected checkpoint; seed1 chosen before pilot"
+    },
+    {
+      "id": "current_dr_only_s1",
+      "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\dr30_sq_s1\\checkpoints\\td3_s1500k.pt",
+      "sha256": "35c426123694e0c3d5d147fbb2356cf7b1672ad4ae2de68b22a2a129324af394",
+      "selection": "pre-existing bridge selected checkpoint; seed1 chosen before pilot"
+    },
+    {
+      "id": "current_rddpg_dr_s1",
+      "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\rddpg30_s1\\checkpoints\\rddpg_asym_s1300k.pt",
+      "sha256": "4e82d7e720e8997a829f38f7e69e00bf1f54fbb2cfb9d075eddc41c012922cda",
+      "selection": "pre-existing bridge selected checkpoint; seed1 chosen before pilot"
+    }
+  ],
+  "observer": "ep_t=ep_(t-1)+dt*(observed_ev_(t-1)+observed_ev_t)/2; reset ep from obs0",
+  "policy_input": "4 causal frames, replacing ep only with integrated ep",
+  "scope": "Mechanism diagnostic, 3 fixed policies from one training seed; no training, no selection",
+  "limitations": [
+    "Assumes clean initial position error and clean velocity at every step",
+    "Correction changes policy input distribution",
+    "Numerical integration can drift; this is not exact oracle state",
+    "Episode counts do not replace independent training seeds",
+    "Only scripted attacks; no adaptive worst-case guarantee"
+  ]
+}

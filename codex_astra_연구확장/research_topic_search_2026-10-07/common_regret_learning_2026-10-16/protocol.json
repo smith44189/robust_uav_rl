@@ -1,0 +1,23 @@
+{
+  "date": "2026-10-16",
+  "status": "frozen before new observations",
+  "family": "Existing root-Bernoulli three-state MDP; all other transition rows known",
+  "gamma": 0.8,
+  "raw_proxy": [0, -1, 1, 1],
+  "p_class": [0.4, 0.6],
+  "correlation_interval": [0.6123724356957945, 0.9],
+  "true_p_values": [0.42, 0.49, 0.5, 0.51, 0.58],
+  "safety_tolerances": [0.005, 0.02],
+  "seeds_per_case": 8,
+  "seed_base": 2026101600,
+  "budgets": [128, 512, 2048, 8192, 32768, 131072, 524288],
+  "target_same_eta_excess": 0.02,
+  "total_failure_probability_all_runs_and_looks": 0.05,
+  "confidence": "Two-sided Hoeffding, union allocation over 80 runs times 7 looks",
+  "stopping": "First computed upper-minus-lower <= target; otherwise last budget",
+  "observations": "Fresh root-row Bernoulli transitions, saved bit-packed; known absorbing rows are not sampled",
+  "learner_inputs": "Count, n, eta, public family, and confidence allocation; no exact q or true-p input",
+  "control": "Unrepaired empirical-p same-eta optimum, evaluated at the identical sample count",
+  "arithmetic": "float64 with explicit 2e-11 scalar guards; no directed-rounding formal certificate",
+  "no_claims": ["general MDP empirical success", "minimax sample optimality", "new generic CI principle", "neural or GPU training", "safe exploration"]
+}

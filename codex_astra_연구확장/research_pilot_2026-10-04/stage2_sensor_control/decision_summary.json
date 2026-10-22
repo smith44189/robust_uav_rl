@@ -1,0 +1,41 @@
+{
+  "decision": "Do not scale simple memory-for-position-spoofing candidate into GPU RL training on current evidence.",
+  "confirmation_episodes": 10752,
+  "sensor_cases": 24,
+  "methods": 7,
+  "paired_environment_seeds": 64,
+  "new_policy_training": false,
+  "gpu_server_used": false,
+  "independent_verification_passed": true,
+  "saved_traces_replayed": 168,
+  "bounded_noise_LPs": 64,
+  "bounded_noise_LPs_optimal": true,
+  "ramp_success_cancellation": {
+    "opposite_bias_signs": {
+      "successes": 34,
+      "episodes": 34
+    },
+    "same_bias_signs": {
+      "successes": 0,
+      "episodes": 30
+    },
+    "methods": [
+      "raw",
+      "bias_kf",
+      "window4",
+      "window20"
+    ],
+    "velocity_cases": [
+      "clean",
+      "biased",
+      "white_noise"
+    ]
+  },
+  "limitations": [
+    "Fixed toy-model controllers and observers, not a UAV or MuJoCo policy benchmark.",
+    "No recurrent learning evaluated; no general impossibility for average-case learning claimed.",
+    "Observability witnesses concern an allowed attack class, not benchmark-script average performance.",
+    "LP intervals are separate bounded-noise offline prefix diagnostics, not Gaussian closed-loop performance."
+  ],
+  "next_candidate": "Investigate a specific cause of attack underoptimization under matched objective, information, constraints and computation; not executed in stage 2."
+}

@@ -118,6 +118,24 @@ BR(best-response) 평가 설계의 근거. **BR 자체는 이후 폐기하고 `w
 > Peng et al., *Sim-to-Real Transfer with Dynamics Randomization* (ICRA 2018, arXiv:1710.06537)이
 > 두 번째 표준 인용인데 아직 없다 (아래 3순위).
 
+
+## 10_기만추정과_탐지채널 — Phase 5(경계와 탐지) ★2026-09-04 추가
+
+Phase 5 에서 드론에게 **기만량 μ 를 추정할 능력**을 주면서 새로 필요해진 문헌.
+자세한 표·인용문·검증상태는 [`10_기만추정과_탐지채널/README.md`](10_기만추정과_탐지채널/README.md).
+
+| 논문 | 역할 | 원문 확인 |
+|---|---|---|
+| Chen, Y. et al., *GNSS Spoofing Detection via Self-Consistent Verification of Receiver's Clock State*, Sensors 26(2):397 (2026) | 우리 **검사 B**(위치 − ∫속도)와 구조가 같은 탐지기. **부분 채널 기만**(위치만 건드리고 도플러는 두기)을 명시 — 우리의 ρ=0 | ✅ |
+| Gao & Li, *A Slowly Varying Spoofing Algorithm on Loosely Coupled GNSS/IMU…*, Sensors 22(12):4503 (2022) | 공격자 쪽 선행연구. **속도를 위치와 정합하도록 제약**(우리 ρ=1)하고 두 탐지기를 회피 | ✅ |
+| Chen, Wen & Lei, *Optimization of covert spoofing parameters…*, Sci Rep 15:7285 (2025) | ★★문헌의 최신 은밀 공격이 **위치만 기만(v=0)** — 정확히 우리 ρ=0 이고, 그것으로 카이제곱 innovation 탐지기를 뚫는다 | ✅ |
+| Zhang et al., *Robust Deep RL against Adversarial Perturbations on State Observations*, NeurIPS 2020 | 관측 교란 SA-MDP. 우리 정식화의 이론틀이자 4프레임(0.133초) 정책의 한계 근거 | ⚠ |
+| Panda, Perrusquia & Guo, arXiv:2506.21129 (2025) | **가장 가까운 이웃.** UAV+GNSS기만+로버스트 RL — 단 **추정기가 없고 적대자도 학습되지 않는다** | ✅ |
+
+> ★ 이 폴더의 핵심 결론: 우리가 쓰는 두 탐지 채널은 **각각 확립된 선행연구가 있다.**
+> 기여는 탐지기 발명이 아니라 **공격자가 어느 채널을 정합하게 둘지 고르는 게임**을
+> 정식화하고, 단일 채널 방어의 최악 이득이 0 임을 정량화한 데 있다.
+
 ---
 
 # 추가로 받아야 할 논문

@@ -1,0 +1,315 @@
+--- C:\Minsuk\robust_uav_rl\research_review_2026-09-09\phase6_followup\before\rddpg_asym.py
++++ C:\Minsuk\robust_uav_rl\experiments\phase6_fourarm_full_s1_20260911\source\robust_uav_rl\algos\rddpg_asym.py
+@@ -80,6 +80,7 @@
+ 
+ from .networks import Actor, GaussianActor, TwinCritic
+ from .replay_buffer import AsymmetricReplayBuffer
++from robust_uav_rl.action_constraints import ACTION_SEMANTICS, integrate_velocity_torch
+ 
+ 
+ class RDDPGAsym:
+@@ -245,6 +246,9 @@
+         target_noise_clip: float = 0.5,
+         policy_freq: int = 2,
+         actor_delay: int = 0,
++        actor_anchor_coef: float = 0.0,
++        actor_grad_clip: float = 0.0,
++        actor_residual_scale: float = 1.0,
+         batch_size: int  = 256,
+         buffer_size: int = int(1e6),
+         hidden_dim: int  = 256,
+@@ -302,6 +306,13 @@
+         self.target_noise_clip = target_noise_clip
+         self.policy_freq       = policy_freq
+         self.actor_delay       = int(actor_delay)
++        self.actor_anchor_coef = float(actor_anchor_coef)
++        self.actor_grad_clip   = float(actor_grad_clip)
++        self.actor_residual_scale = float(actor_residual_scale)
++        if self.actor_anchor_coef < 0.0 or self.actor_grad_clip < 0.0:
++            raise ValueError("actor_anchor_coef and actor_grad_clip must be nonnegative")
++        if not 0.0 <= self.actor_residual_scale <= 1.0:
++            raise ValueError("actor_residual_scale must be in [0, 1]")
+         self.batch_size        = batch_size
+         self._total_it         = 0   # 총 학습 스텝 수 (액터 지연 업데이트 판단에 사용)
+ 
+@@ -310,6 +321,8 @@
+         assert self.adv_max_np.shape == (adv_dim,), \
+             "adv_max_action은 adv_dim 길이의 축별 한계 벡터여야 한다"
+         self._adv_max_t = torch.as_tensor(self.adv_max_np).to(self.device)
++        if self._vel_mode and not np.allclose(self.adv_max_np, self.adv_max_np[0]):
++            raise ValueError("velocity mode requires one common L2 pull_rate on all axes")
+         # velocity 모드용 상수: Δt(적분 간격)와 μ의 축별 박스 한계.
+         #   adv_max_np는 velocity 모드에서 "μ̇의 한계(rate)"를 뜻하므로,
+         #   μ의 박스 한계는 따로 받아야 한다 (mu_box_action).
+@@ -322,6 +335,9 @@
+         # 원본 네트워크, 타깃 네트워크(deepcopy), 옵티마이저를 각각 준비.
+         self.user_actor        = Actor(obs_dim, user_dim, user_max_action, hidden_dim).to(self.device)
+         self.user_actor_target = copy.deepcopy(self.user_actor)
++        self.user_actor_anchor = copy.deepcopy(self.user_actor).eval()
++        for p in self.user_actor_anchor.parameters():
++            p.requires_grad_(False)
+         self.user_actor_opt    = optim.Adam(self.user_actor.parameters(), lr=lr_actor)
+ 
+         # ---- 적대자 액터 (최대화자) — 입력은 "진짜 상태 x" (god-view) ----
+@@ -452,11 +468,20 @@
+         # (obs_dim,) → (1, obs_dim) 배치 차원 추가 후 텐서로.
+         o = torch.FloatTensor(obs).unsqueeze(0).to(self.device)
+         with torch.no_grad():  # 행동 선택엔 그래디언트 불필요
+-            a = self.user_actor(o).cpu().numpy()[0]  # 배치 차원 제거해 (user_dim,)
++            a = self._user_policy(o).cpu().numpy()[0]  # 배치 차원 제거해 (user_dim,)
+         if add_noise:
+             a = a + np.random.normal(0.0, self.sigma, size=a.shape)
+         # 노이즈로 범위를 벗어날 수 있으므로 최종적으로 클리핑.
+         return np.clip(a, -self.user_max_action, self.user_max_action)
++
++    def _user_policy(self, obs: torch.Tensor, *, target: bool = False) -> torch.Tensor:
++        """Validated initializer plus a bounded learned residual."""
++        net = self.user_actor_target if target else self.user_actor
++        raw = net(obs)
++        with torch.no_grad():
++            anchor = self.user_actor_anchor(obs)
++        return (anchor + self.actor_residual_scale * (raw - anchor)).clamp(
++            -self.user_max_action, self.user_max_action)
+ 
+     def select_adv_action(self, state: np.ndarray,
+                           add_noise: bool = True,
+@@ -541,17 +566,16 @@
+         """
+         크리틱의 행동 입력을 만든다.
+           position 모드: μ 그대로
+-          velocity 모드: [μ̇, clip(μ_prev + μ̇·Δt)]  — 옵션 A
++          velocity 모드: [실효 μ̇, 다음 μ] (환경과 같은 L2 투영 및 box clip)
+             비용이 μ에 의존하므로 μ̇만 주면 크리틱이 비용을 예측할 수 없다.
+             μ̇로부터 μ를 계산해 함께 넣으면 논문의 Q(x,u,w)와 같은 정보 조건이 된다.
+             (그래디언트가 μ 경로로도 흐르므로 적대자가 "어디로 갈지"를 학습한다.)
+         """
+         if not self._vel_mode:
+             return adv_out
+-        mu_next = torch.maximum(
+-            torch.minimum(mu_prev + adv_out * self._dt_t, self._adv_box_t),
+-            -self._adv_box_t)
+-        return torch.cat([adv_out, mu_next], dim=-1)
++        executed, mu_next = integrate_velocity_torch(
++            mu_prev, adv_out, self._dt_t, self._adv_max_t[0], self._adv_box_t)
++        return torch.cat([executed, mu_next], dim=-1)
+ 
+     def train(self) -> Dict[str, float]:
+         """
+@@ -612,7 +636,7 @@
+ 
+             # ★ 비대칭 핵심 1: 타깃 "사용자" 행동은 다음 "관측 õ'"으로 뽑는다.
+             #   (배포 시 정책이 õ만 보고 행동하므로, 타깃도 같은 조건이어야 일관)
+-            u_tilde = (self.user_actor_target(next_obs) + noise_u).clamp(
++            u_tilde = (self._user_policy(next_obs, target=True) + noise_u).clamp(
+                 -self.user_max_action, self.user_max_action)
+             # 타깃 "적대자" 행동은 다음 "진짜 상태 x'"으로 뽑는다 (god-view 유지).
+             # 축별 한계 클램프: torch.clamp의 스칼라 경계 대신
+@@ -634,13 +658,7 @@
+                     -self._adv_max_t)
+ 
+             if self._vel_mode:
+-                # velocity 모드에서는 rate 제약이 행동 공간의 정의라 μ̃가 항상
+-                # 실행 가능하다 → 아래 rate clip 보정 장치가 불필요해진다.
+-                # 대신 타깃 크리틱에 넣을 "다음 μ"를 μ̃로부터 일관되게 계산한다.
+-                mu_next = torch.maximum(
+-                    torch.minimum(mu_now + mu_tilde * self._dt_t, self._adv_box_t),
+-                    -self._adv_box_t)
+-                critic_adv_next = torch.cat([mu_tilde, mu_next], dim=-1)
++                critic_adv_next = self._critic_adv(mu_tilde, mu_now)
+             else:
+                 # μ̃ rate clip: 다음 상태의 μ̃는 물리적으로 "이번 스텝 실제 적용된
+                 # μ에서 pull_rate·Δt 이내"만 가능하다. 무시하면 도달 불가능한
+@@ -693,7 +711,7 @@
+             #   ② h는 경계에서 유한하고 위반 영역 기울기가 ν (_lb_h 참조).
+             # 다음 상태의 행동은 타깃 액터로 뽑은 ũ, μ̃를 재사용하되, Q 평가만
+             # 온라인망으로 하며 detach하지 않는다 (①의 결합을 만들기 위해).
+-            q1n_on, q2n_on = self.critic(critic_in_next, u_tilde, mu_tilde)
++            q1n_on, q2n_on = self.critic(critic_in_next, u_tilde, critic_adv_next)
+             if self.twin_reduce == "none":
+                 qn_on = q1n_on
+             elif self.twin_reduce == "min":
+@@ -715,7 +733,9 @@
+         critic_loss.backward()       # 역전파
+         self.critic_opt.step()       # 파라미터 갱신
+ 
+-        metrics: Dict[str, float] = {"critic_loss": critic_loss.item()}
++        metrics: Dict[str, float] = {"critic_loss": critic_loss.item(),
++                                    "q1": q1.detach().mean().item(),
++                                    "target_q": target_q.mean().item()}
+         if self.critic_loss == "logbarrier":
+             # 실행불가능 비율이 계속 높으면 κ(초기 bias)를 키우거나 ν를 키울 것.
+             metrics["lb_violation"] = metrics_viol
+@@ -751,17 +771,22 @@
+                 # 한 번의 backward로 두 액터 그래디언트를 같은 (θ,φ)에서 계산.
+                 if self.freeze_user:
+                     with torch.no_grad():
+-                        u_pred = self.user_actor(obs)
++                        u_pred = self._user_policy(obs)
+                 else:
+-                    u_pred = self.user_actor(obs)   # 사용자: 관측 õ
++                    u_pred = self._user_policy(obs)   # 사용자: 관측 õ
+                 if self.adv_stochastic:
+                     # 에피소드 z는 갱신마다 새로 뽑는다 (기대값의 불편추정).
+                     mu_pred, logp = self.adv_actor(
+                         adv_in, bias=self._ep_bias(adv_in.shape[0]))
+                 else:
+                     mu_pred, logp = self.adv_actor(adv_in), None
+-                actor_loss = self.critic.q1_only(
++                actor_q_loss = self.critic.q1_only(
+                     critic_in, u_pred, self._critic_adv(mu_pred, mu_prev)).mean()
++                with torch.no_grad():
++                    anchor_u = self.user_actor_anchor(obs)
++                actor_anchor_loss = nn.functional.mse_loss(u_pred, anchor_u)
++                actor_loss = (actor_q_loss
++                              + self.actor_anchor_coef * actor_anchor_loss)
+                 if self.adv_stochastic:
+                     # ★actor_loss 는 "적대자가 최대화하고 싶은 것" 그 자체다.
+                     #   아래에서 적대자 그래디언트만 neg_() 로 뒤집으면 Adam이
+@@ -783,6 +808,10 @@
+                     self.sigma_ep_opt.zero_grad()
+                 actor_loss.backward()
+                 if not self.freeze_user:
++                    if self.actor_grad_clip > 0.0:
++                        grad_norm = nn.utils.clip_grad_norm_(
++                            self.user_actor.parameters(), self.actor_grad_clip)
++                        metrics["actor_grad_norm"] = float(grad_norm.item())
+                     self.user_actor_opt.step()
+                 # 적대자는 경사 상승 — Adam은 빼는 방향뿐이므로 부호를 뒤집는다.
+                 for param in self.adv_actor.parameters():
+@@ -800,17 +829,25 @@
+                     mu_fixed = (self.adv_actor(adv_in,
+                                                bias=self._ep_bias(adv_in.shape[0]))[0]
+                                 if self.adv_stochastic else self.adv_actor(adv_in))
+-                u_pred = self.user_actor(obs)
+-                loss_u = self.critic.q1_only(
++                u_pred = self._user_policy(obs)
++                actor_q_loss = self.critic.q1_only(
+                     critic_in, u_pred, self._critic_adv(mu_fixed, mu_prev)).mean()
++                with torch.no_grad():
++                    anchor_u = self.user_actor_anchor(obs)
++                actor_anchor_loss = nn.functional.mse_loss(u_pred, anchor_u)
++                loss_u = actor_q_loss + self.actor_anchor_coef * actor_anchor_loss
+                 self.user_actor_opt.zero_grad()
+                 loss_u.backward()
++                if self.actor_grad_clip > 0.0:
++                    grad_norm = nn.utils.clip_grad_norm_(
++                        self.user_actor.parameters(), self.actor_grad_clip)
++                    metrics["actor_grad_norm"] = float(grad_norm.item())
+                 self.user_actor_opt.step()
+ 
+                 # (2) ★갱신된 사용자 θ_{k+1}★ 에 대해 적대자를 갱신.
+                 #     동시 갱신과 갈리는 유일한 지점이다.
+                 with torch.no_grad():
+-                    u_new = self.user_actor(obs)
++                    u_new = self._user_policy(obs)
+                 if self.adv_stochastic:
+                     mu_pred, logp = self.adv_actor(
+                         adv_in, bias=self._ep_bias(adv_in.shape[0]))
+@@ -877,6 +914,9 @@
+             self._soft_update(self.critic,       self.critic_target)
+ 
+             metrics["actor_loss"] = actor_loss.item()
++            if not self.freeze_user:
++                metrics["actor_q_loss"] = actor_q_loss.item()
++                metrics["actor_anchor_loss"] = actor_anchor_loss.item()
+ 
+         return metrics
+ 
+@@ -957,11 +997,12 @@
+         타깃 네트워크도 같은 가중치로 맞춰, 초기 TD 타깃이 정책과 일관되게 한다.
+         """
+         ckpt = torch.load(phase1_ckpt_path, map_location=self.device)
+-        if "user_actor" not in ckpt:
+-            raise KeyError(
+-                f"'{phase1_ckpt_path}'에 user_actor 키가 없음 — RDDPG(Phase 1) "
+-                f"체크포인트가 맞는지 확인 (TD3 체크포인트는 'actor' 키 사용).")
+-        sd = ckpt["user_actor"]
++        if "user_actor" in ckpt:
++            sd = ckpt["user_actor"]
++        elif "actor" in ckpt:
++            sd = ckpt["actor"]
++        else:
++            raise KeyError(f"'{phase1_ckpt_path}'에 user_actor/actor 키가 없음")
+         note = ""
+         try:
+             self.user_actor.load_state_dict(sd)
+@@ -973,8 +1014,42 @@
+             note = "  (입력 차원 확장: 새 센서 채널을 0 으로 채움)"
+         # 타깃도 동일 가중치로 시작 (soft update로 서서히 갈라지는 TD3 관례 유지).
+         self.user_actor_target.load_state_dict(sd)
+-        print(f"[RDDPGAsym] Warm-start: Phase 1 사용자 액터 로드 "
++        self.user_actor_anchor.load_state_dict(sd)
++        print(f"[RDDPGAsym] Warm-start: 공통 사용자 액터 로드 "
+               f"← {phase1_ckpt_path}{note}")
++
++    def warmstart_critic(self, ckpt_path: str):
++        """Load a clean critic and zero-initialize new adversary columns."""
++        ckpt = torch.load(ckpt_path, map_location=self.device)
++        if "critic" not in ckpt:
++            raise KeyError(f"'{ckpt_path}'에 critic 키가 없음")
++
++        def extended(source):
++            target = self.critic.state_dict()
++            out = {}
++            for key, dst in target.items():
++                if key not in source:
++                    raise KeyError(f"warm-start critic에 {key!r} 키가 없음")
++                src = source[key]
++                if src.shape == dst.shape:
++                    out[key] = src
++                elif (key in ("q1.0.weight", "q2.0.weight")
++                      and src.ndim == 2 and dst.ndim == 2
++                      and src.shape[0] == dst.shape[0]
++                      and src.shape[1] < dst.shape[1]):
++                    value = torch.zeros_like(dst)
++                    value[:, :src.shape[1]] = src
++                    out[key] = value
++                else:
++                    raise ValueError(
++                        f"warm-start critic shape mismatch {key}: "
++                        f"{tuple(src.shape)} -> {tuple(dst.shape)}")
++            return out
++
++        self.critic.load_state_dict(extended(ckpt["critic"]))
++        source_target = ckpt.get("critic_target", ckpt["critic"])
++        self.critic_target.load_state_dict(extended(source_target))
++        print(f"[RDDPGAsym] Warm-start: critic 로드(새 적대자 열=0) ← {ckpt_path}")
+ 
+     def _extend_actor_input(self, sd: dict, n_frames: int = None) -> dict:
+         """프레임 단위로 입력 차원이 늘어난 액터 가중치를 0 으로 채워 확장한다.
+@@ -1106,18 +1181,24 @@
+                            f"(user_actor/actor 모두 없음)")
+         self.user_actor.load_state_dict(weights)
+         self.user_actor_target.load_state_dict(weights)
++        self.user_actor_anchor.load_state_dict(weights)
+         print(f"[RDDPGAsym] 피해자 정책 로드(동결 대상) ← {ckpt_path}")
+ 
+     def save(self, path: str):
+         """6개 네트워크 가중치 + 학습 스텝 수 + critic_mode를 체크포인트로 저장."""
+         torch.save({
++            "action_semantics": ACTION_SEMANTICS if self._vel_mode else "position_legacy",
+             "user_actor":        self.user_actor.state_dict(),
++            "user_actor_anchor": self.user_actor_anchor.state_dict(),
+             "adv_actor":         self.adv_actor.state_dict(),
+             "critic":            self.critic.state_dict(),
+             "user_actor_target": self.user_actor_target.state_dict(),
+             "adv_actor_target":  self.adv_actor_target.state_dict(),
+             "critic_target":     self.critic_target.state_dict(),
+             "total_it":          self._total_it,
++            "actor_anchor_coef": self.actor_anchor_coef,
++            "actor_grad_clip":   self.actor_grad_clip,
++            "actor_residual_scale": self.actor_residual_scale,
+             # 평가 스크립트가 (a)/(b)/(c) 체크포인트를 구분·검증할 수 있게 기록.
+             "critic_mode":       self.critic_mode,
+             # 적대자 행동의 의미 — 로드 시 네트워크 차원이 달라지므로 필수.
+@@ -1154,6 +1235,10 @@
+                 f"체크포인트 critic_mode={ckpt_mode!r} 인데 현재 인스턴스는 "
+                 f"critic_mode={self.critic_mode!r} — 생성 시 모드를 맞춰 주세요.")
+         self.user_actor.load_state_dict(ckpt["user_actor"])
++        self.user_actor_anchor.load_state_dict(
++            ckpt.get("user_actor_anchor", ckpt["user_actor"]))
++        self.actor_residual_scale = float(
++            ckpt.get("actor_residual_scale", self.actor_residual_scale))
+         self.adv_actor.load_state_dict(ckpt["adv_actor"])
+         self.critic.load_state_dict(ckpt["critic"])
+         self.user_actor_target.load_state_dict(ckpt["user_actor_target"])

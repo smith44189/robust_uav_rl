@@ -1,0 +1,233 @@
+{
+  "audit_date": "2026-10-13",
+  "owner": "literature",
+  "scope": "상관된 대리 보상 아래 기준 정책 무해성 제약이 있는 robust-value minimax regret: 정리 단위 선행연구 대조. 논문 채택·신규성 확정 아님.",
+  "decision": {
+    "status": "retain_for_theorem_development",
+    "reason": "안전 원뿔, 보상 투영, 일반 무해성 원칙은 기존이다. 그러나 읽은 원전의 정리는 raw reference-weighted Pearson 상관에서 동역학별 안전 개선 임계값, 그 임계값과 안전 regret 비용의 정확한 연결을 직접 제공하지 않는다. 관련 기하학을 사용한다는 이유만으로 전체 결과를 이미 해결된 문제로 기각하지 않는다.",
+    "positive_claim": "ORPO의 개선 가능/불가능 예를 full-support 알려진 MDP에서 필요충분조건으로 정리하고, constrained interval-regret의 exact price와 실제 MDP의 sharp example로 연결하는 좁은 이론 패키지는 검토할 가치가 있다.",
+    "limitation": "짧은 projection/Cauchy-Schwarz 증명만을 새로운 알고리즘이라고 주장하면 약하다. 독립적인 finite-data 정리 또는 해당 임계값이 기존 기준으로 설명되지 않는 정책 선택을 예측한다는 검증이 필요하다.",
+    "non_evidence": [
+      "검색에서 동일 문구가 없다는 사실은 신규성 증명이 아니다.",
+      "우리 정리를 넣은 기준선이 같은 최적해를 내는 것은 그 정리가 기존이었다는 근거가 아니다.",
+      "이전 FD 배분 실험의 실패는 새 안전성 정리를 반박하지 않는다."
+    ]
+  },
+  "model": {
+    "definitions": {
+      "q": "full-support reference occupancy, E q=b",
+      "normalized_proxy": "E_q[Rproxy]=0, E_q[Rproxy^2]=1",
+      "x": "(mu-q)^T Rproxy",
+      "z": "diag(q)^(-1/2)(mu-q)",
+      "v": "diag(q)^(1/2) Rproxy",
+      "y": "||(I-vv^T) z||",
+      "F_r": "r*x - sqrt(1-r^2)*y",
+      "B_r": "max over the UNRESTRICTED benchmark occupancy class of F_r",
+      "objective": "min over mu with F_r(mu)>=0 for every r in [l,h] of max_r [B_r-F_r(mu)]",
+      "caution": "This is robust-value regret; it is not max_R [max_nu J_R(nu)-J_R(mu)] for one common realized reward."
+    },
+    "safety_equivalence_our_algebra": "For r>0, the ORPO bound L_r=(x-sqrt(1-r^2)*sqrt(x^2+y^2))/r is nonnegative iff F_r is nonnegative: both require x>=0 and r^2*x^2>=(1-r^2)*y^2. Thus the exact zero-no-harm feasible set is already implicit in ORPO Theorem 5.1.",
+    "interval_safety": "For 0<l<=h<=1, safety over the interval reduces to F_l>=0, since that inequality implies x>=0 and then F_r is increasing in r.",
+    "baseline_mixture": "For mu_t=q+t(mu-q), F_r(mu_t)=t*F_r(mu). Mixing an unsafe direction with q does not make it strictly safe for t>0."
+  },
+  "sources": [
+    {
+      "id": "ORPO_ICLR2025",
+      "title": "Correlated Proxies: A New Definition and Improved Mitigation for Reward Hacking",
+      "authors": "Cassidy Laidlaw; Shivam Singhal; Anca Dragan",
+      "publication": "ICLR 2025",
+      "version_read": "arXiv 2403.03185v4",
+      "urls": [
+        "https://arxiv.org/html/2403.03185v4",
+        "https://openreview.net/pdf?id=msEr27EejF"
+      ],
+      "read_scope": "Theorem 5.1; Appendix A.1.1-A.1.3, especially Lemmas A.2-A.4.",
+      "verified_result": "Theorem 5.1 bounds true-reward improvement using proxy improvement, r, and chi-square occupancy divergence. Lemma A.3 constructs, for every r in (0,1), a problem where its bound cannot be positive despite an actually improving policy. Lemma A.4 constructs problems where it can be positive.",
+      "exact_overlap": "Zero-no-harm cone equals the proposed F_r>=0 cone by algebra; this component cannot be claimed new.",
+      "not_directly_supplied": "A necessary-and-sufficient condition for a general full-support MDP to admit positive guaranteed improvement; interval-correlation constrained regret; exact safety price.",
+      "caveat": "The paper's statement that general positivity conditions are difficult is motivation, not evidence that no later paper solves them."
+    },
+    {
+      "id": "LIU_ICLR2026",
+      "title": "Robust Optimization for Mitigating Reward Hacking with Correlated Proxies",
+      "authors": "Zixuan Liu; Xiaolin Sun; Zizhan Zheng",
+      "publication": "ICLR 2026",
+      "version_read": "arXiv 2604.12086; primary author-hosted conference PDF",
+      "urls": [
+        "https://arxiv.org/html/2604.12086",
+        "https://www.cs.tulane.edu/~zzheng3/publication/reward_hacking_iclr26.pdf"
+      ],
+      "read_scope": "Section 3.1 Theorem 1; Appendix E.9; Appendix I.",
+      "verified_result": "Theorem 1 supplies the exact F_r robust improvement expression. Appendix I already proposes robust-value minimax regret for unknown correlation and notes occupancy-estimation difficulties.",
+      "exact_overlap": "The objective without the safety constraint and the robust reward inner solution are source results, not our contributions.",
+      "not_directly_supplied": "The reviewed sections do not solve the baseline-safe interval-regret problem or characterize its price via the occupancy-projected proxy energy.",
+      "caveat": "Fixed-r maximization of F_r is already safe because q is feasible with zero gain. A new claim must concern the uncertainty-over-r regret tradeoff or attainability characterization."
+    },
+    {
+      "id": "STARC_ICLR2024",
+      "title": "STARC: A General Framework For Quantifying Differences Between Reward Functions",
+      "authors": "Joar Skalse; Lucy Farnik; Sumeet Motwani; Erik Jenner; Adam Gleave; Alessandro Abate",
+      "publication": "ICLR 2024",
+      "urls": [
+        "https://proceedings.iclr.cc/paper_files/paper/2024/file/20bd42d82998bc61732c00452228e814-Paper-Conference.pdf"
+      ],
+      "read_scope": "Definitions 1,3,4; Propositions 2,3; Appendix Proposition 10 and its proof; soundness Theorem 1.",
+      "verified_result": "For every weighted L2 norm, the minimal canonicalizer is unique and is the orthogonal projection away from potential-shaping and next-state-redistribution equivalences. STARC distances bound worst-case policy regret.",
+      "exact_overlap": "For expected state-action rewards and weight q, the projection behind c is the known minimum-norm canonicalization. VAL is another canonicalizer and must not be mislabeled as the orthogonal projection.",
+      "not_directly_supplied": "A critical raw q-Pearson correlation for safe improvement, a local chi-square robust-gain frontier, or the constrained interval-regret price.",
+      "interpretation": "c retains the fraction of the original proxy norm that survives dynamics-aware canonicalization. The raw Pearson uncertainty set is not invariant under canonicalization."
+    },
+    {
+      "id": "GOODHART_ICLR2024",
+      "title": "Goodhart's Law in Reinforcement Learning",
+      "authors": "Jacek Karwowski; Oliver Hayman; Xingjian Bai; Klaus Kiendlhofer; Charlie Griffin; Joar Skalse",
+      "publication": "ICLR 2024",
+      "urls": [
+        "https://arxiv.org/html/2310.09144",
+        "https://proceedings.iclr.cc/paper_files/paper/2024/file/6ad68a54eaa8f9bf6ac698b02ec05048-Paper-Conference.pdf"
+      ],
+      "read_scope": "Sections 2.1-2.2; Theorem 1; Proposition 4 and Appendix proof; H.1.",
+      "verified_result": "The paper projects rewards onto the linear directions of feasible occupancies. Theorem 1 gives an exact angular criterion for proxy improvement to permit true-reward decrease. Proposition 4 turns angular robust reward maximization into a linear-minus-orthogonal-norm objective.",
+      "exact_overlap": "This is a close geometric antecedent, not merely a generic reward-hacking citation. Projection, norm penalties, and robust angular policy optimization are established.",
+      "distinction": "Its uncertainty fixes the norm and angle AFTER occupancy projection. Our source uncertainty fixes raw q-weighted centered reward norm and correlation BEFORE projection; projection can remove most proxy energy.",
+      "not_directly_supplied": "The reviewed theorem does not state the proposed raw-correlation viability threshold or safe interval-regret price. A coordinate transformation alone must not be presented as an entirely new geometry."
+    },
+    {
+      "id": "EPIC_ICLR2021",
+      "title": "Quantifying Differences in Reward Functions",
+      "authors": "Adam Gleave; Michael Dennis; Shane Legg; Stuart Russell; Jan Leike",
+      "publication": "ICLR 2021",
+      "urls": [
+        "https://arxiv.org/pdf/2006.13900"
+      ],
+      "read_scope": "Section 4, especially Theorems 4.7-4.9.",
+      "verified_result": "EPIC canonicalizes potential shaping and compares canonical rewards through Pearson distance. Theorem 4.9 bounds optimal-policy regret in a finite discounted MDP when the coverage distribution dominates the compared policies' transition distributions.",
+      "overlap": "Pearson reward comparison, invariance, and regret control are known.",
+      "limitation": "The theorem compares two supplied canonicalized rewards. It is not a safety-feasibility threshold for a whole raw-correlation reward set nor a baseline-constrained minimax-regret solution."
+    },
+    {
+      "id": "DARD_ICLR2022",
+      "title": "Dynamics-Aware Comparison of Learned Reward Functions",
+      "authors": "Blake Wulfe; Ashwin Balakrishna; Logan Ellis; Jean Mercat; Rowan McAllister; Adrien Gaidon",
+      "publication": "ICLR 2022",
+      "urls": [
+        "https://arxiv.org/html/2201.10081",
+        "https://arxiv.org/pdf/2201.10081"
+      ],
+      "read_scope": "Dynamics-aware canonicalization definition; Appendix shaping-invariance and pseudometric results; discussion of transition-model errors.",
+      "verified_result": "DARD uses transition dynamics in reward canonicalization and Pearson comparison, avoiding evaluations of unrealistic transitions. The appendix verifies shaping invariance and the pseudometric property.",
+      "overlap": "Dynamics-aware reward comparison and learned-transition implementation are established.",
+      "limitation": "DARD is not the weighted-minimum-norm projection in general. The read results do not supply raw-correlation safe-improvement feasibility or constrained regret price. Learned transition errors can change comparisons, so approximation is not a free certificate."
+    },
+    {
+      "id": "MRI_ICML2026",
+      "title": "Maximin Relative Improvement: Fair Learning as a Bargaining Problem",
+      "authors": "Jiwoo Han; Moulinath Banerjee; Yuekai Sun",
+      "publication": "ICML 2026",
+      "version_read": "arXiv 2602.04155v2, 2026-06-16",
+      "urls": [
+        "https://proceedings.mlr.press/v306/han26a.html",
+        "https://arxiv.org/html/2602.04155v2"
+      ],
+      "read_scope": "Section 3.3; Theorems 4.1 and 5.4.",
+      "verified_result": "The work explicitly contrasts absolute minimax regret with baseline-safe relative improvement. Maximin relative gain guarantees no group worsens from baseline. Its statistical result uses uniform risk concentration and a positive denominator margin.",
+      "exact_overlap": "The general observation that minimax regret may harm a group relative to baseline is already established.",
+      "distinction": "Its objective normalizes each scenario's gain by attainable baseline improvement. Our candidate retains absolute robust-value regret and adds no-harm as a constraint.",
+      "comparator": "Include maximin relative improvement when denominators are positive; specify treatment of zero attainable improvement rather than silently dividing by zero."
+    },
+    {
+      "id": "SAFE_BASELINE_NIPS2016",
+      "title": "Safe Policy Improvement by Minimizing Robust Baseline Regret",
+      "authors": "Marek Petrik; Mohammad Ghavamzadeh; Yinlam Chow",
+      "publication": "NIPS 2016",
+      "urls": [
+        "https://papers.nips.cc/paper/2016/file/9a3d458322d70046f63dfd8b0153ece4-Paper.pdf"
+      ],
+      "read_scope": "Definition 2; robust baseline-regret objective; Theorems 3 and 5.",
+      "verified_result": "With transition ambiguity, the method maximizes worst-case value improvement over a baseline evaluated under the SAME model. Baseline feasibility yields safety; the paper provides complexity and loss results.",
+      "overlap": "Robust no-harm improvement and joint treatment of candidate/baseline uncertainty are established.",
+      "distinction": "Its regret is against a fixed baseline, not the r-specific optimal robust value B_r. It does not directly give the correlation-specific safe-price identity.",
+      "comparator": "Robust baseline improvement is a meaningful established comparator. It need not solve our different regret tradeoff to remain strong."
+    },
+    {
+      "id": "MRO_COLT2022",
+      "title": "Minimax Regret Optimization for Robust Machine Learning under Distribution Shift",
+      "authors": "Alekh Agarwal; Tong Zhang",
+      "publication": "COLT 2022, PMLR 178",
+      "urls": [
+        "https://proceedings.mlr.press/v178/agarwal22b.html",
+        "https://proceedings.mlr.press/v178/agarwal22b/agarwal22b.pdf"
+      ],
+      "read_scope": "Objective; Theorem 2; fast-rate Theorem 4.",
+      "verified_result": "Known distribution weights, bounded losses and complexity conditions permit empirical minimax-regret generalization bounds; stronger convex squared-loss conditions give faster rates.",
+      "overlap": "Adding uniform concentration bounds to a known feasible class is established statistical machinery.",
+      "limitation": "An unknown, data-dependent occupancy safety set and an estimated viability threshold are not automatically covered. Conversely, a generic union-bound-plus-margin substitution alone is not a strong new statistical contribution."
+    }
+  ],
+  "contribution_ledger": [
+    {
+      "claim": "Exact robust improvement F_r",
+      "status": "prior",
+      "source": "LIU_ICLR2026"
+    },
+    {
+      "claim": "Zero-no-harm SOC cone",
+      "status": "prior_equivalent",
+      "source": "ORPO_ICLR2025",
+      "note": "Equivalence is our algebraic comparison of existing formulas."
+    },
+    {
+      "claim": "Weighted projection removes reward components immaterial to policy ordering",
+      "status": "prior",
+      "source": "STARC_ICLR2024; GOODHART_ICLR2024"
+    },
+    {
+      "claim": "Regret minimization can hurt baseline performance",
+      "status": "prior",
+      "source": "MRI_ICML2026"
+    },
+    {
+      "claim": "Full-support MDP iff threshold rcrit=sqrt(1-c^2)",
+      "status": "current_team_result_not_found_as_direct_theorem_in_read_sources",
+      "note": "A short consequence of the known geometric ingredients can still resolve ORPO's concrete feasibility question. Do not claim a new projection technique."
+    },
+    {
+      "claim": "Exact local chi-square robust-gain curve",
+      "status": "current_team_result_requiring_scope_and_feasibility_check",
+      "note": "The formula is an optimization consequence of the threshold geometry; strongest value is as a useful exact corollary, not a standalone new algorithm."
+    },
+    {
+      "claim": "Constrained interval-regret endpoint reduction and exact price",
+      "status": "current_team_result_requires_independent_full_proof",
+      "note": "Neither generic no-harm principle nor existing fixed-r optimization is a direct duplicate. Keep unrestricted comparison B_r explicit."
+    },
+    {
+      "claim": "Learnable finite-data threshold/safe-regret certificate",
+      "status": "not_yet_established",
+      "note": "Known concentration, projection perturbation, or robust baseline methods must be compared under the same observations. Do not claim sample advantage without proof."
+    }
+  ],
+  "technical_guards": [
+    "The r=rcrit boundary and c=0 or c=1 degeneracies need separate statements. Strictly below and above the threshold are not a complete equality-case theorem.",
+    "The local trust-region optimizer must satisfy nonnegativity of occupancy; beta cannot exceed the projected direction's feasible radius.",
+    "A full-support reference is an assumption. At boundary references the tangent cone need not equal the flow nullspace, so a linear-subspace formula may fail.",
+    "Known transition dynamics, known q and known proxy normalization are distinct from learned quantities.",
+    "For expected state-action reward, c^2=min_phi E_q[(Rproxy-E^T phi)^2]. Replacing conditional next-state expectation by one sampled next state inside the square adds conditional transition variance. This is the familiar double-sampling/Bellman-residual issue, not an automatically valid estimator.",
+    "Canonicalized-reward correlation and raw reference-weighted correlation are different uncertainty assumptions. Do not silently replace the latter with the former.",
+    "A safe benchmark B_r changes the regret question. Report whether each oracle comparison is unrestricted or safe-restricted.",
+    "Do not assume the endpoint reduction applies to arbitrary fixed policies, arbitrary candidate sets, or normalized relative-improvement objectives without proof."
+  ],
+  "bounded_research_plan": {
+    "working_title": "When can correlated reward proxies support safe improvement, and what regret does safety cost?",
+    "two_week_proof_gate": [
+      "Produce one coherent theorem: full-support attainability including equality/degeneracies; constrained endpoint reduction; exact safe price with a genuine MDP sharp example.",
+      "Write theorem-by-theorem reductions to ORPO, STARC and Goodhart. Identify which proposition is new as stated and which is an explicit corollary; request external or independent mathematical review.",
+      "Choose one finite-data setting and one operational output: a valid decision to improve or stay with baseline, with a stated positive safety margin and full interaction accounting. Compare to the exact ORPO-equivalent safety criterion and a shared-data model plug-in.",
+      "Check whether the new characterization predicts no-improvement regions and safe-regret transitions in pre-specified MDP families beyond the constructing example. This is theorem validation, not a substitute for novel analysis."
+    ],
+    "three_month_scope": "Tabular exact geometry plus one finite-data theorem and limited simulated-control validation is plausible. Simultaneous deep-RL convergence, learned reward-model calibration and high-dimensional occupancy certification would exceed a prudent three-month scope.",
+    "retain_if": "The exact characterization/price theorem survives and yields an operational diagnostic or estimator with a nontrivial stated guarantee. A new theorem can remain a contribution even when an optimizer given that theorem matches it.",
+    "narrow_or_stop_if": "A primary theorem with the same raw-correlation uncertainty and reference assumptions already supplies the full characterization and price, or the claimed finite-data component reduces entirely to existing bounds without any new structural conclusion. Failure of one heuristic allocation is not such a proof.",
+    "publication_status": "A defensible research direction under development; no claim of completed or accepted top-conference contribution."
+  }
+}

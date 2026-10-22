@@ -1,0 +1,136 @@
+{
+  "candidate_id": "C3_critic_derivative_reliability",
+  "screen_date": "2026-10-13",
+  "title_ko": "근사 critic의 정책 미분 오차와 실제 정책 학습",
+  "decision": "not_selected_as_currently_formulated",
+  "priority": "reserve_only_if_a_new_theorem_survives_the_first_three_days",
+  "executive_conclusion_ko": "현재 형태로는 추천하지 않는다. critic 값 오차보다 정책에 중요한 오차를 줄인다는 발상, 정책 미분의 Bellman 방정식을 학습한다는 방법, bootstrap 정도를 조절한다는 방법은 각각 기존 원문에 포함된다. 최신 functional critic의 학습된 정책 입력 표현에서 미분 신뢰성을 다루는 좁은 질문은 남지만, 아직 새로운 정리나 실용적 이득을 확보하지 못했다.",
+  "concrete_question_ko": "정책이 계속 바뀌고 critic 표현이 잘못 지정되었을 때, 관측 전이로 학습한 정책 미분 critic의 오차를 유한 표본에서 통제하면서 실제 actor의 개선을 보장할 수 있는가? 정확한 dynamics Jacobian, 참 gradient, 모든 정책에 대한 정확한 특징 표현을 학습 입력으로 사용하지 않는다.",
+  "novelty_status": {
+    "confirmed_gap": false,
+    "rejected_generic_versions": [
+      "값 MSE 대신 정책 개선에 중요한 critic 오차를 최적화한다: Decision-Aware Actor-Critic과 중복.",
+      "정책 gradient에 필요한 투영만 잘 추정한다: compatible actor-critic 계열과 중복.",
+      "Q의 정책 미분을 별도 Bellman critic으로 학습한다: Tosatto et al. ICML 2022와 중복.",
+      "n-step 또는 lambda로 gradient critic의 bootstrap 편향과 분산을 조절한다: 같은 ICML 2022 논문에서 이미 다룸.",
+      "critic에 미분 손실을 추가한다: Sobolev RL과의 구체적 차이 없이는 부족.",
+      "critic 업데이트 수를 늘리거나 줄인다: 그 자체로는 새로운 이론 질문이 아님."
+    ],
+    "remaining_difference_required_ko": "고정 정책/고정 선형 특징의 gradient-critic 오차 정리를 반복하지 않고, 움직이는 actor와 학습된 표현에서 무엇을 추가로 식별·학습할 수 있는지 보여야 한다. 이는 아직 해결한 차이가 아니라 통과해야 할 조건이다.",
+    "not_a_paper_error_claim": "Functional Critic Theorem 3.2는 gradient bias b(theta)를 남긴다. 작은 value error만으로 정확한 derivative를 보장했다고 해석하거나 그 정리를 반박했다고 주장하지 않는다."
+  },
+  "primary_sources": [
+    {
+      "title": "Functional Critic Modeling for Provably Convergent Off-Policy Actor-Critic",
+      "authors": "Qinxun Bai, Yuxuan Han, Wei Xu, Zhengyuan Zhou",
+      "date_status": "arXiv v2 2025-10-14; ICLR 2026 submission record found, acceptance not independently verified",
+      "url": "https://arxiv.org/html/2509.22964v2",
+      "submission_url": "https://openreview.net/forum?id=t2Bvr3nL1V",
+      "read_sections": "Sections 2, 3.1, 3.2, 4; Assumptions 1-6; Theorems 3.1-3.2",
+      "assumptions_ko": "유한 상태·행동, 고정 ergodic behavior policy, 정책 의존 선형 특징의 유계성과 정칙성, Gram 비퇴화 및 ridge, regularized critic 해의 Lipschitz 이동을 가정한다. 한 계수 벡터의 모든 정책에 대한 value 근사 가정도 사용한다.",
+      "closest_result_ko": "Theorem 3.1은 움직이는 critic 해의 추적 오차를 다룬다. Theorem 3.2의 actor 정상성 근방에는 gradient bias b(theta)가 명시적으로 남는다. actor-target critic 간 엄격한 두 시간척도는 피하지만 critic/target critic 학습률 조건은 존재한다.",
+      "overlap_and_limit_ko": "정책 입력 critic과 실제 actor 업데이트 연결은 이미 제시되었다. 학습된 neural 정책 encoder의 미분 편향을 유한 표본으로 통제하는 결과로 읽어서는 안 된다. 이 차이를 메우겠다는 선언만으로 새 기여가 되지는 않는다."
+    },
+    {
+      "title": "A Temporal-Difference Approach to Policy Gradient Estimation",
+      "authors": "Samuele Tosatto, Andrew Patterson, Martha White, A. Rupam Mahmood",
+      "date_status": "ICML 2022; PMLR 162",
+      "url": "https://proceedings.mlr.press/v162/tosatto22a.html",
+      "full_text_url": "https://proceedings.mlr.press/v162/tosatto22a/tosatto22a.pdf",
+      "read_sections": "Gradient Bellman equation; Theorems 1-2; Lemma 2; Section 6",
+      "assumptions_ko": "선형 value/gradient 특징과 TD 고정점의 안정성·조건수를 사용한다. 완전한 무편향 정리는 공유 특징의 모든 정책에 대한 value realizability와 관련 역행렬 조건을 요구한다.",
+      "closest_result_ko": "Theorem 1은 gradient critic의 오차를 gradient 표현 오차와 value 표현 오차로 분해한다. Theorem 2는 완전 특징 조건에서 정확성을 보인다. gradient Bellman TD와 n-step/lambda bootstrap 조절까지 이미 제안한다.",
+      "overlap_and_limit_ko": "이번 후보의 가장 강한 선행이다. 정책 미분 head 추가나 gradient residual 제어만 제안하는 것은 새 방법으로 인정하기 어렵다. TDRC-Gamma와 LSTD-Gamma가 필수 비교 대상이다."
+    },
+    {
+      "title": "Decision-Aware Actor-Critic with Function Approximation and Theoretical Guarantees",
+      "authors": "Sharan Vaswani, Amirreza Kazemi, Reza Babanezhad, Nicolas Le Roux",
+      "date_status": "NeurIPS 2023",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/d18d208fa9c333483e5724ade7beff0f-Paper-Conference.pdf",
+      "read_sections": "Propositions 1-3 and actor/critic objective construction",
+      "assumptions_ko": "mirror 함수의 곡률과 actor 목적의 상대적 smoothness, convergence 부분에서는 PL 등 별도 조건을 사용한다. 임의의 나쁜 critic에 대한 무조건 개선 보장은 아니다.",
+      "closest_result_ko": "정책 개선 하한에서 actor와 critic 목적을 함께 구성하고 gradient 근사 오차를 정책 개선에 연결한다. 오차가 충분히 작을 때 개선하는 조건과 근방 수렴 결과가 있다.",
+      "overlap_and_limit_ko": "critic MSE가 실제 행동 선택과 불일치한다는 문제 설정 및 decision-focused 손실은 이미 핵심 기여다. 새로운 loss 가중치를 붙이는 정도는 차별점이 약하다."
+    },
+    {
+      "title": "Non-Asymptotic Analysis for Single-Loop (Natural) Actor-Critic with Compatible Function Approximation",
+      "authors": "Yudan Wang, Yue Wang, Yi Zhou, Shaofeng Zou",
+      "date_status": "ICML 2024; PMLR 235",
+      "url": "https://proceedings.mlr.press/v235/wang24by.html",
+      "full_text_url": "https://arxiv.org/html/2406.01762v1",
+      "read_sections": "Compatible features; Proposition 4; Theorem 1 and NAC result",
+      "assumptions_ko": "평균 보상, score-compatible 특징, 균일 ergodicity, 정칙성 및 Gram/Fisher 비퇴화 조건을 둔다. single-loop이지만 두 시간척도를 사용한다.",
+      "closest_result_ko": "k-step TD와 compatible 특징을 통해 일반적인 critic 함수 근사 오차 항을 제거하는 AC 분석을 제시한다. NAC 결과에는 actor 표현 오차가 남는다.",
+      "overlap_and_limit_ko": "전체 Q 정확도보다 정책 gradient에 필요한 성분을 학습한다는 방향에 강한 선행이다. 새로운 feature-learning 문제와 구분해야 한다."
+    },
+    {
+      "title": "First-order Sobolev Reinforcement Learning",
+      "authors": "Fabian Schramm, Nicolas Perrin-Gilbert, Justin Carpentier",
+      "date_status": "arXiv v1 2025-11-24; submission record found, accepted venue not verified",
+      "url": "https://arxiv.org/html/2511.19165v1",
+      "read_sections": "Differentiable deterministic transition formulation; Sobolev Bellman critic construction; experiments",
+      "assumptions_ko": "미분 가능한 deterministic transition과 reward를 사용하여 상태·행동 미분 Bellman target을 구성한다.",
+      "closest_result_ko": "critic의 값과 상태·행동 미분을 함께 학습하는 Sobolev 손실을 DDPG/SAC 유형에 연결한다.",
+      "overlap_and_limit_ko": "정책 파라미터 미분 critic과 동일한 객체는 아니다. 그러나 미분 손실을 추가한다는 넓은 주장은 겹친다. 알려진 dynamics derivative를 쓰는 결과를 일반 model-free stochastic 환경의 보장으로 확대하지 않는다."
+    },
+    {
+      "title": "Actor-Critics Can Achieve Optimal Sample Efficiency",
+      "authors": "Kevin Tan, Wei Fan, Yuting Wei",
+      "date_status": "ICML 2025; PMLR 267",
+      "url": "https://proceedings.mlr.press/v267/tan25c.html",
+      "full_text_url": "https://arxiv.org/html/2505.03710v1",
+      "read_sections": "Realizability/completeness assumptions; DOUHUA and NORA guarantees",
+      "assumptions_ko": "유한 horizon, 최적 Q realizability, Bellman backup에 대한 generalized completeness, Bellman eluder complexity 등 구조를 사용한다.",
+      "closest_result_ko": "optimism과 정책 업데이트 설계를 통해 actor-critic의 표본 효율 보장을 다룬다.",
+      "overlap_and_limit_ko": "최근의 강한 이론 비교점이지만 학습된 neural critic의 일반 misspecification을 해결한 정리는 아니다. 해당 가정을 없앴다는 주장은 그에 맞는 별도 하한·보장이 필요하다."
+    }
+  ],
+  "theorem_screen": {
+    "notation": "At fixed policy theta and direction u, Q solves (I-gamma P_theta)Q=r. D denotes the directional theta derivative. Let e0=(I-gamma P_theta)Qhat-r and e1=(I-gamma P_theta)D Qhat-gamma(D P_theta)Qhat.",
+    "elementary_bound": "||D Qhat-D Q||_inf <= ||e1||_inf/(1-gamma) + gamma*||D P_theta||_inf*||e0||_inf/(1-gamma)^2.",
+    "status": "Elementary resolvent identity; not a proposed new contribution. Closely related gradient-critic approximation bounds already exist in ICML 2022.",
+    "genuinely_new_result_required_ko": "상기 오차 항을 관측 자료와 계산 예산으로 통제하는 유한 표본 학습 결과가 필요하다. actor 이동과 표현 학습을 허용하면서도 coverage 또는 realizability 비용을 숨기지 않아야 한다. 단순 biased-SGD 결론으로 끝나면 탈락한다.",
+    "counterexample_scope": "Tiny value/Bellman residual can coexist with wrong functional derivative. This does not contradict Functional Critic Theorem 3.2, and correct occupancy-weighted policy gradients already handle the accompanying action-constant-error example."
+  },
+  "actual_learning_link": {
+    "necessary_outcome": "Fresh-seed actual policy-return learning curves and wrong-direction actor updates under equal transition AND optimizer-compute accounting.",
+    "insufficient_outcomes": ["critic MSE alone", "gradient cosine alone", "exact-dynamics oracle correction alone", "fixed-policy evaluation alone", "a hand-constructed counterexample alone"],
+    "strong_baselines": [
+      "TDRC-Gamma / LSTD-Gamma from Tosatto et al. 2022",
+      "compatible k-step actor-critic or natural actor-critic under their stated assumptions",
+      "Decision-Aware Actor-Critic",
+      "Functional Critic with the same policy encoder and data",
+      "standard actor-critic with equally tuned critic-to-actor update ratio and n-step/lambda targets"
+    ],
+    "fairness": "Additional derivative targets, critic heads, repeated minibatches, and hyperparameter searches count as compute. Report transition count and optimizer work separately; neither implies equal wall-clock cost. Exact MDP solutions are evaluation references only."
+  },
+  "two_week_falsification_if_reserve_is_reopened": {
+    "status": "Proposal only; no training run authorized or executed by this screen",
+    "days_1_to_3": "Write the claimed theorem beside ICML 2022 Theorems 1-2 and Functional Critic Theorem 3.2. Stop immediately if the difference is only a derivative head, a residual identity, lambda tuning, or a generic gradient-bias term.",
+    "days_4_to_7": "Only after novelty survives: small finite MDPs with controlled feature misspecification and coverage; compare learned value/gradient critics against compatible and TDRC-Gamma baselines. Keep exact references outside training. Freeze settings before outcome inspection.",
+    "days_8_to_14": "Only if learned gradients improve beyond those baselines: actual actor learning on two prespecified small MDP families, separate development and confirmation seeds, equal data and reported compute. Judge return AUC and finite-step policy changes, retaining all failed and low-coverage settings.",
+    "stop_criteria": [
+      "Closest existing gradient-critic theorem already proves the proposed difference.",
+      "Correction requires true gradients, a known model Jacobian, or a representation oracle unavailable to baselines.",
+      "Coverage constants make the promised bound vacuous in the intended regime.",
+      "Only fixed-policy diagnostics improve; actual policy learning does not.",
+      "Any apparent gain disappears against compatible AC, TDRC-Gamma, or equally tuned n-step/UTD baselines.",
+      "Only a favorable seed or hand-selected misspecification produces improvement."
+    ],
+    "gate_note": "No success threshold was retrofitted to existing results. A numerical practical-effect gate must be frozen before any new learning experiment. Existing failed research gates remain unchanged."
+  },
+  "three_month_feasibility": {
+    "assessment": "Low unless the first three days expose a precise theorem difference; do not allocate a full three-month project now.",
+    "credible_scope_if_survives": "One restricted misspecified function class, a matching limitation example, finite-sample actor-learning theorem, and one modest continuous-control validation.",
+    "uncredible_scope": "General nonlinear learned-feature convergence under arbitrary off-policy coverage plus broad robot benchmarks in three months.",
+    "hardware": "The user has described four 24GB GPUs, but remote availability was not accessed or verified. Literature screening and the elementary probe require CPU only."
+  },
+  "prior_research_boundary": "This is not a renamed GRPO subgroup/optimizer variance project and does not reopen the closed directional-certificate, toy query-policy, or UAV sensor-bypass claims.",
+  "minimal_probe": {
+    "source": "critic_derivative_probe.py",
+    "result": "critic_derivative_probe_results.json",
+    "status": "20 arithmetic checks passed",
+    "result_ko": "값·Bellman 오차 상한이 epsilon에 따라 감소해도 functional gradient는 -1.5, 참 gradient는 +2.5이다. 그러나 올바른 occupancy policy gradient도 +2.5이므로 이 반례는 새로운 보정법의 필요성을 입증하지 않는다."
+  },
+  "files_modified_elsewhere": []
+}

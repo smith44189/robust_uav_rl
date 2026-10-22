@@ -1,0 +1,55 @@
+{
+  "date": "2026-10-13",
+  "status_at_creation": "fixed_before_new_draws",
+  "scope": "Known 2-state orthogonal-rotation family; only theta unknown. Fixed-gain goal, not eta-safe-optimal regret.",
+  "theta_simulator_and_evaluation": [
+    -0.1,
+    -0.05,
+    0,
+    0.05,
+    0.1
+  ],
+  "known_theta_range": [
+    -0.1,
+    0.1
+  ],
+  "seeds": 64,
+  "seed_base": 27423000,
+  "checkpoints": [
+    {
+      "eta_bounded": 1e-06,
+      "per_row_m": 253676,
+      "total_used_prefix_transitions": 1014704
+    },
+    {
+      "eta_bounded": 4e-06,
+      "per_row_m": 63419,
+      "total_used_prefix_transitions": 253676
+    },
+    {
+      "eta_bounded": 1.6e-05,
+      "per_row_m": 15855,
+      "total_used_prefix_transitions": 63420
+    }
+  ],
+  "methods": [
+    "reference",
+    "no_data_axis_zero",
+    "estimated_axis"
+  ],
+  "alpha_runwise": 0.05,
+  "alpha_per_checkpoint": 0.016666666666666666,
+  "fixed_high_gain": 0.01,
+  "evaluation_tolerance": 1e-10,
+  "known_reference_occupancy": ".25 on all4 rows, analytically constant across family, does not reveal theta",
+  "known_proxy": "2v, fixed across alltheta; reward affine .5+.2Z so[0,1] bounded with prescribed moments",
+  "fixed_core_sha256": "28f9a9ca764d01b1b6469ca2ca626d6060a2d9c6368b93a1d20cf40560f431bd",
+  "fixed_proof_sha256": "87d4a5af293108013c0963e9cdbc2fe0104973951fb7dc4468ad08b873dcb5e6",
+  "sampler": "IID uniforms for four rows, SeedSequence([seed,case_index,row]); actual successor1 versus Ptrue; raw little packed NPZ preserved.",
+  "inference": "phat from four observed count rows, k-weighted contrast, arcsinclip to[-.1,.1], proposed axis occupancy -> stationarypolicy. TrueP notpassed.",
+  "evaluation": "Execute selected stationary policy under true P and solve its actual discounted occupancy; no proposed-occupancy oracle substitution.",
+  "confidence_scope": "Union3 plannedeta checkpoints of one theta-seed; not joint95overall320runs.",
+  "resource_reporting": "Each run generatesmaximum plannedm; prefix costs and logicalcharges explicit. No earlystopping.",
+  "interpretation": "Test O(eta^-1) sufficient bound for fixedgain only. No matchinglowerbound, no optimalrate, no fullregret comparison with normal-uncertainty task.",
+  "no_tuning": "Cases/seeds/costs/error/constants fixedbefore newdraw; revisedrules requireseparaterun."
+}

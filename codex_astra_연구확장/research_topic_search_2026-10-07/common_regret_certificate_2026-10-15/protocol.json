@@ -1,0 +1,24 @@
+{
+  "date": "2026-10-15",
+  "question": "Known-model, full-comparator common-reward regret with same-eta baseline safety and a computable optimization gap",
+  "method": "Attainable reward sphere cover, full MDP LP supports, sampled-safety master relaxation, exact full-interval safety evaluation and occupancy radial repair",
+  "effective_direction_cover": "Normalized integer cube boundary; analytic angular cover bound. Rank one uses both signs exactly.",
+  "refinements": [
+    {"cube_resolution": 1, "correlation_segments": 1},
+    {"cube_resolution": 2, "correlation_segments": 2},
+    {"cube_resolution": 4, "correlation_segments": 4},
+    {"cube_resolution": 8, "correlation_segments": 8}
+  ],
+  "eta": 0.05,
+  "target_optimization_gap": 0.05,
+  "max_refinement_levels": 4,
+  "cases": ["existing_bandit", "balanced", "weak_action_dynamics", "rare_visits", "long_horizon"],
+  "bandit_correlation_interval": [0.38461538461538464, 0.8],
+  "other_correlation_interval": [0.1, 0.9],
+  "audit_comparator": "Enumerate all deterministic occupancies only AFTER candidate computation, for an independent exact-form regret check; never passed to the certificate optimizer",
+  "numeric_scope": "Float64 with LP dual residual corrections and explicit guards; not directed-rounding or formal machine verification",
+  "sample_or_runtime_advantage_claim": false,
+  "known_model": true,
+  "environment_observations": 0,
+  "neural_training": false
+}

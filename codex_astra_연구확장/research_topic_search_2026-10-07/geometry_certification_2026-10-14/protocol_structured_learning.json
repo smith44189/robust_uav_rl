@@ -1,0 +1,25 @@
+{
+  "date": "2026-10-14",
+  "learner": {
+    "eta": 0.003,
+    "performance_epsilon": 0.02,
+    "alpha_per_checkpoint": 0.016666666666666666,
+    "correlation_grid_points": 129,
+    "confidence_cells": 8,
+    "candidate_budget_fractions": [0.25, 0.5, 0.75, 0.9, 1.0, 1.1, 1.25]
+  },
+  "row_budgets": [4096, 32768, 262144],
+  "seeds": 8,
+  "seed_base": 27465000,
+  "true_thetas_sampling_evaluation_only": [-0.1, -0.05, 0.0, 0.05, 0.1],
+  "methods": ["reference", "nominal_max_ray", "nominal_half", "nominal_full", "geometry_certified"],
+  "stopping_rule": "Stop generating new research observations at the first planned checkpoint whose SELECTED policy has a joint finite-model-set certificate. Never stop from a true-model score. Otherwise continue to the final checkpoint.",
+  "confidence_scope": "Hoeffding contrast model confidence, alpha=.05/3 at three prespecified row counts. Joint1-alpha_run=.95 over checkpoints of ONEtheta-seed run, not over40runs. Uniform in all policies selected from the data.",
+  "bounded_reward_scale": 0.2,
+  "known_structure": "Only the public two-state one-angle orientation family; fixedq=.25 is known and does not reveal theta. Global changing-q theorem not implemented here.",
+  "sampling": "Four independent IID Bernoulli successor streams; incrementally generated actual prefixes, packed raw bits saved. No multinomial/binomial sufficient-statistic simulation shortcut.",
+  "baselines": "All methods share every actually acquired prefix. Each baseline receives exactly the selected method's observations at stopping; its own finite certificates also recorded.",
+  "no_neural_or_GPU_training": true,
+  "gaussian_intervals_used": false,
+  "numerical_scope": "Analytic model-interval enclosures, LP primal-dual inequalities and explicit fullr-grid error in float64; not a formal directed-rounding proof or exact optimal-value claim."
+}

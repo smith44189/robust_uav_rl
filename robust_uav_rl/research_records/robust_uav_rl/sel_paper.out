@@ -1,0 +1,57 @@
+pybullet build time: Jan 29 2025 23:16:28
+/home/user/Minsuk/gym-pybullet-drones/gym_pybullet_drones/envs/BaseAviary.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+[INFO] BaseAviary.__init__() loaded parameters from the drone's .urdf:
+[INFO] m 0.027000, L 0.039700,
+[INFO] ixx 0.000014, iyy 0.000014, izz 0.000022,
+[INFO] kf 3.160000e-10, km 7.940000e-12,
+[INFO] t2w 2.250000, max_speed_kmh 30.000000,
+[INFO] gnd_eff_coeff 11.368590, prop_radius 0.023135,
+[INFO] drag_xy_coeff 0.000001, drag_z_coeff 0.000001,
+[INFO] dw_coeff_1 2267.180000, dw_coeff_2 0.160000, dw_coeff_3 -0.110000
+/home/user/anaconda3/envs/drones/lib/python3.10/site-packages/gymnasium/spaces/box.py:235: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/home/user/anaconda3/envs/drones/lib/python3.10/site-packages/gymnasium/spaces/box.py:305: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+[sweep] 10개 체크포인트 × 3조건 × 20에피소드
+
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/p_true/checkpoints/rddpg_asym_ep1000.pt  (it=165183)
+  logs/p_true/checkpoints/rddpg_asym_ep1000.pt                 crash평균= 13.3%  cost평균=  44.59  (random 20%/clean 10%/drift 10%)
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/p_true/checkpoints/rddpg_asym_ep1500.pt  (it=275367)
+  logs/p_true/checkpoints/rddpg_asym_ep1500.pt                 crash평균= 10.0%  cost평균=  43.06  (random 20%/clean 5%/drift 5%)
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/p_true/checkpoints/rddpg_asym_ep2000.pt  (it=384494)
+  logs/p_true/checkpoints/rddpg_asym_ep2000.pt                 crash평균= 30.0%  cost평균=  54.45  (random 30%/clean 30%/drift 30%)
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/p_true/checkpoints/rddpg_asym_ep500.pt  (it=59214)
+  logs/p_true/checkpoints/rddpg_asym_ep500.pt                  crash평균= 26.7%  cost평균= 105.82  (random 20%/clean 15%/drift 45%)
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/p_true/checkpoints/rddpg_asym_final.pt  (it=384494)
+  logs/p_true/checkpoints/rddpg_asym_final.pt                  crash평균= 30.0%  cost평균=  54.45  (random 30%/clean 30%/drift 30%)
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/p_td3/checkpoints/td3_ep1000.pt  (it=170369)
+  logs/p_td3/checkpoints/td3_ep1000.pt                         crash평균= 36.7%  cost평균=  84.64  (random 40%/clean 30%/drift 40%)
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/p_td3/checkpoints/td3_ep1500.pt  (it=273227)
+  logs/p_td3/checkpoints/td3_ep1500.pt                         crash평균= 45.0%  cost평균= 122.73  (random 50%/clean 45%/drift 40%)
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/p_td3/checkpoints/td3_ep2000.pt  (it=382828)
+  logs/p_td3/checkpoints/td3_ep2000.pt                         crash평균= 15.0%  cost평균=  51.74  (random 10%/clean 20%/drift 15%)
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/p_td3/checkpoints/td3_ep500.pt  (it=63345)
+  logs/p_td3/checkpoints/td3_ep500.pt                          crash평균= 25.0%  cost평균=  58.99  (random 35%/clean 15%/drift 25%)
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/p_td3/checkpoints/td3_final.pt  (it=382828)
+  logs/p_td3/checkpoints/td3_final.pt                          crash평균= 15.0%  cost평균=  51.74  (random 10%/clean 20%/drift 15%)
+
+==========================================================================================
+★ 모델별 최선 체크포인트
+==========================================================================================
+  p_true                 → rddpg_asym_ep1500.pt     crash평균= 10.0%  cost평균=  43.06
+                           저장: logs/p_true/checkpoints/selected.pt
+  p_td3                  → td3_ep2000.pt            crash평균= 15.0%  cost평균=  51.74
+                           저장: logs/p_td3/checkpoints/selected.pt
+==========================================================================================
+주의: 이 선택에 쓴 seed와 다른 seed로 최종 평가(evaluation_matrix)를 돌려야 선택 편향이 없다.

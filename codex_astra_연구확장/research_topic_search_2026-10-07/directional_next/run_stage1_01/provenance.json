@@ -1,0 +1,55 @@
+{
+  "started_utc": "2026-10-12T08:06:31.781055+00:00",
+  "source_hashes": {
+    "model.py": "6abb1a7114afd4eee25c8f5c58de57cb5e7198407959ef8b12dd401b48aea337",
+    "sampler.py": "2909638cee0acaaedc0877cb8fb77f18100b66eb7f6ffde403f2698b208f848d",
+    "reference.py": "8717f2cda1a06b43e25bc9d3b646595ca911ea0c236b24fc010e1fa308c9069c",
+    "risk.py": "d61ca54f1fb3298a917547dbb68a9e843e92298f38c662e444b8ba1239a3c74b",
+    "confidence.py": "460c119dc323069e3378784c56082e89dfe8c313d1a23dff7b6222016926923d",
+    "methods.py": "d8044c7c649a4c8171b462f31e8f9ef54edbd8141520c0bc37e3c87b6c4a2e50",
+    "evaluation.py": "045a3bbb61efc5b9559404f29fcc316fd14534dd555ff6f3cbde105b2c650250",
+    "run_stage1.py": "b3d21ddb7ac7c205436fb507aceaaf2f09f7088883e3288795f4e8e0d69c95b9",
+    "protocol_stage1_2026-10-12.json": "19bfb245c8034579ec054eed857eeebdb07004bf4661fe91a5dd96d8d5303c29"
+  },
+  "protocol": {
+    "date": "2026-10-12",
+    "stage": "First implementation and development comparison, not 64-seed confirmation",
+    "frozen_before_sampling": true,
+    "conditions": [
+      "positive_boundary",
+      "conflicting_boundary"
+    ],
+    "epsilons": [
+      0.03,
+      0.01,
+      0.003
+    ],
+    "tasks": 4,
+    "tail_count": 2,
+    "seeds": 8,
+    "seed_base": 26101201,
+    "methods": [
+      "uniform_functional",
+      "lookahead_functional",
+      "tail_identification_first",
+      "oracle_tail_known",
+      "uniform_subset_sum",
+      "portfolio_independent"
+    ],
+    "initial_samples_per_task": 256,
+    "maximum_batch": 1024,
+    "max_total_samples": 1000000,
+    "delta": 0.05,
+    "portfolio_quantum": 4096,
+    "workers": 4,
+    "environment": "Exact original H4 two-state/two-action dynamics at theta=0, three genuine action transitions per rollout. Same offsets and known score baseline. No training or new environment family.",
+    "single_method_stream": "namespace=0, SeedSequence([seed,task]); original five methods share per-task prefixes only for paired comparison. No true mean or gradient passed to feasible methods.",
+    "portfolio": "Independent namespaces1/2 for uniform-subset and tail-ID branches. Delta/2 per branch. Both initial batches paid before any winner check. Alternate equal4096 charged-rollout turns; each internal batch is checked and truncated to remaining global budget. All branch costs included.",
+    "confidence": "Original bounded Hoeffding plus all-integer-count union. Coordinate event uses delta/2 each for means and scores. Equal-count direct-subset event uses delta/2 for means and delta/2 for C(N,k) aggregate streams. No joint guarantee across compared methods, cases or seeds.",
+    "uniform_subset_scope": "Equal task counts and independent task streams only. Unequal counts are rejected. Adaptive methods use coordinate confidence boxes, not the uniform aggregate radius.",
+    "oracle": "True tail membership explicitly supplied only to the privileged diagnostic oracle. It is not a deployable or optimal statistical oracle.",
+    "costs": "Per-method charged logical rollouts and3*rollouts action transitions, branch counts, actual unique cache generation,4096 read-ahead, computational elapsed time. Censored runs included in restricted means; budget is not reported as a successful stopping cost.",
+    "endpoints": "Certificate rates, restricted mean and charged median/IQR, censored count, false certificate, any observed confidence violations, never-identified-tail certification, portfolio branch winner and trace.",
+    "limitations": "8 development seeds,6 existing constructed conditions, fixed policy/direction. Does not establish novelty, adaptive allocation superiority, actual finite-step improvement or neural RL sample efficiency. No confirmation data has been used."
+  }
+}

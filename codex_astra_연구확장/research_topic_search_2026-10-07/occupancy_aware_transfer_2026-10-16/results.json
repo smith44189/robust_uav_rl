@@ -1,0 +1,3346 @@
+{
+  "status": "completed",
+  "date": "2026-10-16",
+  "protocol": {
+    "date": "2026-10-16",
+    "frozen_before_certificate_runs": true,
+    "nominal_cases": [
+      "balanced",
+      "weak_action_dynamics",
+      "rare_visits",
+      "long_horizon"
+    ],
+    "source": "Existing four full 3-state 2-action MDP fixtures",
+    "relative_transition_radii": [
+      1e-05,
+      0.0001,
+      0.0005
+    ],
+    "model_class": "All row-stochastic P with (1-rho)Q <= P <= (1+rho)Q coordinatewise; all six action transition rows may vary",
+    "envelope_is": "Public supplied uncertainty class, not a statistically learned interval in this experiment",
+    "correlation_interval": [
+      0.1,
+      0.9
+    ],
+    "eta": 0.05,
+    "target_same_eta_excess": 0.05,
+    "cover_levels": [
+      {
+        "cube_resolution": 4,
+        "correlation_segments": 4
+      },
+      {
+        "cube_resolution": 8,
+        "correlation_segments": 8
+      }
+    ],
+    "stopping": "First certified gap <= target at fixed cover levels, otherwise report final level without success",
+    "independent_model_audit": {
+      "random_models_per_class": 12,
+      "boundary_models_per_class": 12,
+      "seed": 2026101616
+    },
+    "new_environment_observations": 0,
+    "comparison": "Previous global additive transfer on exactly the same supplied class, retaining only its maximum row L1 error and guaranteed q/variance floors",
+    "excluded_claims": [
+      "data-acquired narrow envelope",
+      "new generic Markov perturbation principle",
+      "efficient minimax learning rate",
+      "class validation by finitely sampled models",
+      "formal directed rounding"
+    ]
+  },
+  "source_hashes": {
+    "occupancy_aware_transfer_2026-10-16/relative_core.py": "2356ade5c44d370581975eeeef97a30726c8978cb01b78d96862445deb7c3fdd",
+    "occupancy_aware_transfer_2026-10-16/protocol.json": "bbcebb222079547c9eaadce6c1ecaf61f3d025b258582179622a334a5a6d1b88",
+    "occupancy_aware_transfer_2026-10-16/run_relative_certificates.py": "050110a2157964750965925849e07d53c20a75e17d1e3e09d306c8ccaae56d38",
+    "common_regret_certificate_2026-10-15/certificate_core.py": "729cc9e4bd1fb879f14132837eed8778835d04b60250d43697612c248c1bd31f",
+    "common_regret_certificate_2026-10-15/run_certificate.py": "fbea9e7489db9b281e1f7c0b0a43f43d358a5a9bc9ff7e0c5eb181e02940ca11",
+    "common_regret_learning_2026-10-16/general_transfer.py": "19ffeaab0979ddeaecd2b318d6988b522f0dfd47b442054713f1c323f4db16aa",
+    "reward_regret_learning_screen_2026-10-13/protocol_learning.json": "9fb7242d9fe0814df5ce0e77c02449e91835d4d5eda1b8a53d6516d30128c866"
+  },
+  "cases": [
+    {
+      "name": "balanced",
+      "nominal_q": [
+        0.2168141592920354,
+        0.2168141592920354,
+        0.16371681415929204,
+        0.16371681415929204,
+        0.11946902654867257,
+        0.11946902654867257
+      ],
+      "nominal_sigma": 0.88766884994146,
+      "discount": 0.8,
+      "nominal_radii": {
+        "whitened_occupancy_radius": 1.8285732525661882,
+        "residual_reference_radius": 1.530908273889166,
+        "residual_diameter": 2.5859930945717866,
+        "proxy_span": 1.7602046691463007,
+        "proxy_reference_radius": 0.9387583191214718,
+        "occupancy_coordinate_upper": [
+          0.6927272728365457,
+          0.3731635652095399,
+          0.5591216217386491,
+          0.32419196874284045,
+          0.4944000001182407,
+          0.3026444662974934
+        ],
+        "whitening_square_support_upper": 3.3436801363433415,
+        "whitening_jensen_upper": 2.602224662351682,
+        "residual_flow_upper": 2.1977257664352225,
+        "support_lp_calls_after_radii": 11
+      },
+      "classes": [
+        {
+          "relative_radius": 1e-05,
+          "envelope": {
+            "reset_edge_lower_ratio": 0.9999899999999999,
+            "reset_edge_upper_ratio": 1.0000099999999998,
+            "log_occupancy_ratio": 4.00000000011513e-05,
+            "occupancy_lower_ratio": 0.9999600007999881,
+            "occupancy_upper_ratio": 1.0000400008000119,
+            "max_row_l1": 8.000000000008e-06,
+            "model_class": "All stochastic kernels inside the coordinate envelope",
+            "shared_reset_support": true
+          },
+          "relative_transfer": {
+            "common_regret_error": 0.0003240230679599032,
+            "safety_error": 0.00022423127021651827,
+            "common_proxy_feature_error": 0.00018149715719791717,
+            "common_residual_feature_error": 0.0002684212776382609,
+            "safety_proxy_feature_error": 0.0001319238100570525,
+            "safety_residual_feature_error": 0.00018131726035197076,
+            "weighted_pair_displacement_error": 0.00014628878596571976,
+            "weighted_safety_displacement_error": 0.000113145192994678,
+            "log_occupancy_ratio": 4.00000000011513e-05,
+            "scope": "Uniform over every stationary policy and every stochastic kernel in the supplied envelope"
+          },
+          "previous_additive_transfer": {
+            "max_row_l1": 8.000000000008e-06,
+            "occupancy_l1_bound": 3.200000000003201e-05,
+            "common_regret_error": 0.00191849435481745,
+            "raw_safety_error": 0.00191849435481745,
+            "clipped_safety_error": 0.00191849435481745,
+            "proxy_feature_error": 0.00029477083294827597,
+            "residual_feature_error": 0.0018957137825920357,
+            "transfer_coefficient": 59.95294858798534,
+            "worst_coefficient_correlation": 0.15364696393715696,
+            "constants": {
+              "L_m": 1.4466085503585258,
+              "L_f": 5.061182230932166,
+              "L_v": 7.846645455306761,
+              "L_Bq": 38.996535113604445,
+              "L_A": 9.211588529624409,
+              "L_B": 59.241055705941854
+            },
+            "public_assumptions": {
+              "discount": 0.8,
+              "q_floor": 0.11946424788318442,
+              "raw_std_floor": 0.8876510967419933,
+              "raw_range": 2.5999999999999996,
+              "correlation_interval": [
+                0.1,
+                0.9
+              ],
+              "fixed_initial_distribution": true,
+              "fixed_reference_policy": true,
+              "fixed_raw_proxy": true,
+              "all_action_coordinates_full_reference_support": true,
+              "true_model_and_estimate_belong_to_public_class": true
+            }
+          },
+          "levels": [
+            {
+              "certified_safe": true,
+              "eta": 0.05,
+              "nominal_tight_tolerance": 0.04977576872978348,
+              "nominal_loose_tolerance": 0.050224231270216524,
+              "common_regret_transfer": 0.0003240230679599032,
+              "safety_transfer": 0.00022423127021651827,
+              "nominal_loose_lower": 1.2585178205223106,
+              "nominal_returned_regret_upper": 1.3042954675730263,
+              "true_same_eta_optimum_lower": 1.2581937974543507,
+              "true_policy_regret_upper": 1.3046194906409863,
+              "certified_excess": 0.046425693186635586,
+              "policy": [
+                0.4691843444023423,
+                0.5308156555976578,
+                0.4750918357484178,
+                0.5249081642515822,
+                0.5213229054816106,
+                0.4786770945183893
+              ],
+              "nominal_deployed_occupancy": [
+                0.19818534024465534,
+                0.22421865215007888,
+                0.1553624905577455,
+                0.17165321223369717,
+                0.1306332525620098,
+                0.11994705225181312
+              ],
+              "nominal_safety_loss": 0.049775768530803004,
+              "true_policy_safety_upper": 0.049999999801019525,
+              "cover": {
+                "residual_rank": 3,
+                "directions": 386,
+                "angle_nodes": 5,
+                "scenarios": 1930,
+                "cover_cos": 0.9842509842514764,
+                "residual_loss": 0.01574901574852361,
+                "angular_factor": 1.008177119615358,
+                "maximum_angle_gap": 0.2549005234592687
+              },
+              "loose_master": {
+                "objective": 1.258517821048256,
+                "dual_lower": 1.2585178205223106,
+                "dual_residual_correction": 8.604228440844963e-16,
+                "dual_sum_lambda": 0.999999999998,
+                "numerical_guard": 5.23425242980109e-10,
+                "primal_flow_residual": 1.7243151351209463e-15
+              },
+              "tight_master": {
+                "objective": 1.2589988934502119,
+                "dual_lower": 1.258998892924265,
+                "dual_residual_correction": 8.604228440844963e-16,
+                "dual_sum_lambda": 0.999999999998,
+                "numerical_guard": 5.23425242980109e-10,
+                "primal_flow_residual": 1.97758476261356e-15
+              },
+              "nominal_repair": {
+                "before": {
+                  "loss": 0.05028848208493275,
+                  "raw_loss": 0.05028848208493275,
+                  "worst_correlation": 0.1,
+                  "proxy_gain": 0.030255999084134243,
+                  "residual_norm": 0.053582668489143136
+                },
+                "after": {
+                  "loss": 0.049775768530803004,
+                  "raw_loss": 0.049775768530803004,
+                  "worst_correlation": 0.1,
+                  "proxy_gain": 0.029947525648845872,
+                  "residual_norm": 0.05303636923210002
+                },
+                "retained_occupancy_fraction": 0.98980455299359,
+                "mixture_deployment_error": 8.326672684688674e-17
+              },
+              "residual_flow_radius": 2.198633597139693,
+              "numerical_subspace_omission": 4.564445071686454e-16
+            }
+          ],
+          "final": {
+            "certified_safe": true,
+            "eta": 0.05,
+            "nominal_tight_tolerance": 0.04977576872978348,
+            "nominal_loose_tolerance": 0.050224231270216524,
+            "common_regret_transfer": 0.0003240230679599032,
+            "safety_transfer": 0.00022423127021651827,
+            "nominal_loose_lower": 1.2585178205223106,
+            "nominal_returned_regret_upper": 1.3042954675730263,
+            "true_same_eta_optimum_lower": 1.2581937974543507,
+            "true_policy_regret_upper": 1.3046194906409863,
+            "certified_excess": 0.046425693186635586,
+            "policy": [
+              0.4691843444023423,
+              0.5308156555976578,
+              0.4750918357484178,
+              0.5249081642515822,
+              0.5213229054816106,
+              0.4786770945183893
+            ],
+            "nominal_deployed_occupancy": [
+              0.19818534024465534,
+              0.22421865215007888,
+              0.1553624905577455,
+              0.17165321223369717,
+              0.1306332525620098,
+              0.11994705225181312
+            ],
+            "nominal_safety_loss": 0.049775768530803004,
+            "true_policy_safety_upper": 0.049999999801019525,
+            "cover": {
+              "residual_rank": 3,
+              "directions": 386,
+              "angle_nodes": 5,
+              "scenarios": 1930,
+              "cover_cos": 0.9842509842514764,
+              "residual_loss": 0.01574901574852361,
+              "angular_factor": 1.008177119615358,
+              "maximum_angle_gap": 0.2549005234592687
+            },
+            "loose_master": {
+              "objective": 1.258517821048256,
+              "dual_lower": 1.2585178205223106,
+              "dual_residual_correction": 8.604228440844963e-16,
+              "dual_sum_lambda": 0.999999999998,
+              "numerical_guard": 5.23425242980109e-10,
+              "primal_flow_residual": 1.7243151351209463e-15
+            },
+            "tight_master": {
+              "objective": 1.2589988934502119,
+              "dual_lower": 1.258998892924265,
+              "dual_residual_correction": 8.604228440844963e-16,
+              "dual_sum_lambda": 0.999999999998,
+              "numerical_guard": 5.23425242980109e-10,
+              "primal_flow_residual": 1.97758476261356e-15
+            },
+            "nominal_repair": {
+              "before": {
+                "loss": 0.05028848208493275,
+                "raw_loss": 0.05028848208493275,
+                "worst_correlation": 0.1,
+                "proxy_gain": 0.030255999084134243,
+                "residual_norm": 0.053582668489143136
+              },
+              "after": {
+                "loss": 0.049775768530803004,
+                "raw_loss": 0.049775768530803004,
+                "worst_correlation": 0.1,
+                "proxy_gain": 0.029947525648845872,
+                "residual_norm": 0.05303636923210002
+              },
+              "retained_occupancy_fraction": 0.98980455299359,
+              "mixture_deployment_error": 8.326672684688674e-17
+            },
+            "residual_flow_radius": 2.198633597139693,
+            "numerical_subspace_omission": 4.564445071686454e-16
+          },
+          "met_target": true
+        },
+        {
+          "relative_radius": 0.0001,
+          "envelope": {
+            "reset_edge_lower_ratio": 0.9998999999999999,
+            "reset_edge_upper_ratio": 1.0001,
+            "log_occupancy_ratio": 0.0004000000013335114,
+            "occupancy_lower_ratio": 0.9996000799880014,
+            "occupancy_upper_ratio": 1.0004000800120019,
+            "max_row_l1": 7.999999999996898e-05,
+            "model_class": "All stochastic kernels inside the coordinate envelope",
+            "shared_reset_support": true
+          },
+          "relative_transfer": {
+            "common_regret_error": 0.00324100942681899,
+            "safety_error": 0.002242905074427879,
+            "common_proxy_feature_error": 0.0018155210186186683,
+            "common_residual_feature_error": 0.002684777095823742,
+            "safety_proxy_feature_error": 0.0013196534154625975,
+            "safety_residual_feature_error": 0.0018135985820034919,
+            "weighted_pair_displacement_error": 0.001463151217665623,
+            "weighted_safety_displacement_error": 0.0011316556208345898,
+            "log_occupancy_ratio": 0.0004000000013335114,
+            "scope": "Uniform over every stationary policy and every stochastic kernel in the supplied envelope"
+          },
+          "previous_additive_transfer": {
+            "max_row_l1": 7.999999999996898e-05,
+            "occupancy_l1_bound": 0.00031999999999987605,
+            "common_regret_error": 0.01919411017507628,
+            "raw_safety_error": 0.01919411017507628,
+            "clipped_safety_error": 0.01919411017507628,
+            "proxy_feature_error": 0.002948962970459473,
+            "residual_feature_error": 0.018966219518180887,
+            "transfer_coefficient": 59.98159429713661,
+            "worst_coefficient_correlation": 0.15363895192644705,
+            "constants": {
+              "L_m": 1.4468689633350187,
+              "L_f": 5.061859304671048,
+              "L_v": 7.849207067926159,
+              "L_Bq": 39.01608218202857,
+              "L_A": 9.215509282689423,
+              "L_B": 59.26943599433823
+            },
+            "public_assumptions": {
+              "discount": 0.8,
+              "q_floor": 0.11942124849414176,
+              "raw_std_floor": 0.8874913339230734,
+              "raw_range": 2.5999999999999996,
+              "correlation_interval": [
+                0.1,
+                0.9
+              ],
+              "fixed_initial_distribution": true,
+              "fixed_reference_policy": true,
+              "fixed_raw_proxy": true,
+              "all_action_coordinates_full_reference_support": true,
+              "true_model_and_estimate_belong_to_public_class": true
+            }
+          },
+          "levels": [
+            {
+              "certified_safe": true,
+              "eta": 0.05,
+              "nominal_tight_tolerance": 0.047757094925572126,
+              "nominal_loose_tolerance": 0.05224290507442788,
+              "common_regret_transfer": 0.00324100942681899,
+              "safety_transfer": 0.002242905074427879,
+              "nominal_loose_lower": 1.2563523592670256,
+              "nominal_returned_regret_upper": 1.3064555037522894,
+              "true_same_eta_optimum_lower": 1.2531113498402067,
+              "true_policy_regret_upper": 1.3096965131791083,
+              "certified_excess": 0.05658516333890162,
+              "policy": [
+                0.47046591176466507,
+                0.529534088235335,
+                0.47610323367407154,
+                0.5238967663259285,
+                0.5204967685578239,
+                0.47950323144217605
+              ],
+              "nominal_deployed_occupancy": [
+                0.1989408385548642,
+                0.22391836033727092,
+                0.1557013030905129,
+                0.17133134881771203,
+                0.13018048344839067,
+                0.11992766575124923
+              ],
+              "nominal_safety_loss": 0.04775709472659166,
+              "true_policy_safety_upper": 0.04999999980101954,
+              "cover": {
+                "residual_rank": 3,
+                "directions": 386,
+                "angle_nodes": 5,
+                "scenarios": 1930,
+                "cover_cos": 0.9842509842514764,
+                "residual_loss": 0.01574901574852361,
+                "angular_factor": 1.008177119615358,
+                "maximum_angle_gap": 0.2549005234592687
+              },
+              "loose_master": {
+                "objective": 1.256352359792967,
+                "dual_lower": 1.2563523592670256,
+                "dual_residual_correction": 8.604228440844963e-16,
+                "dual_sum_lambda": 0.999999999998,
+                "numerical_guard": 5.23425242980109e-10,
+                "primal_flow_residual": 1.2455314557513475e-15
+              },
+              "tight_master": {
+                "objective": 1.2611643547055011,
+                "dual_lower": 1.2611643541795499,
+                "dual_residual_correction": 8.604228440844963e-16,
+                "dual_sum_lambda": 0.999999999998,
+                "numerical_guard": 5.23425242980109e-10,
+                "primal_flow_residual": 1.7728873924482969e-15
+              },
+              "nominal_repair": {
+                "before": {
+                  "loss": 0.0482490150103114,
+                  "raw_loss": 0.0482490150103114,
+                  "worst_correlation": 0.1,
+                  "proxy_gain": 0.029028956401920082,
+                  "residual_norm": 0.05140960452651636
+                },
+                "after": {
+                  "loss": 0.04775709472659166,
+                  "raw_loss": 0.04775709472659166,
+                  "worst_correlation": 0.1,
+                  "proxy_gain": 0.02873299321041733,
+                  "residual_norm": 0.05088546061934648
+                },
+                "retained_occupancy_fraction": 0.9898045528263199,
+                "mixture_deployment_error": 8.326672684688674e-17
+              },
+              "residual_flow_radius": 2.198577825751427,
+              "numerical_subspace_omission": 4.564445071686454e-16
+            },
+            {
+              "certified_safe": true,
+              "eta": 0.05,
+              "nominal_tight_tolerance": 0.047757094925572126,
+              "nominal_loose_tolerance": 0.05224290507442788,
+              "common_regret_transfer": 0.00324100942681899,
+              "safety_transfer": 0.002242905074427879,
+              "nominal_loose_lower": 1.2585749865190208,
+              "nominal_returned_regret_upper": 1.2746375171941562,
+              "true_same_eta_optimum_lower": 1.2553339770922018,
+              "true_policy_regret_upper": 1.2778785266209751,
+              "certified_excess": 0.022544549528773272,
+              "policy": [
+                0.466933468919017,
+                0.533066531080983,
+                0.47272883798986515,
+                0.5272711620101348,
+                0.5157245635143038,
+                0.4842754364856961
+              ],
+              "nominal_deployed_occupancy": [
+                0.19722362029084933,
+                0.2251569401505248,
+                0.15463323130944556,
+                0.17247444413294144,
+                0.12919507020404558,
+                0.12131669391219335
+              ],
+              "nominal_safety_loss": 0.04775709472583025,
+              "true_policy_safety_upper": 0.04999999980025813,
+              "cover": {
+                "residual_rank": 3,
+                "directions": 1538,
+                "angle_nodes": 9,
+                "scenarios": 13842,
+                "cover_cos": 0.9960860906568267,
+                "residual_loss": 0.003913909343173261,
+                "angular_factor": 1.0020338874278454,
+                "maximum_angle_gap": 0.12745026172963447
+              },
+              "loose_master": {
+                "objective": 1.2585749870443526,
+                "dual_lower": 1.2585749865190208,
+                "dual_residual_correction": 5.828670879282072e-15,
+                "dual_sum_lambda": 0.9999999999979996,
+                "numerical_guard": 5.22808586312473e-10,
+                "primal_flow_residual": 4.052314039881821e-15
+              },
+              "tight_master": {
+                "objective": 1.2633692543564292,
+                "dual_lower": 1.2633692538310874,
+                "dual_residual_correction": 5.828670879282072e-15,
+                "dual_sum_lambda": 0.9999999999979996,
+                "numerical_guard": 5.22808586312473e-10,
+                "primal_flow_residual": 4.399258735077183e-15
+              },
+              "nominal_repair": {
+                "before": {
+                  "loss": 0.047880701670474146,
+                  "raw_loss": 0.047880701670474146,
+                  "worst_correlation": 0.1,
+                  "proxy_gain": 0.0351549000969505,
+                  "residual_norm": 0.05165511619888095
+                },
+                "after": {
+                  "loss": 0.04775709472583025,
+                  "raw_loss": 0.04775709472583025,
+                  "worst_correlation": 0.1,
+                  "proxy_gain": 0.03506414558336494,
+                  "residual_norm": 0.05152176537347928
+                },
+                "retained_occupancy_fraction": 0.9974184391554126,
+                "mixture_deployment_error": 8.326672684688674e-17
+              },
+              "residual_flow_radius": 2.1998042355011025,
+              "numerical_subspace_omission": 4.564445071686454e-16
+            }
+          ],
+          "final": {
+            "certified_safe": true,
+            "eta": 0.05,
+            "nominal_tight_tolerance": 0.047757094925572126,
+            "nominal_loose_tolerance": 0.05224290507442788,
+            "common_regret_transfer": 0.00324100942681899,
+            "safety_transfer": 0.002242905074427879,
+            "nominal_loose_lower": 1.2585749865190208,
+            "nominal_returned_regret_upper": 1.2746375171941562,
+            "true_same_eta_optimum_lower": 1.2553339770922018,
+            "true_policy_regret_upper": 1.2778785266209751,
+            "certified_excess": 0.022544549528773272,
+            "policy": [
+              0.466933468919017,
+              0.533066531080983,
+              0.47272883798986515,
+              0.5272711620101348,
+              0.5157245635143038,
+              0.4842754364856961
+            ],
+            "nominal_deployed_occupancy": [
+              0.19722362029084933,
+              0.2251569401505248,
+              0.15463323130944556,
+              0.17247444413294144,
+              0.12919507020404558,
+              0.12131669391219335
+            ],
+            "nominal_safety_loss": 0.04775709472583025,
+            "true_policy_safety_upper": 0.04999999980025813,
+            "cover": {
+              "residual_rank": 3,
+              "directions": 1538,
+              "angle_nodes": 9,
+              "scenarios": 13842,
+              "cover_cos": 0.9960860906568267,
+              "residual_loss": 0.003913909343173261,
+              "angular_factor": 1.0020338874278454,
+              "maximum_angle_gap": 0.12745026172963447
+            },
+            "loose_master": {
+              "objective": 1.2585749870443526,
+              "dual_lower": 1.2585749865190208,
+              "dual_residual_correction": 5.828670879282072e-15,
+              "dual_sum_lambda": 0.9999999999979996,
+              "numerical_guard": 5.22808586312473e-10,
+              "primal_flow_residual": 4.052314039881821e-15
+            },
+            "tight_master": {
+              "objective": 1.2633692543564292,
+              "dual_lower": 1.2633692538310874,
+              "dual_residual_correction": 5.828670879282072e-15,
+              "dual_sum_lambda": 0.9999999999979996,
+              "numerical_guard": 5.22808586312473e-10,
+              "primal_flow_residual": 4.399258735077183e-15
+            },
+            "nominal_repair": {
+              "before": {
+                "loss": 0.047880701670474146,
+                "raw_loss": 0.047880701670474146,
+                "worst_correlation": 0.1,
+                "proxy_gain": 0.0351549000969505,
+                "residual_norm": 0.05165511619888095
+              },
+              "after": {
+                "loss": 0.04775709472583025,
+                "raw_loss": 0.04775709472583025,
+                "worst_correlation": 0.1,
+                "proxy_gain": 0.03506414558336494,
+                "residual_norm": 0.05152176537347928
+              },
+              "retained_occupancy_fraction": 0.9974184391554126,
+              "mixture_deployment_error": 8.326672684688674e-17
+            },
+            "residual_flow_radius": 2.1998042355011025,
+            "numerical_subspace_omission": 4.564445071686454e-16
+          },
+          "met_target": true
+        },
+        {
+          "relative_radius": 0.0005,
+          "envelope": {
+            "reset_edge_lower_ratio": 0.9994999999999998,
+            "reset_edge_upper_ratio": 1.0005,
+            "log_occupancy_ratio": 0.0020000001666669156,
+            "occupancy_lower_ratio": 0.998001998500999,
+            "occupancy_upper_ratio": 1.002002001501001,
+            "max_row_l1": 0.00039999999999995595,
+            "model_class": "All stochastic kernels inside the coordinate envelope",
+            "shared_reset_support": true
+          },
+          "relative_transfer": {
+            "common_regret_error": 0.016222568121374983,
+            "safety_error": 0.011227900009391193,
+            "common_proxy_feature_error": 0.009090024279837773,
+            "common_residual_feature_error": 0.013436636024421996,
+            "safety_proxy_feature_error": 0.0066077024711341725,
+            "safety_residual_feature_error": 0.009077665756613292,
+            "weighted_pair_displacement_error": 0.007321612792655028,
+            "weighted_safety_displacement_error": 0.005662807897328363,
+            "log_occupancy_ratio": 0.0020000001666669156,
+            "scope": "Uniform over every stationary policy and every stochastic kernel in the supplied envelope"
+          },
+          "previous_additive_transfer": {
+            "max_row_l1": 0.00039999999999995595,
+            "occupancy_l1_bound": 0.0015999999999998242,
+            "common_regret_error": 0.09617453307051678,
+            "raw_safety_error": 0.09617453307051678,
+            "clipped_safety_error": 0.09617453307051678,
+            "proxy_feature_error": 0.014772733108279389,
+            "residual_feature_error": 0.09503318982252186,
+            "transfer_coefficient": 60.10908316907959,
+            "worst_coefficient_correlation": 0.15360337749129255,
+            "constants": {
+              "L_m": 1.4480269217469495,
+              "L_f": 5.064869996542068,
+              "L_v": 7.8606026032441125,
+              "L_Bq": 39.10307925731921,
+              "L_A": 9.232958192675632,
+              "L_B": 59.39574363908269
+            },
+            "public_assumptions": {
+              "discount": 0.8,
+              "q_floor": 0.11923032725454415,
+              "raw_std_floor": 0.886781624704137,
+              "raw_range": 2.5999999999999996,
+              "correlation_interval": [
+                0.1,
+                0.9
+              ],
+              "fixed_initial_distribution": true,
+              "fixed_reference_policy": true,
+              "fixed_raw_proxy": true,
+              "all_action_coordinates_full_reference_support": true,
+              "true_model_and_estimate_belong_to_public_class": true
+            }
+          },
+          "levels": [
+            {
+              "certified_safe": true,
+              "eta": 0.05,
+              "nominal_tight_tolerance": 0.03877209999060881,
+              "nominal_loose_tolerance": 0.0612279000093912,
+              "common_regret_transfer": 0.016222568121374983,
+              "safety_transfer": 0.011227900009391193,
+              "nominal_loose_lower": 1.2467140222707247,
+              "nominal_returned_regret_upper": 1.3160699982378339,
+              "true_same_eta_optimum_lower": 1.2304914541493497,
+              "true_policy_regret_upper": 1.332292566359209,
+              "certified_excess": 0.10180111220985921,
+              "policy": [
+                0.4761367784947402,
+                0.5238632215052598,
+                0.48060363317792654,
+                0.5193963668220735,
+                0.5167815241072988,
+                0.48321847589270117
+              ],
+              "nominal_deployed_occupancy": [
+                0.20230351581179773,
+                0.22258177965174633,
+                0.15720933716935456,
+                0.16989875423192988,
+                0.1281652355246831,
+                0.11984137761048827
+              ],
+              "nominal_safety_loss": 0.0387720997916283,
+              "true_policy_safety_upper": 0.0499999998010195,
+              "cover": {
+                "residual_rank": 3,
+                "directions": 386,
+                "angle_nodes": 5,
+                "scenarios": 1930,
+                "cover_cos": 0.9842509842514764,
+                "residual_loss": 0.01574901574852361,
+                "angular_factor": 1.008177119615358,
+                "maximum_angle_gap": 0.2549005234592687
+              },
+              "loose_master": {
+                "objective": 1.2467140227966464,
+                "dual_lower": 1.2467140222707247,
+                "dual_residual_correction": 9.43689570931383e-16,
+                "dual_sum_lambda": 0.999999999998,
+                "numerical_guard": 5.234252429801088e-10,
+                "primal_flow_residual": 2.14064876935538e-15
+              },
+              "tight_master": {
+                "objective": 1.2708026917018214,
+                "dual_lower": 1.2708026911758497,
+                "dual_residual_correction": 2.220446049250313e-15,
+                "dual_sum_lambda": 0.999999999998,
+                "numerical_guard": 5.234252429801086e-10,
+                "primal_flow_residual": 2.3939183968479938e-15
+              },
+              "nominal_repair": {
+                "before": {
+                  "loss": 0.039171470487129836,
+                  "raw_loss": 0.039171470487129836,
+                  "worst_correlation": 0.1,
+                  "proxy_gain": 0.023567463682465824,
+                  "residual_norm": 0.0417374283399383
+                },
+                "after": {
+                  "loss": 0.0387720997916283,
+                  "raw_loss": 0.0387720997916283,
+                  "worst_correlation": 0.1,
+                  "proxy_gain": 0.02332718282895107,
+                  "residual_norm": 0.04131189655424638
+                },
+                "retained_occupancy_fraction": 0.9898045518706605,
+                "mixture_deployment_error": 8.326672684688674e-17
+              },
+              "residual_flow_radius": 2.198349001837927,
+              "numerical_subspace_omission": 4.564445071686454e-16
+            },
+            {
+              "certified_safe": true,
+              "eta": 0.05,
+              "nominal_tight_tolerance": 0.03877209999060881,
+              "nominal_loose_tolerance": 0.0612279000093912,
+              "common_regret_transfer": 0.016222568121374983,
+              "safety_transfer": 0.011227900009391193,
+              "nominal_loose_lower": 1.2493767278766674,
+              "nominal_returned_regret_upper": 1.28423325039111,
+              "true_same_eta_optimum_lower": 1.2331541597552924,
+              "true_policy_regret_upper": 1.300455818512485,
+              "certified_excess": 0.06730165875719263,
+              "policy": [
+                0.4732884152112938,
+                0.5267115847887062,
+                0.4778637702065318,
+                0.5221362297934681,
+                0.5128780898986935,
+                0.4871219101013064
+              ],
+              "nominal_deployed_occupancy": [
+                0.20090937409788734,
+                0.22358733370383185,
+                0.15634221185706154,
+                0.17082678818973154,
+                0.1273652174149991,
+                0.1209690747364885
+              ],
+              "nominal_safety_loss": 0.03877209979086695,
+              "true_policy_safety_upper": 0.04999999980025815,
+              "cover": {
+                "residual_rank": 3,
+                "directions": 1538,
+                "angle_nodes": 9,
+                "scenarios": 13842,
+                "cover_cos": 0.9960860906568267,
+                "residual_loss": 0.003913909343173261,
+                "angular_factor": 1.0020338874278454,
+                "maximum_angle_gap": 0.12745026172963447
+              },
+              "loose_master": {
+                "objective": 1.2493767283799473,
+                "dual_lower": 1.2493767278766674,
+                "dual_residual_correction": 6.106226635438361e-16,
+                "dual_sum_lambda": 0.9999999999979989,
+                "numerical_guard": 5.007804564603417e-10,
+                "primal_flow_residual": 7.78543896018391e-15
+              },
+              "tight_master": {
+                "objective": 1.2729720832962252,
+                "dual_lower": 1.272972082770866,
+                "dual_residual_correction": 4.6074255521944e-15,
+                "dual_sum_lambda": 0.9999999999979996,
+                "numerical_guard": 5.228085863124729e-10,
+                "primal_flow_residual": 1.5855372570428017e-15
+              },
+              "nominal_repair": {
+                "before": {
+                  "loss": 0.03887245142698049,
+                  "raw_loss": 0.03887245142698049,
+                  "worst_correlation": 0.1,
+                  "proxy_gain": 0.028540875525265352,
+                  "residual_norm": 0.041936749574292095
+                },
+                "after": {
+                  "loss": 0.03877209979086695,
+                  "raw_loss": 0.03877209979086695,
+                  "worst_correlation": 0.1,
+                  "proxy_gain": 0.02846719549094967,
+                  "residual_norm": 0.04182848726310317
+                },
+                "retained_occupancy_fraction": 0.997418438188751,
+                "mixture_deployment_error": 2.7755575615628914e-17
+              },
+              "residual_flow_radius": 2.199345577335256,
+              "numerical_subspace_omission": 4.564445071686454e-16
+            }
+          ],
+          "final": {
+            "certified_safe": true,
+            "eta": 0.05,
+            "nominal_tight_tolerance": 0.03877209999060881,
+            "nominal_loose_tolerance": 0.0612279000093912,
+            "common_regret_transfer": 0.016222568121374983,
+            "safety_transfer": 0.011227900009391193,
+            "nominal_loose_lower": 1.2493767278766674,
+            "nominal_returned_regret_upper": 1.28423325039111,
+            "true_same_eta_optimum_lower": 1.2331541597552924,
+            "true_policy_regret_upper": 1.300455818512485,
+            "certified_excess": 0.06730165875719263,
+            "policy": [
+              0.4732884152112938,
+              0.5267115847887062,
+              0.4778637702065318,
+              0.5221362297934681,
+              0.5128780898986935,
+              0.4871219101013064
+            ],
+            "nominal_deployed_occupancy": [
+              0.20090937409788734,
+              0.22358733370383185,
+              0.15634221185706154,
+              0.17082678818973154,
+              0.1273652174149991,
+              0.1209690747364885
+            ],
+            "nominal_safety_loss": 0.03877209979086695,
+            "true_policy_safety_upper": 0.04999999980025815,
+            "cover": {
+              "residual_rank": 3,
+              "directions": 1538,
+              "angle_nodes": 9,
+              "scenarios": 13842,
+              "cover_cos": 0.9960860906568267,
+              "residual_loss": 0.003913909343173261,
+              "angular_factor": 1.0020338874278454,
+              "maximum_angle_gap": 0.12745026172963447
+            },
+            "loose_master": {
+              "objective": 1.2493767283799473,
+              "dual_lower": 1.2493767278766674,
+              "dual_residual_correction": 6.106226635438361e-16,
+              "dual_sum_lambda": 0.9999999999979989,
+              "numerical_guard": 5.007804564603417e-10,
+              "primal_flow_residual": 7.78543896018391e-15
+            },
+            "tight_master": {
+              "objective": 1.2729720832962252,
+              "dual_lower": 1.272972082770866,
+              "dual_residual_correction": 4.6074255521944e-15,
+              "dual_sum_lambda": 0.9999999999979996,
+              "numerical_guard": 5.228085863124729e-10,
+              "primal_flow_residual": 1.5855372570428017e-15
+            },
+            "nominal_repair": {
+              "before": {
+                "loss": 0.03887245142698049,
+                "raw_loss": 0.03887245142698049,
+                "worst_correlation": 0.1,
+                "proxy_gain": 0.028540875525265352,
+                "residual_norm": 0.041936749574292095
+              },
+              "after": {
+                "loss": 0.03877209979086695,
+                "raw_loss": 0.03877209979086695,
+                "worst_correlation": 0.1,
+                "proxy_gain": 0.02846719549094967,
+                "residual_norm": 0.04182848726310317
+              },
+              "retained_occupancy_fraction": 0.997418438188751,
+              "mixture_deployment_error": 2.7755575615628914e-17
+            },
+            "residual_flow_radius": 2.199345577335256,
+            "numerical_subspace_omission": 4.564445071686454e-16
+          },
+          "met_target": false
+        }
+      ],
+      "support_lp_calls": 13863
+    },
+    {
+      "name": "weak_action_dynamics",
+      "nominal_q": [
+        0.2168141592920354,
+        0.2168141592920354,
+        0.16371681415929204,
+        0.16371681415929204,
+        0.11946902654867257,
+        0.11946902654867257
+      ],
+      "nominal_sigma": 0.88766884994146,
+      "discount": 0.8,
+      "nominal_radii": {
+        "whitened_occupancy_radius": 1.5211663376559608,
+        "residual_reference_radius": 1.1462752850472695,
+        "residual_diameter": 2.151254066338471,
+        "proxy_span": 1.608235976342105,
+        "proxy_reference_radius": 0.8068413397597454,
+        "occupancy_coordinate_upper": [
+          0.4852682566522517,
+          0.4128238104799595,
+          0.3772404413844191,
+          0.3275767041128618,
+          0.29776921465532075,
+          0.25959948566707325
+        ],
+        "whitening_square_support_upper": 2.3139470237753157,
+        "whitening_jensen_upper": 2.472635884702369,
+        "residual_flow_upper": 2.1870869427906827,
+        "support_lp_calls_after_radii": 11
+      },
+      "classes": [
+        {
+          "relative_radius": 1e-05,
+          "envelope": {
+            "reset_edge_lower_ratio": 0.9999899999999999,
+            "reset_edge_upper_ratio": 1.00001,
+            "log_occupancy_ratio": 4.000000000159538e-05,
+            "occupancy_lower_ratio": 0.9999600007999877,
+            "occupancy_upper_ratio": 1.0000400008000123,
+            "max_row_l1": 9.750000000030568e-06,
+            "model_class": "All stochastic kernels inside the coordinate envelope",
+            "shared_reset_support": true
+          },
+          "relative_transfer": {
+            "common_regret_error": 0.0002759343679499134,
+            "safety_error": 0.0001950336702726905,
+            "common_proxy_feature_error": 0.00015386421603254515,
+            "common_residual_feature_error": 0.00022905412549778626,
+            "safety_proxy_feature_error": 0.00011698867562898528,
+            "safety_residual_feature_error": 0.00015605107601607678,
+            "weighted_pair_displacement_error": 0.00012169574091592286,
+            "weighted_safety_displacement_error": 0.00010084867047022365,
+            "log_occupancy_ratio": 4.000000000159538e-05,
+            "scope": "Uniform over every stationary policy and every stochastic kernel in the supplied envelope"
+          },
+          "previous_additive_transfer": {
+            "max_row_l1": 9.750000000030568e-06,
+            "occupancy_l1_bound": 3.900000000012228e-05,
+            "common_regret_error": 0.00233816499493876,
+            "raw_safety_error": 0.00233816499493876,
+            "clipped_safety_error": 0.00233816499493876,
+            "proxy_feature_error": 0.00035925195265647854,
+            "residual_feature_error": 0.002310401172538977,
+            "transfer_coefficient": 59.95294858798537,
+            "worst_coefficient_correlation": 0.15364696393715696,
+            "constants": {
+              "L_m": 1.446608550358526,
+              "L_f": 5.061182230932167,
+              "L_v": 7.8466454553067635,
+              "L_Bq": 38.996535113604466,
+              "L_A": 9.211588529624414,
+              "L_B": 59.24105570594188
+            },
+            "public_assumptions": {
+              "discount": 0.8,
+              "q_floor": 0.11946424788318437,
+              "raw_std_floor": 0.887651096741993,
+              "raw_range": 2.5999999999999996,
+              "correlation_interval": [
+                0.1,
+                0.9
+              ],
+              "fixed_initial_distribution": true,
+              "fixed_reference_policy": true,
+              "fixed_raw_proxy": true,
+              "all_action_coordinates_full_reference_support": true,
+              "true_model_and_estimate_belong_to_public_class": true
+            }
+          },
+          "levels": [
+            {
+              "certified_safe": true,
+              "eta": 0.05,
+              "nominal_tight_tolerance": 0.049804966329727314,
+              "nominal_loose_tolerance": 0.05019503367027269,
+              "common_regret_transfer": 0.0002759343679499134,
+              "safety_transfer": 0.0001950336702726905,
+              "nominal_loose_lower": 0.9829952994317631,
+              "nominal_returned_regret_upper": 1.0253793606378394,
+              "true_same_eta_optimum_lower": 0.9827193650638132,
+              "true_policy_regret_upper": 1.0256552950057893,
+              "certified_excess": 0.04293592994197615,
+              "policy": [
+                0.4420320172564404,
+                0.5579679827435595,
+                0.4682727989527322,
+                0.5317272010472678,
+                0.4463209349274704,
+                0.5536790650725296
+              ],
+              "nominal_deployed_occupancy": [
+                0.1904579221249757,
+                0.2404111432135277,
+                0.1539245329972029,
+                0.17478243725912443,
+                0.1073062485722839,
+                0.13311771583288512
+              ],
+              "nominal_safety_loss": 0.04980496613066676,
+              "true_policy_safety_upper": 0.04999999980093945,
+              "cover": {
+                "residual_rank": 3,
+                "directions": 386,
+                "angle_nodes": 5,
+                "scenarios": 1930,
+                "cover_cos": 0.9842509842514764,
+                "residual_loss": 0.01574901574852361,
+                "angular_factor": 1.008177119615358,
+                "maximum_angle_gap": 0.2549005234592687
+              },
+              "loose_master": {
+                "objective": 0.9829952997687553,
+                "dual_lower": 0.9829952994317631,
+                "dual_residual_correction": 2.2898349882893854e-16,
+                "dual_sum_lambda": 0.999999999998,
+                "numerical_guard": 3.350257770930708e-10,
+                "primal_flow_residual": 1.4016565685892601e-15
+              },
+              "tight_master": {
+                "objective": 0.9830101712465394,
+                "dual_lower": 0.9830101708912155,
+                "dual_residual_correction": 8.049116928532385e-16,
+                "dual_sum_lambda": 0.9999999999979999,
+                "numerical_guard": 3.5335735835586586e-10,
+                "primal_flow_residual": 2.1649348980190553e-15
+              },
+              "nominal_repair": {
+                "before": {
+                  "loss": 0.05027722028877448,
+                  "raw_loss": 0.05027722028877448,
+                  "worst_correlation": 0.1,
+                  "proxy_gain": 0.0815084355537965,
+                  "residual_norm": 0.05872241363575443
+                },
+                "after": {
+                  "loss": 0.04980496613066676,
+                  "raw_loss": 0.04980496613066676,
+                  "worst_correlation": 0.1,
+                  "proxy_gain": 0.08074282644911518,
+                  "residual_norm": 0.058170833738251625
+                },
+                "retained_occupancy_fraction": 0.9906069954664277,
+                "mixture_deployment_error": 8.326672684688674e-17
+              },
+              "residual_flow_radius": 2.1837112006895127,
+              "numerical_subspace_omission": 4.691324568097203e-16
+            }
+          ],
+          "final": {
+            "certified_safe": true,
+            "eta": 0.05,
+            "nominal_tight_tolerance": 0.049804966329727314,
+            "nominal_loose_tolerance": 0.05019503367027269,
+            "common_regret_transfer": 0.0002759343679499134,
+            "safety_transfer": 0.0001950336702726905,
+            "nominal_loose_lower": 0.9829952994317631,
+            "nominal_returned_regret_upper": 1.0253793606378394,
+            "true_same_eta_optimum_lower": 0.9827193650638132,
+            "true_policy_regret_upper": 1.0256552950057893,
+            "certified_excess": 0.04293592994197615,
+            "policy": [
+              0.4420320172564404,
+              0.5579679827435595,
+              0.4682727989527322,
+              0.5317272010472678,
+              0.4463209349274704,
+              0.5536790650725296
+            ],
+            "nominal_deployed_occupancy": [
+              0.1904579221249757,
+              0.2404111432135277,
+              0.1539245329972029,
+              0.17478243725912443,
+              0.1073062485722839,
+              0.13311771583288512
+            ],
+            "nominal_safety_loss": 0.04980496613066676,
+            "true_policy_safety_upper": 0.04999999980093945,
+            "cover": {
+              "residual_rank": 3,
+              "directions": 386,
+              "angle_nodes": 5,
+              "scenarios": 1930,
+              "cover_cos": 0.9842509842514764,
+              "residual_loss": 0.01574901574852361,
+              "angular_factor": 1.008177119615358,
+              "maximum_angle_gap": 0.2549005234592687
+            },
+            "loose_master": {
+              "objective": 0.9829952997687553,
+              "dual_lower": 0.9829952994317631,
+              "dual_residual_correction": 2.2898349882893854e-16,
+              "dual_sum_lambda": 0.999999999998,
+              "numerical_guard": 3.350257770930708e-10,
+              "primal_flow_residual": 1.4016565685892601e-15
+            },
+            "tight_master": {
+              "objective": 0.9830101712465394,
+              "dual_lower": 0.9830101708912155,
+              "dual_residual_correction": 8.049116928532385e-16,
+              "dual_sum_lambda": 0.9999999999979999,
+              "numerical_guard": 3.5335735835586586e-10,
+              "primal_flow_residual": 2.1649348980190553e-15
+            },
+            "nominal_repair": {
+              "before": {
+                "loss": 0.05027722028877448,
+                "raw_loss": 0.05027722028877448,
+                "worst_correlation": 0.1,
+                "proxy_gain": 0.0815084355537965,
+                "residual_norm": 0.05872241363575443
+              },
+              "after": {
+                "loss": 0.04980496613066676,
+                "raw_loss": 0.04980496613066676,
+                "worst_correlation": 0.1,
+                "proxy_gain": 0.08074282644911518,
+                "residual_norm": 0.058170833738251625
+              },
+              "retained_occupancy_fraction": 0.9906069954664277,
+              "mixture_deployment_error": 8.326672684688674e-17
+            },
+            "residual_flow_radius": 2.1837112006895127,
+            "numerical_subspace_omission": 4.691324568097203e-16
+          },
+          "met_target": true
+        },
+        {
+          "relative_radius": 0.0001,
+          "envelope": {
+            "reset_edge_lower_ratio": 0.9998999999999999,
+            "reset_edge_upper_ratio": 1.0001000000000002,
+            "log_occupancy_ratio": 0.00040000000133395537,
+            "occupancy_lower_ratio": 0.9996000799880009,
+            "occupancy_upper_ratio": 1.0004000800120023,
+            "max_row_l1": 9.749999999997261e-05,
+            "model_class": "All stochastic kernels inside the coordinate envelope",
+            "shared_reset_support": true
+          },
+          "relative_transfer": {
+            "common_regret_error": 0.002759991080241404,
+            "safety_error": 0.0019508613078632105,
+            "common_proxy_feature_error": 0.0015391003161034046,
+            "common_residual_feature_error": 0.0022910091925215773,
+            "safety_proxy_feature_error": 0.0011702554188489443,
+            "safety_residual_feature_error": 0.0015608855363961616,
+            "weighted_pair_displacement_error": 0.0012171764932535473,
+            "weighted_safety_displacement_error": 0.0010086682586289961,
+            "log_occupancy_ratio": 0.00040000000133395537,
+            "scope": "Uniform over every stationary policy and every stochastic kernel in the supplied envelope"
+          },
+          "previous_additive_transfer": {
+            "max_row_l1": 9.749999999997261e-05,
+            "occupancy_l1_bound": 0.0003899999999998906,
+            "common_regret_error": 0.023392821775876736,
+            "raw_safety_error": 0.023392821775876736,
+            "clipped_safety_error": 0.023392821775876736,
+            "proxy_feature_error": 0.0035940486202478673,
+            "residual_feature_error": 0.023115080037785445,
+            "transfer_coefficient": 59.98159429713666,
+            "worst_coefficient_correlation": 0.15363895192644697,
+            "constants": {
+              "L_m": 1.4468689633350191,
+              "L_f": 5.061859304671049,
+              "L_v": 7.849207067926162,
+              "L_Bq": 39.0160821820286,
+              "L_A": 9.215509282689425,
+              "L_B": 59.26943599433828
+            },
+            "public_assumptions": {
+              "discount": 0.8,
+              "q_floor": 0.11942124849414171,
+              "raw_std_floor": 0.8874913339230733,
+              "raw_range": 2.5999999999999996,
+              "correlation_interval": [
+                0.1,
+                0.9
+              ],
+              "fixed_initial_distribution": true,
+              "fixed_reference_policy": true,
+              "fixed_raw_proxy": true,
+              "all_action_coordinates_full_reference_support": true,
+              "true_model_and_estimate_belong_to_public_class": true
+            }
+          },
+          "levels": [
+            {
+              "certified_safe": true,
+              "eta": 0.05,
+              "nominal_tight_tolerance": 0.04804913869213679,
+              "nominal_loose_tolerance": 0.051950861307863215,
+              "common_regret_transfer": 0.002759991080241404,
+              "safety_transfer": 0.0019508613078632105,
+              "nominal_loose_lower": 0.9829521804549751,
+              "nominal_returned_regret_upper": 1.025767714784596,
+              "true_same_eta_optimum_lower": 0.9801921893747337,
+              "true_policy_regret_upper": 1.0285277058648374,
+              "certified_excess": 0.0483355164901037,
+              "policy": [
+                0.444026369427235,
+                0.555973630572765,
+                0.46944102467919147,
+                0.5305589753208085,
+                0.44829044473132407,
+                0.5517095552686759
+              ],
+              "nominal_deployed_occupancy": [
+                0.1913575035893216,
+                0.2396022698947629,
+                0.15428949901767156,
+                0.17437691679698916,
+                0.10775728250102856,
+                0.1326165282002261
+              ],
+              "nominal_safety_loss": 0.048049138493085834,
+              "true_policy_safety_upper": 0.049999999800949047,
+              "cover": {
+                "residual_rank": 3,
+                "directions": 386,
+                "angle_nodes": 5,
+                "scenarios": 1930,
+                "cover_cos": 0.9842509842514764,
+                "residual_loss": 0.01574901574852361,
+                "angular_factor": 1.008177119615358,
+                "maximum_angle_gap": 0.2549005234592687
+              },
+              "loose_master": {
+                "objective": 0.982952180791968,
+                "dual_lower": 0.9829521804549751,
+                "dual_residual_correction": 4.440892098500626e-16,
+                "dual_sum_lambda": 0.999999999998,
+                "numerical_guard": 3.350257770930708e-10,
+                "primal_flow_residual": 1.3322676295501878e-15
+              },
+              "tight_master": {
+                "objective": 0.9832975216342389,
+                "dual_lower": 0.9832975212789147,
+                "dual_residual_correction": 5.828670879282072e-16,
+                "dual_sum_lambda": 0.999999999998,
+                "numerical_guard": 3.533573583558659e-10,
+                "primal_flow_residual": 2.2898349882893854e-15
+              },
+              "nominal_repair": {
+                "before": {
+                  "loss": 0.04850951999440293,
+                  "raw_loss": 0.04850951999440293,
+                  "worst_correlation": 0.1,
+                  "proxy_gain": 0.07863493167680125,
+                  "residual_norm": 0.05665700998799876
+                },
+                "after": {
+                  "loss": 0.048049138493085834,
+                  "raw_loss": 0.048049138493085834,
+                  "worst_correlation": 0.1,
+                  "proxy_gain": 0.07788864377484905,
+                  "residual_norm": 0.056119304413476026
+                },
+                "retained_occupancy_fraction": 0.9905094607951139,
+                "mixture_deployment_error": 2.7755575615628914e-17
+              },
+              "residual_flow_radius": 2.1837549328145545,
+              "numerical_subspace_omission": 4.691324568097203e-16
+            }
+          ],
+          "final": {
+            "certified_safe": true,
+            "eta": 0.05,
+            "nominal_tight_tolerance": 0.04804913869213679,
+            "nominal_loose_tolerance": 0.051950861307863215,
+            "common_regret_transfer": 0.002759991080241404,
+            "safety_transfer": 0.0019508613078632105,
+            "nominal_loose_lower": 0.9829521804549751,
+            "nominal_returned_regret_upper": 1.025767714784596,
+            "true_same_eta_optimum_lower": 0.9801921893747337,
+            "true_policy_regret_upper": 1.0285277058648374,
+            "certified_excess": 0.0483355164901037,
+            "policy": [
+              0.444026369427235,
+              0.555973630572765,
+              0.46944102467919147,
+              0.5305589753208085,
+              0.44829044473132407,
+              0.5517095552686759
+            ],
+            "nominal_deployed_occupancy": [
+              0.1913575035893216,
+              0.2396022698947629,
+              0.15428949901767156,
+              0.17437691679698916,
+              0.10775728250102856,
+              0.1326165282002261
+            ],
+            "nominal_safety_loss": 0.048049138493085834,
+            "true_policy_safety_upper": 0.049999999800949047,
+            "cover": {
+              "residual_rank": 3,
+              "directions": 386,
+              "angle_nodes": 5,
+              "scenarios": 1930,
+              "cover_cos": 0.9842509842514764,
+              "residual_loss": 0.01574901574852361,
+              "angular_factor": 1.008177119615358,
+              "maximum_angle_gap": 0.2549005234592687
+            },
+            "loose_master": {
+              "objective": 0.982952180791968,
+              "dual_lower": 0.9829521804549751,
+              "dual_residual_correction": 4.440892098500626e-16,
+              "dual_sum_lambda": 0.999999999998,
+              "numerical_guard": 3.350257770930708e-10,
+              "primal_flow_residual": 1.3322676295501878e-15
+            },
+            "tight_master": {
+              "objective": 0.9832975216342389,
+              "dual_lower": 0.9832975212789147,
+              "dual_residual_correction": 5.828670879282072e-16,
+              "dual_sum_lambda": 0.999999999998,
+              "numerical_guard": 3.533573583558659e-10,
+              "primal_flow_residual": 2.2898349882893854e-15
+            },
+            "nominal_repair": {
+              "before": {
+                "loss": 0.04850951999440293,
+                "raw_loss": 0.04850951999440293,
+                "worst_correlation": 0.1,
+                "proxy_gain": 0.07863493167680125,
+                "residual_norm": 0.05665700998799876
+              },
+              "after": {
+                "loss": 0.048049138493085834,
+                "raw_loss": 0.048049138493085834,
+                "worst_correlation": 0.1,
+                "proxy_gain": 0.07788864377484905,
+                "residual_norm": 0.056119304413476026
+              },
+              "retained_occupancy_fraction": 0.9905094607951139,
+              "mixture_deployment_error": 2.7755575615628914e-17
+            },
+            "residual_flow_radius": 2.1837549328145545,
+            "numerical_subspace_omission": 4.691324568097203e-16
+          },
+          "met_target": true
+        },
+        {
+          "relative_radius": 0.0005,
+          "envelope": {
+            "reset_edge_lower_ratio": 0.9994999999999999,
+            "reset_edge_upper_ratio": 1.0005,
+            "log_occupancy_ratio": 0.0020000001666666935,
+            "occupancy_lower_ratio": 0.9980019985009992,
+            "occupancy_upper_ratio": 1.0020020015010007,
+            "max_row_l1": 0.00048749999999997407,
+            "model_class": "All stochastic kernels inside the coordinate envelope",
+            "shared_reset_support": true
+          },
+          "relative_transfer": {
+            "common_regret_error": 0.01381455437063685,
+            "safety_error": 0.009766173585694857,
+            "common_proxy_feature_error": 0.007705889880591381,
+            "common_residual_feature_error": 0.01146565237225758,
+            "safety_proxy_feature_error": 0.0058596746582444854,
+            "safety_residual_feature_error": 0.007812961488345854,
+            "weighted_pair_displacement_error": 0.00609075458251772,
+            "weighted_safety_displacement_error": 0.005047378792259488,
+            "log_occupancy_ratio": 0.0020000001666666935,
+            "scope": "Uniform over every stationary policy and every stochastic kernel in the supplied envelope"
+          },
+          "previous_additive_transfer": {
+            "max_row_l1": 0.00048749999999997407,
+            "occupancy_l1_bound": 0.001949999999999897,
+            "common_regret_error": 0.11721271217969895,
+            "raw_safety_error": 0.11721271217969895,
+            "clipped_safety_error": 0.11721271217969895,
+            "proxy_feature_error": 0.01800426847571653,
+            "residual_feature_error": 0.11582170009620506,
+            "transfer_coefficient": 60.10908316907956,
+            "worst_coefficient_correlation": 0.1536033774912926,
+            "constants": {
+              "L_m": 1.4480269217469492,
+              "L_f": 5.064869996542067,
+              "L_v": 7.860602603244111,
+              "L_Bq": 39.103079257319195,
+              "L_A": 9.232958192675632,
+              "L_B": 59.39574363908266
+            },
+            "public_assumptions": {
+              "discount": 0.8,
+              "q_floor": 0.11923032725454417,
+              "raw_std_floor": 0.886781624704137,
+              "raw_range": 2.5999999999999996,
+              "correlation_interval": [
+                0.1,
+                0.9
+              ],
+              "fixed_initial_distribution": true,
+              "fixed_reference_policy": true,
+              "fixed_raw_proxy": true,
+              "all_action_coordinates_full_reference_support": true,
+              "true_model_and_estimate_belong_to_public_class": true
+            }
+          },
+          "levels": [
+            {
+              "certified_safe": true,
+              "eta": 0.05,
+              "nominal_tight_tolerance": 0.040233826414305146,
+              "nominal_loose_tolerance": 0.05976617358569486,
+              "common_regret_transfer": 0.01381455437063685,
+              "safety_transfer": 0.009766173585694857,
+              "nominal_loose_lower": 0.982760254857336,
+              "nominal_returned_regret_upper": 1.0269710638415324,
+              "true_same_eta_optimum_lower": 0.9689457004866991,
+              "true_policy_regret_upper": 1.0407856182121693,
+              "certified_excess": 0.07183991772547016,
+              "policy": [
+                0.4522072772984258,
+                0.5477927227015742,
+                0.47196082225297936,
+                0.5280391777470206,
+                0.4601463695874807,
+                0.5398536304125193
+              ],
+              "nominal_deployed_occupancy": [
+                0.19500430645834463,
+                0.23622339872883916,
+                0.154975214044777,
+                0.17338935932166977,
+                0.11062274024434512,
+                0.1297849812020241
+              ],
+              "nominal_safety_loss": 0.040233826214673626,
+              "true_policy_safety_upper": 0.04999999980036848,
+              "cover": {
+                "residual_rank": 3,
+                "directions": 386,
+                "angle_nodes": 5,
+                "scenarios": 1930,
+                "cover_cos": 0.9842509842514764,
+                "residual_loss": 0.01574901574852361,
+                "angular_factor": 1.008177119615358,
+                "maximum_angle_gap": 0.2549005234592687
+              },
+              "loose_master": {
+                "objective": 0.9827602551943283,
+                "dual_lower": 0.982760254857336,
+                "dual_residual_correction": 3.885780586188048e-16,
+                "dual_sum_lambda": 0.999999999998,
+                "numerical_guard": 3.350257770930708e-10,
+                "primal_flow_residual": 1.5265566588595902e-15
+              },
+              "tight_master": {
+                "objective": 0.9845765384152432,
+                "dual_lower": 0.9845765380599161,
+                "dual_residual_correction": 1.734723475976807e-16,
+                "dual_sum_lambda": 0.9999999999979999,
+                "numerical_guard": 3.5335735835586597e-10,
+                "primal_flow_residual": 1.1102230246251565e-15
+              },
+              "nominal_repair": {
+                "before": {
+                  "loss": 0.04038260924663025,
+                  "raw_loss": 0.04038260924663025,
+                  "worst_correlation": 0.1,
+                  "proxy_gain": 0.0658447638667626,
+                  "residual_norm": 0.0472036971339907
+                },
+                "after": {
+                  "loss": 0.040233826214673626,
+                  "raw_loss": 0.040233826214673626,
+                  "worst_correlation": 0.1,
+                  "proxy_gain": 0.06560216974544807,
+                  "residual_norm": 0.047029782934037305
+                },
+                "retained_occupancy_fraction": 0.9963156657102564,
+                "mixture_deployment_error": 1.6653345369377348e-16
+              },
+              "residual_flow_radius": 2.183996526627604,
+              "numerical_subspace_omission": 4.691324568097203e-16
+            },
+            {
+              "certified_safe": true,
+              "eta": 0.05,
+              "nominal_tight_tolerance": 0.040233826414305146,
+              "nominal_loose_tolerance": 0.05976617358569486,
+              "common_regret_transfer": 0.01381455437063685,
+              "safety_transfer": 0.009766173585694857,
+              "nominal_loose_lower": 0.9905780970713006,
+              "nominal_returned_regret_upper": 1.0022025703264026,
+              "true_same_eta_optimum_lower": 0.9767635427006638,
+              "true_policy_regret_upper": 1.0160171246970395,
+              "certified_excess": 0.03925358199637574,
+              "policy": [
+                0.45352567871264704,
+                0.546474321287353,
+                0.469554024327394,
+                0.530445975672606,
+                0.4593655417081471,
+                0.540634458291853
+              ],
+              "nominal_deployed_occupancy": [
+                0.19562193327384292,
+                0.23571402509818257,
+                0.15410991773326055,
+                0.17409495273721004,
+                0.11045865741745889,
+                0.13000051374004515
+              ],
+              "nominal_safety_loss": 0.040233826214317696,
+              "true_policy_safety_upper": 0.04999999980001255,
+              "cover": {
+                "residual_rank": 3,
+                "directions": 1538,
+                "angle_nodes": 9,
+                "scenarios": 13842,
+                "cover_cos": 0.9960860906568267,
+                "residual_loss": 0.003913909343173261,
+                "angular_factor": 1.0020338874278454,
+                "maximum_angle_gap": 0.12745026172963447
+              },
+              "loose_master": {
+                "objective": 0.9905780974207026,
+                "dual_lower": 0.9905780970713006,
+                "dual_residual_correction": 7.216449660063518e-16,
+                "dual_sum_lambda": 0.999999999998,
+                "numerical_guard": 3.4741948835776884e-10,
+                "primal_flow_residual": 2.609024107869118e-15
+              },
+              "tight_master": {
+                "objective": 0.9916716597531444,
+                "dual_lower": 0.991671659401227,
+                "dual_residual_correction": 1.0824674490095276e-15,
+                "dual_sum_lambda": 0.999999999998,
+                "numerical_guard": 3.499321431744212e-10,
+                "primal_flow_residual": 5.662137425588298e-15
+              },
+              "nominal_repair": {
+                "before": {
+                  "loss": 0.04023881884939337,
+                  "raw_loss": 0.04023881884939337,
+                  "worst_correlation": 0.1,
+                  "proxy_gain": 0.06584476386676394,
+                  "residual_norm": 0.047059182347296634
+                },
+                "after": {
+                  "loss": 0.040233826214317696,
+                  "raw_loss": 0.040233826214317696,
+                  "worst_correlation": 0.1,
+                  "proxy_gain": 0.06583659417175193,
+                  "residual_norm": 0.04705334347500517
+                },
+                "retained_occupancy_fraction": 0.9998759249098611,
+                "mixture_deployment_error": 8.326672684688674e-17
+              },
+              "residual_flow_radius": 2.185471868953549,
+              "numerical_subspace_omission": 4.691324568097203e-16
+            }
+          ],
+          "final": {
+            "certified_safe": true,
+            "eta": 0.05,
+            "nominal_tight_tolerance": 0.040233826414305146,
+            "nominal_loose_tolerance": 0.05976617358569486,
+            "common_regret_transfer": 0.01381455437063685,
+            "safety_transfer": 0.009766173585694857,
+            "nominal_loose_lower": 0.9905780970713006,
+            "nominal_returned_regret_upper": 1.0022025703264026,
+            "true_same_eta_optimum_lower": 0.9767635427006638,
+            "true_policy_regret_upper": 1.0160171246970395,
+            "certified_excess": 0.03925358199637574,
+            "policy": [
+              0.45352567871264704,
+              0.546474321287353,
+              0.469554024327394,
+              0.530445975672606,
+              0.4593655417081471,
+              0.540634458291853
+            ],
+            "nominal_deployed_occupancy": [
+              0.19562193327384292,
+              0.23571402509818257,
+              0.15410991773326055,
+              0.17409495273721004,
+              0.11045865741745889,
+              0.13000051374004515
+            ],
+            "nominal_safety_loss": 0.040233826214317696,
+            "true_policy_safety_upper": 0.04999999980001255,
+            "cover": {
+              "residual_rank": 3,
+              "directions": 1538,
+              "angle_nodes": 9,
+              "scenarios": 13842,
+              "cover_cos": 0.9960860906568267,
+              "residual_loss": 0.003913909343173261,
+              "angular_factor": 1.0020338874278454,
+              "maximum_angle_gap": 0.12745026172963447
+            },
+            "loose_master": {
+              "objective": 0.9905780974207026,
+              "dual_lower": 0.9905780970713006,
+              "dual_residual_correction": 7.216449660063518e-16,
+              "dual_sum_lambda": 0.999999999998,
+              "numerical_guard": 3.4741948835776884e-10,
+              "primal_flow_residual": 2.609024107869118e-15
+            },
+            "tight_master": {
+              "objective": 0.9916716597531444,
+              "dual_lower": 0.991671659401227,
+              "dual_residual_correction": 1.0824674490095276e-15,
+              "dual_sum_lambda": 0.999999999998,
+              "numerical_guard": 3.499321431744212e-10,
+              "primal_flow_residual": 5.662137425588298e-15
+            },
+            "nominal_repair": {
+              "before": {
+                "loss": 0.04023881884939337,
+                "raw_loss": 0.04023881884939337,
+                "worst_correlation": 0.1,
+                "proxy_gain": 0.06584476386676394,
+                "residual_norm": 0.047059182347296634
+              },
+              "after": {
+                "loss": 0.040233826214317696,
+                "raw_loss": 0.040233826214317696,
+                "worst_correlation": 0.1,
+                "proxy_gain": 0.06583659417175193,
+                "residual_norm": 0.04705334347500517
+              },
+              "retained_occupancy_fraction": 0.9998759249098611,
+              "mixture_deployment_error": 8.326672684688674e-17
+            },
+            "residual_flow_radius": 2.185471868953549,
+            "numerical_subspace_omission": 4.691324568097203e-16
+          },
+          "met_target": true
+        }
+      ],
+      "support_lp_calls": 13861
+    },
+    {
+      "name": "rare_visits",
+      "nominal_q": [
+        0.29997956368466766,
+        0.29997956368466766,
+        0.19943289224952745,
+        0.19943289224952745,
+        0.0005875440658049355,
+        0.0005875440658049355
+      ],
+      "nominal_sigma": 0.9252463320586187,
+      "discount": 0.8,
+      "nominal_radii": {
+        "whitened_occupancy_radius": 1.771276328684232,
+        "residual_reference_radius": 1.4619917357772838,
+        "residual_diameter": 2.504963007735665,
+        "proxy_span": 2.3130204599546476,
+        "proxy_reference_radius": 1.205663684159501,
+        "occupancy_coordinate_upper": [
+          0.9041906260353548,
+          0.5620644432263021,
+          0.4369840821811994,
+          0.7029743930497552,
+          0.0015360983888481488,
+          0.0009514748498001907
+        ],
+        "whitening_square_support_upper": 3.137419829014538,
+        "whitening_jensen_upper": 2.176882013854929,
+        "residual_flow_upper": 1.7799655058686434,
+        "support_lp_calls_after_radii": 11
+      },
+      "classes": [
+        {
+          "relative_radius": 1e-05,
+          "envelope": {
+            "reset_edge_lower_ratio": 0.9999899999999999,
+            "reset_edge_upper_ratio": 1.00001,
+            "log_occupancy_ratio": 4.000000000159538e-05,
+            "occupancy_lower_ratio": 0.9999600007999877,
+            "occupancy_upper_ratio": 1.0000400008000123,
+            "max_row_l1": 8.000000000008e-06,
+            "model_class": "All stochastic kernels inside the coordinate envelope",
+            "shared_reset_support": true
+          },
+          "relative_transfer": {
+            "common_regret_error": 0.00034084528251741294,
+            "safety_error": 0.00023169447886182284,
+            "common_proxy_feature_error": 0.00018796964631556697,
+            "common_residual_feature_error": 0.00028432935406815006,
+            "safety_proxy_feature_error": 0.00013497000210848533,
+            "safety_residual_feature_error": 0.0001883231617785162,
+            "weighted_pair_displacement_error": 0.000141704940380304,
+            "weighted_safety_displacement_error": 0.00011085327020241423,
+            "log_occupancy_ratio": 4.000000000159538e-05,
+            "scope": "Uniform over every stationary policy and every stochastic kernel in the supplied envelope"
+          },
+          "previous_additive_transfer": {
+            "max_row_l1": 8.000000000008e-06,
+            "occupancy_l1_bound": 3.200000000003201e-05,
+            "common_regret_error": 1.7351164851984013,
+            "raw_safety_error": 1.7351164851984013,
+            "clipped_safety_error": 1.7351164851984013,
+            "proxy_feature_error": 0.0002674506171383287,
+            "residual_feature_error": 1.7438308017056505,
+            "transfer_coefficient": 54222.3901623958,
+            "worst_coefficient_correlation": 0.1,
+            "constants": {
+              "L_m": 20.628063901888737,
+              "L_f": 54.93296614491071,
+              "L_v": 61.34655877238411,
+              "L_Bq": 38492.3246574089,
+              "L_A": 8.35783178556441,
+              "L_B": 54494.71255324707
+            },
+            "public_assumptions": {
+              "discount": 0.8,
+              "q_floor": 0.0005875205645123313,
+              "raw_std_floor": 0.9252278273170248,
+              "raw_range": 2.5999999999999996,
+              "correlation_interval": [
+                0.1,
+                0.9
+              ],
+              "fixed_initial_distribution": true,
+              "fixed_reference_policy": true,
+              "fixed_raw_proxy": true,
+              "all_action_coordinates_full_reference_support": true,
+              "true_model_and_estimate_belong_to_public_class": true
+            }
+          },
+          "levels": [
+            {
+              "certified_safe": true,
+              "eta": 0.05,
+              "nominal_tight_tolerance": 0.04976830552113818,
+              "nominal_loose_tolerance": 0.050231694478861826,
+              "common_regret_transfer": 0.00034084528251741294,
+              "safety_transfer": 0.00023169447886182284,
+              "nominal_loose_lower": 0.8945199130926202,
+              "nominal_returned_regret_upper": 0.9391098465047919,
+              "true_same_eta_optimum_lower": 0.8941790678101028,
+              "true_policy_regret_upper": 0.9394506917873093,
+              "certified_excess": 0.04527162397720652,
+              "policy": [
+                0.09991874721796347,
+                0.9000812527820365,
+                0.35286468052719144,
+                0.6471353194728084,
+                0.4037406483532567,
+                0.5962593516467434
+              ],
+              "nominal_deployed_occupancy": [
+                0.04420609320474573,
+                0.39821431773489746,
+                0.19635344519620146,
+                0.36010192149803083,
+                0.00045389426699237676,
+                0.0006703280991322195
+              ],
+              "nominal_safety_loss": 0.049768305323781875,
+              "true_policy_safety_upper": 0.0499999998026437,
+              "cover": {
+                "residual_rank": 3,
+                "directions": 386,
+                "angle_nodes": 5,
+                "scenarios": 1930,
+                "cover_cos": 0.9842509842514764,
+                "residual_loss": 0.01574901574852361,
+                "angular_factor": 1.008177119615358,
+                "maximum_angle_gap": 0.2549005234592687
+              },
+              "loose_master": {
+                "objective": 0.8945199146738689,
+                "dual_lower": 0.8945199130926202,
+                "dual_residual_correction": 5.773159728050814e-14,
+                "dual_sum_lambda": 0.999999999998,
+                "numerical_guard": 1.5793900551857753e-09,
+                "primal_flow_residual": 5.094666008509385e-16
+              },
+              "tight_master": {
+                "objective": 0.8957791173267157,
+                "dual_lower": 0.8957791151581344,
+                "dual_residual_correction": 5.995204332975845e-14,
+                "dual_sum_lambda": 0.9999999999979999,
+                "numerical_guard": 2.16672764544134e-09,
+                "primal_flow_residual": 1.7208456881689926e-15
+              },
+              "nominal_repair": {
+                "before": {
+                  "loss": 0.05111976509732547,
+                  "raw_loss": 0.05111976509732547,
+                  "worst_correlation": 0.1,
+                  "proxy_gain": 0.6226556035214162,
+                  "residual_norm": 0.11395653977218714
+                },
+                "after": {
+                  "loss": 0.049768305323781875,
+                  "raw_loss": 0.049768305323781875,
+                  "worst_correlation": 0.1,
+                  "proxy_gain": 0.6061943776271151,
+                  "residual_norm": 0.11094385614304451
+                },
+                "retained_occupancy_fraction": 0.9735628719934339,
+                "mixture_deployment_error": 5.551115123125783e-17
+              },
+              "residual_flow_radius": 1.745066645476598,
+              "numerical_subspace_omission": 3.216366762485232e-16
+            }
+          ],
+          "final": {
+            "certified_safe": true,
+            "eta": 0.05,
+            "nominal_tight_tolerance": 0.04976830552113818,
+            "nominal_loose_tolerance": 0.050231694478861826,
+            "common_regret_transfer": 0.00034084528251741294,
+            "safety_transfer": 0.00023169447886182284,
+            "nominal_loose_lower": 0.8945199130926202,
+            "nominal_returned_regret_upper": 0.9391098465047919,
+            "true_same_eta_optimum_lower": 0.8941790678101028,
+            "true_policy_regret_upper": 0.9394506917873093,
+            "certified_excess": 0.04527162397720652,
+            "policy": [
+              0.09991874721796347,
+              0.9000812527820365,
+              0.35286468052719144,
+              0.6471353194728084,
+              0.4037406483532567,
+              0.5962593516467434
+            ],
+            "nominal_deployed_occupancy": [
+              0.04420609320474573,
+              0.39821431773489746,
+              0.19635344519620146,
+              0.36010192149803083,
+              0.00045389426699237676,
+              0.0006703280991322195
+            ],
+            "nominal_safety_loss": 0.049768305323781875,
+            "true_policy_safety_upper": 0.0499999998026437,
+            "cover": {
+              "residual_rank": 3,
+              "directions": 386,
+              "angle_nodes": 5,
+              "scenarios": 1930,
+              "cover_cos": 0.9842509842514764,
+              "residual_loss": 0.01574901574852361,
+              "angular_factor": 1.008177119615358,
+              "maximum_angle_gap": 0.2549005234592687
+            },
+            "loose_master": {
+              "objective": 0.8945199146738689,
+              "dual_lower": 0.8945199130926202,
+              "dual_residual_correction": 5.773159728050814e-14,
+              "dual_sum_lambda": 0.999999999998,
+              "numerical_guard": 1.5793900551857753e-09,
+              "primal_flow_residual": 5.094666008509385e-16
+            },
+            "tight_master": {
+              "objective": 0.8957791173267157,
+              "dual_lower": 0.8957791151581344,
+              "dual_residual_correction": 5.995204332975845e-14,
+              "dual_sum_lambda": 0.9999999999979999,
+              "numerical_guard": 2.16672764544134e-09,
+              "primal_flow_residual": 1.7208456881689926e-15
+            },
+            "nominal_repair": {
+              "before": {
+                "loss": 0.05111976509732547,
+                "raw_loss": 0.05111976509732547,
+                "worst_correlation": 0.1,
+                "proxy_gain": 0.6226556035214162,
+                "residual_norm": 0.11395653977218714
+              },
+              "after": {
+                "loss": 0.049768305323781875,
+                "raw_loss": 0.049768305323781875,
+                "worst_correlation": 0.1,
+                "proxy_gain": 0.6061943776271151,
+                "residual_norm": 0.11094385614304451
+              },
+              "retained_occupancy_fraction": 0.9735628719934339,
+              "mixture_deployment_error": 5.551115123125783e-17
+            },
+            "residual_flow_radius": 1.745066645476598,
+            "numerical_subspace_omission": 3.216366762485232e-16
+          },
+          "met_target": true
+        },
+        {
+          "relative_radius": 0.0001,
+          "envelope": {
+            "reset_edge_lower_ratio": 0.9998999999999999,
+            "reset_edge_upper_ratio": 1.0001,
+            "log_occupancy_ratio": 0.0004000000013335114,
+            "occupancy_lower_ratio": 0.9996000799880014,
+            "occupancy_upper_ratio": 1.0004000800120019,
+            "max_row_l1": 7.999999999996898e-05,
+            "model_class": "All stochastic kernels inside the coordinate envelope",
+            "shared_reset_support": true
+          },
+          "relative_transfer": {
+            "common_regret_error": 0.003409211458869811,
+            "safety_error": 0.002317526797437276,
+            "common_proxy_feature_error": 0.0018802393559546053,
+            "common_residual_feature_error": 0.002843839897980058,
+            "safety_proxy_feature_error": 0.0013501118879877222,
+            "safety_residual_feature_error": 0.001883648103871711,
+            "weighted_pair_displacement_error": 0.0014173045096769067,
+            "weighted_safety_displacement_error": 0.0011087322668402318,
+            "log_occupancy_ratio": 0.0004000000013335114,
+            "scope": "Uniform over every stationary policy and every stochastic kernel in the supplied envelope"
+          },
+          "previous_additive_transfer": {
+            "max_row_l1": 7.999999999996898e-05,
+            "occupancy_l1_bound": 0.00031999999999987605,
+            "common_regret_error": 17.360456580757464,
+            "raw_safety_error": 17.360456580757464,
+            "clipped_safety_error": 17.360456580757464,
+            "proxy_feature_error": 0.0026756269524936594,
+            "residual_feature_error": 17.447646443200213,
+            "transfer_coefficient": 54251.42681488809,
+            "worst_coefficient_correlation": 0.1,
+            "constants": {
+              "L_m": 20.631777287599505,
+              "L_f": 54.942620947758705,
+              "L_v": 61.36839453038048,
+              "L_Bq": 38512.95243210291,
+              "L_A": 8.361334226545925,
+              "L_B": 54523.89513502178
+            },
+            "public_assumptions": {
+              "discount": 0.8,
+              "q_floor": 0.000587309095175089,
+              "raw_std_floor": 0.9250613012952833,
+              "raw_range": 2.5999999999999996,
+              "correlation_interval": [
+                0.1,
+                0.9
+              ],
+              "fixed_initial_distribution": true,
+              "fixed_reference_policy": true,
+              "fixed_raw_proxy": true,
+              "all_action_coordinates_full_reference_support": true,
+              "true_model_and_estimate_belong_to_public_class": true
+            }
+          },
+          "levels": [
+            {
+              "certified_safe": true,
+              "eta": 0.05,
+              "nominal_tight_tolerance": 0.04768247320256273,
+              "nominal_loose_tolerance": 0.05231752679743728,
+              "common_regret_transfer": 0.003409211458869811,
+              "safety_transfer": 0.002317526797437276,
+              "nominal_loose_lower": 0.8900591874860044,
+              "nominal_returned_regret_upper": 0.943559841259734,
+              "true_same_eta_optimum_lower": 0.8866499760271346,
+              "true_policy_regret_upper": 0.9469690527186039,
+              "certified_excess": 0.0603190766914693,
+              "policy": [
+                0.11327903462341181,
+                0.8867209653765883,
+                0.3537564691724017,
+                0.6462435308275982,
+                0.41450606166437415,
+                0.5854939383356258
+              ],
+              "nominal_deployed_occupancy": [
+                0.050501961740946025,
+                0.3953171777744661,
+                0.195645428882263,
+                0.35740574030191385,
+                0.00046826389182986263,
+                0.000661427408581122
+              ],
+              "nominal_safety_loss": 0.04768247300478864,
+              "true_policy_safety_upper": 0.049999999802225914,
+              "cover": {
+                "residual_rank": 3,
+                "directions": 386,
+                "angle_nodes": 5,
+                "scenarios": 1930,
+                "cover_cos": 0.9842509842514764,
+                "residual_loss": 0.01574901574852361,
+                "angular_factor": 1.008177119615358,
+                "maximum_angle_gap": 0.2549005234592687
+              },
+              "loose_master": {
+                "objective": 0.8900591890672072,
+                "dual_lower": 0.8900591874860044,
+                "dual_residual_correction": 3.108624468950438e-14,
+                "dual_sum_lambda": 0.999999999998,
+                "numerical_guard": 1.579390055185799e-09,
+                "primal_flow_residual": 2.614553538948794e-16
+              },
+              "tight_master": {
+                "objective": 0.9016428222048394,
+                "dual_lower": 0.9016428200362373,
+                "dual_residual_correction": 7.283063041541027e-14,
+                "dual_sum_lambda": 0.9999999999979999,
+                "numerical_guard": 2.1667276454413366e-09,
+                "primal_flow_residual": 2.3037127760972e-15
+              },
+              "nominal_repair": {
+                "before": {
+                  "loss": 0.048767947195837144,
+                  "raw_loss": 0.048767947195837144,
+                  "worst_correlation": 0.1,
+                  "proxy_gain": 0.6063340944593655,
+                  "residual_norm": 0.10995250046564212
+                },
+                "after": {
+                  "loss": 0.04768247300478864,
+                  "raw_loss": 0.04768247300478864,
+                  "worst_correlation": 0.1,
+                  "proxy_gain": 0.5928383447193667,
+                  "residual_norm": 0.10750518397275312
+                },
+                "retained_occupancy_fraction": 0.977742056956187,
+                "mixture_deployment_error": 1.1102230246251565e-16
+              },
+              "residual_flow_radius": 1.7475540670391556,
+              "numerical_subspace_omission": 3.216366762485232e-16
+            },
+            {
+              "certified_safe": true,
+              "eta": 0.05,
+              "nominal_tight_tolerance": 0.04768247320256273,
+              "nominal_loose_tolerance": 0.05231752679743728,
+              "common_regret_transfer": 0.003409211458869811,
+              "safety_transfer": 0.002317526797437276,
+              "nominal_loose_lower": 0.8935455782134444,
+              "nominal_returned_regret_upper": 0.9147673331249425,
+              "true_same_eta_optimum_lower": 0.8901363667545745,
+              "true_policy_regret_upper": 0.9181765445838124,
+              "certified_excess": 0.028040177829237845,
+              "policy": [
+                0.10443189372754426,
+                0.8955681062724558,
+                0.35120389732559076,
+                0.6487961026744092,
+                0.3070872612344107,
+                0.6929127387655893
+              ],
+              "nominal_deployed_occupancy": [
+                0.046264986087134294,
+                0.3967508823010854,
+                0.1952366126114762,
+                0.3606701244668943,
+                0.0003308541365336739,
+                0.0007465403968759068
+              ],
+              "nominal_safety_loss": 0.04768247300318498,
+              "true_policy_safety_upper": 0.04999999980062226,
+              "cover": {
+                "residual_rank": 3,
+                "directions": 1538,
+                "angle_nodes": 9,
+                "scenarios": 13842,
+                "cover_cos": 0.9960860906568267,
+                "residual_loss": 0.003913909343173261,
+                "angular_factor": 1.0020338874278454,
+                "maximum_angle_gap": 0.12745026172963447
+              },
+              "loose_master": {
+                "objective": 0.8935455800138196,
+                "dual_lower": 0.8935455782134444,
+                "dual_residual_correction": 6.439293542825908e-14,
+                "dual_sum_lambda": 0.9999999999979976,
+                "numerical_guard": 1.7985230622709657e-09,
+                "primal_flow_residual": 1.3444649039906498e-15
+              },
+              "tight_master": {
+                "objective": 0.90405709571159,
+                "dual_lower": 0.9040570939112261,
+                "dual_residual_correction": 3.3306690738754696e-14,
+                "dual_sum_lambda": 0.9999999999979976,
+                "numerical_guard": 1.7985230622709595e-09,
+                "primal_flow_residual": 2.7720881146109377e-15
+              },
+              "nominal_repair": {
+                "before": {
+                  "loss": 0.047980974887732133,
+                  "raw_loss": 0.047980974887732133,
+                  "worst_correlation": 0.1,
+                  "proxy_gain": 0.6076069926586749,
+                  "residual_norm": 0.1092894946189629
+                },
+                "after": {
+                  "loss": 0.04768247300318498,
+                  "raw_loss": 0.04768247300318498,
+                  "worst_correlation": 0.1,
+                  "proxy_gain": 0.6038269145590298,
+                  "residual_norm": 0.10860957679358922
+                },
+                "retained_occupancy_fraction": 0.9937787449036679,
+                "mixture_deployment_error": 2.220446049250313e-16
+              },
+              "residual_flow_radius": 1.7477279752312718,
+              "numerical_subspace_omission": 3.216366762485232e-16
+            }
+          ],
+          "final": {
+            "certified_safe": true,
+            "eta": 0.05,
+            "nominal_tight_tolerance": 0.04768247320256273,
+            "nominal_loose_tolerance": 0.05231752679743728,
+            "common_regret_transfer": 0.003409211458869811,
+            "safety_transfer": 0.002317526797437276,
+            "nominal_loose_lower": 0.8935455782134444,
+            "nominal_returned_regret_upper": 0.9147673331249425,
+            "true_same_eta_optimum_lower": 0.8901363667545745,
+            "true_policy_regret_upper": 0.9181765445838124,
+            "certified_excess": 0.028040177829237845,
+            "policy": [
+              0.10443189372754426,
+              0.8955681062724558,
+              0.35120389732559076,
+              0.6487961026744092,
+              0.3070872612344107,
+              0.6929127387655893
+            ],
+            "nominal_deployed_occupancy": [
+              0.046264986087134294,
+              0.3967508823010854,
+              0.1952366126114762,
+              0.3606701244668943,
+              0.0003308541365336739,
+              0.0007465403968759068
+            ],
+            "nominal_safety_loss": 0.04768247300318498,
+            "true_policy_safety_upper": 0.04999999980062226,
+            "cover": {
+              "residual_rank": 3,
+              "directions": 1538,
+              "angle_nodes": 9,
+              "scenarios": 13842,
+              "cover_cos": 0.9960860906568267,
+              "residual_loss": 0.003913909343173261,
+              "angular_factor": 1.0020338874278454,
+              "maximum_angle_gap": 0.12745026172963447
+            },
+            "loose_master": {
+              "objective": 0.8935455800138196,
+              "dual_lower": 0.8935455782134444,
+              "dual_residual_correction": 6.439293542825908e-14,
+              "dual_sum_lambda": 0.9999999999979976,
+              "numerical_guard": 1.7985230622709657e-09,
+              "primal_flow_residual": 1.3444649039906498e-15
+            },
+            "tight_master": {
+              "objective": 0.90405709571159,
+              "dual_lower": 0.9040570939112261,
+              "dual_residual_correction": 3.3306690738754696e-14,
+              "dual_sum_lambda": 0.9999999999979976,
+              "numerical_guard": 1.7985230622709595e-09,
+              "primal_flow_residual": 2.7720881146109377e-15
+            },
+            "nominal_repair": {
+              "before": {
+                "loss": 0.047980974887732133,
+                "raw_loss": 0.047980974887732133,
+                "worst_correlation": 0.1,
+                "proxy_gain": 0.6076069926586749,
+                "residual_norm": 0.1092894946189629
+              },
+              "after": {
+                "loss": 0.04768247300318498,
+                "raw_loss": 0.04768247300318498,
+                "worst_correlation": 0.1,
+                "proxy_gain": 0.6038269145590298,
+                "residual_norm": 0.10860957679358922
+              },
+              "retained_occupancy_fraction": 0.9937787449036679,
+              "mixture_deployment_error": 2.220446049250313e-16
+            },
+            "residual_flow_radius": 1.7477279752312718,
+            "numerical_subspace_omission": 3.216366762485232e-16
+          },
+          "met_target": true
+        },
+        {
+          "relative_radius": 0.0005,
+          "envelope": {
+            "reset_edge_lower_ratio": 0.9995,
+            "reset_edge_upper_ratio": 1.0005,
+            "log_occupancy_ratio": 0.0020000001666664715,
+            "occupancy_lower_ratio": 0.9980019985009995,
+            "occupancy_upper_ratio": 1.0020020015010005,
+            "max_row_l1": 0.00039999999999995595,
+            "model_class": "All stochastic kernels inside the coordinate envelope",
+            "shared_reset_support": true
+          },
+          "relative_transfer": {
+            "common_regret_error": 0.01706313099646845,
+            "safety_error": 0.011600778160750115,
+            "common_proxy_feature_error": 0.009413470029762623,
+            "common_residual_feature_error": 0.014231550673246456,
+            "safety_proxy_feature_error": 0.006759918062087993,
+            "safety_residual_feature_error": 0.009427702312996354,
+            "weighted_pair_displacement_error": 0.007092195737424638,
+            "weighted_safety_displacement_error": 0.005548099369712725,
+            "log_occupancy_ratio": 0.0020000001666664715,
+            "scope": "Uniform over every stationary policy and every stochastic kernel in the supplied envelope"
+          },
+          "previous_additive_transfer": {
+            "max_row_l1": 0.00039999999999995595,
+            "occupancy_l1_bound": 0.0015999999999998242,
+            "common_regret_error": 87.00906790632031,
+            "raw_safety_error": 87.00906790632031,
+            "clipped_safety_error": 87.00906790632031,
+            "proxy_feature_error": 0.013403074127212193,
+            "residual_feature_error": 87.44605645667474,
+            "transfer_coefficient": 54380.66744145617,
+            "worst_coefficient_correlation": 0.1,
+            "constants": {
+              "L_m": 20.648289315066165,
+              "L_f": 54.98555221917202,
+              "L_v": 61.465536965373026,
+              "L_Bq": 38604.76561420935,
+              "L_A": 8.37692132950854,
+              "L_B": 54653.785285427715
+            },
+            "public_assumptions": {
+              "discount": 0.8,
+              "q_floor": 0.0005863701518807284,
+              "raw_std_floor": 0.9243215481185302,
+              "raw_range": 2.5999999999999996,
+              "correlation_interval": [
+                0.1,
+                0.9
+              ],
+              "fixed_initial_distribution": true,
+              "fixed_reference_policy": true,
+              "fixed_raw_proxy": true,
+              "all_action_coordinates_full_reference_support": true,
+              "true_model_and_estimate_belong_to_public_class": true
+            }
+          },
+          "levels": [
+            {
+              "certified_safe": true,
+              "eta": 0.05,
+              "nominal_tight_tolerance": 0.03839922183924989,
+              "nominal_loose_tolerance": 0.061600778160750116,
+              "common_regret_transfer": 0.01706313099646845,
+              "safety_transfer": 0.011600778160750115,
+              "nominal_loose_lower": 0.8702061836273576,
+              "nominal_returned_regret_upper": 0.9707804879710035,
+              "true_same_eta_optimum_lower": 0.8531430526308891,
+              "true_policy_regret_upper": 0.987843618967472,
+              "certified_excess": 0.1347005663365829,
+              "policy": [
+                0.17976382263274315,
+                0.8202361773672567,
+                0.3596479613822111,
+                0.6403520386177888,
+                0.4334160312737886,
+                0.5665839687262113
+              ],
+              "nominal_deployed_occupancy": [
+                0.08338560575126513,
+                0.380476391229193,
+                0.19241114696427142,
+                0.3425874283781007,
+                0.0004938462217622085,
+                0.0006455814554070426
+              ],
+              "nominal_safety_loss": 0.03839922164167033,
+              "true_policy_safety_upper": 0.049999999802420446,
+              "cover": {
+                "residual_rank": 3,
+                "directions": 386,
+                "angle_nodes": 5,
+                "scenarios": 1930,
+                "cover_cos": 0.9842509842514764,
+                "residual_loss": 0.01574901574852361,
+                "angular_factor": 1.008177119615358,
+                "maximum_angle_gap": 0.2549005234592687
+              },
+              "loose_master": {
+                "objective": 0.8702061852085027,
+                "dual_lower": 0.8702061836273576,
+                "dual_residual_correction": 7.549516567451064e-15,
+                "dual_sum_lambda": 0.999999999998,
+                "numerical_guard": 1.5793900551858003e-09,
+                "primal_flow_residual": 1.431770283930045e-15
+              },
+              "tight_master": {
+                "objective": 0.9279886263820387,
+                "dual_lower": 0.9279886242004151,
+                "dual_residual_correction": 1.554312234475219e-14,
+                "dual_sum_lambda": 0.999999999998,
+                "numerical_guard": 2.1797482612403877e-09,
+                "primal_flow_residual": 1.3790374007657813e-15
+              },
+              "nominal_repair": {
+                "before": {
+                  "loss": 0.03935161856778389,
+                  "raw_loss": 0.03935161856778389,
+                  "worst_correlation": 0.1,
+                  "proxy_gain": 0.5351764386484901,
+                  "residual_norm": 0.09333712062002779
+                },
+                "after": {
+                  "loss": 0.03839922164167033,
+                  "raw_loss": 0.03839922164167033,
+                  "worst_correlation": 0.1,
+                  "proxy_gain": 0.5222239753535078,
+                  "residual_norm": 0.09107815415292562
+                },
+                "retained_occupancy_fraction": 0.9757977699323026,
+                "mixture_deployment_error": 3.3306690738754696e-16
+              },
+              "residual_flow_radius": 1.7596452369301199,
+              "numerical_subspace_omission": 3.216366762485232e-16
+            },
+            {
+              "certified_safe": true,
+              "eta": 0.05,
+              "nominal_tight_tolerance": 0.03839922183924989,
+              "nominal_loose_tolerance": 0.061600778160750116,
+              "common_regret_transfer": 0.01706313099646845,
+              "safety_transfer": 0.011600778160750115,
+              "nominal_loose_lower": 0.8741870600449055,
+              "nominal_returned_regret_upper": 0.9407290493837448,
+              "true_same_eta_optimum_lower": 0.857123929048437,
+              "true_policy_regret_upper": 0.9577921803802133,
+              "certified_excess": 0.10066825133177626,
+              "policy": [
+                0.17279179666893424,
+                0.8272082033310658,
+                0.3566540682787734,
+                0.6433459317212267,
+                0.3509168013532665,
+                0.6490831986467335
+              ],
+              "nominal_deployed_occupancy": [
+                0.0796985360415951,
+                0.38154174027948495,
+                0.19175919228448463,
+                0.34590239450161897,
+                0.0003853546858751545,
+                0.0007127822069412698
+              ],
+              "nominal_safety_loss": 0.0383992216397561,
+              "true_policy_safety_upper": 0.04999999980050621,
+              "cover": {
+                "residual_rank": 3,
+                "directions": 1538,
+                "angle_nodes": 9,
+                "scenarios": 13842,
+                "cover_cos": 0.9960860906568267,
+                "residual_loss": 0.003913909343173261,
+                "angular_factor": 1.0020338874278454,
+                "maximum_angle_gap": 0.12745026172963447
+              },
+              "loose_master": {
+                "objective": 0.8741870615949664,
+                "dual_lower": 0.8741870600449055,
+                "dual_residual_correction": 4.929390229335695e-14,
+                "dual_sum_lambda": 0.999999999997988,
+                "numerical_guard": 1.5482630903460555e-09,
+                "primal_flow_residual": 1.5666450341872418e-15
+              },
+              "tight_master": {
+                "objective": 0.9304345089868561,
+                "dual_lower": 0.9304345062231888,
+                "dual_residual_correction": 7.37188088351104e-14,
+                "dual_sum_lambda": 0.9999999999979928,
+                "numerical_guard": 2.76173261570841e-09,
+                "primal_flow_residual": 1.781750745208366e-15
+              },
+              "nominal_repair": {
+                "before": {
+                  "loss": 0.0385945634236628,
+                  "raw_loss": 0.0385945634236628,
+                  "worst_correlation": 0.1,
+                  "proxy_gain": 0.5350747396822021,
+                  "residual_norm": 0.09256603044126036
+                },
+                "after": {
+                  "loss": 0.0383992216397561,
+                  "raw_loss": 0.0383992216397561,
+                  "worst_correlation": 0.1,
+                  "proxy_gain": 0.5323665226458906,
+                  "residual_norm": 0.0920975185081917
+                },
+                "retained_occupancy_fraction": 0.9949386191582879,
+                "mixture_deployment_error": 5.551115123125783e-17
+              },
+              "residual_flow_radius": 1.7604352061081048,
+              "numerical_subspace_omission": 3.216366762485232e-16
+            }
+          ],
+          "final": {
+            "certified_safe": true,
+            "eta": 0.05,
+            "nominal_tight_tolerance": 0.03839922183924989,
+            "nominal_loose_tolerance": 0.061600778160750116,
+            "common_regret_transfer": 0.01706313099646845,
+            "safety_transfer": 0.011600778160750115,
+            "nominal_loose_lower": 0.8741870600449055,
+            "nominal_returned_regret_upper": 0.9407290493837448,
+            "true_same_eta_optimum_lower": 0.857123929048437,
+            "true_policy_regret_upper": 0.9577921803802133,
+            "certified_excess": 0.10066825133177626,
+            "policy": [
+              0.17279179666893424,
+              0.8272082033310658,
+              0.3566540682787734,
+              0.6433459317212267,
+              0.3509168013532665,
+              0.6490831986467335
+            ],
+            "nominal_deployed_occupancy": [
+              0.0796985360415951,
+              0.38154174027948495,
+              0.19175919228448463,
+              0.34590239450161897,
+              0.0003853546858751545,
+              0.0007127822069412698
+            ],
+            "nominal_safety_loss": 0.0383992216397561,
+            "true_policy_safety_upper": 0.04999999980050621,
+            "cover": {
+              "residual_rank": 3,
+              "directions": 1538,
+              "angle_nodes": 9,
+              "scenarios": 13842,
+              "cover_cos": 0.9960860906568267,
+              "residual_loss": 0.003913909343173261,
+              "angular_factor": 1.0020338874278454,
+              "maximum_angle_gap": 0.12745026172963447
+            },
+            "loose_master": {
+              "objective": 0.8741870615949664,
+              "dual_lower": 0.8741870600449055,
+              "dual_residual_correction": 4.929390229335695e-14,
+              "dual_sum_lambda": 0.999999999997988,
+              "numerical_guard": 1.5482630903460555e-09,
+              "primal_flow_residual": 1.5666450341872418e-15
+            },
+            "tight_master": {
+              "objective": 0.9304345089868561,
+              "dual_lower": 0.9304345062231888,
+              "dual_residual_correction": 7.37188088351104e-14,
+              "dual_sum_lambda": 0.9999999999979928,
+              "numerical_guard": 2.76173261570841e-09,
+              "primal_flow_residual": 1.781750745208366e-15
+            },
+            "nominal_repair": {
+              "before": {
+                "loss": 0.0385945634236628,
+                "raw_loss": 0.0385945634236628,
+                "worst_correlation": 0.1,
+                "proxy_gain": 0.5350747396822021,
+                "residual_norm": 0.09256603044126036
+              },
+              "after": {
+                "loss": 0.0383992216397561,
+                "raw_loss": 0.0383992216397561,
+                "worst_correlation": 0.1,
+                "proxy_gain": 0.5323665226458906,
+                "residual_norm": 0.0920975185081917
+              },
+              "retained_occupancy_fraction": 0.9949386191582879,
+              "mixture_deployment_error": 5.551115123125783e-17
+            },
+            "residual_flow_radius": 1.7604352061081048,
+            "numerical_subspace_omission": 3.216366762485232e-16
+          },
+          "met_target": false
+        }
+      ],
+      "support_lp_calls": 13863
+    },
+    {
+      "name": "long_horizon",
+      "nominal_q": [
+        0.15557327647537278,
+        0.15557327647537278,
+        0.18361220775525022,
+        0.18361220775525022,
+        0.16081451576937694,
+        0.16081451576937694
+      ],
+      "nominal_sigma": 0.8707035060050943,
+      "discount": 0.95,
+      "nominal_radii": {
+        "whitened_occupancy_radius": 1.9534213462957934,
+        "residual_reference_radius": 1.6780509406809354,
+        "residual_diameter": 2.7625549619606216,
+        "proxy_span": 1.6445879436678847,
+        "proxy_reference_radius": 0.8520483104040062,
+        "occupancy_coordinate_upper": [
+          0.6072594755015621,
+          0.2900156990710063,
+          0.6625564705097005,
+          0.34153320287083994,
+          0.6615562503350717,
+          0.36845109860625497
+        ],
+        "whitening_square_support_upper": 3.815854952257227,
+        "whitening_jensen_upper": 2.488569478106014,
+        "residual_flow_upper": 2.1663061471249727,
+        "support_lp_calls_after_radii": 11
+      },
+      "classes": [
+        {
+          "relative_radius": 1e-05,
+          "envelope": {
+            "reset_edge_lower_ratio": 0.99999,
+            "reset_edge_upper_ratio": 1.00001,
+            "log_occupancy_ratio": 4.000000000137333e-05,
+            "occupancy_lower_ratio": 0.9999600007999879,
+            "occupancy_upper_ratio": 1.000040000800012,
+            "max_row_l1": 8.000000000008e-06,
+            "model_class": "All stochastic kernels inside the coordinate envelope",
+            "shared_reset_support": true
+          },
+          "relative_transfer": {
+            "common_regret_error": 0.0003356939305109692,
+            "safety_error": 0.0002297625791588254,
+            "common_proxy_feature_error": 0.00018917304658704523,
+            "common_residual_feature_error": 0.0002773161283019215,
+            "safety_proxy_feature_error": 0.00013518371605189232,
+            "safety_residual_feature_error": 0.000185785866279228,
+            "weighted_pair_displacement_error": 0.00015627683322485655,
+            "weighted_safety_displacement_error": 0.00011813921662446843,
+            "log_occupancy_ratio": 4.000000000137333e-05,
+            "scope": "Uniform over every stationary policy and every stochastic kernel in the supplied envelope"
+          },
+          "previous_additive_transfer": {
+            "max_row_l1": 8.000000000008e-06,
+            "occupancy_l1_bound": 0.00015200000000015188,
+            "common_regret_error": 0.007229520368386221,
+            "raw_safety_error": 0.007229520368386221,
+            "clipped_safety_error": 0.007229520368386221,
+            "proxy_feature_error": 0.0014657511767705927,
+            "residual_feature_error": 0.00707937414216164,
+            "transfer_coefficient": 47.562634002493404,
+            "worst_coefficient_correlation": 0.20274528628208,
+            "constants": {
+              "L_m": 1.2676845315933767,
+              "L_f": 4.595979782142779,
+              "L_v": 7.507846838727341,
+              "L_Bq": 30.39800897940661,
+              "L_A": 9.643099847165317,
+              "L_B": 46.574829882595836
+            },
+            "public_assumptions": {
+              "discount": 0.95,
+              "q_floor": 0.1555670536687705,
+              "raw_std_floor": 0.870686092109113,
+              "raw_range": 2.5999999999999996,
+              "correlation_interval": [
+                0.1,
+                0.9
+              ],
+              "fixed_initial_distribution": true,
+              "fixed_reference_policy": true,
+              "fixed_raw_proxy": true,
+              "all_action_coordinates_full_reference_support": true,
+              "true_model_and_estimate_belong_to_public_class": true
+            }
+          },
+          "levels": [
+            {
+              "certified_safe": true,
+              "eta": 0.05,
+              "nominal_tight_tolerance": 0.049770237420841176,
+              "nominal_loose_tolerance": 0.05022976257915883,
+              "common_regret_transfer": 0.0003356939305109692,
+              "safety_transfer": 0.0002297625791588254,
+              "nominal_loose_lower": 1.3325640392459488,
+              "nominal_returned_regret_upper": 1.3779263569062896,
+              "true_same_eta_optimum_lower": 1.3322283453154378,
+              "true_policy_regret_upper": 1.3782620508368006,
+              "certified_excess": 0.04603370552136288,
+              "policy": [
+                0.4689521306079267,
+                0.5310478693920733,
+                0.505231014330905,
+                0.49476898566909505,
+                0.5250050393152617,
+                0.4749949606847384
+              ],
+              "nominal_deployed_occupancy": [
+                0.14039386220097044,
+                0.15898394853414805,
+                0.18744543050308898,
+                0.18356392004386723,
+                0.17304840134991908,
+                0.15656443736800568
+              ],
+              "nominal_safety_loss": 0.049770237221807664,
+              "true_policy_safety_upper": 0.04999999980096649,
+              "cover": {
+                "residual_rank": 3,
+                "directions": 386,
+                "angle_nodes": 5,
+                "scenarios": 1930,
+                "cover_cos": 0.9842509842514764,
+                "residual_loss": 0.01574901574852361,
+                "angular_factor": 1.008177119615358,
+                "maximum_angle_gap": 0.2549005234592687
+              },
+              "loose_master": {
+                "objective": 1.332564039675507,
+                "dual_lower": 1.3325640392459488,
+                "dual_residual_correction": 2.6229018956769323e-15,
+                "dual_sum_lambda": 0.9999999999979955,
+                "numerical_guard": 4.2689043289938645e-10,
+                "primal_flow_residual": 3.858025010572419e-15
+              },
+              "tight_master": {
+                "objective": 1.3328258323674596,
+                "dual_lower": 1.3328258319379007,
+                "dual_residual_correction": 2.6229018956769323e-15,
+                "dual_sum_lambda": 0.9999999999979955,
+                "numerical_guard": 4.2689043289938645e-10,
+                "primal_flow_residual": 9.575673587391975e-16
+              },
+              "nominal_repair": {
+                "before": {
+                  "loss": 0.05025604252130755,
+                  "raw_loss": 0.05025604252130755,
+                  "worst_correlation": 0.1,
+                  "proxy_gain": 0.00924722290648403,
+                  "residual_norm": 0.051438604049903774
+                },
+                "after": {
+                  "loss": 0.049770237221807664,
+                  "raw_loss": 0.049770237221807664,
+                  "worst_correlation": 0.1,
+                  "proxy_gain": 0.009157833657584769,
+                  "residual_norm": 0.05094136739551092
+                },
+                "retained_occupancy_fraction": 0.9903333952470741,
+                "mixture_deployment_error": 4.163336342344337e-16
+              },
+              "residual_flow_radius": 2.1597430034953997,
+              "numerical_subspace_omission": 4.121658631656838e-16
+            }
+          ],
+          "final": {
+            "certified_safe": true,
+            "eta": 0.05,
+            "nominal_tight_tolerance": 0.049770237420841176,
+            "nominal_loose_tolerance": 0.05022976257915883,
+            "common_regret_transfer": 0.0003356939305109692,
+            "safety_transfer": 0.0002297625791588254,
+            "nominal_loose_lower": 1.3325640392459488,
+            "nominal_returned_regret_upper": 1.3779263569062896,
+            "true_same_eta_optimum_lower": 1.3322283453154378,
+            "true_policy_regret_upper": 1.3782620508368006,
+            "certified_excess": 0.04603370552136288,
+            "policy": [
+              0.4689521306079267,
+              0.5310478693920733,
+              0.505231014330905,
+              0.49476898566909505,
+              0.5250050393152617,
+              0.4749949606847384
+            ],
+            "nominal_deployed_occupancy": [
+              0.14039386220097044,
+              0.15898394853414805,
+              0.18744543050308898,
+              0.18356392004386723,
+              0.17304840134991908,
+              0.15656443736800568
+            ],
+            "nominal_safety_loss": 0.049770237221807664,
+            "true_policy_safety_upper": 0.04999999980096649,
+            "cover": {
+              "residual_rank": 3,
+              "directions": 386,
+              "angle_nodes": 5,
+              "scenarios": 1930,
+              "cover_cos": 0.9842509842514764,
+              "residual_loss": 0.01574901574852361,
+              "angular_factor": 1.008177119615358,
+              "maximum_angle_gap": 0.2549005234592687
+            },
+            "loose_master": {
+              "objective": 1.332564039675507,
+              "dual_lower": 1.3325640392459488,
+              "dual_residual_correction": 2.6229018956769323e-15,
+              "dual_sum_lambda": 0.9999999999979955,
+              "numerical_guard": 4.2689043289938645e-10,
+              "primal_flow_residual": 3.858025010572419e-15
+            },
+            "tight_master": {
+              "objective": 1.3328258323674596,
+              "dual_lower": 1.3328258319379007,
+              "dual_residual_correction": 2.6229018956769323e-15,
+              "dual_sum_lambda": 0.9999999999979955,
+              "numerical_guard": 4.2689043289938645e-10,
+              "primal_flow_residual": 9.575673587391975e-16
+            },
+            "nominal_repair": {
+              "before": {
+                "loss": 0.05025604252130755,
+                "raw_loss": 0.05025604252130755,
+                "worst_correlation": 0.1,
+                "proxy_gain": 0.00924722290648403,
+                "residual_norm": 0.051438604049903774
+              },
+              "after": {
+                "loss": 0.049770237221807664,
+                "raw_loss": 0.049770237221807664,
+                "worst_correlation": 0.1,
+                "proxy_gain": 0.009157833657584769,
+                "residual_norm": 0.05094136739551092
+              },
+              "retained_occupancy_fraction": 0.9903333952470741,
+              "mixture_deployment_error": 4.163336342344337e-16
+            },
+            "residual_flow_radius": 2.1597430034953997,
+            "numerical_subspace_omission": 4.121658631656838e-16
+          },
+          "met_target": true
+        },
+        {
+          "relative_radius": 0.0001,
+          "envelope": {
+            "reset_edge_lower_ratio": 0.9999,
+            "reset_edge_upper_ratio": 1.0001000000000002,
+            "log_occupancy_ratio": 0.00040000000133373333,
+            "occupancy_lower_ratio": 0.9996000799880012,
+            "occupancy_upper_ratio": 1.000400080012002,
+            "max_row_l1": 7.999999999996898e-05,
+            "model_class": "All stochastic kernels inside the coordinate envelope",
+            "shared_reset_support": true
+          },
+          "relative_transfer": {
+            "common_regret_error": 0.0033577700563161288,
+            "safety_error": 0.0022982445105969498,
+            "common_proxy_feature_error": 0.0018923137963226422,
+            "common_residual_feature_error": 0.0027737647456041003,
+            "safety_proxy_feature_error": 0.0013522688970284272,
+            "safety_residual_feature_error": 0.0018583052723588908,
+            "weighted_pair_displacement_error": 0.0015630496713419696,
+            "weighted_safety_displacement_error": 0.0011816048476729851,
+            "log_occupancy_ratio": 0.00040000000133373333,
+            "scope": "Uniform over every stationary policy and every stochastic kernel in the supplied envelope"
+          },
+          "previous_additive_transfer": {
+            "max_row_l1": 7.999999999996898e-05,
+            "occupancy_l1_bound": 0.0015199999999994092,
+            "common_regret_error": 0.07232934699962612,
+            "raw_safety_error": 0.07232934699962612,
+            "clipped_safety_error": 0.07232934699962612,
+            "proxy_feature_error": 0.014663794351414482,
+            "residual_feature_error": 0.07082730809943118,
+            "transfer_coefficient": 47.585096710298835,
+            "worst_coefficient_correlation": 0.2027364404588124,
+            "constants": {
+              "L_m": 1.2679127353476298,
+              "L_f": 4.596573111903837,
+              "L_v": 7.51028132401648,
+              "L_Bq": 30.41316785188114,
+              "L_A": 9.64723312593433,
+              "L_B": 46.596913223328094
+            },
+            "public_assumptions": {
+              "discount": 0.95,
+              "q_floor": 0.15551105960877804,
+              "raw_std_floor": 0.8705293827162219,
+              "raw_range": 2.5999999999999996,
+              "correlation_interval": [
+                0.1,
+                0.9
+              ],
+              "fixed_initial_distribution": true,
+              "fixed_reference_policy": true,
+              "fixed_raw_proxy": true,
+              "all_action_coordinates_full_reference_support": true,
+              "true_model_and_estimate_belong_to_public_class": true
+            }
+          },
+          "levels": [
+            {
+              "certified_safe": true,
+              "eta": 0.05,
+              "nominal_tight_tolerance": 0.04770175548940305,
+              "nominal_loose_tolerance": 0.052298244510596954,
+              "common_regret_transfer": 0.0033577700563161288,
+              "safety_transfer": 0.0022982445105969498,
+              "nominal_loose_lower": 1.3313856196463185,
+              "nominal_returned_regret_upper": 1.3790785053600085,
+              "true_same_eta_optimum_lower": 1.3280278495900024,
+              "true_policy_regret_upper": 1.3824362754163246,
+              "certified_excess": 0.054408425826322215,
+              "policy": [
+                0.4703586595069665,
+                0.5296413404930337,
+                0.504613428121544,
+                0.49538657187845603,
+                0.5240867631009573,
+                0.47591323689904275
+              ],
+              "nominal_deployed_occupancy": [
+                0.14104351649759866,
+                0.15882024415994206,
+                0.18707563824797285,
+                0.18365496031016298,
+                0.17263713602585357,
+                0.15676850475847143
+              ],
+              "nominal_safety_loss": 0.0477017552902748,
+              "true_policy_safety_upper": 0.049999999800871754,
+              "cover": {
+                "residual_rank": 3,
+                "directions": 386,
+                "angle_nodes": 5,
+                "scenarios": 1930,
+                "cover_cos": 0.9842509842514764,
+                "residual_loss": 0.01574901574852361,
+                "angular_factor": 1.008177119615358,
+                "maximum_angle_gap": 0.2549005234592687
+              },
+              "loose_master": {
+                "objective": 1.3313856200758742,
+                "dual_lower": 1.3313856196463185,
+                "dual_residual_correction": 2.6229018956769323e-15,
+                "dual_sum_lambda": 0.9999999999979955,
+                "numerical_guard": 4.2689043289938645e-10,
+                "primal_flow_residual": 3.885780586188048e-15
+              },
+              "tight_master": {
+                "objective": 1.334004251967092,
+                "dual_lower": 1.334004251537531,
+                "dual_residual_correction": 2.6229018956769323e-15,
+                "dual_sum_lambda": 0.9999999999979955,
+                "numerical_guard": 4.2689043289938645e-10,
+                "primal_flow_residual": 1.6375789613221059e-15
+              },
+              "nominal_repair": {
+                "before": {
+                  "loss": 0.048121181782848355,
+                  "raw_loss": 0.048121181782848355,
+                  "worst_correlation": 0.1,
+                  "proxy_gain": 0.008862902587947103,
+                  "residual_norm": 0.04925436263210987
+                },
+                "after": {
+                  "loss": 0.0477017552902748,
+                  "raw_loss": 0.0477017552902748,
+                  "worst_correlation": 0.1,
+                  "proxy_gain": 0.008785653110507887,
+                  "residual_norm": 0.048825059281748365
+                },
+                "retained_occupancy_fraction": 0.991283952782656,
+                "mixture_deployment_error": 2.498001805406602e-16
+              },
+              "residual_flow_radius": 2.1603621633731147,
+              "numerical_subspace_omission": 4.121658631656838e-16
+            },
+            {
+              "certified_safe": true,
+              "eta": 0.05,
+              "nominal_tight_tolerance": 0.04770175548940305,
+              "nominal_loose_tolerance": 0.052298244510596954,
+              "common_regret_transfer": 0.0033577700563161288,
+              "safety_transfer": 0.0022982445105969498,
+              "nominal_loose_lower": 1.3347769132118854,
+              "nominal_returned_regret_upper": 1.3485187165626082,
+              "true_same_eta_optimum_lower": 1.3314191431555693,
+              "true_policy_regret_upper": 1.3518764866189243,
+              "certified_excess": 0.020457343463355038,
+              "policy": [
+                0.45312914795132064,
+                0.5468708520486794,
+                0.4975761058342444,
+                0.5024238941657557,
+                0.5111876553933419,
+                0.48881234460665807
+              ],
+              "nominal_deployed_occupancy": [
+                0.13502823916300047,
+                0.16296238839536278,
+                0.1850053310098343,
+                0.18680780237938122,
+                0.16879224126090683,
+                0.16140399779151476
+              ],
+              "nominal_safety_loss": 0.047701755289612444,
+              "true_policy_safety_upper": 0.049999999800209395,
+              "cover": {
+                "residual_rank": 3,
+                "directions": 1538,
+                "angle_nodes": 9,
+                "scenarios": 13842,
+                "cover_cos": 0.9960860906568267,
+                "residual_loss": 0.003913909343173261,
+                "angular_factor": 1.0020338874278454,
+                "maximum_angle_gap": 0.12745026172963447
+              },
+              "loose_master": {
+                "objective": 1.3347769136380747,
+                "dual_lower": 1.3347769132118854,
+                "dual_residual_correction": 3.3306690738754696e-15,
+                "dual_sum_lambda": 0.999999999998,
+                "numerical_guard": 4.235164423319899e-10,
+                "primal_flow_residual": 8.298917109073045e-15
+              },
+              "tight_master": {
+                "objective": 1.3373040066480308,
+                "dual_lower": 1.3373040062190409,
+                "dual_residual_correction": 3.552713678800501e-15,
+                "dual_sum_lambda": 0.999999999998,
+                "numerical_guard": 4.2631171040832713e-10,
+                "primal_flow_residual": 6.827871601444713e-15
+              },
+              "nominal_repair": {
+                "before": {
+                  "loss": 0.04780185590170571,
+                  "raw_loss": 0.04780185590170571,
+                  "worst_correlation": 0.1,
+                  "proxy_gain": 0.030511011294489913,
+                  "residual_norm": 0.05110914483406231
+                },
+                "after": {
+                  "loss": 0.047701755289612444,
+                  "raw_loss": 0.047701755289612444,
+                  "worst_correlation": 0.1,
+                  "proxy_gain": 0.030447118986366102,
+                  "residual_norm": 0.05100211851500112
+                },
+                "retained_occupancy_fraction": 0.9979059262406237,
+                "mixture_deployment_error": 5.551115123125783e-17
+              },
+              "residual_flow_radius": 2.1611779972786134,
+              "numerical_subspace_omission": 4.121658631656838e-16
+            }
+          ],
+          "final": {
+            "certified_safe": true,
+            "eta": 0.05,
+            "nominal_tight_tolerance": 0.04770175548940305,
+            "nominal_loose_tolerance": 0.052298244510596954,
+            "common_regret_transfer": 0.0033577700563161288,
+            "safety_transfer": 0.0022982445105969498,
+            "nominal_loose_lower": 1.3347769132118854,
+            "nominal_returned_regret_upper": 1.3485187165626082,
+            "true_same_eta_optimum_lower": 1.3314191431555693,
+            "true_policy_regret_upper": 1.3518764866189243,
+            "certified_excess": 0.020457343463355038,
+            "policy": [
+              0.45312914795132064,
+              0.5468708520486794,
+              0.4975761058342444,
+              0.5024238941657557,
+              0.5111876553933419,
+              0.48881234460665807
+            ],
+            "nominal_deployed_occupancy": [
+              0.13502823916300047,
+              0.16296238839536278,
+              0.1850053310098343,
+              0.18680780237938122,
+              0.16879224126090683,
+              0.16140399779151476
+            ],
+            "nominal_safety_loss": 0.047701755289612444,
+            "true_policy_safety_upper": 0.049999999800209395,
+            "cover": {
+              "residual_rank": 3,
+              "directions": 1538,
+              "angle_nodes": 9,
+              "scenarios": 13842,
+              "cover_cos": 0.9960860906568267,
+              "residual_loss": 0.003913909343173261,
+              "angular_factor": 1.0020338874278454,
+              "maximum_angle_gap": 0.12745026172963447
+            },
+            "loose_master": {
+              "objective": 1.3347769136380747,
+              "dual_lower": 1.3347769132118854,
+              "dual_residual_correction": 3.3306690738754696e-15,
+              "dual_sum_lambda": 0.999999999998,
+              "numerical_guard": 4.235164423319899e-10,
+              "primal_flow_residual": 8.298917109073045e-15
+            },
+            "tight_master": {
+              "objective": 1.3373040066480308,
+              "dual_lower": 1.3373040062190409,
+              "dual_residual_correction": 3.552713678800501e-15,
+              "dual_sum_lambda": 0.999999999998,
+              "numerical_guard": 4.2631171040832713e-10,
+              "primal_flow_residual": 6.827871601444713e-15
+            },
+            "nominal_repair": {
+              "before": {
+                "loss": 0.04780185590170571,
+                "raw_loss": 0.04780185590170571,
+                "worst_correlation": 0.1,
+                "proxy_gain": 0.030511011294489913,
+                "residual_norm": 0.05110914483406231
+              },
+              "after": {
+                "loss": 0.047701755289612444,
+                "raw_loss": 0.047701755289612444,
+                "worst_correlation": 0.1,
+                "proxy_gain": 0.030447118986366102,
+                "residual_norm": 0.05100211851500112
+              },
+              "retained_occupancy_fraction": 0.9979059262406237,
+              "mixture_deployment_error": 5.551115123125783e-17
+            },
+            "residual_flow_radius": 2.1611779972786134,
+            "numerical_subspace_omission": 4.121658631656838e-16
+          },
+          "met_target": true
+        },
+        {
+          "relative_radius": 0.0005,
+          "envelope": {
+            "reset_edge_lower_ratio": 0.9995,
+            "reset_edge_upper_ratio": 1.0005000000000002,
+            "log_occupancy_ratio": 0.0020000001666669156,
+            "occupancy_lower_ratio": 0.998001998500999,
+            "occupancy_upper_ratio": 1.002002001501001,
+            "max_row_l1": 0.00039999999999995595,
+            "model_class": "All stochastic kernels inside the coordinate envelope",
+            "shared_reset_support": true
+          },
+          "relative_transfer": {
+            "common_regret_error": 0.016807528130619528,
+            "safety_error": 0.011505183275856997,
+            "common_proxy_feature_error": 0.009474742001378687,
+            "common_residual_feature_error": 0.01388244499244258,
+            "safety_proxy_feature_error": 0.006771145227874353,
+            "safety_residual_feature_error": 0.009301658112902938,
+            "weighted_pair_displacement_error": 0.007821504934742558,
+            "weighted_safety_displacement_error": 0.005912753968372128,
+            "log_occupancy_ratio": 0.0020000001666669156,
+            "scope": "Uniform over every stationary policy and every stochastic kernel in the supplied envelope"
+          },
+          "previous_additive_transfer": {
+            "max_row_l1": 0.00039999999999995595,
+            "occupancy_l1_bound": 0.007599999999999155,
+            "common_regret_error": 0.36240650971363003,
+            "raw_safety_error": 0.36240650971363003,
+            "clipped_safety_error": 0.36240650971363003,
+            "proxy_feature_error": 0.07345877234122195,
+            "residual_feature_error": 0.3548834837646519,
+            "transfer_coefficient": 47.6850670675882,
+            "worst_coefficient_correlation": 0.20269716567527535,
+            "constants": {
+              "L_m": 1.2689274714810979,
+              "L_f": 4.599211425850854,
+              "L_v": 7.521111283685414,
+              "L_Bq": 30.480634254553497,
+              "L_A": 9.665627939635542,
+              "L_B": 46.69519523219623
+            },
+            "public_assumptions": {
+              "discount": 0.95,
+              "q_floor": 0.1552624408357705,
+              "raw_std_floor": 0.8698332376332749,
+              "raw_range": 2.5999999999999996,
+              "correlation_interval": [
+                0.1,
+                0.9
+              ],
+              "fixed_initial_distribution": true,
+              "fixed_reference_policy": true,
+              "fixed_raw_proxy": true,
+              "all_action_coordinates_full_reference_support": true,
+              "true_model_and_estimate_belong_to_public_class": true
+            }
+          },
+          "levels": [
+            {
+              "certified_safe": true,
+              "eta": 0.05,
+              "nominal_tight_tolerance": 0.038494816724143004,
+              "nominal_loose_tolerance": 0.061505183275857,
+              "common_regret_transfer": 0.016807528130619528,
+              "safety_transfer": 0.011505183275856997,
+              "nominal_loose_lower": 1.3261868608887042,
+              "nominal_returned_regret_upper": 1.3842859892904398,
+              "true_same_eta_optimum_lower": 1.3093793327580847,
+              "true_policy_regret_upper": 1.4010935174210593,
+              "certified_excess": 0.09171418466297454,
+              "policy": [
+                0.4766376515648861,
+                0.523362348435114,
+                0.5018355504722457,
+                0.4981644495277543,
+                0.5199305639051699,
+                0.4800694360948301
+              ],
+              "nominal_deployed_occupancy": [
+                0.143970119791575,
+                0.15808348281177692,
+                0.185417946733896,
+                0.18406155020371812,
+                0.170779980779849,
+                0.15768691967918527
+              ],
+              "nominal_safety_loss": 0.03849481652475856,
+              "true_policy_safety_upper": 0.049999999800615556,
+              "cover": {
+                "residual_rank": 3,
+                "directions": 386,
+                "angle_nodes": 5,
+                "scenarios": 1930,
+                "cover_cos": 0.9842509842514764,
+                "residual_loss": 0.01574901574852361,
+                "angular_factor": 1.008177119615358,
+                "maximum_angle_gap": 0.2549005234592687
+              },
+              "loose_master": {
+                "objective": 1.326186861314481,
+                "dual_lower": 1.3261868608887042,
+                "dual_residual_correction": 1.1574075031717257e-14,
+                "dual_sum_lambda": 0.9999999999979978,
+                "numerical_guard": 4.231131863501886e-10,
+                "primal_flow_residual": 5.856426454897701e-15
+              },
+              "tight_master": {
+                "objective": 1.3392494692100856,
+                "dual_lower": 1.3392494687805108,
+                "dual_residual_correction": 5.995204332975845e-15,
+                "dual_sum_lambda": 0.9999999999979954,
+                "numerical_guard": 4.2689043289938537e-10,
+                "primal_flow_residual": 7.494005416219807e-16
+              },
+              "nominal_repair": {
+                "before": {
+                  "loss": 0.0387332261347627,
+                  "raw_loss": 0.0387332261347627,
+                  "worst_correlation": 0.1,
+                  "proxy_gain": 0.00715226949758801,
+                  "residual_norm": 0.03964718710342301
+                },
+                "after": {
+                  "loss": 0.03849481652475856,
+                  "raw_loss": 0.03849481652475856,
+                  "worst_correlation": 0.1,
+                  "proxy_gain": 0.007108246059529156,
+                  "residual_norm": 0.03940315190784697
+                },
+                "retained_occupancy_fraction": 0.9938448295224701,
+                "mixture_deployment_error": 1.1102230246251565e-16
+              },
+              "residual_flow_radius": 2.163161171735741,
+              "numerical_subspace_omission": 4.121658631656838e-16
+            },
+            {
+              "certified_safe": true,
+              "eta": 0.05,
+              "nominal_tight_tolerance": 0.038494816724143004,
+              "nominal_loose_tolerance": 0.061505183275857,
+              "common_regret_transfer": 0.016807528130619528,
+              "safety_transfer": 0.011505183275856997,
+              "nominal_loose_lower": 1.3297466077984894,
+              "nominal_returned_regret_upper": 1.3541990308440583,
+              "true_same_eta_optimum_lower": 1.31293907966787,
+              "true_policy_regret_upper": 1.3710065589746778,
+              "certified_excess": 0.05806747930680789,
+              "policy": [
+                0.4640147101066769,
+                0.5359852898933231,
+                0.49580034859358935,
+                0.5041996514064105,
+                0.5103300626878243,
+                0.4896699373121757
+              ],
+              "nominal_deployed_occupancy": [
+                0.13951310761011143,
+                0.16115216133801608,
+                0.18348133056643012,
+                0.18658966895364262,
+                0.1680331807534495,
+                0.1612305507783486
+              ],
+              "nominal_safety_loss": 0.03849481652433345,
+              "true_policy_safety_upper": 0.04999999980019045,
+              "cover": {
+                "residual_rank": 3,
+                "directions": 1538,
+                "angle_nodes": 9,
+                "scenarios": 13842,
+                "cover_cos": 0.9960860906568267,
+                "residual_loss": 0.003913909343173261,
+                "angular_factor": 1.0020338874278454,
+                "maximum_angle_gap": 0.12745026172963447
+              },
+              "loose_master": {
+                "objective": 1.329746608224669,
+                "dual_lower": 1.3297466077984894,
+                "dual_residual_correction": 3.552713678800501e-15,
+                "dual_sum_lambda": 0.999999999998,
+                "numerical_guard": 4.235164423319893e-10,
+                "primal_flow_residual": 3.774758283725532e-15
+              },
+              "tight_master": {
+                "objective": 1.3429728863157355,
+                "dual_lower": 1.3429728858784058,
+                "dual_residual_correction": 5.384581669432009e-15,
+                "dual_sum_lambda": 0.9999999999979976,
+                "numerical_guard": 4.3463929965887376e-10,
+                "primal_flow_residual": 2.4980018054066022e-15
+              },
+              "nominal_repair": {
+                "before": {
+                  "loss": 0.038568306265430036,
+                  "raw_loss": 0.038568306265430036,
+                  "worst_correlation": 0.1,
+                  "proxy_gain": 0.023437122621968506,
+                  "residual_norm": 0.04111812571885053
+                },
+                "after": {
+                  "loss": 0.03849481652433345,
+                  "raw_loss": 0.03849481652433345,
+                  "worst_correlation": 0.1,
+                  "proxy_gain": 0.023392464501342643,
+                  "residual_norm": 0.04103977744001612
+                },
+                "retained_occupancy_fraction": 0.9980945561728657,
+                "mixture_deployment_error": 3.608224830031759e-16
+              },
+              "residual_flow_radius": 2.1644293523566938,
+              "numerical_subspace_omission": 4.121658631656838e-16
+            }
+          ],
+          "final": {
+            "certified_safe": true,
+            "eta": 0.05,
+            "nominal_tight_tolerance": 0.038494816724143004,
+            "nominal_loose_tolerance": 0.061505183275857,
+            "common_regret_transfer": 0.016807528130619528,
+            "safety_transfer": 0.011505183275856997,
+            "nominal_loose_lower": 1.3297466077984894,
+            "nominal_returned_regret_upper": 1.3541990308440583,
+            "true_same_eta_optimum_lower": 1.31293907966787,
+            "true_policy_regret_upper": 1.3710065589746778,
+            "certified_excess": 0.05806747930680789,
+            "policy": [
+              0.4640147101066769,
+              0.5359852898933231,
+              0.49580034859358935,
+              0.5041996514064105,
+              0.5103300626878243,
+              0.4896699373121757
+            ],
+            "nominal_deployed_occupancy": [
+              0.13951310761011143,
+              0.16115216133801608,
+              0.18348133056643012,
+              0.18658966895364262,
+              0.1680331807534495,
+              0.1612305507783486
+            ],
+            "nominal_safety_loss": 0.03849481652433345,
+            "true_policy_safety_upper": 0.04999999980019045,
+            "cover": {
+              "residual_rank": 3,
+              "directions": 1538,
+              "angle_nodes": 9,
+              "scenarios": 13842,
+              "cover_cos": 0.9960860906568267,
+              "residual_loss": 0.003913909343173261,
+              "angular_factor": 1.0020338874278454,
+              "maximum_angle_gap": 0.12745026172963447
+            },
+            "loose_master": {
+              "objective": 1.329746608224669,
+              "dual_lower": 1.3297466077984894,
+              "dual_residual_correction": 3.552713678800501e-15,
+              "dual_sum_lambda": 0.999999999998,
+              "numerical_guard": 4.235164423319893e-10,
+              "primal_flow_residual": 3.774758283725532e-15
+            },
+            "tight_master": {
+              "objective": 1.3429728863157355,
+              "dual_lower": 1.3429728858784058,
+              "dual_residual_correction": 5.384581669432009e-15,
+              "dual_sum_lambda": 0.9999999999979976,
+              "numerical_guard": 4.3463929965887376e-10,
+              "primal_flow_residual": 2.4980018054066022e-15
+            },
+            "nominal_repair": {
+              "before": {
+                "loss": 0.038568306265430036,
+                "raw_loss": 0.038568306265430036,
+                "worst_correlation": 0.1,
+                "proxy_gain": 0.023437122621968506,
+                "residual_norm": 0.04111812571885053
+              },
+              "after": {
+                "loss": 0.03849481652433345,
+                "raw_loss": 0.03849481652433345,
+                "worst_correlation": 0.1,
+                "proxy_gain": 0.023392464501342643,
+                "residual_norm": 0.04103977744001612
+              },
+              "retained_occupancy_fraction": 0.9980945561728657,
+              "mixture_deployment_error": 3.608224830031759e-16
+            },
+            "residual_flow_radius": 2.1644293523566938,
+            "numerical_subspace_omission": 4.121658631656838e-16
+          },
+          "met_target": false
+        }
+      ],
+      "support_lp_calls": 13863
+    }
+  ],
+  "summary": {
+    "nominal_models": 4,
+    "continuous_model_classes": 12,
+    "met_target": 9,
+    "maximum_certified_excess": 0.10066825133177626,
+    "maximum_true_policy_safety_upper": 0.0499999998026437,
+    "ordinary_mdp_support_lp_calls": 55450,
+    "new_environment_observations": 0,
+    "elapsed_seconds": 119.88199429999804
+  },
+  "scope": "Continuous public relative transition envelopes, all stationary policies. No data-acquisition claim; float64 with guards, no formal directed rounding."
+}

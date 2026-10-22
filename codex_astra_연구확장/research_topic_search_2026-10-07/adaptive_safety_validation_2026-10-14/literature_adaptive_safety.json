@@ -1,0 +1,145 @@
+{
+  "audit_date": "2026-10-14",
+  "scope": "Narrow primary-source audit of independent policy-bank training, held-out transition evaluation and data-dependent safety margins for correlated-reward robust utility with unknown q(P). No experiments or prior artifacts changed.",
+  "verdict": {
+    "existing_components": "Independent candidate construction followed by a held-out safety test, finite-bank multiplicity correction, fallback to a known-safe baseline, and tightening constraints according to evaluation error are established procedures.",
+    "not_resolved_by_these_sources": "These five sources do not directly supply a finite-sample simultaneous bound for G(P,pi)=min_{r in [ell,h]} F_r(P,pi) with the same unknown P determining actual policy occupancy, reference q(P), and proxy centering/scale. This scoped finding is not a proof of novelty.",
+    "appropriate_current_label": "A diagnostic implementation of established safe-selection principles for the present nonlinear functional; no new method or finite-sample safety claim until its bound is proved.",
+    "research_gate": "A potentially substantive addition would be a computable geometry-sensitive finite-sample bound and policy-selection theorem that retains the same eta-safe full-policy regret benchmark, including its candidate-approximation term. Merely improving over a fixed 50% margin is insufficient."
+  },
+  "sources": [
+    {
+      "id": "HCPI2015",
+      "title": "High Confidence Policy Improvement",
+      "authors": [
+        "Philip S. Thomas",
+        "Georgios Theocharous",
+        "Mohammad Ghavamzadeh"
+      ],
+      "status": "ICML 2015; PMLR 37:2380-2388",
+      "urls": [
+        "https://proceedings.mlr.press/v37/thomas15.html",
+        "https://proceedings.mlr.press/v37/thomas15.pdf"
+      ],
+      "read_scope": "Original PDF Sections 2.2-2.5 and 4; Algorithms 1-5.",
+      "result": "Algorithm 4 constructs one candidate using D_train and accepts it only if its independent D_test lower bound exceeds the user threshold. Section 4 uses a 1/5 training split in experiments. The concentration-inequality version has the stated guarantee; t-test and bootstrap versions are explicitly termed semi-safe.",
+      "assumptions": "Stationary MDP/POMDP, bounded finite-length trajectory returns and logged behavior policies; the evaluation estimator uses trajectory importance weights.",
+      "overlap": "Candidate/holdout separation and optimizing for passing a safety test are direct prior components.",
+      "difference": "Observed-return evaluation is not an immediately valid estimator for the present transition-defined nonlinear worst-reward functional."
+    },
+    {
+      "id": "SPIBB2019",
+      "title": "Safe Policy Improvement with Baseline Bootstrapping",
+      "authors": [
+        "Romain Laroche",
+        "Paul Trichelair",
+        "Remi Tachet des Combes"
+      ],
+      "status": "ICML 2019; PMLR 97:3652-3661",
+      "urls": [
+        "https://proceedings.mlr.press/v97/laroche19a.html",
+        "https://proceedings.mlr.press/v97/laroche19a/laroche19a.pdf",
+        "https://github.com/RomainLaroche/SPIBB"
+      ],
+      "read_scope": "Original PDF Sections 2.1-2.3 and Theorems 1-2. Repository identified, not executed.",
+      "result": "The policy equals the baseline on insufficiently sampled state-action pairs. Theorem 2 bounds true improvement by empirical improvement minus an explicit count-dependent uncertainty penalty; Theorem 1 optimizes within the restricted policy class.",
+      "assumptions": "Finite discounted batch MDP, known baseline and data counts; the guarantee concerns ordinary policy return and the algorithm's restricted policy class.",
+      "overlap": "Uncertainty-dependent conservatism, baseline fallback and approximate safe improvement are established.",
+      "difference": "This is not a holdout algorithm or a direct guarantee for uncertain reward correlation and q(P)-dependent normalization. Do not claim SPIBB reproduces our estimand or use unmodified SPIBB performance as its substitute."
+    },
+    {
+      "id": "LTT",
+      "title": "Learn then Test: Calibrating Predictive Algorithms to Achieve Risk Control",
+      "authors": [
+        "Anastasios N. Angelopoulos",
+        "Stephen Bates",
+        "Emmanuel J. Candes",
+        "Michael I. Jordan",
+        "Lihua Lei"
+      ],
+      "status": "Audited arXiv:2110.01052v5, 2022-09-29; first submission 2021-10-03. A Stanford author-institution publication record lists Annals of Applied Statistics, June 2025; theorem numbering here refers only to audited v5.",
+      "urls": [
+        "https://arxiv.org/abs/2110.01052",
+        "https://arxiv.org/html/2110.01052v5",
+        "https://www.gsb.stanford.edu/faculty-research/publications/learn-then-test-calibrating-predictive-algorithms-achieve-risk"
+      ],
+      "read_scope": "Original arXiv HTML Section 2; Theorem 1, Definition 2, Proposition 2, Algorithm 1 and its ordering discussion. Journal institutional record was search-visible; direct opening returned an internal error.",
+      "result": "Theorem 1 converts individually valid p-values plus familywise-error control into simultaneous risk validity for every accepted candidate. Proposition 2 applies Bonferroni despite dependent p-values. Fixed-sequence testing uses an ordering chosen without calibration data.",
+      "overlap": "Finite-candidate selection, shared holdout data and multiplicity correction are covered at the statistical wrapper level.",
+      "difference": "The theorem requires valid input p-values. It does not turn a nonlinear plug-in estimate or a Gaussian approximation into a finite-sample valid test."
+    },
+    {
+      "id": "KallusUehara2022",
+      "title": "Efficiently Breaking the Curse of Horizon in Off-Policy Evaluation with Double Reinforcement Learning",
+      "authors": [
+        "Nathan Kallus",
+        "Masatoshi Uehara"
+      ],
+      "status": "Operations Research; published online 2022-02-23, DOI 10.1287/opre.2021.2249.",
+      "urls": [
+        "https://pubsonline.informs.org/doi/10.1287/opre.2021.2249",
+        "https://arxiv.org/html/1909.05850"
+      ],
+      "read_scope": "Original arXiv HTML Theorem 2.10, Section 4.1/Theorem 4.1 and Section 5; publisher metadata verified.",
+      "result": "Theorem 2.10 gives the stationary discounted-value EIF w(s)*eta(a,s)*(r+gamma*v(s')-Q(s,a)). Cross-fitting attains efficiency under bounded ratios/nuisances, consistent nuisance estimates and nuisance-error product o_p(n^-1/2). Section 5 confidence intervals are explicitly asymptotic.",
+      "assumptions": "Fixed evaluation policy, time-invariant Markov structure and overlap; transition sampling or separately qualified mixing conditions for trajectories. Paper Q denotes an action-value function, not our reference occupancy q.",
+      "overlap": "Discounted-value influence functions, cross-fitting and variance-based intervals are established.",
+      "difference": "Our coupled nonlinear functional needs its own derivative and remainder, and the paper does not provide the proposed finite-sample safety certificate."
+    },
+    {
+      "id": "LiuYangVaswani2025",
+      "title": "Sample Complexity Bounds for Linear Constrained MDPs with a Generative Model",
+      "authors": [
+        "Xingtu Liu",
+        "Lin F. Yang",
+        "Sharan Vaswani"
+      ],
+      "status": "arXiv:2507.02089v2, 2025-10-27; first submission 2025-07-02. No venue claim used.",
+      "urls": [
+        "https://arxiv.org/abs/2507.02089",
+        "https://arxiv.org/html/2507.02089"
+      ],
+      "read_scope": "Original v2 HTML Assumptions 2-3, Theorem 4 and Sections 3-4.",
+      "result": "For f=max(f_mdp,f_eva), Theorem 4 relaxes the constraint by 2f to obtain reward error 4f and constraint error 6f. Tightening by 4f gives exact feasibility and reward error 16f/[zeta*(1-gamma)] when f<=zeta/6. The evaluation oracle permits a data-dependent policy.",
+      "assumptions": "Known reward/constraint functions, positive Slater constant, generative access and valid solver/evaluation-oracle errors; output is a mixture policy.",
+      "overlap": "Statistical error budgets, constraint tightening and sensitivity of performance to safety margins are explicit prior results.",
+      "difference": "The nonlinear P-dependent robust utility is not an ordinary fixed-cost CMDP without an additional reduction; the theorem does not directly cover the collapsed critical geometry."
+    }
+  ],
+  "implementation_guards": [
+    "Condition on the training data to freeze the entire candidate bank. Selecting among candidates using the holdout requires simultaneous validity, not only one marginal interval.",
+    "A delta-method standard error or bootstrap diagnostic must be labelled approximate unless a nonasymptotic remainder and concentration bound are supplied. Bonferroni cannot repair invalid individual intervals.",
+    "Differentiate through actual deployed occupancy mu(P,pi), reference occupancy q(P), proxy mean and variance. Treating any of these as known changes the target.",
+    "At the reference policy, G(P,pi_ref)=0 identically; use this identity for fallback. Norm kinks and vanishing first-order variance elsewhere require explicit treatment instead of a zero-width Gaussian interval.",
+    "For arbitrary bank candidates, min_r F_r is not automatically F_ell. With x<0 and y>0, an interior minimizer r=-x/sqrt(x*x+y*y) may lie in the public interval. Evaluate the minimum exactly or prove the required sign condition.",
+    "Finite-bank safety does not imply near-optimality relative to the full eta-safe policy set. State a separate bank approximation term or prove coverage using the geometry and safety-price analysis.",
+    "Shared prefix checkpoints are not an anytime test. Cover the frozen finite list of checkpoints or use an appropriate time-uniform procedure before claiming sequential stopping validity.",
+    "A selected policy retrained with the holdout is a new policy; the previous holdout certificate does not automatically apply."
+  ],
+  "required_theory": [
+    {
+      "target": "Valid simultaneous nonlinear safety inference",
+      "requirement": "Prove Pr[for every trained candidate j, L_j <= G(P,pi_j)] >= 1-delta at the stated finite row counts, allowing all candidates and all reference quantities to share the same estimated model.",
+      "possible_route_not_novel_by_itself": "Freeze derivative coefficients on training data; bound held-out linear terms and a computable Taylor remainder over a model confidence set. Alternatively optimize the whole functional over a joint model confidence set. Kinks require a separate bound.",
+      "failure_gate": "If only asymptotic normality or observed coverage remains, retain the method as an exploratory heuristic and do not call it a certified safe learner."
+    },
+    {
+      "target": "Geometry-dependent rather than globally conservative error",
+      "requirement": "Show precisely how first-order sensitivity, curvature and calibration defect enter the margin, and on which public model class a faster safety dependence survives. Avoid inferring an eta^-1 theorem from low empirical variance.",
+      "failure_gate": "If the resulting bound is merely a generic Lipschitz confidence-ball composition with no new useful structure, do not promote the wrapper as the paper's new algorithmic contribution."
+    },
+    {
+      "target": "Performance with the unchanged benchmark",
+      "requirement": "Decompose full-regret excess into candidate approximation, margin-induced performance loss, estimation/selection error and numerical optimization error. Compare to the same true eta-safe optimum rather than the best accepted or exact-safe policy.",
+      "failure_gate": "Returning the reference on most trials can establish safety but does not establish useful policy learning."
+    }
+  ],
+  "fair_comparisons": [
+    "Primary end-to-end cost: count all training and holdout transition observations. Full-data fixed-half/full-budget constrained plug-in methods receive the same total count.",
+    "Add a matched-bank comparator: the identical trained bank and heldout data with a standard global model-confidence/Lipschitz margin, or valid fixed-sequence/Bonferroni tests if available. This isolates margin improvement from bank construction.",
+    "A full-data simultaneous model-confidence-set baseline need not split: one model event can cover every data-dependent policy. If computationally infeasible, state the limitation rather than asserting sample splitting is necessary.",
+    "Report safety violations, certified acceptances, fallback frequency and full-regret excess jointly; certification failure is not a proven unsafe outcome.",
+    "Keep nominal-truth evaluation, tuning, numerical certificate tolerances and extra root-finding outside the learner inputs, and account for their computational cost separately."
+  ],
+  "conclusion": "Proceed with the bounded experiment as a test of whether existing safe-selection tools can exploit the new geometry in practice. A favorable result would motivate the specific inference/performance theorem above; it would not establish novelty of holdout selection, confidence tightening or influence functions. None of the five audited sources directly proves the complete current nonlinear result, but no exhaustive novelty claim is made."
+}

@@ -1,0 +1,181 @@
+{
+  "value": 0.06820000000000001,
+  "value_lower": 0.06820000000000001,
+  "metadata": {
+    "schedules": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ]
+    ],
+    "blocks": [
+      {
+        "index": 0,
+        "schedule": [
+          0
+        ],
+        "sequence_start": 0,
+        "sequence_stop": 769,
+        "lambda_index": 2307,
+        "constraint_start": 0,
+        "constraint_stop": 499,
+        "schedule_constraint_rows": 42
+      },
+      {
+        "index": 1,
+        "schedule": [
+          1
+        ],
+        "sequence_start": 769,
+        "sequence_stop": 1538,
+        "lambda_index": 2308,
+        "constraint_start": 499,
+        "constraint_stop": 998,
+        "schedule_constraint_rows": 42
+      },
+      {
+        "index": 2,
+        "schedule": [
+          2
+        ],
+        "sequence_start": 1538,
+        "sequence_stop": 2307,
+        "lambda_index": 2309,
+        "constraint_start": 998,
+        "constraint_stop": 1497,
+        "schedule_constraint_rows": 42
+      }
+    ],
+    "original_defender_sequences": 769,
+    "original_attacker_sequences": 437,
+    "lambda_indices": [
+      2307,
+      2308,
+      2309
+    ],
+    "expanded_variables": 2310,
+    "expanded_defender_constraints": 1498,
+    "build_seconds": 0.0013228000607341528,
+    "interpretation": "Private schedule draw with schedule-conditioned control, one shared uninformed attacker"
+  },
+  "expanded_lp": {
+    "value": 0.06820000000000001,
+    "value_upper": 0.06820000000000001,
+    "value_lower": 0.06820000000000001,
+    "paired_payoff": 0.06820000000000001,
+    "residuals": {
+      "defender_flow": 0.0,
+      "attacker_flow": 4.163336342344337e-17,
+      "defender_original_flow": 0.0,
+      "attacker_original_flow": 4.163336342344337e-17,
+      "defender_nonnegativity": 0.0,
+      "attacker_nonnegativity": 0.0,
+      "primal_inequality": 6.938893903907228e-18,
+      "dual_inequality": 5.551115123125783e-17,
+      "duality_gap": 0.0,
+      "duality_gap_absolute": 0.0,
+      "paired_payoff_minus_upper": 0.0,
+      "paired_payoff_minus_lower": 0.0
+    },
+    "check_tolerance": 1e-07,
+    "checks_passed": true,
+    "maximum_residual": 5.551115123125783e-17,
+    "timing": {
+      "primal_seconds": 3.428333600051701,
+      "dual_seconds": 2.1710721000563353,
+      "total_seconds": 5.59966229996644
+    },
+    "lp_sizes": {
+      "defender_variables": 2633,
+      "attacker_variables": 1935,
+      "defender_flow_rows": 1498,
+      "attacker_flow_rows": 323
+    },
+    "primal_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "dual_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "primal_iterations": 256,
+    "dual_iterations": 314,
+    "method": "highs",
+    "solver_options": {
+      "presolve": true,
+      "primal_feasibility_tolerance": 1e-09,
+      "dual_feasibility_tolerance": 1e-09,
+      "ipm_optimality_tolerance": 1e-10,
+      "time_limit": 180.0
+    }
+  },
+  "checks": {
+    "lambda_sum": 0.0,
+    "lambda_nonnegative": 0.0,
+    "aggregate_flow": 0.0,
+    "aggregate_nonnegative": 0.0,
+    "weighted_flow": 0.0,
+    "fixed_schedule": 0.0,
+    "block_nonnegative": 0.0,
+    "independent_br_difference": 1.3877787807814457e-17,
+    "aggregate_expanded_payoff_difference": 0.0
+  },
+  "maximum_check": 1.3877787807814457e-17,
+  "check_tolerance": 1e-07,
+  "independent_br_value": 0.06820000000000002,
+  "independent_br_seconds": 0.0899698999710381,
+  "total_seconds": 5.691880499944091,
+  "case_id": "h3_p10_delayed_c1_b1",
+  "spec": {
+    "horizon": 3,
+    "p": 0.1,
+    "weights": [
+      0.2,
+      0.2,
+      1.0
+    ],
+    "attack_budget": 1,
+    "query_budget": 1,
+    "control_cost": 0.05,
+    "initial_support": null,
+    "initial_observation": null
+  },
+  "task": "delayed",
+  "policy_file": "solution.npz",
+  "full_history_optimum": 0.0587904761904762,
+  "best_deterministic_fixed": 0.06820000000000001,
+  "original_deterministic_gap": 0.009409523809523812,
+  "remaining_mixture_gap": 0.009409523809523812,
+  "private_mixture_improvement": 0.0,
+  "schedules": [
+    [
+      0
+    ],
+    [
+      1
+    ],
+    [
+      2
+    ]
+  ],
+  "mixture_weights": [
+    -0.0,
+    -0.0,
+    1.0
+  ],
+  "base_game_stats": {
+    "chance_nodes": 161,
+    "terminal_nodes": 1024,
+    "nonzero_terminal_payoffs": 1008,
+    "defender_infos": 456,
+    "attacker_infos": 322,
+    "defender_sequences": 769,
+    "attacker_sequences": 437,
+    "payoff_nonzeros": 1008,
+    "build_seconds": 0.005130799952894449,
+    "initial_known_post_state": 0,
+    "initial_support_mode": false,
+    "chance_zero_probability_branches_omitted": true
+  },
+  "status": "completed"
+}

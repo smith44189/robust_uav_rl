@@ -1,0 +1,256 @@
+--- C:\Minsuk\robust_uav_rl\research_review_2026-09-09\phase6_followup\before\td3_baseline.py
++++ C:\Minsuk\robust_uav_rl\experiments\phase6_fourarm_full_s1_20260911\source\robust_uav_rl\algos\td3_baseline.py
+@@ -22,7 +22,7 @@
+ from typing import Dict
+ 
+ from .networks import Actor          # 액터는 RDDPG와 동일 구조 재사용
+-from .replay_buffer import ReplayBuffer
++from .replay_buffer import ReplayBuffer, AsymmetricReplayBuffer
+ 
+ 
+ class _TwinCriticQ(nn.Module):
+@@ -90,11 +90,15 @@
+         target_noise_clip: float = 0.5,
+         policy_freq: int = 2,
+         actor_delay: int = 0,
++        actor_anchor_coef: float = 0.0,
++        actor_grad_clip: float = 0.0,
++        actor_residual_scale: float = 1.0,
+         batch_size: int  = 256,
+         buffer_size: int = int(1e6),
+         hidden_dim: int  = 256,
+         device: str      = "auto",
+         twin_reduce: str = "min",
++        critic_mode: str = "obs",
+     ):
+         """
+         twin_reduce : 타깃 계산에서 두 Q를 합치는 방식.
+@@ -112,6 +116,9 @@
+                      비교당하지 않았는지 확인하는 대조군이 필요하다.
+         """
+         assert twin_reduce in ("min", "max", "none")
++        if critic_mode not in ("obs", "true", "both"):
++            raise ValueError("critic_mode must be obs, true, or both")
++        self.critic_mode = critic_mode
+         self.twin_reduce = twin_reduce
+         if device == "auto":
+             self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+@@ -126,33 +133,55 @@
+         self.target_noise_clip = target_noise_clip
+         self.policy_freq       = policy_freq
+         self.actor_delay       = int(actor_delay)
++        self.actor_anchor_coef = float(actor_anchor_coef)
++        self.actor_grad_clip   = float(actor_grad_clip)
++        self.actor_residual_scale = float(actor_residual_scale)
++        if self.actor_anchor_coef < 0.0 or self.actor_grad_clip < 0.0:
++            raise ValueError("actor_anchor_coef and actor_grad_clip must be nonnegative")
++        if not 0.0 <= self.actor_residual_scale <= 1.0:
++            raise ValueError("actor_residual_scale must be in [0, 1]")
+         self.batch_size        = batch_size
+         self._total_it         = 0
+ 
+         # ---- 액터 (사용자만) ----
+         self.actor        = Actor(state_dim, action_dim, max_action, hidden_dim).to(self.device)
+         self.actor_target = copy.deepcopy(self.actor)
++        self.actor_anchor = copy.deepcopy(self.actor).eval()
++        for p in self.actor_anchor.parameters():
++            p.requires_grad_(False)
+         self.actor_opt    = optim.Adam(self.actor.parameters(), lr=lr_actor)
+ 
+         # ---- 쌍둥이 크리틱 Q(s, u) ----
+-        self.critic        = _TwinCriticQ(state_dim, action_dim, hidden_dim).to(self.device)
++        critic_dim = state_dim * (2 if critic_mode == "both" else 1)
++        self.critic        = _TwinCriticQ(critic_dim, action_dim, hidden_dim).to(self.device)
+         self.critic_target = copy.deepcopy(self.critic)
+         self.critic_opt    = optim.Adam(self.critic.parameters(), lr=lr_critic)
+ 
+         # 버퍼는 RDDPG와 공유 구현 재사용. 적대자 행동칸(adv_dim=3)은 더미(0)로 저장.
+         self._adv_dim = 3
+-        self.replay_buffer = ReplayBuffer(state_dim, action_dim, self._adv_dim, buffer_size)
++        self.replay_buffer = (ReplayBuffer(state_dim, action_dim, self._adv_dim, buffer_size)
++                              if critic_mode == "obs" else AsymmetricReplayBuffer(
++                                  state_dim, state_dim, action_dim, self._adv_dim, buffer_size))
+ 
+         print(f"[TD3] device={self.device}  obs={state_dim}  u_dim={action_dim}")
+ 
+     # ------------------------------------------------------------------ #
+     # 행동 선택
+     # ------------------------------------------------------------------ #
++
++    def _policy_action(self, obs: torch.Tensor, *, target: bool = False) -> torch.Tensor:
++        """Validated initializer plus a bounded learned residual."""
++        net = self.actor_target if target else self.actor
++        raw = net(obs)
++        with torch.no_grad():
++            anchor = self.actor_anchor(obs)
++        return (anchor + self.actor_residual_scale * (raw - anchor)).clamp(
++            -self.max_action, self.max_action)
+ 
+     def select_action(self, state: np.ndarray, add_noise: bool = True) -> np.ndarray:
+         s = torch.FloatTensor(state).unsqueeze(0).to(self.device)
+         with torch.no_grad():
+-            a = self.actor(s).cpu().numpy()[0]
++            a = self._policy_action(s).cpu().numpy()[0]
+         if add_noise:
+             a = a + np.random.normal(0.0, self.sigma, size=a.shape)
+         return np.clip(a, -self.max_action, self.max_action)
+@@ -161,9 +190,16 @@
+     # 경험 저장 (적대자 칸은 더미 0)
+     # ------------------------------------------------------------------ #
+ 
+-    def store(self, state, action, cost, next_state, done):
++    def store(self, state, action, cost, next_state, done,
++              true_state=None, next_true_state=None):
+         dummy_w = np.zeros(self._adv_dim, dtype=np.float32)
+-        self.replay_buffer.add(state, action, dummy_w, cost, next_state, done)
++        if self.critic_mode == "obs":
++            self.replay_buffer.add(state, action, dummy_w, cost, next_state, done)
++        else:
++            if true_state is None or next_true_state is None:
++                raise ValueError("privileged TD3 critic requires both true states")
++            self.replay_buffer.add(true_state, state, action, dummy_w, cost,
++                                   next_true_state, next_state, done)
+ 
+     # ------------------------------------------------------------------ #
+     # 학습 스텝
+@@ -176,16 +212,22 @@
+         self._total_it += 1
+ 
+         # 버퍼 샘플. adv_action(w)은 TD3에선 쓰지 않으므로 _ 로 버린다.
+-        state, u, _w, cost, next_state, done = [
+-            torch.FloatTensor(x).to(self.device)
+-            for x in self.replay_buffer.sample(self.batch_size)
+-        ]
++        batch = [torch.as_tensor(x, device=self.device)
++                 for x in self.replay_buffer.sample(self.batch_size)]
++        if self.critic_mode == "obs":
++            obs, u, _w, cost, next_obs, done = batch
++            state, next_state = obs, next_obs
++        else:
++            state, obs, u, _w, cost, next_state, next_obs, done, _mp = batch
++            if self.critic_mode == "both":
++                state = torch.cat([state, obs], dim=-1)
++                next_state = torch.cat([next_state, next_obs], dim=-1)
+ 
+         # ---- 크리틱 업데이트 ---- #
+         with torch.no_grad():
+             noise = (torch.randn_like(u) * self.target_noise).clamp(
+                 -self.target_noise_clip, self.target_noise_clip)
+-            u_tilde = (self.actor_target(next_state) + noise).clamp(
++            u_tilde = (self._policy_action(next_obs, target=True) + noise).clamp(
+                 -self.max_action, self.max_action)
+ 
+             q1_next, q2_next = self.critic_target(next_state, u_tilde)
+@@ -202,13 +244,15 @@
+         # twin_reduce="none"이면 Q2는 쓰지도 학습하지도 않는다 (단일 critic).
+         critic_loss = (nn.functional.mse_loss(q1, target_q)
+                        + (nn.functional.mse_loss(q2, target_q)
+-                          if self.twin_reduce == "min" else 0.0))
++                          if self.twin_reduce != "none" else 0.0))
+ 
+         self.critic_opt.zero_grad()
+         critic_loss.backward()
+         self.critic_opt.step()
+ 
+-        metrics: Dict[str, float] = {"critic_loss": critic_loss.item()}
++        metrics: Dict[str, float] = {"critic_loss": critic_loss.item(),
++                                    "q1": q1.detach().mean().item(),
++                                    "target_q": target_q.mean().item()}
+ 
+         # ---- 크리틱 워밍업 (actor_delay) ---- #
+         # 처음 actor_delay 그래디언트 스텝 동안 액터를 건드리지 않는다 —
+@@ -224,10 +268,19 @@
+             for p in self.critic.parameters():
+                 p.requires_grad_(False)
+ 
+-            actor_loss = self.critic.q1_only(state, self.actor(state)).mean()
++            actor_action = self._policy_action(obs)
++            actor_q_loss = self.critic.q1_only(state, actor_action).mean()
++            with torch.no_grad():
++                anchor_action = self.actor_anchor(obs)
++            anchor_loss = nn.functional.mse_loss(actor_action, anchor_action)
++            actor_loss = actor_q_loss + self.actor_anchor_coef * anchor_loss
+ 
+             self.actor_opt.zero_grad()
+             actor_loss.backward()
++            if self.actor_grad_clip > 0.0:
++                grad_norm = nn.utils.clip_grad_norm_(
++                    self.actor.parameters(), self.actor_grad_clip)
++                metrics["actor_grad_norm"] = float(grad_norm.item())
+             self.actor_opt.step()
+ 
+             for p in self.critic.parameters():
+@@ -237,6 +290,8 @@
+             self._soft_update(self.critic, self.critic_target)
+ 
+             metrics["actor_loss"] = actor_loss.item()
++            metrics["actor_q_loss"] = actor_q_loss.item()
++            metrics["actor_anchor_loss"] = anchor_loss.item()
+ 
+         return metrics
+ 
+@@ -259,11 +314,12 @@
+         타깃 액터도 같은 가중치로 맞춰 초기 TD 타깃이 정책과 일관되게 한다.
+         """
+         ckpt = torch.load(td3_ckpt_path, map_location=self.device)
+-        if "actor" not in ckpt:
+-            raise KeyError(
+-                f"'{td3_ckpt_path}'에 actor 키가 없음 — TD3 체크포인트가 맞는지 확인 "
+-                f"(RDDPG 체크포인트는 'user_actor' 키 사용).")
+-        sd = ckpt["actor"]
++        if "actor" in ckpt:
++            sd = ckpt["actor"]
++        elif "user_actor" in ckpt:
++            sd = ckpt["user_actor"]
++        else:
++            raise KeyError(f"'{td3_ckpt_path}'에 actor/user_actor 키가 없음")
+         note = ""
+         try:
+             self.actor.load_state_dict(sd)
+@@ -275,7 +331,17 @@
+             self.actor.load_state_dict(sd)
+             note = "  (입력 차원 확장: 새 센서 채널을 0 으로 채움)"
+         self.actor_target.load_state_dict(sd)
++        self.actor_anchor.load_state_dict(sd)
+         print(f"[TD3] Warm-start: 액터 로드 ← {td3_ckpt_path}{note}")
++
++    def warmstart_critic(self, ckpt_path: str):
++        """Load a compatible clean critic while keeping optimizer state fresh."""
++        ckpt = torch.load(ckpt_path, map_location=self.device)
++        if "critic" not in ckpt:
++            raise KeyError(f"'{ckpt_path}'에 critic 키가 없음")
++        self.critic.load_state_dict(ckpt["critic"])
++        self.critic_target.load_state_dict(ckpt.get("critic_target", ckpt["critic"]))
++        print(f"[TD3] Warm-start: critic 로드 ← {ckpt_path}")
+ 
+     def _extend_actor_input(self, sd: dict, n_frames: int = None) -> dict:
+         """프레임 단위로 입력 차원이 늘어난 액터 가중치를 0 으로 채워 확장한다.
+@@ -312,17 +378,28 @@
+ 
+     def save(self, path: str):
+         torch.save({
++            "critic_mode": self.critic_mode,
++            "twin_reduce": self.twin_reduce,
+             "actor":         self.actor.state_dict(),
++            "actor_anchor":  self.actor_anchor.state_dict(),
+             "critic":        self.critic.state_dict(),
+             "actor_target":  self.actor_target.state_dict(),
+             "critic_target": self.critic_target.state_dict(),
+             "total_it":      self._total_it,
++            "actor_anchor_coef": self.actor_anchor_coef,
++            "actor_grad_clip": self.actor_grad_clip,
++            "actor_residual_scale": self.actor_residual_scale,
+         }, path)
+         print(f"[TD3] Saved checkpoint → {path}")
+ 
+     def load(self, path: str):
+         ckpt = torch.load(path, map_location=self.device)
++        if ckpt.get("critic_mode", "obs") != self.critic_mode:
++            raise ValueError("checkpoint critic_mode differs from this agent")
+         self.actor.load_state_dict(ckpt["actor"])
++        self.actor_anchor.load_state_dict(ckpt.get("actor_anchor", ckpt["actor"]))
++        self.actor_residual_scale = float(
++            ckpt.get("actor_residual_scale", self.actor_residual_scale))
+         self.critic.load_state_dict(ckpt["critic"])
+         self.actor_target.load_state_dict(ckpt["actor_target"])
+         self.critic_target.load_state_dict(ckpt["critic_target"])

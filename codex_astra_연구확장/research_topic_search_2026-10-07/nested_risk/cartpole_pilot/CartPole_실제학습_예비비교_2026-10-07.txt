@@ -1,0 +1,62 @@
+CartPole 실제 학습 예비 비교 — 2026-10-07
+
+결론
+
+실제 CartPole 제어 학습은 네 방법 모두 성공했지만, 최종 성능이 300-step 상한에 거의 도달했습니다. 이 실험에서는 task 선택과 gradient 계산의 표본을 분리하는 방법의 실질적 개선을 입증하지 못했습니다. 이 결과만으로 해당 편향 메커니즘이 없거나 다른 문제에서도 보정이 무용하다고 결론 내릴 수는 없습니다.
+
+학습 결과를 본 뒤 난이도, seed, bandwidth, 보상잡음을 바꾸거나 유리한 중간 checkpoint를 선택하지 않았습니다. 경계 보정법 자체를 CartPole에서 학습한 실험도 아닙니다. 아래 비교는 단순 same-sample / held-out task-tail REINFORCE에 한정됩니다.
+
+설계와 평가
+
+Gymnasium 1.3.0 CartPole Euler 동역학을 벡터화했습니다. 각 task는 pole half-length [0.25,1.0], pole mass [0.05,0.30], force magnitude [5,15]에서 독립 균등 추출하며, 해당 task의 반복 episode 동안 고정합니다. Policy에는 일반적인 네 상태변수만 제공하고 task 매개변수는 제공하지 않습니다. 추가 보상잡음은 없습니다.
+
+한 batch에서 32 tasks × 8 IID episodes를 수집하고, 하위 25% task를 선택합니다. ERM은 모든 episode를 균등 사용합니다. Same-batch는 같은 8개 return으로 task를 선택하고 gradient를 계산합니다. Twofold는 각 4개로 선택한 후 반대편 4개에서 gradient를 계산해 두 방향을 평균합니다. Leave-one-out은 해당 episode를 제외한 7개 return으로 task를 선택합니다.
+
+모든 방법은 같은 32×32 tanh policy, Adam learning rate 0.003, 4개의 paired training seeds, 정확히 160 updates를 사용했습니다. Gradient는 전체 episode return과 trajectory policy score의 곱을 사용하며, baseline은 이전 batch까지만 반영한 EMA로 이번 batch 동안 고정합니다. Advantage의 이번 batch 정규화, PPO, GAE, reward-to-go 대체는 사용하지 않습니다.
+
+각 method/seed는 training episodes 40,960개로 일치합니다. 실제 live environment steps는 9,171,837–9,553,235로 다르므로 환경 step budget이 완전히 같다고 주장하지 않습니다. 종료 후 padding은 실제 step으로 세지 않았습니다.
+
+최종 평가는 별도로 추출한 128 held-out tasks 각각에서 16회 수행했습니다. 아래 CVaR는 16회 평균 return이 낮은 32개 task의 평균이며, 정확한 population task-CVaR가 아니라 유한 반복의 plug-in 추정치입니다. 최대값은 300입니다.
+
+고정 최종 endpoint 결과 — 4 training seeds 평균
+
+방법                  초기 task-CVaR   최종 task-CVaR   최종 평균 return
+ERM                    16.7163          299.7192         299.9298
+Same-batch tail        16.7163          299.9131         299.9783
+Twofold held-out       16.7163          299.6289         299.9072
+Leave-one-out          16.7163          299.6802         299.9200
+
+16개 run 전체의 최종 task-CVaR 범위는 299.3262–300입니다. 별도 평가 task에 대한 학습곡선도 대체로 겹칩니다.
+
+Same-batch 대비 최종 task-CVaR 차이 — paired training seeds
+
+ERM:       -0.1938, 기술적 95% t 구간 [-0.4008, 0.0131]
+Twofold:   -0.2842, 기술적 95% t 구간 [-0.8307, 0.2623]
+LOO:       -0.2329, 기술적 95% t 구간 [-0.6584, 0.1926]
+
+네 seed와 유한 평가 반복에 기초한 기술적 구간입니다. 검정력이 확보된 확증 실험이나 동등성 검정으로 해석하지 않습니다. Twofold/LOO가 자기 rollout의 선택 의존성을 제거해도, 유한 반복 때문에 잘못된 task 순위를 선택하는 오차까지 모두 제거되는 것은 아닙니다.
+
+검증과 실행 이력
+
+초기 engineering 검사 2,263개를 통과했습니다. 20개의 무작위 task에서 Gymnasium 내부 상태와 벡터화 전이의 최대 차이는 0이었습니다. 자기 held-out return을 변경해도 해당 episode의 선택 weight가 바뀌지 않는 것도 확인했습니다.
+
+별도 독립 검증은 8,121개를 통과했습니다. 저장된 모든 selection weights, EMA, 초기 policy와 paired task streams, 실제 step 및 episode 수, 평가 원자료 집계, paired t 구간, 입력 해시를 검증했습니다. 최대 gradient norm은 3.483으로 clipping threshold 10보다 작아 실제 clipping은 발생하지 않았습니다.
+
+첫 실행 run_01은 ProcessPool worker에서 interop thread 설정을 반복 호출하는 실행 관리 오류로 중단되었습니다. 부분 결과와 당시 소스는 보존했습니다. 첫 ERM 최종 결과가 노출된 사실도 engineering_corrections.json에 기록했습니다. 이미 설정된 thread 수를 다시 설정하지 않도록 하는 guard와 새 출력 폴더만 변경했으며, 과학 설정을 바꾸지 않고 run_02에서 16개 run 전체를 재실행했습니다. 최종 비교에는 run_02만 사용합니다. CPU 4 workers의 run_02 소요 시간은 약 151.4초입니다.
+
+재사용 가능한 산출물
+
+protocol.json: 학습 전 고정 설정과 평가 범위
+cartpole_train.py: 벡터화 환경, 네 estimator, 학습·평가 runner
+run_02/results.json: 16개 최종 결과와 모든 정해진 학습곡선
+run_02/seed_*/initial_policy.pt 및 final_policy.pt: 초기·최종 policy
+run_02/seed_*/training_batches.npz: batch별 task/return/weight/baseline/실제 step
+run_02/seed_*/evaluation.npz: 초기·최종 평가 return과 bootstrap 원자료
+analysis_01/summary.json: 비교 수치와 한계
+analysis_01/learning_and_final.png: 전체 학습곡선과 최종 seed별 점
+verify_pilot.py 및 verify_pilot_results.json: 독립 검증
+engineering_corrections.json 및 run_01/termination.json: 중단·수정 이력
+
+현재 연구 판단
+
+이 pilot은 연구용 실제 제어 학습 구현이 작동하고, 숨겨진 task 정보나 잘못된 선택 weight 때문에 결과가 나온 것이 아님을 보여 줍니다. 반면 논문에 필요한 실용적 우월성의 양의 증거는 제공하지 않습니다. 후속 문제를 선택한다면 현재 결과에 맞춰 임의 잡음을 추가하기보다 task 간 실제 제어비용·위험의 상충관계가 있는지부터 정해야 합니다.

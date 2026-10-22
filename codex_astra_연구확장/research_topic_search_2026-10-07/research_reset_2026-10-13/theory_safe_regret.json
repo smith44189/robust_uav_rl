@@ -1,0 +1,325 @@
+{
+  "date": "2026-10-13",
+  "status": "passed",
+  "owner": "/root/hinf_evidence",
+  "checks": 19642,
+  "maximum_absolute_error": 4.818367926873179e-13,
+  "scope": "Known finite occupancy geometry and robust-value regret; not same-hidden-reward regret, learned-model guarantees, or a novelty claim.",
+  "environment_sample_cost": 0,
+  "policy_training_updates": 0,
+  "source_sha256": "7bd2c36e098df3138753f69ddc0c3b94254bca6e97c156875e31fffb6970a9c3",
+  "proof_note_sha256": "5ed50ec8e3546f89008d7a727a4b17534248cf91696ebd05290d7e4a46fd3d74",
+  "proved_statements": [
+    "For l>0, all-r true-improvement safety is F_l>=0; l=0<h additionally requires x>=0.",
+    "Every exact safe endpoint minimizer is an exact continuum minimizer against the unrestricted comparator.",
+    "Safe continuum suboptimality <= sec((acos(l)-acos(h))/2) times safe endpoint suboptimality.",
+    "t_safe=max(t_unrestricted,V_h-max_safe F_h); the corresponding positive-part expression is the exact safety price.",
+    "For full-support reference occupancy, strict safe improvement exists iff l>sqrt(1-||Proj_ker(E sqrt(q)) sqrt(q)proxy||^2).",
+    "Below the nondegenerate threshold the safe set is only q; at the threshold it is a projected ray segment.",
+    "A sufficiently small chi-square trust region has a closed-form whole value curve and safety-regret price."
+  ],
+  "primary_overlap": {
+    "ORPO_2025": "https://arxiv.org/html/2403.03185v4#S5",
+    "ORPO_A3": "https://arxiv.org/html/2403.03185v4#A1.SS1.SSS3",
+    "MaxMin_2026": "https://arxiv.org/html/2604.12086",
+    "STARC_2024": "https://proceedings.iclr.cc/paper_files/paper/2024/file/20bd42d82998bc61732c00452228e814-Paper-Conference.pdf",
+    "Goodhart_2024": "https://proceedings.iclr.cc/paper_files/paper/2024/file/6ad68a54eaa8f9bf6ac698b02ec05048-Paper-Conference.pdf",
+    "explicit_overlap": "ORPO zero-safety cone is algebraically identical; Max-Min already bounds true improvement. This audit supplies structural derivations, not a claim that safety itself is new."
+  },
+  "finite_menu_checks": {
+    "menus": 96,
+    "intervals_each": 10,
+    "rational_endpoint_arithmetic": true,
+    "continuum_evaluation": "pair endpoints plus exact stationary maximum",
+    "illustrative_first_menu": [
+      {
+        "interval": [
+          0.0,
+          0.6
+        ],
+        "unconstrained_value": 0.19428571428571428,
+        "safe_value": 0.19428571428571428,
+        "price": 0.0
+      },
+      {
+        "interval": [
+          0.0,
+          0.8
+        ],
+        "unconstrained_value": 1.1257142857142857,
+        "safe_value": 1.1257142857142857,
+        "price": 0.0
+      },
+      {
+        "interval": [
+          0.0,
+          0.96
+        ],
+        "unconstrained_value": 1.7142857142857142,
+        "safe_value": 2.168,
+        "price": 0.45371428571428574
+      },
+      {
+        "interval": [
+          0.0,
+          1.0
+        ],
+        "unconstrained_value": 1.7142857142857142,
+        "safe_value": 2.8,
+        "price": 1.0857142857142856
+      },
+      {
+        "interval": [
+          0.6,
+          0.8
+        ],
+        "unconstrained_value": 0.0,
+        "safe_value": 0.0,
+        "price": 0.0
+      },
+      {
+        "interval": [
+          0.6,
+          0.96
+        ],
+        "unconstrained_value": 0.0,
+        "safe_value": 0.0,
+        "price": 0.0
+      },
+      {
+        "interval": [
+          0.6,
+          1.0
+        ],
+        "unconstrained_value": 0.0,
+        "safe_value": 0.0,
+        "price": 0.0
+      },
+      {
+        "interval": [
+          0.8,
+          0.96
+        ],
+        "unconstrained_value": 0.0,
+        "safe_value": 0.0,
+        "price": 0.0
+      },
+      {
+        "interval": [
+          0.8,
+          1.0
+        ],
+        "unconstrained_value": 0.0,
+        "safe_value": 0.0,
+        "price": 0.0
+      },
+      {
+        "interval": [
+          0.96,
+          1.0
+        ],
+        "unconstrained_value": 0.0,
+        "safe_value": 0.0,
+        "price": 0.0
+      }
+    ]
+  },
+  "actual_bandit_geometry": {
+    "environment": "two equally likely contexts, action counts (2,1), gamma=0",
+    "q": [
+      0.25,
+      0.25,
+      0.5
+    ],
+    "E": [
+      [
+        1.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "b": [
+      0.5,
+      0.5
+    ],
+    "tested_projection_norms": [
+      0.0,
+      0.2,
+      0.6,
+      0.9,
+      1.0
+    ]
+  },
+  "exact_price_instance": {
+    "correlation_interval": [
+      0.6,
+      0.96
+    ],
+    "projection_norm": 0.6,
+    "critical_correlation": 0.8,
+    "policy_parameter_unconstrained_exact": "44/79",
+    "safe_policy_parameter": 0,
+    "scaled_by_sqrt2_exact": {
+      "unrestricted_regret": "308/1975",
+      "safe_regret": "44/125",
+      "price": "1936/9875"
+    },
+    "unscaled_values": {
+      "unrestricted_regret": 0.11027285499010463,
+      "safe_regret": 0.2489015869776647,
+      "price": 0.1386287319875601
+    },
+    "safe_high_dual_lambda": "44/35",
+    "dual_tie_warning": "At effective r=.8 every nonnegative ray point maximizes the scalarized value; only q is safe for the original lower endpoint .6.",
+    "diverging_ratio_family": [
+      {
+        "low": 0.79,
+        "safe_over_unconstrained": 22.35213124367537,
+        "safe_regret": 0.2489015869776647,
+        "unconstrained_regret": 0.011135474477320476
+      },
+      {
+        "low": 0.799,
+        "safe_over_unconstrained": 212.43440666598926,
+        "safe_regret": 0.2489015869776647,
+        "unconstrained_regret": 0.0011716632483598235
+      },
+      {
+        "low": 0.7999,
+        "safe_over_unconstrained": 2113.23464060097,
+        "safe_regret": 0.2489015869776647,
+        "unconstrained_regret": 0.00011778227660837563
+      },
+      {
+        "low": 0.79999,
+        "safe_over_unconstrained": 21121.234664019947,
+        "safe_regret": 0.2489015869776647,
+        "unconstrained_regret": 1.1784424108580589e-05
+      }
+    ],
+    "critical_discontinuity": "For fixed h=.96, safe regret equals F_h(t=1)>0 for every l<.8; at l=.8 it is zero."
+  },
+  "general_known_mdp_checks": [
+    {
+      "gamma": 0.3,
+      "projection_norm": 0.5514329865664371,
+      "critical_correlation": 0.8342191926145188,
+      "safe_forward_whitened_radius": 0.8373683818191845
+    },
+    {
+      "gamma": 0.7,
+      "projection_norm": 0.38909134018826574,
+      "critical_correlation": 0.9211991798685555,
+      "safe_forward_whitened_radius": 0.5076679872655853
+    },
+    {
+      "gamma": 0.95,
+      "projection_norm": 0.44672745672667796,
+      "critical_correlation": 0.8946700952901656,
+      "safe_forward_whitened_radius": 0.9912683645965655
+    },
+    {
+      "gamma": 0.3,
+      "projection_norm": 0.41914795093355883,
+      "critical_correlation": 0.9079179452066134,
+      "safe_forward_whitened_radius": 0.7619981028935837
+    },
+    {
+      "gamma": 0.7,
+      "projection_norm": 0.6087437170283204,
+      "critical_correlation": 0.793366930857686,
+      "safe_forward_whitened_radius": 0.8491175323086481
+    },
+    {
+      "gamma": 0.95,
+      "projection_norm": 0.5484173184274257,
+      "critical_correlation": 0.8362047864302569,
+      "safe_forward_whitened_radius": 0.7869599631703758
+    },
+    {
+      "gamma": 0.3,
+      "projection_norm": 0.5241165756646887,
+      "critical_correlation": 0.8516465317921048,
+      "safe_forward_whitened_radius": 0.7731861418091283
+    },
+    {
+      "gamma": 0.7,
+      "projection_norm": 0.5872215433330165,
+      "critical_correlation": 0.8094262529999816,
+      "safe_forward_whitened_radius": 0.7600397288746783
+    },
+    {
+      "gamma": 0.95,
+      "projection_norm": 0.4048701905374344,
+      "critical_correlation": 0.9143741733088165,
+      "safe_forward_whitened_radius": 0.6439083250967489
+    },
+    {
+      "gamma": 0.3,
+      "projection_norm": 0.4724363468349795,
+      "critical_correlation": 0.8813647929144997,
+      "safe_forward_whitened_radius": 0.8168569567506774
+    },
+    {
+      "gamma": 0.7,
+      "projection_norm": 0.4685290461947027,
+      "critical_correlation": 0.8834480929131502,
+      "safe_forward_whitened_radius": 0.6322209877930409
+    },
+    {
+      "gamma": 0.95,
+      "projection_norm": 0.32008513840571157,
+      "critical_correlation": 0.9473887819537429,
+      "safe_forward_whitened_radius": 0.6860601580639275
+    }
+  ],
+  "sampled_td_residual_counterexample": {
+    "setting": "Two states, two actions each; all next states uniform independently of state/action; initial uniform; q_i=.25; proxy=(1,1,-1,-1).",
+    "identity": "E[(w-phi_s+gamma phi_next)^2] = E[(w-phi_s+gamma E[phi_next|s,a])^2] + gamma^2 E Var(phi_next|s,a).",
+    "interpretation": "Population error persists at infinite sample size. The double-sampling/conditional-mean issue is classical; its implication here is a false claim that strict robust-safe improvement exists.",
+    "records": [
+      {
+        "gamma": 0.1,
+        "true_c_squared": 0,
+        "naive_c_squared_exact": "1/101",
+        "naive_c_squared": 0.009900990099009903,
+        "true_critical_correlation": 1,
+        "naive_critical_correlation": 0.9950371902099892
+      },
+      {
+        "gamma": 0.5,
+        "true_c_squared": 0,
+        "naive_c_squared_exact": "1/5",
+        "naive_c_squared": 0.19999999999999996,
+        "true_critical_correlation": 1,
+        "naive_critical_correlation": 0.8944271909999159
+      },
+      {
+        "gamma": 0.9,
+        "true_c_squared": 0,
+        "naive_c_squared_exact": "81/181",
+        "naive_c_squared": 0.44751381215469616,
+        "true_critical_correlation": 1,
+        "naive_critical_correlation": 0.7432941462471663
+      },
+      {
+        "gamma": 0.99,
+        "true_c_squared": 0,
+        "naive_c_squared_exact": "9801/19801",
+        "naive_c_squared": 0.49497500126256244,
+        "true_critical_correlation": 1,
+        "naive_critical_correlation": 0.7106511090102073
+      }
+    ]
+  },
+  "remaining_research_obligations": [
+    "Closest-prior audit of weighted projection/canonical reward geometry and safety-price characterization.",
+    "A substantial algorithm or statistical theorem beyond direct known-model conic/projection corollaries.",
+    "Any estimated-q/P method must quantify both feasibility and objective error; no such theorem is asserted here."
+  ]
+}

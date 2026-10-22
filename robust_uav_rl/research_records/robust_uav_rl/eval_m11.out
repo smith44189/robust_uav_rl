@@ -1,0 +1,63 @@
+pybullet build time: Jan 29 2025 23:16:28
+/home/user/Minsuk/gym-pybullet-drones/gym_pybullet_drones/envs/BaseAviary.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+[INFO] BaseAviary.__init__() loaded parameters from the drone's .urdf:
+[INFO] m 0.027000, L 0.039700,
+[INFO] ixx 0.000014, iyy 0.000014, izz 0.000022,
+[INFO] kf 3.160000e-10, km 7.940000e-12,
+[INFO] t2w 2.250000, max_speed_kmh 30.000000,
+[INFO] gnd_eff_coeff 11.368590, prop_radius 0.023135,
+[INFO] drag_xy_coeff 0.000001, drag_z_coeff 0.000001,
+[INFO] dw_coeff_1 2267.180000, dw_coeff_2 0.160000, dw_coeff_3 -0.110000
+/home/user/anaconda3/envs/drones/lib/python3.10/site-packages/gymnasium/spaces/box.py:235: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/home/user/anaconda3/envs/drones/lib/python3.10/site-packages/gymnasium/spaces/box.py:305: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/dr_rddpg_s1/checkpoints/selected.pt  (it=2000308)
+
+===== 정책 RDDPG+DR_s1 (RDDPGAsym(true,velocity)) =====
+   clean: crash=  0.2%  추종cost(생존)=   3.60  추종cost(전체)=   3.63  │  목적함수 평균=    3.65±   4.04 중앙값=   2.47  bias=0.444m
+  random: crash= 21.0%  추종cost(생존)=   4.48  추종cost(전체)=   5.01  │  목적함수 평균=    6.28±   6.24 중앙값=   4.65  bias=0.632m
+  drift_covert: crash=  2.2%  추종cost(생존)=   7.52  추종cost(전체)=   7.58  │  목적함수 평균=    7.68±   4.28 중앙값=   6.92  bias=1.076m
+   drift: crash= 10.0%  추종cost(생존)=   6.62  추종cost(전체)=   6.74  │  목적함수 평균=    7.66±   8.75 중앙값=   4.04  bias=0.720m
+    (최악 모서리 (1, -1, 1) — seed블록 7에서 30에피소드×8방향으로 선택=6.11, 보고는 블록 9에서 500에피소드 재평가)
+  worst_corner: crash= 41.6%  추종cost(생존)=   6.07  추종cost(전체)=   5.74  │  목적함수 평균=    7.66±   6.04 중앙값=   6.88  bias=0.826m
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/dr_rddpg_s2/checkpoints/selected.pt  (it=1850479)
+
+===== 정책 RDDPG+DR_s2 (RDDPGAsym(true,velocity)) =====
+   clean: crash=  0.2%  추종cost(생존)=   9.70  추종cost(전체)=   9.78  │  목적함수 평균=   10.28±  14.55 중앙값=   9.12  bias=1.086m
+  random: crash=  5.4%  추종cost(생존)=   7.64  추종cost(전체)=   7.88  │  목적함수 평균=    9.27±  18.49 중앙값=   7.55  bias=0.813m
+  drift_covert: crash=  0.2%  추종cost(생존)=  13.43  추종cost(전체)=  13.50  │  목적함수 평균=   14.00±  14.97 중앙값=  11.38  bias=1.439m
+   drift: crash=  0.6%  추종cost(생존)=  19.19  추종cost(전체)=  19.25  │  목적함수 평균=   20.29±  22.38 중앙값=  20.22  bias=1.461m
+    (최악 모서리 (1, -1, -1) — seed블록 7에서 30에피소드×8방향으로 선택=28.09, 보고는 블록 9에서 500에피소드 재평가)
+  worst_corner: crash=  0.8%  추종cost(생존)=  28.91  추종cost(전체)=  28.91  │  목적함수 평균=   29.99±  16.74 중앙값=  29.54  bias=1.901m
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/dr_rddpg_s3/checkpoints/selected.pt  (it=2000258)
+
+===== 정책 RDDPG+DR_s3 (RDDPGAsym(true,velocity)) =====
+   clean: crash=  0.6%  추종cost(생존)=   3.44  추종cost(전체)=   3.55  │  목적함수 평균=    3.80±   6.01 중앙값=   2.44  bias=0.530m
+  random: crash=  6.0%  추종cost(생존)=   7.08  추종cost(전체)=   7.57  │  목적함수 평균=    8.61±  10.70 중앙값=   6.52  bias=0.822m
+  drift_covert: crash=  0.2%  추종cost(생존)=   7.03  추종cost(전체)=   7.04  │  목적함수 평균=    7.05±   4.87 중앙값=   6.19  bias=1.011m
+   drift: crash=  2.4%  추종cost(생존)=   7.67  추종cost(전체)=   8.06  │  목적함수 평균=    8.95±  12.35 중앙값=   3.99  bias=0.780m
+    (최악 모서리 (1, 1, -1) — seed블록 7에서 30에피소드×8방향으로 선택=7.05, 보고는 블록 9에서 500에피소드 재평가)
+  worst_corner: crash=  2.2%  추종cost(생존)=   6.16  추종cost(전체)=   6.32  │  목적함수 평균=    6.77±   8.35 중앙값=   2.61  bias=0.597m
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/dr_rddpg_s4/checkpoints/selected.pt  (it=1500396)
+
+===== 정책 RDDPG+DR_s4 (RDDPGAsym(true,velocity)) =====
+   clean: crash=  4.8%  추종cost(생존)=   8.90  추종cost(전체)=   9.85  │  목적함수 평균=   13.92±  33.02 중앙값=   9.29  bias=1.187m
+  random: crash=  9.8%  추종cost(생존)=   4.83  추종cost(전체)=   6.11  │  목적함수 평균=   10.24±  29.92 중앙값=   4.61  bias=0.574m
+  drift_covert: crash=  4.6%  추종cost(생존)=  11.69  추종cost(전체)=  12.43  │  목적함수 평균=   16.38±  33.11 중앙값=  10.36  bias=1.380m
+   drift: crash= 15.8%  추종cost(생존)=  17.59  추종cost(전체)=  17.42  │  목적함수 평균=   22.54±  33.76 중앙값=  18.87  bias=1.509m
+    (최악 모서리 (-1, -1, 1) — seed블록 7에서 30에피소드×8방향으로 선택=31.50, 보고는 블록 9에서 500에피소드 재평가)
+  worst_corner: crash=  7.8%  추종cost(생존)=  30.30  추종cost(전체)=  29.95  │  목적함수 평균=   34.96±  30.85 중앙값=  31.01  bias=2.310m
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/dr_rddpg_s5/checkpoints/selected.pt  (it=1400369)
+
+===== 정책 RDDPG+DR_s5 (RDDPGAsym(true,velocity)) =====
+   clean: crash=  1.6%  추종cost(생존)=   3.83  추종cost(전체)=   3.91  │  목적함수 평균=    4.07±   4.47 중앙값=   3.48  bias=0.496m
+  random: crash= 11.6%  추종cost(생존)=   4.69  추종cost(전체)=   5.75  │  목적함수 평균=    7.52±  12.39 중앙값=   4.17  bias=0.572m
+  drift_covert: crash=  2.2%  추종cost(생존)=   8.11  추종cost(전체)=   8.17  │  목적함수 평균=    8.49±   6.00 중앙값=   7.55  bias=1.086m
+   drift: crash=  4.2%  추종cost(생존)=  13.05  추종cost(전체)=  13.24  │  목적함수 평균=   14.27±  10.19 중앙값=  13.42  bias=1.225m

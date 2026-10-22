@@ -1,0 +1,527 @@
+{
+  "status": "completed",
+  "created_utc": "2026-10-04T11:32:00.311593+00:00",
+  "source_sha256": "b2c9241628a8313c8f790ece2ed33c23a822c0381fe804a1ef87541043abacf0",
+  "interpretation": "Classical information-state augmentation sanity check; no novelty or learning-necessity claim.",
+  "protocol": {
+    "physical_state": "Binary position x; binary control u gives post-control state x XOR u; desired state is 0.",
+    "past_t_minus1": "Hidden initial z in {0,1}; observe y=z XOR a; apply u=y; no trusted query. Full-support process bit then produces next state.",
+    "past_t0": "Observe y0=z0 XOR a0; apply u0=y0. Trusted query measures post-control state r0=z0 XOR u0=a0. Apply corrective control r0, giving current state exactly0.",
+    "total_attack_budget": "Across t=-1,0,1: sum of realized sensor flips <=1, pathwise; attacker chooses causal binary sensor flips.",
+    "total_query_budget": 2,
+    "past_queries_used": 1,
+    "remaining_queries": 1,
+    "query_cost": "1/10",
+    "query_cost_reason": "Strictly positive acquisition cost prevents a free last-stage query from making both choices trivially optimal.",
+    "future_process": "From current state0, fresh independent w1~Bernoulli(1/4) gives pre-control x1=w1.",
+    "future_order": [
+      "Nature draws x1.",
+      "Attacker observes x1 and commits sensor flip a1 within remaining budget.",
+      "Defender observes y1=x1 XOR a1.",
+      "Defender chooses whether to spend its final trusted query.",
+      "If queried, exact x1 is returned.",
+      "Defender chooses u1.",
+      "Post-control state is x1 XOR u1; episode ends."
+    ],
+    "future_cost": "1{post-control state=1} + (1/10)*query. Reported values exclude already incurred prefix costs and the common past query fee.",
+    "controller_information": "Known dynamics, total budgets, y history, own controls, trusted query results. Physical-belief compression retains only current physical belief, time, and remaining query count.",
+    "adversary_information": "True physical states, its actual residual budget, public past and defender strategy; not defender private random draws. Current sensor flip is committed before query decision.",
+    "costs_as_observations": "Truth-based stage costs are evaluation-only and are not supplied as online observations. No reward/state leak before a query.",
+    "ambiguity": "Worst case over hidden pasts compatible with each observed history and over causal future attacks. Histories need only be admissible, not optimal past behavior by one fixed adversary.",
+    "plan_reduction": "After an exact final query, u=x1 strictly dominates an incorrect action. Thus 3 actions per observed bit enumerate all undominated deterministic continuation plans; mixing over all9 allows private randomization."
+  },
+  "history_supports": {
+    "no_spending_certified": {
+      "observed_history": {
+        "y_minus1": 0,
+        "y0": 0,
+        "trusted_post_control_state": 0
+      },
+      "witnesses": [
+        {
+          "z_minus1": 0,
+          "process_bit_0": 0,
+          "attack_minus1": 0,
+          "z0": 0,
+          "attack0": 0,
+          "post_control_state": 0,
+          "corrective_control": 0,
+          "current_state": 0,
+          "remaining_attack_budget": 1
+        },
+        {
+          "z_minus1": 1,
+          "process_bit_0": 1,
+          "attack_minus1": 1,
+          "z0": 0,
+          "attack0": 0,
+          "post_control_state": 0,
+          "corrective_control": 0,
+          "current_state": 0,
+          "remaining_attack_budget": 0
+        }
+      ],
+      "current_physical_state_belief": {
+        "0": "1"
+      },
+      "remaining_queries": 1,
+      "minimum_past_budget_spent": 0,
+      "feasible_remaining_attack_budgets": [
+        0,
+        1
+      ]
+    },
+    "budget_exhausted_certified": {
+      "observed_history": {
+        "y_minus1": 0,
+        "y0": 0,
+        "trusted_post_control_state": 1
+      },
+      "witnesses": [
+        {
+          "z_minus1": 0,
+          "process_bit_0": 1,
+          "attack_minus1": 0,
+          "z0": 1,
+          "attack0": 1,
+          "post_control_state": 1,
+          "corrective_control": 1,
+          "current_state": 0,
+          "remaining_attack_budget": 0
+        }
+      ],
+      "current_physical_state_belief": {
+        "0": "1"
+      },
+      "remaining_queries": 1,
+      "minimum_past_budget_spent": 1,
+      "feasible_remaining_attack_budgets": [
+        0
+      ]
+    }
+  },
+  "plans": [
+    {
+      "index": 0,
+      "when_y0": "control_0",
+      "when_y1": "control_0"
+    },
+    {
+      "index": 1,
+      "when_y0": "control_0",
+      "when_y1": "control_1"
+    },
+    {
+      "index": 2,
+      "when_y0": "control_0",
+      "when_y1": "query_then_correct"
+    },
+    {
+      "index": 3,
+      "when_y0": "control_1",
+      "when_y1": "control_0"
+    },
+    {
+      "index": 4,
+      "when_y0": "control_1",
+      "when_y1": "control_1"
+    },
+    {
+      "index": 5,
+      "when_y0": "control_1",
+      "when_y1": "query_then_correct"
+    },
+    {
+      "index": 6,
+      "when_y0": "query_then_correct",
+      "when_y1": "control_0"
+    },
+    {
+      "index": 7,
+      "when_y0": "query_then_correct",
+      "when_y1": "control_1"
+    },
+    {
+      "index": 8,
+      "when_y0": "query_then_correct",
+      "when_y1": "query_then_correct"
+    }
+  ],
+  "exact_games": {
+    "no_spending_certified": {
+      "attacks": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "payoff_matrix": [
+        [
+          "1/4",
+          "1/4",
+          "1/4",
+          "1/4"
+        ],
+        [
+          "0",
+          "1/4",
+          "3/4",
+          "1"
+        ],
+        [
+          "1/40",
+          "1/4",
+          "1/10",
+          "13/40"
+        ],
+        [
+          "1",
+          "3/4",
+          "1/4",
+          "0"
+        ],
+        [
+          "3/4",
+          "3/4",
+          "3/4",
+          "3/4"
+        ],
+        [
+          "31/40",
+          "3/4",
+          "1/10",
+          "3/40"
+        ],
+        [
+          "13/40",
+          "1/10",
+          "1/4",
+          "1/40"
+        ],
+        [
+          "3/40",
+          "1/10",
+          "3/4",
+          "31/40"
+        ],
+        [
+          "1/10",
+          "1/10",
+          "1/10",
+          "1/10"
+        ]
+      ],
+      "value": "1/10",
+      "value_float": 0.1,
+      "exact_certificate_passed": true,
+      "defender_probabilities": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1"
+      ],
+      "attacker_probabilities": [
+        "1/4",
+        "0",
+        "0",
+        "3/4"
+      ],
+      "primal_column_payoffs": [
+        "1/10",
+        "1/10",
+        "1/10",
+        "1/10"
+      ],
+      "dual_row_payoffs": [
+        "1/4",
+        "3/4",
+        "1/4",
+        "1/4",
+        "3/4",
+        "1/4",
+        "1/10",
+        "3/5",
+        "1/10"
+      ],
+      "primal_numerical_value": 0.1,
+      "dual_numerical_value": 0.09999999999999998,
+      "best_pure_value": "1/10",
+      "best_pure_plans": [
+        8
+      ]
+    },
+    "budget_exhausted_certified": {
+      "attacks": [
+        [
+          0,
+          0
+        ]
+      ],
+      "payoff_matrix": [
+        [
+          "1/4"
+        ],
+        [
+          "0"
+        ],
+        [
+          "1/40"
+        ],
+        [
+          "1"
+        ],
+        [
+          "3/4"
+        ],
+        [
+          "31/40"
+        ],
+        [
+          "13/40"
+        ],
+        [
+          "3/40"
+        ],
+        [
+          "1/10"
+        ]
+      ],
+      "value": "0",
+      "value_float": 0.0,
+      "exact_certificate_passed": true,
+      "defender_probabilities": [
+        "0",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "attacker_probabilities": [
+        "1"
+      ],
+      "primal_column_payoffs": [
+        "0"
+      ],
+      "dual_row_payoffs": [
+        "1/4",
+        "0",
+        "1/40",
+        "1",
+        "3/4",
+        "31/40",
+        "13/40",
+        "3/40",
+        "1/10"
+      ],
+      "primal_numerical_value": 0.0,
+      "dual_numerical_value": -0.0,
+      "best_pure_value": "0",
+      "best_pure_plans": [
+        1
+      ]
+    }
+  },
+  "strict_decision_certificate": {
+    "exhausted_unique_plan_index": 1,
+    "uncertain_unique_plan_index": 8,
+    "uncertain_attacker_distribution": [
+      "0",
+      "1/2",
+      "1/2",
+      "0"
+    ],
+    "expected_cost_each_defender_plan": [
+      "1/4",
+      "1/2",
+      "7/40",
+      "1/2",
+      "3/4",
+      "17/40",
+      "7/40",
+      "17/40",
+      "1/10"
+    ],
+    "exact_rational_checks_passed": true
+  },
+  "best_physical_belief_only_worst_history_conditional_regret": {
+    "value": "3/40",
+    "value_float": 0.075,
+    "exact_certificate_passed": true,
+    "defender_probabilities": [
+      "0",
+      "0",
+      "1/3",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "2/3"
+    ],
+    "attacker_probabilities": [
+      "3/4",
+      "0",
+      "0",
+      "0",
+      "1/4"
+    ],
+    "primal_column_payoffs": [
+      "3/40",
+      "-1/40",
+      "1/20",
+      "0",
+      "3/40"
+    ],
+    "dual_row_payoffs": [
+      "9/40",
+      "9/40",
+      "3/40",
+      "29/40",
+      "29/40",
+      "23/40",
+      "9/40",
+      "9/40",
+      "3/40"
+    ],
+    "primal_numerical_value": 0.07500000000000001,
+    "dual_numerical_value": 0.07500000000000001,
+    "best_pure_value": "1/10",
+    "best_pure_plans": [
+      8
+    ]
+  },
+  "best_physical_belief_only_absolute_worst_history_cost": {
+    "value": "1/10",
+    "value_float": 0.1,
+    "exact_certificate_passed": true,
+    "defender_probabilities": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1"
+    ],
+    "attacker_probabilities": [
+      "1/4",
+      "0",
+      "0",
+      "0",
+      "3/4"
+    ],
+    "primal_column_payoffs": [
+      "1/10",
+      "1/10",
+      "1/10",
+      "1/10",
+      "1/10"
+    ],
+    "dual_row_payoffs": [
+      "1/4",
+      "3/4",
+      "1/4",
+      "1/4",
+      "3/4",
+      "1/4",
+      "1/10",
+      "3/5",
+      "1/10"
+    ],
+    "primal_numerical_value": 0.1,
+    "dual_numerical_value": 0.1,
+    "best_pure_value": "1/10",
+    "best_pure_plans": [
+      8
+    ]
+  },
+  "query_cost_sweep": [
+    {
+      "query_cost": "1/100",
+      "value": "1/100",
+      "optimal_pure_plan_indices": [
+        8
+      ]
+    },
+    {
+      "query_cost": "1/20",
+      "value": "1/20",
+      "optimal_pure_plan_indices": [
+        8
+      ]
+    },
+    {
+      "query_cost": "1/10",
+      "value": "1/10",
+      "optimal_pure_plan_indices": [
+        8
+      ]
+    },
+    {
+      "query_cost": "1/5",
+      "value": "1/5",
+      "optimal_pure_plan_indices": [
+        8
+      ]
+    },
+    {
+      "query_cost": "249/1000",
+      "value": "249/1000",
+      "optimal_pure_plan_indices": [
+        8
+      ]
+    },
+    {
+      "query_cost": "1/4",
+      "value": "1/4",
+      "optimal_pure_plan_indices": [
+        0,
+        8
+      ]
+    },
+    {
+      "query_cost": "3/10",
+      "value": "1/4",
+      "optimal_pure_plan_indices": [
+        0
+      ]
+    }
+  ],
+  "conclusions": [
+    "Both histories give current physical belief delta0, the same time, and one remaining query.",
+    "History without a certified flip permits residual attack budget {0,1}; the other certifies exhausted budget {0}.",
+    "Unique optimal conditional continuation: query for either observation in the uncertain-budget history; trust y and never query in the exhausted history.",
+    "The best randomized common plan based only on compressed physical belief has worst-history conditional regret exactly3/40; history-aware augmented information state has0.",
+    "Absolute worst-case future cost across both histories is1/10 for BOTH representations; this example does not establish improvement of the global minimax value.",
+    "A standard exact controller on the joint physical/budget information state suffices; no learned memory, nonlinear control, or new theorem is needed."
+  ],
+  "limitations": [
+    "Tiny binary model with a final-stage decision and an explicit query acquisition fee; it does not solve general multi-query scheduling.",
+    "The trusted corrective reset and positive query cost are declared model components.",
+    "Compatible-state support is used for the hidden past; no Bayesian model of attacker intent is assumed.",
+    "Conditional sufficiency failure and regret are shown; general performance, noise robustness, and a publishable novelty gap are not shown."
+  ]
+}

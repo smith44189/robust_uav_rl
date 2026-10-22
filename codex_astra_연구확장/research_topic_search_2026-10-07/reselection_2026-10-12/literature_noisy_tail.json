@@ -1,0 +1,146 @@
+{
+  "audit_date": "2026-10-12",
+  "owner": "/root/literature",
+  "scope": "Primary-source reassessment of noisy inner-rollout task-mean CVaR gradients, double sampling, extrapolation and multilevel debiasing. No training, reproduction claim or modification of previous research artifacts.",
+  "decision": {
+    "status": "Reject the generic noisy-tail debiasing direction as the next three-month main topic in its current form.",
+    "novelty_established": false,
+    "reason": "The target, empirical nested gradient, likelihood-ratio extension, smooth conditional-gradient debiasing and multilevel bias/variance/cost framework are established. The hard indicator prevents automatic application of some smooth theorems but does not establish an open problem. Earlier local cross-fitting and boundary-correction work must not be restarted under a different title.",
+    "not_claimed": "This is an investment judgment, not a proof that every nested task-risk learning problem is solved or that a useful specialized estimator is impossible."
+  },
+  "core_papers": [
+    {
+      "title": "Solving Bayesian Risk Optimization via Nested Stochastic Gradient Estimation",
+      "authors": ["Sait Cakmak", "Di Wu", "Enlu Zhou"],
+      "status": "IISE Transactions 53(10), 1081-1093, 2021; publisher online date 2021-02-12. Preprint first submitted 2020-07-11; inspected v2 dated 2020-07-16.",
+      "url": "https://arxiv.org/pdf/2007.05860",
+      "publication_url": "https://www.tandfonline.com/doi/abs/10.1080/24725854.2020.1869352",
+      "read": "Section 3.2.3, Eq.11-12, Proposition 3.12, Theorem 3.13, Remark 1; surrounding assumptions.",
+      "definition": "H(x;theta)=E[h(x,xi)|theta], D=partial_x H. Upper-loss CVaR gradient is E[D|H>=VaR]. Eq.12 ranks noisy inner means Hhat_m and averages their paired Dhat_m.",
+      "theorem_scope": "Assumptions 3.2,3.3,3.6,3.10 include regularity of normalized inner errors, interchange/IPA conditions, uniformly bounded derivative second moments, differentiable VaR and no boundary atom. Bias vanishes as n,m increase; n=Theta(m) gives the stated O(n^-1/2) bias bound. Strong consistency is asymptotic.",
+      "overlap": "Direct antecedent of noisy task-mean tail selection. Remark 1 explicitly permits other consistent inner derivative estimators, including generalized likelihood ratios, subject to regularity.",
+      "limit": "Not a finite-M unbiasedness theorem, arbitrary deep-RL convergence guarantee or adaptive rollout-allocation result. Replacing IPA by score gradients alone is insufficient novelty."
+    },
+    {
+      "title": "Debiasing Conditional Stochastic Optimization",
+      "authors": ["Lie He", "Shiva Prasad Kasiviswanathan"],
+      "status": "NeurIPS 2023 main conference; preprint first submitted 2023-04-20, inspected v3 dated 2023-12-03.",
+      "url": "https://arxiv.org/html/2304.10613v3",
+      "publication_url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/f944a7bcfe9e76b34490ebe4e29196d9-Abstract.html",
+      "read": "CSO/FCCO definitions, Eq.1 and 7, second-order extrapolation, assumptions 4-6 and complexity table.",
+      "definition": "F(x)=E_xi[f_xi(E_eta|xi[g_eta(x;xi)])]. Eq.1 already uses independent samples for the inner mean and Jacobian. Independence does not remove nonlinear outer-function bias.",
+      "theorem_scope": "Nonconvex smooth objectives with bounded variances, Lipschitz/smooth component functions and additional bounded derivatives/moments. Second-order extrapolation uses 2q((a+b)/2)-(q(a)+q(b))/2 and reduces the inner bias to O(m^-2). Reported E-BSGD/E-BSpiderBoost complexities are O(epsilon^-4.5)/O(epsilon^-3.5) for epsilon-stationarity under the stated assumptions.",
+      "overlap": "Double sampling, bias extrapolation and coupling with variance reduction are existing methods.",
+      "limit": "A hard CVaR indicator lacks the required outer smoothness. Smoothing introduces a separate target error. Policy-dependent RL sampling requires a valid oracle mapping and moment/coupling assumptions; it cannot inherit the theorem merely by renaming samples rollouts."
+    },
+    {
+      "title": "Multi-level Monte-Carlo Gradient Methods for Stochastic Optimization with Biased Oracles",
+      "authors": ["Yifan Hu", "Jie Wang", "Xin Chen", "Niao He"],
+      "status": "Verified arXiv preprint 2408.11084, submitted 2024-08-20; final journal publication not verified here. Extends the NeurIPS 2021 paper by Hu, Chen and He.",
+      "url": "https://arxiv.org/html/2408.11084v1",
+      "conference_predecessor_url": "https://proceedings.neurips.cc/paper_files/paper/2021/file/b986700c627db479a4d9460b75de7222-Paper.pdf",
+      "read": "Sections 2-4, Lemma 3.3, Theorems 3.5/3.10/3.11, applicability discussion and Appendix C.3.",
+      "definition": "A hierarchy F^l approaches F; level-gradient bias, coupled increment variance and oracle cost scale geometrically with exponents a,b,c. Truncated and randomized unbiased telescoping estimators are compared.",
+      "theorem_scope": "Convex and smooth nonconvex complexity guarantees require the specified oracle and regularity assumptions. Randomized untruncated schemes obtain finite variance/cost under the favorable b>c regime. SPIDER-style variance reduction is also analyzed with extra coupled-oracle regularity.",
+      "overlap": "A generic finite-budget MLMC tail-gradient estimator plus variance reduction is not a new framework.",
+      "limit": "Hard ranked latent means do not automatically satisfy its smooth hierarchy assumptions. Favorable exponents must be proved for the actual estimator; an upper bound with b<=c is not a universal impossibility proof for all alternative couplings or estimators."
+    }
+  ],
+  "supporting_checks": [
+    {
+      "title": "Large-Scale Methods for Distributionally Robust Optimization",
+      "status": "NeurIPS 2020; inspected arXiv v2 dated 2020-12-11.",
+      "url": "https://arxiv.org/pdf/2010.05893",
+      "read": "Eq.2, mini-batch surrogate discussion, MLMC construction and practical limitations.",
+      "overlap": "CVaR equals a capped-simplex DRO objective. Mini-batch robust-risk bias and multilevel gradient estimators are analyzed for observable convex losses. The paper itself reports that appropriately tuned biased minibatches can outperform MLMC in practice.",
+      "limit": "Its observable loss oracle is not automatically an unbiased oracle for a nonlinear function of an unobserved task mean. A finite-task saddle formulation remains a strong alternative baseline."
+    },
+    {
+      "title": "Adaptive Multilevel Stochastic Approximation of the Value-at-Risk",
+      "authors": ["Stephane Crepey", "Noufel Frikha", "Azar Louzi", "Jonathan Spence"],
+      "status": "Preprint first submitted 2024-08-12; inspected v2 revised 2026-04-12. Final venue not verified here.",
+      "url": "https://arxiv.org/html/2408.06531v2",
+      "read": "Eq.2.1-2.6, assumptions 2.3/2.10, adaptive strategy and Section 5 complexity statements.",
+      "definition": "X0=E[phi(Y,Z)|Y] is not directly observable. VaR is the root of an expected Heaviside score; inner sampling is adaptively refined near the threshold.",
+      "overlap": "Adaptive allocation for a discontinuous function of a latent conditional mean already has detailed multilevel theory, including near-canonical accuracy complexity in favorable regimes.",
+      "limit": "Theorems require density/bias-expansion and moment or concentration conditions. Their target is a fixed loss quantile, not an entire online neural-policy training process. That difference alone is not a new contribution."
+    },
+    {
+      "title": "OrderGrad: Optimizing Beyond the Mean with Order-Statistic Policy Gradient Estimation",
+      "status": "arXiv preprint 2606.06096v1, 2026-06-04; final venue not verified.",
+      "url": "https://arxiv.org/html/2606.06096v1",
+      "code_url": "https://github.com/paavo5/ordergrad",
+      "read": "Objective definition, likelihood-ratio estimator, finite-k versus population-CVaR bias discussion.",
+      "overlap": "Unbiased gradients for fixed-size L-statistic objectives and leave-one-out score baselines are explicit. A vector of M rollouts can itself be treated as one sample, so targeting the expected ranked noisy-mean objective does not create a new score-estimation problem.",
+      "limit": "Finite-k objective unbiasedness is distinct from the population CVaR of true task means. Practical PPO clipping and group normalization are outside its exact unbiasedness statement."
+    },
+    {
+      "title": "Distributionally Robust Multi-Task Reinforcement Learning via Adaptive Task Sampling",
+      "authors": ["Nicholas E. Corrado", "Wenyuan Huang", "Josiah P. Hanna"],
+      "status": "Verified preprint 2605.14350v1, 2026-05-14. Do not infer conference acceptance from a later conference listing without an as-of-date check.",
+      "url": "https://arxiv.org/html/2605.14350v1",
+      "read": "Sections 4.1-4.3, Algorithm 1, Definition 4.1, Theorem 4.2.",
+      "definition": "DRATS minimizes the worst normalized task return gap, with KL regularization of task weights; Monte Carlo returns drive exponentiated-gradient task updates.",
+      "overlap": "Learning a robust task distribution from noisy returns is already a direct multi-task RL method.",
+      "theorem_limit": "The analysis assumes a C sqrt(T) external-regret policy player and observes the task-gap vector. It does not prove that arbitrary PPO with finitely noisy returns satisfies those assumptions. Its KL task-gap objective is not the identical hard-CVaR objective.",
+      "implementation_caution": "Algorithm 1 line 13 says maximize the gap objective, while the minimax definition and policy-regret assumption require minimization of gaps. A formula-level implementation should follow the stated minimax objective; do not blindly reproduce that apparent sign inconsistency.",
+      "code_status": "No official repository link was found in the inspected paper or bounded title/code search; absence of a found link does not establish that no implementation exists."
+    }
+  ],
+  "old_work_that_must_not_be_relabelled": {
+    "local_audits": [
+      "../literature_dr/nested_task_risk_audit.json",
+      "../literature_dr/roml_code_and_boundary_gradient_audit.json",
+      "../literature_dr/active_boundary_sampling_audit.json"
+    ],
+    "preserved_findings": [
+      "Naive leave-one-out selection can remove a covariance term while worsening total bias because ranking error and covariance can cancel.",
+      "An orthogonal smooth boundary-gradient correction can be obtained by differentiating an orthogonal value score; generic cross-fitting/autodifferentiation is not novel.",
+      "Hard-boundary nonregularity and active boundary importance sampling already faced close semiparametric and simulation prior art.",
+      "RoML's official CEM mode must be distinguished from its same-batch hard-tail CVaR-ML mode. These code paths must not be conflated in a baseline label."
+    ],
+    "roml_primary_url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/d74e6bfe9ce029526e69db14d2c281ec-Paper-Conference.pdf"
+  },
+  "strong_baseline_and_estimand_guardrails": {
+    "target": "For N equally weighted fixed tasks and integer k, J(theta)=mean of the k smallest true task returns mu_i(theta).",
+    "identity": "J(theta)=min_{q>=0, sum(q)=1, q_i<=1/k} sum_i q_i mu_i(theta).",
+    "baseline": "Projected stochastic primal-dual updates on this capped simplex, with independently evaluated final task means. Choose q_t before collecting the actor's current data; use q_t for the actor gradient, and use observed returns only to construct q_{t+1}.",
+    "why": "Conditioning on the past, fixed weights times unbiased per-task policy-gradient estimates avoid current-batch selection covariance. This does not mean q_t is an exact best response, and no general neural-policy global convergence follows.",
+    "fairness": [
+      "Do not compare capped-simplex CVaR against an untuned KL-DRO objective as if the targets were identical.",
+      "Count every actor rollout, repeated task evaluation, pilot, critic fit and adaptive-allocation observation.",
+      "Compare biased minibatches at tuned M, a persistent task-value/dual baseline and any multilevel estimator under the same total interaction budget.",
+      "Report true task-mean risk separately from pooled trajectory risk and the expected finite-M ranked surrogate.",
+      "A gradient-bias reduction without improved independently evaluated learning at matched cost is insufficient to reopen the direction."
+    ]
+  },
+  "exact_potential_gap": {
+    "status": "No sufficiently differentiated three-month claim established by this audit.",
+    "conditional_question": "Can a task-risk learner exploit a specific reusable simulator structure to lower total policy-learning cost beyond both persistent capped-simplex primal-dual learning and existing biased/multilevel nested estimators, without silently changing the task-mean risk objective?",
+    "needed_before_promotion": "A concrete structural assumption and a non-corollary error/cost or learning claim. Examples such as generic policy drift, heteroscedasticity, score gradients, smoothing or adaptive batch size are not by themselves adequate assumptions or novelty.",
+    "three_month_assessment": "Do not reserve a new two-week window or large GPU study for this general question. The existing assets suffice for one strong-baseline kill check already proposed by root; a new theoretical program is justified only if that check exposes a specific unresolved mechanism."
+  },
+  "kill_test": {
+    "purpose": "Disconfirm the need for a new tail-gradient estimator, not recreate previous covariance counterexamples.",
+    "minimal_check": "On existing noisy-task learning instances, compare the current hard-tail learner against an independently timed capped-simplex primal-dual learner with a small prespecified learning-rate/dual-rate and M budget. Use fixed new seeds and an independent high-precision task-mean objective evaluation.",
+    "stop_if": [
+      "The persistent primal-dual baseline removes the practical failure at comparable total cost.",
+      "A candidate improves only estimator bias, or only a finite-noisy-rollout surrogate, while true task-mean learning does not improve.",
+      "The proposed theorem follows directly by substituting a smooth surrogate or coupled estimator into existing CSO/MLMC conditions.",
+      "Benefits disappear against tuned biased minibatches or require knowing true task ranks/noise parameters unavailable to baselines."
+    ],
+    "reopen_only_if": "A distinct mechanism survives those controls and admits a precise claim that is not the already examined directional-sign certification question."
+  },
+  "excluded_or_not_used_as_proof": [
+    {
+      "url": "https://arxiv.org/html/2506.07299v1",
+      "title": "Uncertainty-Aware Strategies: A Model-Agnostic Framework for Robust Financial Optimization through Subsampling",
+      "reason": "Appendix C.1 claims finite random-k sorting gives an unbiased population-CVaR gradient. The displayed equality is not valid generically: with J_phi(U)=phi U, U uniform(0,1), phi>0, m=2, alpha=1/2 and k=1, the lower-tail derivative is 1/4 but the mean selected gradient is E[min(U1,U2)]=1/3. The displayed hinge and lower-tail conventions also differ. This audit therefore does not treat that claim as a validated debiasing result."
+    },
+    {
+      "url": "https://arxiv.org/html/2606.09291v1",
+      "title": "Multilevel Stochastic Gradient Descent for Risk-Averse PDE-Constrained Optimization",
+      "reason": "Inspected model uses entropic risk and a PDE mesh hierarchy. It is not direct evidence about inner task-repeat CVaR debiasing."
+    }
+  ]
+}

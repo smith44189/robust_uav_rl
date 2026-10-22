@@ -1,0 +1,167 @@
+{
+  "date": "2026-10-05",
+  "stage": 8,
+  "scope": "Primary-source and formula audit for a small known-model discounted zero-sum Markov-game screen; not a paper, official-code, OpenSpiel, or deep-RL reproduction.",
+  "timing": {
+    "prepared_before_results": true,
+    "protocol_status_at_authoring": "Reviewed protocol.json marked frozen_before_experimental_outcomes; it specifies two H1 checks plus four three-state discounted games, 216 runs, and 600 joint gradient calls per run. No outcome was inspected during this audit.",
+    "read_only_review_except_this_file": true
+  },
+  "sign_convention": {
+    "defender": "minimizer x",
+    "attacker": "maximizer y",
+    "objective": "J(x,y) is expected discounted defender loss; paper ICLR2024 uses victim reward and the opposite signs."
+  },
+  "sources": [
+    {
+      "id": "liu_iclr2024",
+      "title": "Rethinking Adversarial Policies: A Generalized Attack Formulation and Provable Defense in RL",
+      "authors": [
+        "Xiangyu Liu",
+        "Souradip Chakraborty",
+        "Yanchao Sun",
+        "Furong Huang"
+      ],
+      "venue": "ICLR 2024",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/a4aa9178b583977e31dcd11eb4fcbb38-Paper-Conference.pdf",
+      "examined": "Algorithms 1 and 2; Section 5, Definition 5.1, Definition 5.2, Theorem 5.3, Remark 5.4; code footnote.",
+      "verified_claims": [
+        "Algorithm 1 takes an exact attacker best response, then one projected victim policy-gradient step.",
+        "Algorithm 2 evaluates both gradients at the old policy pair; it is simultaneous, not an attacker-first alternating update.",
+        "Both outputs sample an iterate with probability proportional to the victim step size. The guarantee concerns the weighted/constant-step average individual exploitability, not an arbitrary final iterate.",
+        "The theorem uses direct per-state probability parameterization, exact gradients, and a finite minimax mismatch coefficient.",
+        "Algorithms 1 and 2 have no explicit entropy regularizer. Adding one changes the objective unless identified separately.",
+        "The attacker executed policy is a mixture of a fixed benign policy and the attack policy; epsilon_pi=1 recovers the unrestricted case."
+      ],
+      "limits": "A three-state implementation of the displayed formulas does not reproduce their OpenSpiel or RoboSumo experiments, PPO implementation, or full paper.",
+      "finite_rate_qualification": "Theorem 5.3 sets victim step eta_v proportional in order to target delta for Algorithm 1, with iteration count delta^(-2) times game-dependent polynomial factors. For Algorithm 2 it uses eta_v of order delta^8 and eta_a of order delta^4, with an appropriate polynomial iteration count and game-dependent constants. Ratios 4 or 16 and a 600-call horizon are illustrative choices, not parameters certified by that theorem. An unfavorable finite-run outcome does not contradict its convergence guarantee.",
+      "official_repository": {
+        "url": "https://github.com/xiangyu-liu/Rethinking-Adversarial-Policies-in-RL",
+        "audit_observation": "The browsed default-branch file list displayed README.md only and two commits. No executable implementation was available in that inspected listing.",
+        "not_claimed": "No claim that no code exists elsewhere or in a supplement; no repository code was executed."
+      }
+    },
+    {
+      "id": "korpelevich",
+      "title": "The Extragradient Method for Finding Saddle Points and Other Problems",
+      "author": "G. M. Korpelevich",
+      "publication": "Russian original 1976; inspected English translation is marked Summer 1977",
+      "url": "https://cs.uwaterloo.ca/~y328yu/classics/extragrad.pdf",
+      "examined": "Section 1, projected saddle-point method; operator form (6); Section 2, variational-inequality form (18).",
+      "verified_claims": [
+        "A predictor uses the operator at the current point; the corrector uses the operator at the predictor, but both projections start from the same original iterate.",
+        "The classical guarantee requires a monotone Lipschitz operator on a closed convex feasible set, a solution, and an appropriate step size.",
+        "For bilinear simplex games the saddle operator is monotone; direct-policy discounted Markov-game objectives need not be convex-concave, so the guarantee does not transfer automatically."
+      ]
+    },
+    {
+      "id": "neada",
+      "title": "Nest Your Adaptive Algorithm for Parameter-Agnostic Nonconvex Minimax Optimization",
+      "authors": [
+        "Junchi Yang",
+        "Xiang Li",
+        "Niao He"
+      ],
+      "venue": "NeurIPS 2022",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2022/file/488b8db9ec118c3d750c34d1812a5a3a-Paper-Conference.pdf",
+      "examined": "Algorithms 2 and 3; Section 3 assumptions and cumulative inner-error analysis.",
+      "verified_claims": [
+        "Nested adaptive optimization and increasing inner accuracy are prior work.",
+        "Algorithm 3 deterministic stopping uses the squared unit-step projected gradient mapping norm at most 1/(t+1); its stochastic alternative performs t+1 inner iterations.",
+        "The analysis tracks accumulated inner suboptimality and assumes smoothness and strong concavity in the maximization variable, with unbiased bounded-variance gradients when stochastic."
+      ],
+      "limits": "An unregularized bilinear simplex game is not strongly concave in y; a general direct-policy Markov game is not either. Implementing a projected adaptation is not reproduction of its stated theorem or unconstrained-x algorithm."
+    },
+    {
+      "id": "tiada",
+      "title": "TiAda: A Time-scale Adaptive Algorithm for Nonconvex Minimax Optimization",
+      "authors": [
+        "Xiang Li",
+        "Junchi Yang",
+        "Niao He"
+      ],
+      "venue": "ICLR 2023",
+      "url": "https://arxiv.org/pdf/2210.17478",
+      "examined": "Algorithm 1 and surrounding time-scale explanation; theory scope; Section 4.",
+      "verified_claims": [
+        "Automatic time-scale adjustment through coupled accumulated gradient norms predates this screen.",
+        "Its basic update scales the minimizing gradient by eta_x / max(v_x,v_y)^alpha and the maximizing gradient by eta_y / v_y^beta, with alpha greater than beta.",
+        "The main theory is for nonconvex-strongly-concave problems. Empirical extensions to more general objectives are distinguished from that theory."
+      ],
+      "official_repository": "https://github.com/ShawnLixx/time-scale_adaptive_minimax",
+      "limits": "The repository README was inspected but its implementation was not executed. A simplex-projected minimizing update would be an adaptation, not a verbatim original algorithm."
+    },
+    {
+      "id": "pethick_iclr2025",
+      "title": "Efficient Interpolation between Extragradient and Proximal Methods for Weak MVIs",
+      "authors": [
+        "Thomas Pethick",
+        "Ioannis Mavrothalassitis",
+        "Volkan Cevher"
+      ],
+      "venue": "ICLR 2025",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/7f44f98e5e70dea605d0c5baca231c58-Paper-Conference.pdf",
+      "examined": "Assumption 3.1; Section 4 and Algorithm 1; relative inexactness discussion.",
+      "verified_claims": [
+        "Automatically selecting inner approximation accuracy using a relative-error condition and correcting the outer update is established prior work.",
+        "The inner problem is a proximal-operator computation; it is not identical to the attacker's best response.",
+        "The method assumes a Lipschitz operator, a maximally monotone constraint operator, and a specified weak Minty condition. These are not automatically properties of arbitrary neural or tabular Markov-game policy optimization."
+      ],
+      "novelty_implication": "A new adaptive stopping heuristic or a matrix-game gain alone does not establish a new general minimax principle."
+    }
+  ],
+  "baseline_formulas": {
+    "projections": "P_X and P_Y are Euclidean projections onto the product of per-state simplexes.",
+    "simultaneous_gda": "g_x=grad_x J(x_t,y_t); g_y=grad_y J(x_t,y_t); x_{t+1}=P_X(x_t-eta_x*g_x); y_{t+1}=P_Y(y_t+eta_y*g_y). Both use old x_t,y_t.",
+    "exact_best_response": "y_t_star in argmax_y J(x_t,y); x_{t+1}=P_X(x_t-eta_x*grad_x J(x_t,y_t_star)).",
+    "alternating_attacker_first": "y_new=P_Y(y_t+eta_y*grad_y J(x_t,y_t)); x_new=P_X(x_t-eta_x*grad_x J(x_t,y_new)). This is a separately named baseline, not ICLR2024 Algorithm 2.",
+    "extragradient": "x_hat=P_X(x_t-eta_x*grad_x J(x_t,y_t)); y_hat=P_Y(y_t+eta_y*grad_y J(x_t,y_t)); x_new=P_X(x_t-eta_x*grad_x J(x_hat,y_hat)); y_new=P_Y(y_t+eta_y*grad_y J(x_hat,y_hat)). The corrector starts at x_t,y_t, not x_hat,y_hat.",
+    "extragradient_limit": "With unequal step sizes use a consistently preconditioned/projected variant; do not quote an unmodified Euclidean step-size guarantee without checking the transformed Lipschitz constant.",
+    "theory_output": "Record both final iterate and the predeclared weighted average of individual worst-case losses. Averaging per-state policy probabilities, privately mixing full policies per episode, and averaging their individual exploitabilities are different in Markov games."
+  },
+  "exact_small_model_checks": {
+    "model": "Finite fully observed two-player discounted zero-sum Markov game with direct per-state simplex policies.",
+    "evaluation": "P_xy[s,sprime]=sum_ab x[s,a]*y[s,b]*P[s,a,b,sprime]; r_xy[s]=sum_ab x[s,a]*y[s,b]*r[s,a,b]; V=(I-gamma*P_xy)^(-1)*r_xy; J=rho^T*V.",
+    "exact_policy_gradient": "For unnormalized discounted occupancy d^T=rho^T*(I-gamma*P_xy)^(-1) and Q[s,a,b]=r[s,a,b]+gamma*sum_sprime P[s,a,b,sprime]*V[sprime], grad_x[s,a]=d[s]*sum_b y[s,b]*Q[s,a,b] and grad_y[s,b]=d[s]*sum_a x[s,a]*Q[s,a,b]. If J is multiplied by (1-gamma), scale gradients and thresholds consistently.",
+    "fixed_defender_br": "For fixed x, the attacker faces a finite discounted MDP; exhaustive deterministic stationary policies provide an exact reference within numerical linear-solve tolerance.",
+    "scope": "This formula-level check needs NumPy/SciPy, not OpenSpiel. It does not model partial observations, neural approximation, rollout noise, or expensive training-time best-response learning."
+  },
+  "cost_accounting": {
+    "declared_screen_primary_unit": "Joint policy-gradient evaluation computing both gradients, including inner-loop calls.",
+    "expected_counts": "Simultaneous GDA: one joint evaluation per iteration. A one-attacker-step then one-defender-step alternating update costs two calls under this joint-oracle convention; the actual protocol uses four attacker steps and one defender step, hence five calls. Extragradient: two joint evaluations per iteration. Count diagnostic/stopping evaluations if used by the update.",
+    "separate_counts": [
+      "linear-system solves or factorizations",
+      "matrix-vector operations",
+      "simplex projections",
+      "stopping checks",
+      "outer and inner updates",
+      "reference-only exact BR and Shapley computations",
+      "hyperparameter selection evaluations"
+    ],
+    "claims_not_supported": [
+      "Equal rollout count",
+      "Equal wall-clock cost",
+      "Equal GPU cost",
+      "Equal sample complexity"
+    ],
+    "evaluation_firewall": "An exact BR available only to evaluate stored policies must not feed the adaptive rule, stopping, checkpoint selection, or hyperparameter selection unless explicitly budgeted and permitted for every compared method.",
+    "h1_pitfall": "For J=x^T A y with fixed x, grad_y=A^T x is independent of y and can be cached; exact BR is an argmax of that vector. Counting every projected inner step as a fresh expensive oracle query creates an artificial cost model. The planned Markov-game screen avoids this particular degeneracy but still requires explicit cost accounting."
+  },
+  "standard_math_not_novel": {
+    "h1_epsilon_subgradient": "Let phi(x)=max_y x^T A y and delta=phi(x)-x^T A y. Then g=A y satisfies phi(z)>=phi(x)+g^T(z-x)-delta. This is an elementary epsilon-subgradient inequality, not a new theorem.",
+    "standard_average_bound": "Projected inexact-subgradient descent on convex phi yields a weighted-average bound containing sum_t eta_t*delta_t / sum_t eta_t, in addition to the distance and squared-gradient terms. Merely rederiving that term is not a contribution.",
+    "lack_of_direction_control": "Small BR value error need not imply similar gradients or improvement at every outer step: phi(x)=abs(x) has two opposing active-branch gradients near zero.",
+    "markov_scope": "The preceding convex epsilon-subgradient argument does not automatically hold for direct-policy discounted Markov-game J. A new proof would need actual model assumptions, not a silent transfer from H1."
+  },
+  "decision_gate": {
+    "proceed_only_if": "A repeatable mechanism remains after correctly implemented, fairly tuned simultaneous two-timescale GDA and extragradient, with evaluator-only exact references kept out of the update. A research claim additionally needs a specific distinction from NeAda, TiAda, relative-error proximal methods, and known inexact-oracle analysis.",
+    "do_not_claim": [
+      "Full replication of ICLR2024",
+      "A certified robustness guarantee for UAV or neural policies",
+      "A novel adaptive minimax method from this screen alone",
+      "General impossibility if these small games show no benefit",
+      "A new theory from adding a standard oracle-error term"
+    ],
+    "search_limit": "This is a narrow primary-literature screen, not an exhaustive novelty clearance."
+  }
+}

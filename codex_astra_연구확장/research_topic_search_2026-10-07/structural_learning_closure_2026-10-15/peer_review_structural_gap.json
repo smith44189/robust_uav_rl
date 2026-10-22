@@ -1,0 +1,45 @@
+{
+  "reviewer": "/root/final_audit",
+  "date": "2026-10-15",
+  "status": "passed",
+  "material_blockers": [],
+  "proof_file": "structural_information_gap.md",
+  "proof_sha256": "6c673f8a347133c08d698973755f9b1b54ca035c94bc9c6e894cd9307ac8f430",
+  "companion_source_sha256": "46969697cfba1e3eaa9b88854916141eaa0b7c0bdb3bc7448e3b1b5a3a82f29f",
+  "scope": "Independent read-only mathematical review plus separate algebra checks. Companion metadata and input hashes inspected; its 175503 checks were not counted as independently rerun.",
+  "independent_algebra_checks": 899,
+  "companion_reported_checks": 175503,
+  "companion_independently_rerun": false,
+  "checked": [
+    "Four-row weighted Hoeffding contrast, class-valid clipping/inverse, and the deterministic orientation/normal/model error constants.",
+    "Same-policy actual deployment, constant q/v, and both full-comparator transports are included in the SAME eta objective.",
+    "Finite lattice shrink-and-round witnesses preserve flow/nonnegativity/full-r safety; negative alpha can be discarded because the reference dominates it.",
+    "Dominating Pareto endpoint gains give the KE endpoint-to-full error factor without uniqueness or KKT regularity.",
+    "Strict occupancy and safety margins plus rational enclosures make the finite grid an explicit fallback. Conservative 4d_num arithmetic error fits 2w CG.",
+    "The broad reference-anchor branch terminates outside the small-calibration region, so a learner honest on the full rectangle is defined.",
+    "The current confidence event, regardless of earlier failures, forces a post-target stop. Summable geometric errors yield the expected-N tail bound, rather than merely a high-probability budget.",
+    "The narrow full-eta lower extends to phi2=0; root bounds, same-policy transport and all-stationary-output separation hold on the closed interval.",
+    "The eta^-2 pointwise lower absorbs the product term outside the tiny-epsilon lower range, using the explicit worse constant (40000/3)^2.",
+    "Known and honest learners share P0, stationary outputs, query access, proxy, q, correlation interval and full eta comparator. Only the declared model-information promise differs."
+  ],
+  "resolved_clarifications": [
+    "Broad full-optimum nonnegative-alpha/reference-domination statement added.",
+    "Exact-real lattice supplemented by strict-margin finite-precision enclosures.",
+    "Additional arithmetic allowance conservatively corrected from 3d_num to 4d_num; the result is unchanged."
+  ],
+  "supported_conclusions": {
+    "known_phi0_class": "Explicit finite learner with deterministic/expected O((1+eta^-1+epsilon^-2) log(1/delta)) observation upper bound; no matching joint lower over this class is asserted.",
+    "honest_rectangle_at_P0": "Expected sample dependence tilde Theta(eta^-2+eta^-1 epsilon^-2) at the single P0 for normalized eta<=1e-6, epsilon<=.02, delta<=1/4, with declared constants/logarithms.",
+    "fixed_epsilon_information_gap": "Known phi=0 O(eta^-1) upper versus honest phi-unknown Omega(eta^-2) lower at P0 in the stated range."
+  },
+  "limitations": [
+    "Two states, two actions and known constant q=.25: this is not a general unknown-q MDP learning theorem.",
+    "The finite lattice may be enormous; attractive practical runtime or scaling in arbitrary dimension is not established.",
+    "Trillions of conservative sufficient samples were not generated. The expected-rate statement is analytic, not an empirical stopping-time result.",
+    "This review determines neither literature priority nor publication suitability; the generic tools are not novel principles.",
+    "Separate checks use float64 or exact rational identities, not a formal machine-checked proof or a second implementation of every companion test."
+  ],
+  "new_environment_queries": 0,
+  "old_files_modified": false,
+  "novelty_priority_determined": false
+}

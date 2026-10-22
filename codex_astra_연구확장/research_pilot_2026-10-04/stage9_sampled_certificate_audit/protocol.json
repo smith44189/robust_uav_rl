@@ -1,0 +1,32 @@
+{
+  "date":"2026-10-07",
+  "status_at_creation":"frozen_before_outcomes",
+  "question":"Under explicit state/action coverage, can a standard sample-based Bellman certificate identify a near-best-response attacker at useful sample budgets? Without coverage, what fails?",
+  "scope":"Feasibility and prior-art audit only; no new optimizer, no training grid, no neural/UAV transfer claim.",
+  "upstream":"stage8_inexact_attacker_screen/run_01, immutable",
+  "games":["markov_dense_1701","markov_dense_1702","markov_sticky_2701","markov_sticky_2702"],
+  "fixed_defenders":"Final defender policy from each game's perturbed initialization, eta0.1, gda_r1 and gda_r16. No selection by outcomes.",
+  "fixed_attackers":"For each defender: saved learned attacker and exact best response. Exact BR is a positive control for calibration/power, not a proposed training step.",
+  "planned_policy_pairs":16,
+  "reward_observation":"Independent bounded reward Z=2*Bernoulli((Rmean+1)/2)-1. Same expected rewards and transitions as Stage8.",
+  "sampling":"Generative access to every joint (state,defender_action,attacker_action) row; 12 rows/game. Cumulative binomial and multinomial sufficient statistics sampled directly, distribution-equivalent to n independent transitions/rewards per row. This does not execute billions of environment steps.",
+  "per_row_sample_sizes":[100,1000,10000,100000,1000000],
+  "replicates":30,
+  "seed_base":2026100700,
+  "seed_mapping":"default_rng(seed_base+1000*replicate+game_index); reward increments then transition increments in lexicographic row order at each n",
+  "confidence":{
+    "delta":0.05,
+    "family":"For each replicate separately: simultaneous over all 4 games, 12 rows/game, all 5 inspected sample sizes and all model coordinates. Uniform model confidence permits data-dependent critics from the same sample.",
+    "reward":"M=4*12*5=240; radius sqrt(2*log(4*M/delta)/n), clipped to [-1,1]",
+    "transition":"3 coordinates/row; radius sqrt(log(4*M*3/delta)/(2*n)), clipped to [0,1], intersected with sum(p)=1",
+    "allocation":"Half failure budget rewards, half transitions, Hoeffding plus union bound. Not an arbitrary-stopping confidence sequence outside these five sample sizes."
+  },
+  "critic":"Exact policy evaluation in the empirical model for each fixed x,y; normalized immediate reward (1-gamma)*Rhat.",
+  "certificate":"For critic v, interval backups L(s,b)<=T_b v<=U(s,b) via reward intervals and exact box-simplex transition extrema, then alpha=max_s[max_b U(s,b)-v(s)], beta=min_s[sum_b y(s,b)L(s,b)-v(s)], gap_upper=clip((alpha-beta)/(1-gamma),0,2).",
+  "controls":"Record empirical policy-evaluation residual, empirical optimality residual/(1-gamma), and exact true gap. The first is not an optimality certificate; the second lacks finite-sample coverage correction.",
+  "epsilon":0.05,
+  "practical_screen_budget":"n<=10000 per joint row, i.e.<=120000 transition samples/game per replicate, declared for this feasibility screen only, not a sample-complexity lower bound.",
+  "metrics":["true model inside simultaneous intervals","true gap <= upper bound","acceptance upper<=epsilon","false acceptance true gap>epsilon","positive-control acceptance fraction and first inspected sample size","certificate width and saturation"],
+  "decision":"Standard certificate feasibility cannot establish novelty. A loose certificate is not evidence that every certificate must be loose. Continue a new-method claim only after a precise improvement beyond sampled Markov-game, gradient-domination, policy-certificate and exploitability-estimation work is specified.",
+  "preservation":"No original UAV, report/hwp_export.py, recent Claude handoff, or earlier stage modified. No GPU jobs."
+}

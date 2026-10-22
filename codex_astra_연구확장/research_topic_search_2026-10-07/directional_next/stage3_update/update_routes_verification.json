@@ -1,0 +1,163 @@
+{
+  "status": "passed",
+  "checks": 3738,
+  "maximum_numeric_error": 4.440892098500626e-16,
+  "runtime_seconds": 0.7615572000067914,
+  "sections": {
+    "source_and_protocol": {
+      "namespaces": [
+        10,
+        20,
+        30,
+        31
+      ],
+      "exact_truth_attached_after_route_decisions": true,
+      "schedule_conditioning": "Candidate/proposal, independent gate and remaining budget may determine the whole plan; no finite-return observation determines allocation.",
+      "shared_method_prefixes": "Allowed: different comparison methods may reuse prefixes. Candidate versus current and gate/proposal versus finite remain independently namespaced.",
+      "diagnostic_half_budget": "Direct_value_half uses .025 total finite delta to isolate finite-CI-budget effects from screening costs."
+    },
+    "schedules": {
+      "fixed_schedule_edge_cases": 90,
+      "partial_rounds_below_task_count_included": true
+    },
+    "deterministic_route_edges": {
+      "fixtures": [
+        {
+          "name": "negative_gate",
+          "screen": {
+            "action": "local_screen_out",
+            "samples": 4096,
+            "sign": -1
+          },
+          "route": {
+            "method": "screened_value",
+            "outcome": "local_screen_out",
+            "accepted": false,
+            "censored": false,
+            "proposal_samples": 1024,
+            "screen_samples": 4096,
+            "finite_samples": 0,
+            "samples": 5120,
+            "unused_budget": 994880,
+            "total_delta": 0.05,
+            "finite_nonimprovement_certified": false,
+            "local_screen_out_is_not_finite_rejection": true,
+            "finite_lower": null,
+            "finite_upper": null,
+            "direction": 1,
+            "sample_only_proposal": true
+          }
+        },
+        {
+          "name": "positive_gate_finite_harm",
+          "route": {
+            "method": "screened_value",
+            "outcome": "reject",
+            "accepted": false,
+            "censored": false,
+            "proposal_samples": 1024,
+            "screen_samples": 4096,
+            "finite_samples": 4096,
+            "samples": 9216,
+            "unused_budget": 990784,
+            "total_delta": 0.05,
+            "finite_nonimprovement_certified": true,
+            "local_screen_out_is_not_finite_rejection": false,
+            "finite_lower": -0.06524446692336754,
+            "finite_upper": -0.03475553307663244,
+            "direction": 1,
+            "sample_only_proposal": true
+          }
+        },
+        {
+          "name": "finite_positive",
+          "routes": {
+            "direct_value": {
+              "method": "direct_value",
+              "outcome": "accept",
+              "accepted": true,
+              "censored": false,
+              "proposal_samples": 1024,
+              "screen_samples": 0,
+              "finite_samples": 4096,
+              "samples": 5120,
+              "unused_budget": 994880,
+              "total_delta": 0.05,
+              "finite_nonimprovement_certified": false,
+              "local_screen_out_is_not_finite_rejection": false,
+              "finite_lower": 0.035623408739071806,
+              "finite_upper": 0.06437659126092829,
+              "direction": 1,
+              "sample_only_proposal": true
+            },
+            "direct_value_half": {
+              "method": "direct_value_half",
+              "outcome": "accept",
+              "accepted": true,
+              "censored": false,
+              "proposal_samples": 1024,
+              "screen_samples": 0,
+              "finite_samples": 4096,
+              "samples": 5120,
+              "unused_budget": 994880,
+              "total_delta": 0.025,
+              "finite_nonimprovement_certified": false,
+              "local_screen_out_is_not_finite_rejection": false,
+              "finite_lower": 0.0347555330766325,
+              "finite_upper": 0.06524446692336759,
+              "direction": 1,
+              "sample_only_proposal": true
+            }
+          }
+        },
+        {
+          "name": "unresolved_gate_and_odd_budget",
+          "route": {
+            "method": "screened_value",
+            "outcome": "undecided",
+            "accepted": false,
+            "censored": true,
+            "proposal_samples": 1024,
+            "screen_samples": 8192,
+            "finite_samples": 10784,
+            "samples": 20000,
+            "unused_budget": 1,
+            "total_delta": 0.05,
+            "finite_nonimprovement_certified": false,
+            "local_screen_out_is_not_finite_rejection": false,
+            "finite_lower": -0.010918476107746298,
+            "finite_upper": 0.010918476107746298,
+            "direction": 1,
+            "sample_only_proposal": true
+          },
+          "screen_samples": 8192,
+          "finite_samples": 10784,
+          "unused_odd_budget": 1
+        }
+      ],
+      "scope": "Deterministic fake means/scores exercise branch logic, not claims that these fixtures arise from the H4 MDP or establish coverage."
+    },
+    "arbitrary_theta_score": {
+      "theta_direction_task_combinations": 24,
+      "paths_per_combination": 64,
+      "baseline": "offset+.15, fixed independently of trajectory actions",
+      "gradient_target": "d times derivative at the actual current theta; no theta=0-only score reused"
+    }
+  },
+  "source_hashes": {
+    "__init__.py": "17eb0dddb92c6472427e94f0f4dcf4688097c1fee1bcb5070f3080628adc3e7e",
+    "finite_confidence.py": "bcc92289f32984909aadf8b1e5e6d3bffaf8fb396e5b07ef59f9bba5e61f11fc",
+    "update_sampling.py": "797e22b473f10e5251d4039505aa81179ccddbd16c2192b186fc728303e73aad",
+    "update_routes.py": "3cbb396a736111fd7f597a6c1c20582f41bc942061f4f4dfdaac87432fe7079f",
+    "run_update.py": "624821027a284a901d7b8fd71daa0e782d361a9c074c55c6a2dcde6373e62219",
+    "protocol_development_2026-10-12.json": "b5bede15b2b1f8067a51def994d888ab9e1ee461eec65451062ca58ec8de0109",
+    "verify_update_routes.py": "f3b5277b097ecc8f655ff95be9e42b93a61dc615f5be407ad6067db8b0122672"
+  },
+  "limitations": [
+    "Fake-stream route fixtures test control flow, cost and semantics; they are not independent MDP experiments.",
+    "Full saved development/confirmation histories and RNG replay are separately audited by audit_update_results.py.",
+    "Static truth-reference code may define/evaluate the environment; no population value is passed into the inspected proposal/gate/finite decisions.",
+    "The screened route may discard an actually beneficial finite step after a negative local derivative; local_screen_out is deliberately not a finite nonimprovement certificate.",
+    "A schedule recomputed by another comparison method after shared-prefix data exist is still valid only because its inputs are support/proposal/independent-gate/budget, never those finite returns."
+  ]
+}

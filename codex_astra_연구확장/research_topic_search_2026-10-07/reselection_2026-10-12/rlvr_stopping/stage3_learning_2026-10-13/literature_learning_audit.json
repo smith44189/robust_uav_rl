@@ -1,0 +1,115 @@
+{
+  "audit_date": "2026-10-13",
+  "owner": "/root/literature",
+  "scope": "Narrow final MS-GRPO source/code check and practical-baseline design audit for shared-parameter categorical-policy learning. No experiments run and no older files modified.",
+  "prior_report_read": "../stage2_structure/GRPO_구조판별과_강한기준선_결과_2026-10-12.md",
+  "verdict": {
+    "topic_selected": false,
+    "exact_duplicate_established": false,
+    "absence_of_duplicate_is_novelty_evidence": false,
+    "status": "Useful reference-estimator utility screen only. Do not promote signed subgroup compression, a positive toy learning result, or an expectation-preserving U-statistic into a three-month paper topic.",
+    "reason": "Normalized subgroup aggregation is prior work; the signed clipping identity and histogram integration use classical conditional averaging. Exact source access remains incomplete, and a task-specific computational result plus a learning benefit beyond simple alternatives has not been established.",
+    "stage2_gate": "MS-GRPO exact-objective comparison and a learning reason to preserve the finite-K update are still unresolved. If a bounded learning test is run now, identify it as a reference-baseline falsification/utility check, not as satisfying those earlier novelty gates.",
+    "immediate_stop_trigger": "An exact predecessor would close the corresponding novelty claim, not invalidate implementing it as a comparison baseline. No such full match was verified in this bounded audit."
+  },
+  "ms_grpo": {
+    "title": "Multi-Scale Group Relative Policy Optimization for Large Language Models",
+    "primary_pdf": "https://openreview.net/pdf?id=ktHj6YazEE",
+    "primary_forum": "https://openreview.net/forum?id=ktHj6YazEE",
+    "author_page": "https://julietljy.github.io/",
+    "source_access": {
+      "pdf": "Direct request returned OpenReview challenge; no bypass attempted.",
+      "forum": "Direct request returned OpenReview challenge; no bypass attempted.",
+      "indexed_primary": "Read abstract, introduction, Section 3.1/3.1.1 including Eq.(3)-(4), and hierarchical-aggregation ablation.",
+      "author_page": "Jingyao Li's own publication list names the paper and links to OpenReview, with an Arxiv label and no code link for this entry."
+    },
+    "verified_method": "Normalizes rewards within response subgroups; averages advantages within subgroup size, then combines sizes with normalized weights. Sparse scale and subgroup selection approximate enumeration. Indexed Eq.(4) describes token-level rewards and moments over subgroup tokens.",
+    "final_clipped_loss": "Not obtained. The text says the aggregate advantage feeds policy optimization; this is insufficient to verify the exact clipping expression.",
+    "official_implementation": "Not located through the paper title, author-page link, and targeted GitHub searches. Unofficial grpo-composer is not treated as an official reproduction.",
+    "status": "Indexed manuscript says under review at ICLR 2026. Final acceptance, final version, and full author list remain unverified from a primary venue record.",
+    "consequence": "No claim that finite-alphabet compression or signed averaging is absent from the full paper/code. No claim that the local objective reproduces or corrects MS-GRPO."
+  },
+  "confirmed_relevant_prior": [
+    {
+      "title": "Demystifying Group Relative Policy Optimization: Its Policy Gradient is a U-Statistic",
+      "url": "https://arxiv.org/html/2603.01162v3",
+      "date_status": "v3 2026-03-22; first submitted 2026-03-01; final venue not verified.",
+      "read_basis": "Earlier full primary audit, Appendix A and B.3, retained without claiming a new re-read today.",
+      "overlap": "Algorithm 1 gives the unstandardized pairwise representation; Algorithm 2 includes empirical reward standardization, token IS and KL. Lemma 11 replaces empirical reward dispersion by its population counterpart as group size grows.",
+      "limit": "Bounded rewards/scores, coverage and population reward variance away from zero; no exact finite-K active-clipped all-subgroup histogram identity verified. Paper-wide exclusion of normalization would be inaccurate.",
+      "practical_role": "Existing statistical foundation, not an exact implementation comparator for the proposed clipped kernel."
+    },
+    {
+      "title": "Back to Basics: Revisiting REINFORCE-Style Optimization for Learning from Human Feedback in LLMs",
+      "url": "https://aclanthology.org/2024.acl-long.662/",
+      "pdf": "https://aclanthology.org/2024.acl-long.662.pdf",
+      "date_status": "ACL 2024 Long Papers, pages 12248-12267.",
+      "read_basis": "Primary Section 2.3 and implementation footnote rechecked.",
+      "overlap": "For iid responses from one prompt, RLOO subtracts the mean reward of the other responses and averages score-weighted advantages. The on-policy estimator targets the sequence-level expected objective without group-standard-deviation normalization.",
+      "code_pointer": "https://github.com/huggingface/trl",
+      "code_access": "Paper identifies the official collaborative TRL implementation; no present-day code execution or version-level reproduction was performed.",
+      "practical_role": "Strong different-target learning baseline. Evaluate raw reward/declared task utility rather than penalizing its difference from the finite-K standardized update. Reused off-policy clipped RLOO is an explicitly declared surrogate variant, not automatically the original unbiased estimator."
+    },
+    {
+      "title": "Understanding R1-Zero-Like Training: A Critical Perspective",
+      "url": "https://arxiv.org/html/2503.20783v2",
+      "date_status": "First submitted 2025-03-26; v2 2025-10-06.",
+      "read_basis": "Primary Sections 3.1-3.2, Appendix C and code links rechecked.",
+      "overlap": "Dr. GRPO removes response-length and group-standard-deviation normalization; its practical loss uses a fixed denominator. The paper separates normalization-related effects from reasoning performance.",
+      "code_pointers": [
+        "https://github.com/sail-sg/understand-r1-zero",
+        "https://github.com/sail-sg/oat"
+      ],
+      "code_access": "Official repository links verified in the primary paper; no code execution or full-paper reproduction.",
+      "practical_role": "Strong normalization-removal comparison. In the one-action equal-length reduction with the same fixed group, centered unstandardized Dr.GRPO and RLOO differ by a known constant factor, so do not count them as independent mechanisms or confound the result with learning-rate scale."
+    },
+    {
+      "title": "PAIR: Pairwise-Aware Inclusion Reweighting for Adaptive Rollout Allocation in RLVR",
+      "url": "https://arxiv.org/html/2608.11368v1",
+      "date_status": "Preprint v1 2026-08-11; final venue not verified.",
+      "read_basis": "Earlier full primary audit retained.",
+      "overlap": "Conditional rollout continuation, design-unbiased pairwise reweighting and shared-endpoint covariance for an unstandardized unclipped LOO target.",
+      "limit": "Random group normalization and active clipping are outside its verified guarantee. This limit alone does not establish a new contribution.",
+      "practical_role": "Direct threat to broad adaptive-unbiased-allocation claims; not mandatory to reproduce its entire system in a fixed-generation subgroup utility check."
+    },
+    {
+      "title": "Unbiased Dynamic Pruning for Efficient Group-Based Policy Optimization",
+      "url": "https://arxiv.org/html/2603.04135v1",
+      "date_status": "Preprint v1 2026-03-04; final venue not verified.",
+      "read_basis": "Earlier primary Sections 4.1-4.2 retained.",
+      "overlap": "Importance-corrected hierarchical pruning. Completion pruning follows generation and advantage calculation; prompt pruning uses historical statistics before generation.",
+      "limit": "The analytic reduction excludes KL and uses an unclipped surrogate. No exact signed all-K histogram compression result was confirmed.",
+      "practical_role": "Blocks a generic first-unbiased-pruning claim. Do not describe all DPPO pruning as occurring after generation."
+    }
+  ],
+  "proposed_comparison_logic": {
+    "same_target_primary": "Use the same fixed n iid responses per prompt and the same K kernel. Compare complete-subgroup compression with disjoint K groups and with a predeclared small number of random partitions averaged on the same responses.",
+    "strong_learning_baselines": "Include tuned fixed group sizes 2/4/8/16 or the declared feasible set, full-n normalization, and an unstandardized RLOO/Dr.GRPO family. Same-generation counts alone do not compensate for unequal learning-rate/epoch tuning.",
+    "additional_finite_alphabet_ablation": "Mean advantage then clip is an aggregation ablation. It must not be labeled MS-GRPO reproduction while the exact prior objective remains unavailable.",
+    "group_size_comparison": "When total n per prompt is fixed, smaller K means more groups whose losses are averaged into the same optimizer update. Do not silently give smaller groups fewer responses or more optimizer steps.",
+    "clipping_activation": "At the first on-policy update rho=1 and clipping is inactive; signed versus mean aggregation cannot differ there. To examine that distinction, use the same frozen-old-policy rollout batch for predeclared repeated updates and record the active-clip fraction.",
+    "parameter_sharing": "Use a genuinely shared parameter map and several prompts/reward configurations, including partial-credit outcomes and a case where reward-independent action detail contributes score noise. Do not extrapolate independent scalar Bernoulli identities to general policies.",
+    "optimizer_scope": "Exact compressed-versus-explicit equality holds for fixed data, frozen coefficients, the same optimizer state, forward randomness and kink convention. Equality of gradient expectations does not imply equal expected Adam steps or learning paths.",
+    "practical_target": "Choose raw expected reward or a fixed application metric before results; quantify reward curves against sampled responses and actual measured optimization cost. Same-target estimator MSE is a diagnostic, not the learning objective of all baselines.",
+    "cost_accounting": "Count generation, coefficient/histogram preprocessing, policy/old-policy evaluation and backward passes separately. Cheap categorical runtime is not an estimate of LLM token cost or GPU-hours saved.",
+    "replication": "Freeze learning rates, update schedules, step endpoints, metrics and failures before confirmation. Give comparator families comparable development budgets; report all frozen conditions and independent seeds."
+  },
+  "decision_after_screen": {
+    "if_negative": "Leave the compression as a correctness reference and close this narrow learning-efficiency route without more toy variants.",
+    "if_positive": "Only a bounded diagnostic passes. Require a concrete theory/computation contribution beyond classical symmetrization, resolve the close prior mapping, and show benefit against simple fixed-size and unstandardized alternatives before any LLM expansion.",
+    "disallowed_inferences": [
+      "A positive toy result establishes a publishable topic.",
+      "A missing official repository establishes novelty.",
+      "Lower estimator variance implies lower total learning cost.",
+      "Preserving finite-K GRPO expectation is inherently better than optimizing expected reward."
+    ]
+  },
+  "search_limits": {
+    "as_of": "2026-10-13",
+    "no_access_bypass": true,
+    "exact_source_equations_unavailable": "MS-GRPO final clipped objective remains unavailable.",
+    "no_heavy_experiment": true,
+    "old_files_immutable": true,
+    "queries": "Bounded exact-title, author-page, official-repository and subgroup-aggregation searches; not a proof of literature exhaustiveness."
+  }
+}

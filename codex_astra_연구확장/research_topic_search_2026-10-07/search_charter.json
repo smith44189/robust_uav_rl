@@ -1,0 +1,22 @@
+{
+  "date":"2026-10-07",
+  "status":"active_sustained_search",
+  "user_request":"Continue using sufficient time until a research topic worth selecting is found.",
+  "goal":"A concrete research topic for a roughly three-month NeurIPS/ICML/ICLR effort, with evidence-supported distinction from closest prior work, a precise claim, promising initial evidence and feasible execution.",
+  "constraints":{"uav_required":false,"hinf_or_logbarrier_required":false,"reported_server":"4xQuadroRTX6000 24GB; not accessed","observed_local":"RTX3080 10GB; Torch/Gymnasium/PyBullet available; no MuJoCo installation observed"},
+  "selection_gates":[
+    "Exact closest-prior comparison; a related paper does not automatically eliminate a narrower contribution",
+    "A nontrivial methodological, theoretical or explanatory claim, not a renamed standard inequality",
+    "A falsifiable mechanism and fair strong baselines with full data/compute accounting",
+    "At least one initial result beyond a chosen illustrative counterexample, or a substantive checked proof",
+    "A realistic twelve-week plan and explicit failure conditions"
+  ],
+  "guardrails":["Do not promise acceptance or absolute novelty","Do not redefine objectives after results without labeling exploratory changes","Preserve original and earlier-stage artifacts","No automatic production changes, messaging others or remote-resource assumptions"],
+  "tracks":[
+    {"id":"dr_allocation","owner":"literature","question":"Noisy rare-event risk versus training utility and finite-budget domain selection"},
+    {"id":"robust_comparison","owner":"hinf_evidence","question":"Shared uncertainty and cheaper robust policy ordering; pivot to verified-reward RL if direct prior art closes broad claim"},
+    {"id":"attack_structure","owner":"uav_evidence","question":"General contribution from observation structure, attack consistency or exploitation of trusted channels"},
+    {"id":"nested_risk","owner":"root","question":"Model-level tail of expected returns versus trajectory-level tail; learning-specific estimation bias and efficient correction"}
+  ],
+  "completion_rule":"Do not mark goal achieved merely because a pilot or candidate was rejected. Continue productive search and development until a defensible selectable topic is supported."
+}

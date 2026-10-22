@@ -1,0 +1,118 @@
+{
+  "audit_date": "2026-10-14",
+  "audit_scope": "Five close primary papers; critical safe-ray learning, local safety sensitivity, and all-policy information lower bounds. No experiments or old-file edits.",
+  "local_evidence_status": "The 2026-10-13 orientation upper-bound and full-regret extension were reviewed previously. At preparation of this audit, the new 2026-10-14 lower-bound and perturbation-classification files were not yet available at the assigned path. This file specifies the literature scope and proof requirements; it does not certify those new proofs.",
+  "decision": {
+    "direct_same_theorem_found": false,
+    "search_absence_proves_novelty": false,
+    "appropriate_candidate_contribution": "A dynamics-conditioned characterization of safe learning under correlated reward uncertainty: the same scalar critical correlation can coexist with different deployed-policy sensitivity and sample requirements, depending on the allowed transition perturbations.",
+    "standard_parts": [
+      "Vanishing first derivative plus a bounded Hessian implies a quadratic local error by Taylor expansion.",
+      "Root-N parameter concentration combined with a quadratic loss yields an inverse-loss-tolerance sufficient sample count.",
+      "A two-model answer-set separation combined with a quadratic KL bound yields a fixed-confidence lower bound by standard change of measure.",
+      "A generic inverse-Slater-margin rate is a worst-case guarantee, not a pointwise lower bound on every structured subclass."
+    ],
+    "not_justified_rejection": "The existence of these standard tools does not establish that the correlated-reward MDP realization, deployed-policy classification, or all-policy lower bound is already in the literature. Conversely, relabeling a Taylor-zero direction as orientation is not by itself a new theorem.",
+    "paper_position": "A verified matching rate for one explicit family is a supporting structural theorem. Its strongest interpretation is that critical correlation or the shifted Slater margin alone does not determine learning difficulty. It is not a universal improved safety exponent or, alone, evidence of a superior RL algorithm."
+  },
+  "sources": [
+    {
+      "id": "GOODHART_ICLR2024",
+      "title": "Goodhart's Law in Reinforcement Learning",
+      "authors": "Jacek Karwowski; Oliver Hayman; Xingjian Bai; Klaus Kiendlhofer; Charlie Griffin; Joar Skalse",
+      "publication": "ICLR 2024",
+      "urls": [
+        "https://proceedings.iclr.cc/paper_files/paper/2024/file/6ad68a54eaa8f9bf6ac698b02ec05048-Paper-Conference.pdf",
+        "https://arxiv.org/html/2310.09144"
+      ],
+      "read": "Final proceedings Proposition 4 and Section 2; arXiv Sections 4-5 and Appendix B.",
+      "verified_scope": "Uses occupancy geometry and projected reward angles. Proposition 4 converts an angular reward ambiguity model with fixed projected norm into a proxy-utility minus orthogonal-norm objective; the model's geometry is fixed while rewards are uncertain.",
+      "overlap": "Projected geometry, angular uncertainty and a linear-minus-orthogonal-norm robust objective are established. Their derivatives are not new mathematical objects.",
+      "difference_to_check": "The present target uses reference-weighted raw reward correlation and unknown transition dynamics, then evaluates the estimated policy in the true dynamics. The inspected proposition does not give transition-sampling upper/lower bounds or classify parameter perturbations by their deployed safety order.",
+      "classification": "Direct geometric ingredient overlap; not an identified solution of the proposed learning theorem."
+    },
+    {
+      "id": "VASWANI_NEURIPS2022",
+      "title": "Near-Optimal Sample Complexity Bounds for Constrained MDPs",
+      "authors": "Sharan Vaswani; Lin F. Yang; Csaba Szepesvari",
+      "publication": "NeurIPS 2022",
+      "urls": [
+        "https://arxiv.org/html/2206.06270",
+        "https://proceedings.neurips.cc/paper_files/paper/2022/file/14a5ebc9cd2e507cd811df78c15bf5d7-Paper-Conference.pdf"
+      ],
+      "read": "Theorems 5.1 and 7.1; Appendix E.1, rechecked on 2026-10-14.",
+      "verified_scope": "Unknown finite discounted transitions with generative access and known bounded reward/constraint reward. Strict feasibility has worst-case epsilon^-2*zeta^-2 dependence, with dimension and discount factors. Appendix E.1 explicitly explains optimal-mixture sensitivity to small Slater margin zeta.",
+      "overlap": "The earlier normal-uncertainty product rate and small-margin amplification mechanism are known.",
+      "difference_to_check": "Theorem 7.1 is existential over a hard class; it does not force this rate on a known orientation-only subfamily. The present nonlinear correlated functional is not automatically a known-reward linear CMDP constraint. A smaller rate on a strictly smaller model class is compatible with this paper.",
+      "classification": "Direct mechanism precedent for the harder family; not a contradiction to an easier restricted family."
+    },
+    {
+      "id": "DAS_BASU_ARXIV2026_VERSION",
+      "title": "Learning to Explore with Lagrangians for Bandits under Unknown Constraints",
+      "authors": "Udvas Das; Debabrota Basu",
+      "publication": "arXiv 2410.18844v2 dated 2026-02-04; first version 2024. Conference status is not relied upon.",
+      "urls": ["https://arxiv.org/html/2410.18844v2"],
+      "read": "Section 2, Definition 1, Assumption 1, Sections 3.1-3.2; assumption rechecked on 2026-10-14.",
+      "verified_scope": "Finite arms reveal rewards and linear constraint columns. The target is an r-optimal feasible mixed policy. Assumption 1 requires a unique optimal policy and a nonzero slack vector. Constraint sensitivity and its effect on stopping/allocation are explicit.",
+      "overlap": "Constraint-dependent pure-exploration difficulty, model estimation and adaptive stopping cannot be claimed as new general principles.",
+      "difference_to_check": "The unrelaxed critical-ray functional has maximum safety value zero. Its nonlinear transition dependence and collapsed feasible set do not meet the inspected linear/nonzero-slack setup directly. Replacing the target by an eta-shifted constraint requires explicit constants and does not automatically yield an eta^-1 theorem.",
+      "classification": "Close statistical framework; exact target and degeneracy differ."
+    },
+    {
+      "id": "HUTCHINSON_OJCSYS2025",
+      "title": "Optimistic Algorithms for Safe Linear Bandits Under General Constraints",
+      "authors": "Spencer Hutchinson; Arghavan Zibaie; Ramtin Pedarsani; Mahnoosh Alizadeh",
+      "publication": "IEEE Open Journal of Control Systems 4:103-116, published 2025-04-07; DOI 10.1109/OJCSYS.2025.3558118",
+      "urls": [
+        "https://doi.org/10.1109/OJCSYS.2025.3558118",
+        "https://par.nsf.gov/servlets/purl/10629164",
+        "https://web.ece.ucsb.edu/~ramtin/pub.html"
+      ],
+      "access_and_read_limit": "The author publication page confirms the paper. Search-indexed original article text exposed its problem, Assumption 4 and Theorems 1-2; direct NSF PDF requests returned 502 and publisher access failed. No complete PDF read is claimed and no access control was bypassed.",
+      "verified_scope": "Unknown linear response with nonlinear response constraints and online stage-wise safety. The constraint set is a union of convex sets containing the origin in their interior; scaling toward the origin creates safety separation. ROFUL/OptPess obtain dimension-times-square-root-time regret under the stated regularity.",
+      "overlap": "Nonlinear safety constraints, geometry-sensitive analysis and safe rescaling are established even when the optimum itself lies on the boundary.",
+      "difference_to_check": "A critical ray has no surrounding safe interior and scaling along it creates no strict unrelaxed margin. Thus the regularity used here is not the current collapsed geometry. Online safe interaction is also distinct from unrestricted generative sampling followed by a certified final policy.",
+      "classification": "Relevant modern boundary-versus-interior comparison, with an explicit source-access limitation."
+    },
+    {
+      "id": "KAUFMANN_CAPPE_GARIVIER_JMLR2016",
+      "title": "On the Complexity of Best-Arm Identification in Multi-Armed Bandit Models",
+      "authors": "Emilie Kaufmann; Olivier Cappe; Aurelien Garivier",
+      "publication": "JMLR 17(1):1-42, 2016",
+      "urls": ["https://www.jmlr.org/papers/volume17/kaufman16a/kaufman16a.pdf"],
+      "read": "Lemma 1 and Appendix A.1; applications to two-model answer events.",
+      "verified_scope": "For mutually absolutely continuous arm distributions and an almost-surely finite stopping time, the sum of expected arm counts times per-arm KL is at least the binary KL of any terminal event under the two models.",
+      "overlap": "The general adaptive-sampling, all-algorithm change-of-measure lower-bound step is standard. Generative transition rows can serve as the observation arms.",
+      "difference_to_check": "The problem-specific work is constructing two valid MDPs whose acceptable deployed-policy answer sets are incompatible at fixed performance tolerance, despite row KL of order eta. Restricting that separation to plug-in ray policies would not establish the requested all-policy lower bound.",
+      "classification": "Direct reusable proof tool, not a preexisting answer-set separation for this functional."
+    }
+  ],
+  "novelty_ledger": [
+    {"claim": "Critical reward geometry and orthogonal norm formulas", "status": "Known ingredients; credit existing correlated-proxy and projected-angle work."},
+    {"claim": "Zero first derivative implies quadratic safety error", "status": "Standard Taylor consequence, not a standalone novelty claim."},
+    {"claim": "Explicit derivative through transition flow, reference occupancy, normalization and actual policy deployment", "status": "Potential problem-specific structural contribution; requires a correct formula and a useful interpretable null-space condition."},
+    {"claim": "A valid fixed-q, fixed-critical-correlation MDP family with a nonconstant safe direction", "status": "Concrete realization already constructed locally; valuable as a witness, not by itself a general classification."},
+    {"claim": "All-stationary-policy eta^-1 lower bound at a fixed uniform coarse performance tolerance", "status": "Potential new problem-specific result pending independent proof audit; generic information inequality is known."},
+    {"claim": "Matching eta dependence", "status": "Only after the lower-bound performance target, benchmark, model class and reward units match the upper bound, and eta lies in the common validity range."},
+    {"claim": "Complete normal-versus-orientation statistical classification", "status": "Not established by a local Taylor criterion alone; degenerate higher-order directions, identifiability and changes in feasible facets require separate treatment."},
+    {"claim": "New universal eta exponent or algorithm superiority", "status": "Unsupported and not the proposed contribution."}
+  ],
+  "all_policy_lower_bound_checks": [
+    "Define the answer as an arbitrary data-dependent stationary randomized policy, including learner randomization, not merely a selected ray or an estimated parameter.",
+    "For each of the two true transition models, compute that same output policy's own induced occupancy. A fixed occupancy vector is not a common deployable answer across different flows.",
+    "Use one fixed epsilon_0 and a uniform positive usefulness requirement that excludes the reference as eta tends to zero. Do not let epsilon_0 silently shrink with eta.",
+    "Prove the acceptable-answer sets are disjoint for safety AND the intended full eta-safe regret benchmark. Separation for a different high-trust-gain target needs a demonstrated implication from the regret guarantee.",
+    "Check each selectable generative row has KL bounded by C*eta; an unexamined row could reveal the hidden sign more cheaply.",
+    "State the stopping-time and correctness conventions. An expected stopping-time lower bound is not a fixed-budget tail-probability lower bound.",
+    "If extending the statement from stationary policies to history-dependent deployment, separately justify why common stationary-answer reduction is legitimate across both unknown models. Fixed-model occupancy equivalence alone is insufficient for that extension."
+  ],
+  "local_classification_checks": [
+    "Give the derivative of actual deployed safety, including q(P) and normalization when those are allowed to vary. A derivative in whitened estimated-occupancy coordinates may omit relevant terms.",
+    "Separate a pointwise zero directional derivative from a model class on which it vanishes uniformly. Pointwise tangency does not automatically control a confidence region around the whole class.",
+    "An O(delta^2) upper expansion does not ensure a matching quadratic lower expansion. Zero second derivative can produce still higher-order behavior.",
+    "Statistical rates depend on observation information as well as geometric loss. Uniform Fisher-information or row-KL controls must accompany the geometric order.",
+    "Keep facet stability and nonzero update length assumptions visible, especially for a maximum-ray policy with a zero action probability.",
+    "Do not equate 'c is fixed' with 'nothing must be learned': the whole policy answer may rotate although the scalar feasibility diagnostic remains constant."
+  ],
+  "recommended_summary": "The strongest defensible statement is a specific separation within correlated-proxy safety learning: the scalar feasibility threshold and shifted margin do not, by themselves, characterize sample difficulty. Existing geometry, Taylor expansion and information inequalities supply the tools; the claimed contribution must be the explicit deployed-policy perturbation structure and corresponding valid-MDP answer-set separation. No inspected paper was found to already prove that complete statement, and the bounded audit is not a comprehensive novelty guarantee."
+}

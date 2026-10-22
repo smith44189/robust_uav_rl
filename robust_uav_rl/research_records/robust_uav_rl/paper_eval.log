@@ -1,0 +1,99 @@
+[eval] 학습 완료 20:51
+★ 모델별 최선 체크포인트
+==========================================================================================
+  p_true                 → rddpg_asym_ep1500.pt     crash평균= 10.0%  cost평균=  43.06
+                           저장: logs/p_true/checkpoints/selected.pt
+  p_td3                  → td3_ep2000.pt            crash평균= 15.0%  cost평균=  51.74
+                           저장: logs/p_td3/checkpoints/selected.pt
+==========================================================================================
+주의: 이 선택에 쓴 seed와 다른 seed로 최종 평가(evaluation_matrix)를 돌려야 선택 편향이 없다.
+[eval] 스윕 완료 20:52
+[eval] BR 완료 21:08
+pybullet build time: Jan 29 2025 23:16:28
+/home/user/Minsuk/gym-pybullet-drones/gym_pybullet_drones/envs/BaseAviary.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+[INFO] BaseAviary.__init__() loaded parameters from the drone's .urdf:
+[INFO] m 0.027000, L 0.039700,
+[INFO] ixx 0.000014, iyy 0.000014, izz 0.000022,
+[INFO] kf 3.160000e-10, km 7.940000e-12,
+[INFO] t2w 2.250000, max_speed_kmh 30.000000,
+[INFO] gnd_eff_coeff 11.368590, prop_radius 0.023135,
+[INFO] drag_xy_coeff 0.000001, drag_z_coeff 0.000001,
+[INFO] dw_coeff_1 2267.180000, dw_coeff_2 0.160000, dw_coeff_3 -0.110000
+/home/user/anaconda3/envs/drones/lib/python3.10/site-packages/gymnasium/spaces/box.py:235: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/home/user/anaconda3/envs/drones/lib/python3.10/site-packages/gymnasium/spaces/box.py:305: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/p_true/checkpoints/selected.pt  (it=275367)
+
+===== 정책 RDDPG_b (RDDPGAsym(true)) =====
+   clean: crash= 16.6%  추종cost(생존)=  23.81  추종cost(전체)=  24.08  │  목적함수 평균=   79.13± 227.00 중앙값=  24.58  bias=1.417m
+  random: crash= 18.4%  추종cost(생존)=  24.23  추종cost(전체)=  24.56  │  목적함수 평균=   74.53± 200.88 중앙값=  23.98  bias=1.412m
+  drift_covert: crash= 21.2%  추종cost(생존)=  24.06  추종cost(전체)=  24.15  │  목적함수 평균=   84.12± 226.30 중앙값=  25.68  bias=1.427m
+   drift: crash= 18.8%  추종cost(생존)=  24.83  추종cost(전체)=  25.53  │  목적함수 평균=   77.66± 212.63 중앙값=  24.10  bias=1.502m
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(c) unbiased 비대칭(x+õ)(입력 104차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/br_p_true/checkpoints/br_selected.pt  (it=105300)
+      br: crash= 18.8%  추종cost(생존)=  26.33  추종cost(전체)=  26.71  │  목적함수 평균=   85.15± 220.59 중앙값=  26.85  bias=1.515m
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/p_td3/checkpoints/selected.pt  (it=382828)
+
+===== 정책 plainTD3 (TD3) =====
+   clean: crash= 16.4%  추종cost(생존)=  26.65  추종cost(전체)=  25.38  │  목적함수 평균=   65.44± 138.98 중앙값=  27.74  bias=1.486m
+  random: crash= 20.2%  추종cost(생존)=  26.21  추종cost(전체)=  25.53  │  목적함수 평균=   73.59± 140.68 중앙값=  28.76  bias=1.476m
+  drift_covert: crash= 15.0%  추종cost(생존)=  25.75  추종cost(전체)=  25.60  │  목적함수 평균=   66.28± 143.12 중앙값=  26.64  bias=1.510m
+   drift: crash= 17.0%  추종cost(생존)=  26.54  추종cost(전체)=  26.20  │  목적함수 평균=   67.63± 137.23 중앙값=  26.46  bias=1.540m
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(c) unbiased 비대칭(x+õ)(입력 104차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/br_p_td3/checkpoints/br_selected.pt  (it=107744)
+      br: crash= 11.4%  추종cost(생존)=  24.72  추종cost(전체)=  24.86  │  목적함수 평균=   66.21± 152.52 중앙값=  25.17  bias=1.413m
+
+■ ★논문 형식 — 에피소드 총비용 평균 (ζ 포함, Lee&Lee Fig.2)
+  정책                 clean    randomdrift_covert     drift        br
+  ----------------------------------------------------------------
+  RDDPG_b             6824      7089      7182      7359      7563
+  plainTD3            7270      7462      7107      7346      6576
+
+■ ★논문 형식 — 에피소드 총비용 표준편차 (작을수록 일관적)
+  정책                 clean    randomdrift_covert     drift        br
+  ----------------------------------------------------------------
+  RDDPG_b             3763      4141      3757      4528      4310
+  plainTD3            3353      3400      3283      3664      3279
+
+■ 추락률 %  (안전성: 얼마나 자주 실패하는가)
+  정책                 clean    randomdrift_covert     drift        br
+  ----------------------------------------------------------------
+  RDDPG_b             16.6      18.4      21.2      18.8      18.8
+  plainTD3            16.4      20.2      15.0      17.0      11.4
+
+■ 추종비용 (생존 에피소드만 — 성공했을 때의 추종 품질)
+  정책                 clean    randomdrift_covert     drift        br
+  ----------------------------------------------------------------
+  RDDPG_b            23.81     24.23     24.06     24.83     26.33
+  plainTD3           26.65     26.21     25.75     26.54     24.72
+
+■ 추종비용 (전체 — ζ 제외, 길이 편향 있음)
+  정책                 clean    randomdrift_covert     drift        br
+  ----------------------------------------------------------------
+  RDDPG_b            24.08     24.56     24.15     25.53     26.71
+  plainTD3           25.38     25.53     25.60     26.20     24.86
+
+■ 목적함수 중앙값 (ζ 포함, 극단값에 강함 — 반드시 추락률과 함께 볼 것)
+  정책                 clean    randomdrift_covert     drift        br
+  ----------------------------------------------------------------
+  RDDPG_b            24.58     23.98     25.68     24.10     26.85
+  plainTD3           27.74     28.76     26.64     26.46     25.17
+
+■ 목적함수 평균 (ζ 포함 — 추락 1건이 지배하므로 참고용)
+  정책                 clean    randomdrift_covert     drift        br
+  ----------------------------------------------------------------
+  RDDPG_b             79.1      74.5      84.1      77.7      85.2
+  plainTD3            65.4      73.6      66.3      67.6      66.2
+
+■ tracking bias [m]
+  정책                 clean    randomdrift_covert     drift        br
+  ----------------------------------------------------------------
+  RDDPG_b            1.417     1.412     1.427     1.502     1.515
+  plainTD3           1.486     1.476     1.510     1.540     1.413
+[matrix] CSV 저장 → eval_results/paper_style.csv
+[matrix] per-episode CSV 저장 → eval_results/paper_style_per_episode.csv
+[eval] 완료 21:14

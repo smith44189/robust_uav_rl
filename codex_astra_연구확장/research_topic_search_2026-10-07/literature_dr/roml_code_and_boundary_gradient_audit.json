@@ -1,0 +1,214 @@
+{
+  "audit_date": "2026-10-07",
+  "scope": "Read-only official-code and primary-literature audit; no training reproduction; does not certify novelty.",
+  "supersedes_in_part": "nested_task_risk_audit.json: naive leave-one-out is not promoted after root's intrinsic-noise pilot; MPTS venue is Nature Communications 2026.",
+  "repository_audit": [
+    {
+      "name": "RobustMetaRL",
+      "commit": "2cc28f184a7747326ede33fc299263936cf11f66",
+      "root": "https://github.com/ido90/RobustMetaRL",
+      "scope_distinction": "README distinguishes RoML (--cem 1, default --tail 0) from CVaR-ML (--tail 1 without CEM). Same-batch hard-tail selection concerns CVaR-ML, not the default RoML CEM method.",
+      "references": [
+        {
+          "url": "https://github.com/ido90/RobustMetaRL/blob/2cc28f184a7747326ede33fc299263936cf11f66/README.md",
+          "location": "method command examples",
+          "finding": "RoML and CVaR-ML are separate command configurations."
+        },
+        {
+          "url": "https://github.com/ido90/RobustMetaRL/blob/2cc28f184a7747326ede33fc299263936cf11f66/algorithms/online_storage.py#L153",
+          "location": "lines 153-158",
+          "finding": "At a completed buffer, computes raw summed rewards per process, quantile across processes, and sets all bad_masks for above-quantile processes to zero."
+        },
+        {
+          "url": "https://github.com/ido90/RobustMetaRL/blob/2cc28f184a7747326ede33fc299263936cf11f66/algorithms/online_storage.py#L187",
+          "location": "lines 187-204",
+          "finding": "With proper time limits, bad_masks zero GAE or replace return with predicted value; excluded-process advantages become zero before normalization."
+        },
+        {
+          "url": "https://github.com/ido90/RobustMetaRL/blob/2cc28f184a7747326ede33fc299263936cf11f66/algorithms/ppo.py#L65",
+          "location": "lines 65-66 and 89-135",
+          "finding": "Advantages are centered/scaled over the entire buffer, then PPO uses all minibatch transitions. Consequently zero excluded advantages can become nonzero after centering; implementation is not a literal pure hard-mask LR estimator."
+        },
+        {
+          "url": "https://github.com/ido90/RobustMetaRL/blob/2cc28f184a7747326ede33fc299263936cf11f66/algorithms/online_storage.py#L238",
+          "location": "lines 238-285",
+          "finding": "Feed-forward generator samples all transition indices, without dropping excluded tasks."
+        },
+        {
+          "url": "https://github.com/ido90/RobustMetaRL/blob/2cc28f184a7747326ede33fc299263936cf11f66/config/mujoco/args_cheetah_vel_varibad.py#L14",
+          "location": "lines 14,20-22,69,79",
+          "finding": "Defaults: adaptation episodes per task 2, alpha .05, tail 0, cem 0, rollout buffer 400 steps, proper time limits True. Adaptation episodes are not independent replicate meta-rollouts M."
+        },
+        {
+          "url": "https://github.com/ido90/RobustMetaRL/blob/2cc28f184a7747326ede33fc299263936cf11f66/metalearner.py#L274",
+          "location": "lines 274-301,338-344,398-401",
+          "finding": "CEM updates from past completed-task returns before new task sampling. Tail level is a separate flag; PPO return computation uses configured proper-time-limit behavior."
+        }
+      ],
+      "interpretation_limits": [
+        "Static code-path audit only.",
+        "Do not attribute reported CVaR-ML deficits solely to finite-M covariance; PPO clipping, GAE and normalization also alter the estimator.",
+        "Do not call this a RoML bug fix."
+      ]
+    },
+    {
+      "name": "RoML-pearl",
+      "commit": "3a9ed4241b0c6b2c79758d97c6dd1c6dfb570f3b",
+      "references": [
+        {
+          "url": "https://github.com/ido90/RoML-pearl/blob/3a9ed4241b0c6b2c79758d97c6dd1c6dfb570f3b/rlkit/core/rl_algorithm.py#L184",
+          "location": "lines 184-225",
+          "finding": "CEM samples tasks before collection; updates from collected task returns. Training task-slot indices are sampled for SAC updates."
+        },
+        {
+          "url": "https://github.com/ido90/RoML-pearl/blob/3a9ed4241b0c6b2c79758d97c6dd1c6dfb570f3b/rlkit/torch/sac/sac.py#L238",
+          "location": "lines 238-254",
+          "finding": "Replay/SAC actor objective log_pi minus minimum Q, not same-batch hard-tail REINFORCE."
+        }
+      ]
+    },
+    {
+      "name": "RoML-maml",
+      "commit": "d0060db0fcf04d2bc28b9289ad61e0e642e0ef92",
+      "references": [
+        {
+          "url": "https://github.com/ido90/RoML-maml/blob/d0060db0fcf04d2bc28b9289ad61e0e642e0ef92/README.md",
+          "finding": "README demonstration is supervised sine regression."
+        },
+        {
+          "url": "https://github.com/ido90/RoML-maml/blob/d0060db0fcf04d2bc28b9289ad61e0e642e0ef92/MAML.py#L176",
+          "location": "lines 176-213 and 235-257",
+          "finding": "Detached empirical loss quantile selects original differentiable losses; task losses then backpropagate. This path is not evidence for an RL baseline-covariance mechanism."
+        }
+      ]
+    }
+  ],
+  "primary_literature": [
+    {
+      "title": "Model Predictive Task Sampling for Efficient and Robust Adaptation",
+      "publication": "Nature Communications 17, 7329 (2026); published 2026-06-09",
+      "urls": [
+        "https://doi.org/10.1038/s41467-026-74004-0",
+        "https://arxiv.org/html/2501.11039v6"
+      ],
+      "inspected": "Main theorem and appendices D.3/E; publisher metadata.",
+      "relevant_result": "Analyzes rank stability under a policy update with smoothness, bounded gradients, stochastic-gradient concentration and a margin condition. Appendix E bounds temporal rank flips/misclassification by policy drift and treats prediction approximation error separately.",
+      "distinction": "Not an explicit analysis of same-policy finite inner replication selection-score covariance. Historical predictor selection precedes fresh sampled training tasks, so independent selection itself is not new.",
+      "caution": "Do not conflate temporal predictor error with finite-M conditional-mean ranking error."
+    },
+    {
+      "title": "Debiasing Conditional Stochastic Optimization",
+      "authors": "Lie He and Shiva Prasad Kasiviswanathan",
+      "publication": "NeurIPS 2023",
+      "urls": [
+        "https://arxiv.org/abs/2304.10613",
+        "https://proceedings.neurips.cc/paper_files/paper/2023/file/f944a7bcfe9e76b34490ebe4e29196d9-Paper-Conference.pdf"
+      ],
+      "inspected": "Model, basic estimator, assumptions and nonsmooth remark.",
+      "relevant_result": "Independent inner sample sets for inner mean and Jacobian already separate correlation. Extrapolation/variance reduction address nonlinear plug-in bias under smooth outer/inner maps, fourth-order derivative and moment assumptions.",
+      "distinction": "Hard tail indicators and policy-dependent trajectory laws do not directly satisfy the stated smooth-oracle model. A fixed-behavior importance-weighted representation can reduce the latter difference under coverage.",
+      "caution": "Generic cross-fitting or independent inner sampling is not a new contribution."
+    },
+    {
+      "title": "Sample Complexity of CVaR Based Risk Sensitive Policy Learning",
+      "publication": "Primary indexed PDF labeled anonymous ICLR 2026 under review; final acceptance/authors not verified.",
+      "urls": [
+        "https://openreview.net/pdf?id=fclJPWwXcd",
+        "https://openreview.net/pdf/881009e6e16717873086e72e2d4b1680ea9ae742.pdf"
+      ],
+      "inspected": "Indexed primary text for target, assumptions, estimator description, Algorithm 2 and Theorem 4.3; direct PDF/forum access challenge-blocked.",
+      "relevant_result": "Offline iid covariate/action/outcome data, conditional-mean CVaR, cross-fitted nuisance estimation and risk-sensitive policy optimization. Algorithm 2 explicitly takes gradient steps on its estimated mean/CVaR criterion, then updates the quantile. Policy-regret analysis uses uniform value-estimation control.",
+      "unknown": "Exact smoothing, stop-gradient convention and source-code autodiff of the boundary term have not been verified.",
+      "distinction": "No verified online trajectory policy-gradient nonregularity or finite simulation allocation theorem.",
+      "caution": "Orthogonal conditional-mean CVaR value plus policy optimization is established; do not claim first use."
+    },
+    {
+      "title": "Statistically Efficient Off-Policy Policy Gradients",
+      "authors": "Nathan Kallus and Masatoshi Uehara",
+      "publication": "ICML 2020",
+      "urls": [
+        "https://proceedings.mlr.press/v119/kallus20c.html",
+        "https://proceedings.mlr.press/v119/kallus20c/kallus20c.pdf"
+      ],
+      "inspected": "Assumptions, Theorems 7 and 11-12.",
+      "relevant_result": "Finite-horizon expected-return gradient with cross-fitted Q, occupancy ratios, and their policy derivatives. Bounded rewards, scores and overlap; product-rate nuisance conditions yield efficient gradient estimation and uniform-control-based optimization results.",
+      "distinction": "No task-conditional-mean tail-selection boundary in its estimand.",
+      "caution": "Orthogonal policy gradients and gradient-specific nuisance derivatives are established."
+    },
+    {
+      "title": "Semiparametric Efficient Bilevel Gradient Estimation",
+      "authors": "Fares El Khoury, Houssam Zenati, Nathan Kallus, Michael Arbel, Aurelien Bibaut",
+      "publication": "arXiv preprint, 2026-05-20",
+      "urls": [
+        "https://arxiv.org/abs/2605.21341",
+        "https://arxiv.org/html/2605.21341v1"
+      ],
+      "inspected": "Equation 1, Sections 2-5, Appendix E.2; no CVaR occurrence in inspected full text.",
+      "relevant_result": "Conditional-mean hypergradient debiasing, cross-fitting, asymptotic normality and uniform control over outer parameters. Main explicit score and remainders specialize to quadratic inner and quadratic outer losses. Error is a product of Jacobian-nuisance error and conditional-mean errors.",
+      "distinction": "Hard CVaR moving boundaries, shrinking bandwidth and nonregular gradient functionals are not a direct instance of its displayed quadratic theorem.",
+      "caution": "Generic orthogonal hypergradient construction is not new; smooth DML differentiation is a serious overlap."
+    },
+    {
+      "title": "Kernel Smoothing of the Treatment Effect CDF",
+      "authors": "Jonathan Levy and Mark van der Laan",
+      "publication": "arXiv preprint, 2018; inspected v4 dated 2018-12-26",
+      "urls": [
+        "https://arxiv.org/abs/1811.06514",
+        "https://arxiv.org/html/1811.06514v4"
+      ],
+      "inspected": "Sections 3-4 and 7, Theorems 4.1/7.3 and vanishing-bandwidth discussion.",
+      "relevant_result": "Conditional-mean treatment-effect CDF is non-pathwise-differentiable. A smoothed target has a kernel-weighted outcome-residual influence correction. Paper analyzes 1/bandwidth variance, smoothing bias and nuisance-error remainders.",
+      "distinction": "Fixed threshold unweighted CATE CDF, not weighted policy gradient with an estimated endogenous quantile. Extension is close.",
+      "caution": "Hard-boundary irregularity, kernel residual correction and variance blow-up are not new phenomena. Their bound does not establish our exact gradient minimax rate."
+    },
+    {
+      "title": "Nonparametric inference for sublevel-set probabilities of conditional average treatment effect functions",
+      "authors": "Anders Munch and Thomas A. Gerds",
+      "publication": "arXiv 2605.15373; submitted 2026-05-14, inspected HTML manuscript dated 2026-08-24",
+      "urls": [
+        "https://arxiv.org/abs/2605.15373",
+        "https://arxiv.org/html/2605.15373v1"
+      ],
+      "inspected": "Theorem 1, Sections 3-4, Appendix A and proof of Theorem 1.",
+      "relevant_result": "For smooth CATE and continuously distributed covariates, proves non-pathwise-differentiability at noncritical threshold level sets (also a locally constant case). Provides Grenander-type and debiased piecewise-linear-approximation estimators via regular antiderivative functionals.",
+      "distinction": "No policy-gradient or moving task-quantile theorem; directly blocks broad claims that boundary irregularity itself is a new observation."
+    },
+    {
+      "title": "Thin Sets Are Not Equally Thin: Minimax Learning of Submanifold Integrals",
+      "authors": "Xiaohong Chen and Wayne Yuan Gao",
+      "publication": "arXiv 2507.12673; v1 2025-07-16, inspected v3 2026-03-05",
+      "urls": [
+        "https://arxiv.org/abs/2507.12673",
+        "https://arxiv.org/html/2507.12673v3"
+      ],
+      "inspected": "Introduction equations 1-6, Sections 3-4, moving-submanifold derivative assumptions.",
+      "relevant_result": "Studies weighted submanifold and upper-contour integrals of unknown nonparametric functions. Under stated Holder/smooth-manifold conditions obtains lower and upper rates n^{-s/(2s+d-m)}, using sieve, split-sample and leave-one-out estimators. Codimension-one case yields n^{-s/(2s+1)}.",
+      "distinction": "Our gradient has a coupled unknown policy derivative and endogenous quantile; exact reduction has not been proved. The general theorem creates a strong corollary risk.",
+      "caution": "Do not present the displayed rate as proved for our task-gradient model or for adaptive simulator sampling."
+    }
+  ],
+  "independent_algebra_not_prior_claim": {
+    "target": "G(theta)=E[1{mu_theta(Z)<=q_theta} v_theta(Z)]/alpha, v=partial_theta mu.",
+    "membership_derivative": "Holding v fixed and perturbing mu by t*e while q tracks its alpha quantile: dG/dt = -f_mu(q) Cov(v,e | mu=q)/alpha, under regular level-set/density conditions.",
+    "centered_candidate": "kappa + E[I(mu_hat<=q_hat)*(v_obs-kappa) - K_h(mu_hat-q_hat)*(v_hat-kappa)*(R-mu_hat)]/alpha, with independently fitted nuisances.",
+    "scope": "This expression is a candidate, not a proven finite-sample or exact-unbiased estimator. Smooth versions can be obtained by differentiating an orthogonal CVaR value criterion; generic construction is not a novelty claim.",
+    "regularity_warning": "A nonzero variation of v along a regular mu=q level set gives a plausible nonregularity mechanism under unrestricted reward perturbations. Necessary/sufficient claims need a precise statistical model, including admissible policy-score coupling.",
+    "empirical_warning": "Root's LQG pilot found naive cross-fitting can increase total bias because removed covariance had canceled misranking bias. Never promise universal improvement."
+  },
+  "current_assessment": {
+    "selected_as_paper_topic": false,
+    "cannot_claim": [
+      "First nested task-CVaR objective",
+      "First leave-one-out policy-gradient correction",
+      "First orthogonal gradient",
+      "First boundary nonregularity or 1/h correction variance",
+      "Published-paper algorithm reproduction from static code inspection"
+    ],
+    "conditional_remaining_question": "Can simulator access and the coupling v=partial_theta mu produce a useful, demonstrably distinct learning/sample-allocation result beyond known iid contour-functional theory and smooth orthogonal-value autodiff?",
+    "promotion_gate": [
+      "Show a claim not obtained by straightforward differentiation/specialization of the cited estimators.",
+      "Prove model-specific bias/variance or decision guarantees including nuisance fitting and all rollout costs.",
+      "Demonstrate learning benefit at equal rollout cost against strong selection-before-rollout/independent-selection and smoothing baselines; failed noise regimes must remain visible."
+    ]
+  }
+}

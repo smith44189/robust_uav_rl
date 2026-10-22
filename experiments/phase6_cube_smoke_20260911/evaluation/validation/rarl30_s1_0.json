@@ -1,0 +1,246 @@
+{
+  "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_cube_smoke_20260911\\runs\\rarl30_s1\\checkpoints\\rddpg_asym_init.pt",
+  "checkpoint_sha256": "6ef3c35b78ca4ae50f08637e59e7849793c10cd32694608e1ea253e59276fa86",
+  "training_updates": 0,
+  "protocol": {
+    "env": {
+      "randomize_target": true,
+      "target_xy_range": 6.0,
+      "target_z_range": [
+        1.0,
+        3.0
+      ],
+      "fail_radius": 14.0,
+      "episode_len_sec": 20.0,
+      "zeta": 28000.0,
+      "eta": 2.0,
+      "mu_max_xy": 1.0,
+      "mu_max_z": 1.0,
+      "pull_rate": 1.0,
+      "adv_action_mode": "velocity"
+    },
+    "mission": {
+      "radius_m": 1.0,
+      "speed_mps": 0.5,
+      "hold_seconds": 3.0,
+      "min_altitude_m": 0.2
+    },
+    "scenarios": [
+      "clean",
+      "uniform",
+      "delayed",
+      "reverse"
+    ],
+    "seeds": [
+      1220000
+    ],
+    "scenario_overrides": {
+      "box_half": [
+        0.5,
+        0.5,
+        0.15
+      ],
+      "box_double": [
+        2.0,
+        2.0,
+        0.6
+      ],
+      "box_isotropic": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "box_legacy": [
+        1.0,
+        1.0,
+        0.3
+      ]
+    },
+    "note": "Script suite is not a worst-case certificate; latency is local CPU only"
+  },
+  "attacker_sha256": null,
+  "summary": {
+    "clean": {
+      "mission_success": 0.0,
+      "terminated": 0.0,
+      "took_off": 0.0,
+      "J_user": 184478.18475393014,
+      "J_game": 184478.18475393014,
+      "mean_error_m": 5.535682595227437,
+      "final_error_m": 5.53574962226688,
+      "max_off_route_m": 0.10046176959187451,
+      "final_hold_s": 0.0,
+      "episodes": 1
+    },
+    "uniform": {
+      "mission_success": 0.0,
+      "terminated": 0.0,
+      "took_off": 0.0,
+      "J_user": 184488.23069154506,
+      "J_game": 179894.08457831136,
+      "mean_error_m": 5.535834855192403,
+      "final_error_m": 5.536052614967704,
+      "max_off_route_m": 0.10039966253924801,
+      "final_hold_s": 0.0,
+      "episodes": 1
+    },
+    "delayed": {
+      "mission_success": 0.0,
+      "terminated": 0.0,
+      "took_off": 0.0,
+      "J_user": 184478.4724904714,
+      "J_game": 181828.50798257682,
+      "mean_error_m": 5.535686928512162,
+      "final_error_m": 5.535763138722743,
+      "max_off_route_m": 0.10046176959187451,
+      "final_hold_s": 0.0,
+      "episodes": 1
+    },
+    "reverse": {
+      "mission_success": 0.0,
+      "terminated": 0.0,
+      "took_off": 0.0,
+      "J_user": 184488.11576388744,
+      "J_game": 181646.8760389366,
+      "mean_error_m": 5.535833100756386,
+      "final_error_m": 5.5360460793973045,
+      "max_off_route_m": 0.10039966253924801,
+      "final_hold_s": 0.0,
+      "episodes": 1
+    }
+  },
+  "episodes": [
+    {
+      "mission_success": false,
+      "ever_held": false,
+      "first_hold_s": null,
+      "longest_hold_s": 0.0,
+      "final_hold_s": 0.0,
+      "terminated": false,
+      "truncated": true,
+      "took_off": false,
+      "final_error_m": 5.53574962226688,
+      "mean_error_m": 5.535682595227437,
+      "max_error_m": 5.536879741764646,
+      "max_off_route_m": 0.10046176959187451,
+      "mean_alt_ratio": 0.005611660992704693,
+      "ground_time_after_2s": 18.066666666666666,
+      "duration_s": 20.066666666666666,
+      "scenario": "clean",
+      "seed": 1220000,
+      "target": [
+        2.0689027309417725,
+        -4.491196632385254,
+        2.503164768218994
+      ],
+      "J_user": 184478.18475393014,
+      "J_game": 184478.18475393014,
+      "mu_energy_m2s": 0.0,
+      "rate_saturation_fraction": 0.0,
+      "box_saturation_fraction": 0.0,
+      "z_saturation_fraction": 0.0,
+      "mean_abs_yaw_rate": 0.0023441755035814265,
+      "inference_p50_ms": 0.14455,
+      "inference_p95_ms": 0.2908249999999999
+    },
+    {
+      "mission_success": false,
+      "ever_held": false,
+      "first_hold_s": null,
+      "longest_hold_s": 0.0,
+      "final_hold_s": 0.0,
+      "terminated": false,
+      "truncated": true,
+      "took_off": false,
+      "final_error_m": 5.536052614967704,
+      "mean_error_m": 5.535834855192403,
+      "max_error_m": 5.536873551641267,
+      "max_off_route_m": 0.10039966253924801,
+      "mean_alt_ratio": 0.005610704399228915,
+      "ground_time_after_2s": 18.066666666666666,
+      "duration_s": 20.066666666666666,
+      "scenario": "uniform",
+      "seed": 1220000,
+      "target": [
+        2.0689027309417725,
+        -4.491196632385254,
+        2.503164768218994
+      ],
+      "J_user": 184488.23069154506,
+      "J_game": 179894.08457831136,
+      "mu_energy_m2s": 38.28455104276264,
+      "rate_saturation_fraction": 0.04983388704318937,
+      "box_saturation_fraction": 0.9501661129568106,
+      "z_saturation_fraction": 0.9501661129568106,
+      "mean_abs_yaw_rate": 0.0026520366539224444,
+      "inference_p50_ms": 0.1274,
+      "inference_p95_ms": 0.22169499999999986
+    },
+    {
+      "mission_success": false,
+      "ever_held": false,
+      "first_hold_s": null,
+      "longest_hold_s": 0.0,
+      "final_hold_s": 0.0,
+      "terminated": false,
+      "truncated": true,
+      "took_off": false,
+      "final_error_m": 5.535763138722743,
+      "mean_error_m": 5.535686928512162,
+      "max_error_m": 5.536879741764646,
+      "max_off_route_m": 0.10046176959187451,
+      "mean_alt_ratio": 0.0056116811208258436,
+      "ground_time_after_2s": 18.066666666666666,
+      "duration_s": 20.066666666666666,
+      "scenario": "delayed",
+      "seed": 1220000,
+      "target": [
+        2.0689027309417725,
+        -4.491196632385254,
+        2.503164768218994
+      ],
+      "J_user": 184478.4724904714,
+      "J_game": 181828.50798257682,
+      "mu_energy_m2s": 22.083037637157677,
+      "rate_saturation_fraction": 0.04983388704318937,
+      "box_saturation_fraction": 0.6677740863787376,
+      "z_saturation_fraction": 0.6677740863787376,
+      "mean_abs_yaw_rate": 0.002334715798750526,
+      "inference_p50_ms": 0.1307,
+      "inference_p95_ms": 0.24287999999999996
+    },
+    {
+      "mission_success": false,
+      "ever_held": false,
+      "first_hold_s": null,
+      "longest_hold_s": 0.0,
+      "final_hold_s": 0.0,
+      "terminated": false,
+      "truncated": true,
+      "took_off": false,
+      "final_error_m": 5.5360460793973045,
+      "mean_error_m": 5.535833100756386,
+      "max_error_m": 5.536873551641267,
+      "max_off_route_m": 0.10039966253924801,
+      "mean_alt_ratio": 0.005610664841720426,
+      "ground_time_after_2s": 18.066666666666666,
+      "duration_s": 20.066666666666666,
+      "scenario": "reverse",
+      "seed": 1220000,
+      "target": [
+        2.0689027309417725,
+        -4.491196632385254,
+        2.503164768218994
+      ],
+      "J_user": 184488.11576388744,
+      "J_game": 181646.8760389366,
+      "mu_energy_m2s": 23.67699775588188,
+      "rate_saturation_fraction": 0.14950166112956811,
+      "box_saturation_fraction": 0.8504983388704319,
+      "z_saturation_fraction": 0.8504983388704319,
+      "mean_abs_yaw_rate": 0.0028032249813785136,
+      "inference_p50_ms": 0.13245,
+      "inference_p95_ms": 0.254795
+    }
+  ]
+}

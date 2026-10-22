@@ -1,0 +1,423 @@
+{
+  "source_result_sha256": "2f415deba7a69e30d04716b314e1779cf7c88f82bc22be9d123b51d115a95341",
+  "status": "completed",
+  "scientific_protocol_unchanged": true,
+  "primary_endpoint": "At fixed update 160, average within-task return from 16 fresh rollouts for each of 128 independently drawn fixed evaluation tasks; mean of the bottom 32 estimated task means. This is a finite-replication plug-in estimate, not the exact population task CVaR.",
+  "method_summaries": {
+    "erm": {
+      "seed_count": 4,
+      "final_task_cvar_mean": 299.71923828125,
+      "final_task_cvar_std_across_training_seeds": 0.1459615234816245,
+      "initial_task_cvar_mean": 16.71630859375,
+      "final_mean_return": 299.9298095703125,
+      "training_episodes_per_seed": 40960,
+      "training_live_steps_mean": 9365126.5
+    },
+    "same_batch": {
+      "seed_count": 4,
+      "final_task_cvar_mean": 299.9130859375,
+      "final_task_cvar_std_across_training_seeds": 0.11050269656105965,
+      "initial_task_cvar_mean": 16.71630859375,
+      "final_mean_return": 299.978271484375,
+      "training_episodes_per_seed": 40960,
+      "training_live_steps_mean": 9291633.25
+    },
+    "crossfit_twofold": {
+      "seed_count": 4,
+      "final_task_cvar_mean": 299.62890625,
+      "final_task_cvar_std_across_training_seeds": 0.25651702614158156,
+      "initial_task_cvar_mean": 16.71630859375,
+      "final_mean_return": 299.9072265625,
+      "training_episodes_per_seed": 40960,
+      "training_live_steps_mean": 9347922.75
+    },
+    "crossfit_loo": {
+      "seed_count": 4,
+      "final_task_cvar_mean": 299.68017578125,
+      "final_task_cvar_std_across_training_seeds": 0.19181354810209397,
+      "initial_task_cvar_mean": 16.71630859375,
+      "final_mean_return": 299.9200439453125,
+      "training_episodes_per_seed": 40960,
+      "training_live_steps_mean": 9358408.0
+    }
+  },
+  "paired_contrasts": {
+    "erm_minus_same_batch": {
+      "paired_seed_differences": [
+        -0.080078125,
+        -0.166015625,
+        -0.1484375,
+        -0.380859375
+      ],
+      "mean": -0.19384765625,
+      "descriptive_student_t_95_interval": [
+        -0.4008159694340371,
+        0.013120656934037106
+      ]
+    },
+    "crossfit_twofold_minus_same_batch": {
+      "paired_seed_differences": [
+        -0.287109375,
+        0.162109375,
+        -0.337890625,
+        -0.673828125
+      ],
+      "mean": -0.2841796875,
+      "descriptive_student_t_95_interval": [
+        -0.8307003925040091,
+        0.26234101750400907
+      ]
+    },
+    "crossfit_loo_minus_same_batch": {
+      "paired_seed_differences": [
+        -0.486328125,
+        0.134765625,
+        -0.35546875,
+        -0.224609375
+      ],
+      "mean": -0.23291015625,
+      "descriptive_student_t_95_interval": [
+        -0.6583907096134851,
+        0.19257039711348506
+      ]
+    }
+  },
+  "learning_curves": {
+    "erm": {
+      "training_episodes": [
+        0,
+        5120,
+        10240,
+        15360,
+        20480,
+        25600,
+        30720,
+        35840,
+        40960
+      ],
+      "mean_task_cvar": [
+        16.015625,
+        35.2109375,
+        92.30859375,
+        292.1640625,
+        299.3671875,
+        299.78125,
+        299.88671875,
+        299.953125,
+        299.88671875
+      ],
+      "standard_error_across_four_seeds": [
+        0.3112605629064391,
+        0.6672106748512172,
+        10.838364670111941,
+        1.3601305969962652,
+        0.3776759989147444,
+        0.21875,
+        0.11328125,
+        0.046875,
+        0.11328125
+      ],
+      "each_seed_curve": [
+        [
+          15.671875,
+          36.59375,
+          124.0625,
+          290.40625,
+          298.5,
+          300.0,
+          300.0,
+          300.0,
+          300.0
+        ],
+        [
+          16.78125,
+          33.96875,
+          83.53125,
+          290.53125,
+          300.0,
+          299.125,
+          299.546875,
+          299.8125,
+          299.546875
+        ],
+        [
+          15.375,
+          36.109375,
+          86.3125,
+          296.171875,
+          298.96875,
+          300.0,
+          300.0,
+          300.0,
+          300.0
+        ],
+        [
+          16.234375,
+          34.171875,
+          75.328125,
+          291.546875,
+          300.0,
+          300.0,
+          300.0,
+          300.0,
+          300.0
+        ]
+      ]
+    },
+    "same_batch": {
+      "training_episodes": [
+        0,
+        5120,
+        10240,
+        15360,
+        20480,
+        25600,
+        30720,
+        35840,
+        40960
+      ],
+      "mean_task_cvar": [
+        16.015625,
+        32.91015625,
+        84.99609375,
+        285.0,
+        299.40625,
+        299.47265625,
+        299.86328125,
+        300.0,
+        299.86328125
+      ],
+      "standard_error_across_four_seeds": [
+        0.3112605629064391,
+        1.0927148189055227,
+        7.38538831553826,
+        5.2479340863314174,
+        0.3836353825846012,
+        0.339364484854749,
+        0.13671875,
+        0.0,
+        0.13671875
+      ],
+      "each_seed_curve": [
+        [
+          15.671875,
+          33.03125,
+          105.625,
+          290.421875,
+          299.234375,
+          300.0,
+          300.0,
+          300.0,
+          300.0
+        ],
+        [
+          16.78125,
+          34.40625,
+          85.359375,
+          277.921875,
+          300.0,
+          300.0,
+          300.0,
+          300.0,
+          300.0
+        ],
+        [
+          15.375,
+          34.421875,
+          76.5625,
+          297.0,
+          300.0,
+          298.578125,
+          299.453125,
+          300.0,
+          299.453125
+        ],
+        [
+          16.234375,
+          29.78125,
+          72.4375,
+          274.65625,
+          298.390625,
+          299.3125,
+          300.0,
+          300.0,
+          300.0
+        ]
+      ]
+    },
+    "crossfit_twofold": {
+      "training_episodes": [
+        0,
+        5120,
+        10240,
+        15360,
+        20480,
+        25600,
+        30720,
+        35840,
+        40960
+      ],
+      "mean_task_cvar": [
+        16.015625,
+        34.5,
+        93.8984375,
+        285.08984375,
+        297.6171875,
+        299.0703125,
+        299.3671875,
+        299.57421875,
+        299.57421875
+      ],
+      "standard_error_across_four_seeds": [
+        0.3112605629064391,
+        0.38921620959628594,
+        9.432735629966725,
+        3.0569170452089574,
+        1.1253345133457355,
+        0.8191211587160045,
+        0.5245246794221571,
+        0.42578125,
+        0.42578125
+      ],
+      "each_seed_curve": [
+        [
+          15.671875,
+          35.546875,
+          116.625,
+          286.625,
+          294.625,
+          300.0,
+          300.0,
+          300.0,
+          300.0
+        ],
+        [
+          16.78125,
+          34.171875,
+          92.296875,
+          292.390625,
+          299.359375,
+          299.65625,
+          299.65625,
+          300.0,
+          300.0
+        ],
+        [
+          15.375,
+          34.5625,
+          96.09375,
+          283.625,
+          299.34375,
+          296.625,
+          297.8125,
+          298.296875,
+          298.296875
+        ],
+        [
+          16.234375,
+          33.71875,
+          70.578125,
+          277.71875,
+          297.140625,
+          300.0,
+          300.0,
+          300.0,
+          300.0
+        ]
+      ]
+    },
+    "crossfit_loo": {
+      "training_episodes": [
+        0,
+        5120,
+        10240,
+        15360,
+        20480,
+        25600,
+        30720,
+        35840,
+        40960
+      ],
+      "mean_task_cvar": [
+        16.015625,
+        33.78515625,
+        89.734375,
+        287.23828125,
+        298.40234375,
+        299.109375,
+        299.5078125,
+        299.83984375,
+        299.94140625
+      ],
+      "standard_error_across_four_seeds": [
+        0.3112605629064391,
+        0.5492646821712909,
+        7.715296334298616,
+        3.6289679197307456,
+        0.7880530620337244,
+        0.5580699394266517,
+        0.30415284286509087,
+        0.16015625,
+        0.05859375
+      ],
+      "each_seed_curve": [
+        [
+          15.671875,
+          35.078125,
+          111.4375,
+          283.953125,
+          296.546875,
+          298.75,
+          298.75,
+          300.0,
+          300.0
+        ],
+        [
+          16.78125,
+          34.125,
+          80.34375,
+          278.5625,
+          300.0,
+          300.0,
+          300.0,
+          300.0,
+          300.0
+        ],
+        [
+          15.375,
+          33.46875,
+          77.28125,
+          293.6875,
+          297.6875,
+          297.6875,
+          299.28125,
+          299.359375,
+          299.765625
+        ],
+        [
+          16.234375,
+          32.46875,
+          89.875,
+          292.75,
+          299.375,
+          300.0,
+          300.0,
+          300.0,
+          300.0
+        ]
+      ]
+    }
+  },
+  "final_task_cvar_min_over_all_16_runs": 299.326171875,
+  "final_task_cvar_max_over_all_16_runs": 300.0,
+  "live_training_steps_min": 9171837,
+  "live_training_steps_max": 9553235,
+  "limitations": [
+    "Task lower-CVaR is estimated by 16 repeated returns per held-out task, not known exactly.",
+    "Only four training seeds; intervals and curves are descriptive.",
+    "Trajectory budget is matched; live environment step count differs and padding is excluded.",
+    "Cross-fitting removes own-rollout dependence of selection, not all finite-inner-sample task ranking error.",
+    "No additional noise or harder task range was selected after observing these results.",
+    "Near-horizon performance would make this a weak test of practical superiority despite genuine learning."
+  ]
+}

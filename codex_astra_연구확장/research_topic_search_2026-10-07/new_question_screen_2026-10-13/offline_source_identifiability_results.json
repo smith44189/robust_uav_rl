@@ -1,0 +1,229 @@
+{
+  "date": "2026-10-13",
+  "status": "passed",
+  "checks": 72,
+  "scientific_status": "Elementary identification/coverage kill test, not a novel result or a refutation of a cited theorem.",
+  "model": {
+    "horizon": 3,
+    "observed_source": "Z uniform on {0,1}, persistent within a source",
+    "logging": "At stage1 source0 goes to A and source1 to B; stage2 logs both actions uniformly; stage3 reward is known 1{good}.",
+    "missing_row": "Source1 A/risky transition is never observed. It is 1/2-gap or 1/2+gap in two worlds; every observed row is identical.",
+    "target": "The stagewise mean MDP, with P_h=E_Z P_h^Z. This allows source0's first-stage route and source1's second-stage row to combine.",
+    "not_target": "An episode drawn from the unchanged latent-source mixture has risky value1/4 in BOTH worlds. Confusing this with the stagewise mean MDP creates a false deployment claim.",
+    "independence": "The source model components at different stages are correlated. This is outside Shi et al.2023 Assumption2.1, which samples source reward/transition components independently over source and stage."
+  },
+  "exact_results": [
+    {
+      "gap": "1/8",
+      "equal_full_logged_laws": true,
+      "collectively_covered_rows": [
+        [
+          "A",
+          0
+        ],
+        [
+          "A",
+          1
+        ],
+        [
+          "B",
+          0
+        ],
+        [
+          "B",
+          1
+        ]
+      ],
+      "world_values": {
+        "-1": {
+          "target_mean_mdp_safe": "1/4",
+          "target_mean_mdp_risky": "7/32",
+          "risky_minus_safe": "-1/32",
+          "episode_mixture_risky": "1/4"
+        },
+        "1": {
+          "target_mean_mdp_safe": "1/4",
+          "target_mean_mdp_risky": "9/32",
+          "risky_minus_safe": "1/32",
+          "episode_mixture_risky": "1/4"
+        }
+      },
+      "ordinary_maximin_safe_policy_value": "1/4",
+      "minimax_regret_randomized_policy_probability": "1/2",
+      "minimax_regret": "1/64"
+    },
+    {
+      "gap": "1/4",
+      "equal_full_logged_laws": true,
+      "collectively_covered_rows": [
+        [
+          "A",
+          0
+        ],
+        [
+          "A",
+          1
+        ],
+        [
+          "B",
+          0
+        ],
+        [
+          "B",
+          1
+        ]
+      ],
+      "world_values": {
+        "-1": {
+          "target_mean_mdp_safe": "1/4",
+          "target_mean_mdp_risky": "3/16",
+          "risky_minus_safe": "-1/16",
+          "episode_mixture_risky": "1/4"
+        },
+        "1": {
+          "target_mean_mdp_safe": "1/4",
+          "target_mean_mdp_risky": "5/16",
+          "risky_minus_safe": "1/16",
+          "episode_mixture_risky": "1/4"
+        }
+      },
+      "ordinary_maximin_safe_policy_value": "1/4",
+      "minimax_regret_randomized_policy_probability": "1/2",
+      "minimax_regret": "1/32"
+    },
+    {
+      "gap": "3/8",
+      "equal_full_logged_laws": true,
+      "collectively_covered_rows": [
+        [
+          "A",
+          0
+        ],
+        [
+          "A",
+          1
+        ],
+        [
+          "B",
+          0
+        ],
+        [
+          "B",
+          1
+        ]
+      ],
+      "world_values": {
+        "-1": {
+          "target_mean_mdp_safe": "1/4",
+          "target_mean_mdp_risky": "5/32",
+          "risky_minus_safe": "-3/32",
+          "episode_mixture_risky": "1/4"
+        },
+        "1": {
+          "target_mean_mdp_safe": "1/4",
+          "target_mean_mdp_risky": "11/32",
+          "risky_minus_safe": "3/32",
+          "episode_mixture_risky": "1/4"
+        }
+      },
+      "ordinary_maximin_safe_policy_value": "1/4",
+      "minimax_regret_randomized_policy_probability": "1/2",
+      "minimax_regret": "3/64"
+    }
+  ],
+  "reset_access_diagnostic": [
+    {
+      "gap": "1/8",
+      "reset_probability": "0",
+      "joint_trajectory_tv": "0",
+      "joint_trajectory_kl": 0.0,
+      "kl_formula": "reset*gap/2 * log((1/2+gap)/(1/2-gap))"
+    },
+    {
+      "gap": "1/8",
+      "reset_probability": "1/16",
+      "joint_trajectory_tv": "1/256",
+      "joint_trajectory_kl": 0.001995412592835901,
+      "kl_formula": "reset*gap/2 * log((1/2+gap)/(1/2-gap))"
+    },
+    {
+      "gap": "1/8",
+      "reset_probability": "1/4",
+      "joint_trajectory_tv": "1/64",
+      "joint_trajectory_kl": 0.007981650371343603,
+      "kl_formula": "reset*gap/2 * log((1/2+gap)/(1/2-gap))"
+    },
+    {
+      "gap": "1/8",
+      "reset_probability": "1",
+      "joint_trajectory_tv": "1/16",
+      "joint_trajectory_kl": 0.03192660148537441,
+      "kl_formula": "reset*gap/2 * log((1/2+gap)/(1/2-gap))"
+    },
+    {
+      "gap": "1/4",
+      "reset_probability": "0",
+      "joint_trajectory_tv": "0",
+      "joint_trajectory_kl": 0.0,
+      "kl_formula": "reset*gap/2 * log((1/2+gap)/(1/2-gap))"
+    },
+    {
+      "gap": "1/4",
+      "reset_probability": "1/16",
+      "joint_trajectory_tv": "1/128",
+      "joint_trajectory_kl": 0.008582908505219606,
+      "kl_formula": "reset*gap/2 * log((1/2+gap)/(1/2-gap))"
+    },
+    {
+      "gap": "1/4",
+      "reset_probability": "1/4",
+      "joint_trajectory_tv": "1/32",
+      "joint_trajectory_kl": 0.034331634020878424,
+      "kl_formula": "reset*gap/2 * log((1/2+gap)/(1/2-gap))"
+    },
+    {
+      "gap": "1/4",
+      "reset_probability": "1",
+      "joint_trajectory_tv": "1/8",
+      "joint_trajectory_kl": 0.1373265360835137,
+      "kl_formula": "reset*gap/2 * log((1/2+gap)/(1/2-gap))"
+    },
+    {
+      "gap": "3/8",
+      "reset_probability": "0",
+      "joint_trajectory_tv": "0",
+      "joint_trajectory_kl": 0.0,
+      "kl_formula": "reset*gap/2 * log((1/2+gap)/(1/2-gap))"
+    },
+    {
+      "gap": "3/8",
+      "reset_probability": "1/16",
+      "joint_trajectory_tv": "3/256",
+      "joint_trajectory_kl": 0.02280363455924195,
+      "kl_formula": "reset*gap/2 * log((1/2+gap)/(1/2-gap))"
+    },
+    {
+      "gap": "3/8",
+      "reset_probability": "1/4",
+      "joint_trajectory_tv": "3/64",
+      "joint_trajectory_kl": 0.0912145382369678,
+      "kl_formula": "reset*gap/2 * log((1/2+gap)/(1/2-gap))"
+    },
+    {
+      "gap": "3/8",
+      "reset_probability": "1",
+      "joint_trajectory_tv": "3/16",
+      "joint_trajectory_kl": 0.3648581529478712,
+      "kl_formula": "reset*gap/2 * log((1/2+gap)/(1/2-gap))"
+    }
+  ],
+  "interpretation": [
+    "Infinite samples and source IDs do not identify target policy order when a relevant source-specific row has zero coverage. Collective unconditioned row coverage is insufficient without another source-transport assumption.",
+    "Known random resets restore the missing row but change data access. The KL scales as 2*reset*gap^2 for small gap, giving the familiar inverse-overlap testing cost rather than a new RL rate.",
+    "Ordinary model-set maximin already chooses the safe action; minimax regret randomization is another standard decision objective. Neither is a proposed novel algorithm."
+  ],
+  "random_draws": 0,
+  "generated_policy_responses": 0,
+  "training_updates": 0,
+  "source_sha256": "4e2c488415de366d1d22582190a8244211b08b900116463a9585db1657ee7aa1"
+}

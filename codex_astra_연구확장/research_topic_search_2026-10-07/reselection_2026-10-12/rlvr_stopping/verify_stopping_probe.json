@@ -1,0 +1,142 @@
+{
+  "status": "passed",
+  "checks": 43367,
+  "maximum_absolute_error": 7.105427357601002e-15,
+  "absolute_tolerance": 2e-12,
+  "source_sha256": "393412098121d5aae9ae86cecffed26c6359f8e96313272964e481b64e33dd6b",
+  "input_sha256": {
+    "protocol.json": "9b41cb3006d23bb08ff32b1d88fef774485c5ff9d91b381c3ff78e71ea98323b",
+    "stopping_probe.py": "757878d8c07c47995a4214f7a058af2e22595fd9201bfc6e6bc3caff23f8f4fe",
+    "run_01\\results.json": "ed56f12549343383b052f036f45ea965704b2dc3ebc6f3e126659888df450e2d"
+  },
+  "inputs_unchanged": true,
+  "imports_root_implementation": false,
+  "independent_method": "Raw normalized advantages times LR scores; explicit coin-outcome enumeration; separate binomial check; exact RNG replay with actual suffix-only generation.",
+  "rows_audited": 216,
+  "binary_paths_per_distribution": 256,
+  "monte_carlo_actual_actions": 2823864,
+  "mc_replay": [
+    {
+      "p": 0.05,
+      "q": 0.25,
+      "surviving_groups": 38735,
+      "actual_actions": 554940,
+      "mean_z_score": -1.5458887126723706
+    },
+    {
+      "p": 0.05,
+      "q": 0.75,
+      "surviving_groups": 79775,
+      "actual_actions": 719100,
+      "mean_z_score": -0.03871081134653391
+    },
+    {
+      "p": 0.5,
+      "q": 0.25,
+      "surviving_groups": 90546,
+      "actual_actions": 762184,
+      "mean_z_score": -0.6926859861690808
+    },
+    {
+      "p": 0.5,
+      "q": 0.75,
+      "surviving_groups": 96910,
+      "actual_actions": 787640,
+      "mean_z_score": 1.0185223983609664
+    }
+  ],
+  "counterexample_interpretation_checks": [
+    {
+      "method": "first_mixed_min2",
+      "ddof": 0,
+      "true_reward_gradient_sign": 1,
+      "interpretation": "Target distortion only; abandonment example does not show harm to true reward."
+    },
+    {
+      "method": "first_mixed_min4",
+      "ddof": 0,
+      "true_reward_gradient_sign": 1,
+      "interpretation": "Target distortion only; abandonment example does not show harm to true reward."
+    },
+    {
+      "method": "fixed8_abandon_homogeneous4",
+      "ddof": 0,
+      "true_reward_gradient_sign": -1,
+      "interpretation": "Target distortion only; abandonment example does not show harm to true reward."
+    },
+    {
+      "method": "first_mixed_min2",
+      "ddof": 1,
+      "true_reward_gradient_sign": 1,
+      "interpretation": "Target distortion only; abandonment example does not show harm to true reward."
+    },
+    {
+      "method": "first_mixed_min4",
+      "ddof": 1,
+      "true_reward_gradient_sign": 1,
+      "interpretation": "Target distortion only; abandonment example does not show harm to true reward."
+    },
+    {
+      "method": "fixed8_abandon_homogeneous4",
+      "ddof": 1,
+      "true_reward_gradient_sign": -1,
+      "interpretation": "Target distortion only; abandonment example does not show harm to true reward."
+    }
+  ],
+  "nontrivial_roulette": {
+    "rows": 108,
+    "better_than_fixed8": 28,
+    "best_row": {
+      "p": 0.25,
+      "ddof": 1,
+      "method": "roulette_mixed_q0.5",
+      "mean": 0.35536079826719935,
+      "variance": 0.019196471937498287,
+      "expected_cost": 6.640625,
+      "cost_variance": 0.12747657145994956,
+      "cost_variance_ratio_to_fixed8": 0.9224923955635664,
+      "target_bias": 0.0,
+      "extra_randomization_variance": 0.0019230813825994652,
+      "target_preserving": true,
+      "continuation_mode": "mixed",
+      "continuation": 0.5
+    },
+    "worst_row": {
+      "p": 0.5,
+      "ddof": 0,
+      "method": "roulette_homogeneous_q0.25",
+      "mean": 0.46391398740233325,
+      "variance": 0.06798693729246783,
+      "expected_cost": 7.625,
+      "cost_variance": 0.5184003968550671,
+      "cost_variance_ratio_to_fixed8": 18.337150998371342,
+      "target_bias": 0.0,
+      "extra_randomization_variance": 0.064453125,
+      "target_preserving": true,
+      "continuation_mode": "homogeneous",
+      "continuation": 0.25
+    },
+    "by_mode": {
+      "homogeneous": {
+        "rows": 54,
+        "ratios_below_one": 0,
+        "minimum_ratio": 1.0334355291559352,
+        "maximum_ratio": 18.337150998371342
+      },
+      "mixed": {
+        "rows": 54,
+        "ratios_below_one": 28,
+        "minimum_ratio": 0.9224923955635664,
+        "maximum_ratio": 2.580231991737618
+      }
+    }
+  },
+  "practical_judgment": "Unbiased target preservation passes. Only modest, parameter-dependent variance-times-cost improvement occurs; this is insufficient evidence for a practical LLM-training advantage or a new method.",
+  "limits": [
+    "The minimum ratio is selected across this disclosed diagnostic grid, not a held-out tuning result.",
+    "Variance times expected scalar-action cost concerns repeated independent groups; it does not model tokens, GPU parallelism, optimizer nonlinearity or a strict global cost stopping rule.",
+    "Hard stopping changes the finite-K estimator target. Its smaller variance cannot be compared as an unbiased estimator of that target.",
+    "The abandoned-homogeneous sign example has true reward gradient below zero; it does not prove that abandonment hurts true reward.",
+    "Russian roulette/telescoping and conditional continuation optimization are prior methods. No novelty or LLM performance is certified."
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "date": "2026-10-07",
+  "scope": "Read-only skeptical topic-selection review; not an endorsement that a new method/theorem is already established.",
+  "inspected_files": [
+    "nested_risk/run_directional_certificate.py",
+    "nested_risk/directional_certificate_protocol_01.json",
+    "nested_risk/directional_certificate_run_01/results.json",
+    "nested_risk/directional_certificate_math.py",
+    "nested_risk/directional_certificate_math_results.json"
+  ],
+  "selection_verdict": "Select as a focused three-month research question with an explicit two-week theoretical gate. Do not promote the current confidence-box computation or greedy hypothetical-width allocation as established novelty. The closest new primary source covers a substantial computational component, not the complete sequential paired-observation inference/allocation problem.",
+  "direct_new_prior": [
+    {
+      "title": "Efficient Approximation of Certain and Possible Answers for Ranking and Window Queries over Uncertain Data",
+      "authors": [
+        "Su Feng",
+        "Boris Glavic",
+        "Oliver Kennedy"
+      ],
+      "venue": "PVLDB 16(6):1346–1358, 2023",
+      "urls": [
+        "https://www.vldb.org/pvldb/vol16/p1346-feng.pdf",
+        "https://arxiv.org/abs/2302.08676",
+        "https://github.com/fengsu91/uncert-ranking-availability"
+      ],
+      "inspected": "Primary conference PDF Section 1, Section 7.3 Algorithm 2 and compBounds explanation. Repository link verified in paper, code not executed or fully inspected.",
+      "exact_overlap": "Interval-valued order attributes and separate aggregate attributes; uncertain membership of a fixed-width ranked window; compulsory/possible members; selecting min-k/max-k aggregate bounds; polynomial sweeping algorithms. Treat these as existing components.",
+      "limit": "Uses bounds-preserving approximations for general uncertain database queries, including possible-world correlations and multiplicities. This audit does not establish that its final bounds exactly equal our specialized product-box bottom-k oracle in every instance. It does not establish adaptive noisy paired return/PG sampling, sequential sign-error control, or gradient-contrast sample complexity.",
+      "conclusion": "A strong novelty threat to claiming a new static ranked-aggregate bounding algorithm, not a demonstrated duplicate of the entire proposed statistical problem."
+    },
+    {
+      "title": "Computing Possible and Certain Answers over Order-Incomplete Data",
+      "authors": [
+        "Antoine Amarilli",
+        "Mouhamadou Lamine Ba",
+        "Daniel Deutch",
+        "Pierre Senellart"
+      ],
+      "venue": "2018 arXiv extended manuscript; final journal status not verified here",
+      "urls": [
+        "https://arxiv.org/pdf/1801.06396",
+        "https://arxiv.org/abs/1707.07222"
+      ],
+      "inspected": "Primary extended PDF introduction, Section 3 position-based selection, Section 6 certainty/possibility results.",
+      "overlap": "Partial orders encode unresolved rank; order-aware accumulation and possible/certain aggregate answers can be meaningful without identifying one full ranking.",
+      "limit": "Static database query complexity, not noisy repeated sampling with unknown arm means or confidence/sample-complexity guarantees. Exact value certainty and sign certainty differ, though inequality post-processing is a natural connection."
+    },
+    {
+      "title": "Weighted allocations, their concomitant-based estimators, and asymptotics",
+      "authors": [
+        "Nadezhda Gribkova",
+        "Ricardas Zitikis"
+      ],
+      "venue": "2017 arXiv manuscript; final publication status not verified here",
+      "urls": [
+        "https://arxiv.org/pdf/1710.03305"
+      ],
+      "inspected": "Primary PDF allocation functional, concomitant estimators and Theorem 2.6 asymptotic-normality assumptions.",
+      "overlap": "The statistical object of averaging one quantity after ranking a different quantity is classical, with weighted tail allocation estimators and asymptotics.",
+      "limit": "Observed iid pairs (X,Y) and order statistics of observed Y; finite moments, continuous Y distribution and further smoothness for asymptotic normality. It does not directly resolve latent task means learned by repeated adaptive simulation, nor finite-confidence sign stopping of their ranked secondary means."
+    }
+  ],
+  "code_review": {
+    "confidence": "Known marginal Gaussian proxies and the all-integer-count union bound cover both coordinates, all tasks and stopping; correlation within a pair does not invalidate marginal union bounds.",
+    "exact_oracle": "Closed-tail-face semantics are explicitly documented and checked against exhaustive Fraction calculations. Existing 2,013 checks support implementation correctness, not a novelty claim or stochastic confidence calibration proof.",
+    "allocation": "The current implementation greedily reduces hypothetical total interval width at fixed empirical centers. It is a heuristic; it has no proven near-optimality or general termination/sample bound. Least-sampled fallback is not the same as unconditional forced exploration, so future theoretical analysis must specify its actual sampling rule.",
+    "gaussian_results": {
+      "common_gradient": "Median 3,968 uniform vs 3,840 lookahead; large improvement is against exact-tail identification, not a large adaptive-allocation improvement.",
+      "mixed_ambiguous": "Median 1,440 uniform vs 1,120 lookahead. Demonstrates a modest allocation improvement where tail identification is unnecessary.",
+      "clear_tail": "Median 10,752 uniform vs 5,432 lookahead, but tail-ID-first uses 2,992. Current allocation does not dominate standard boundary-focused sampling.",
+      "dangerous_boundary_and_zero": "No nonprivileged certificates before budget is the appropriate behavior, not a failure of the scientific question.",
+      "oracle": "Known-tail diagnostic shares coordinatewise gradient confidence intervals; it is privileged but not an information-theoretically optimal oracle or universal sample lower bound."
+    }
+  },
+  "strongest_baselines": [
+    {
+      "priority": 1,
+      "name": "Uniform sampling with direct subset-aggregate confidence sequences",
+      "rationale": "Current coordinate boxes can pay unnecessary gradient aggregation cost. At equal n and independent task streams, a known k-task average has standard deviation sigma_g/sqrt(k*n), whereas averaging k coordinate radii scales as sigma_g/sqrt(n). Simultaneous subset/anytime inference adds a complexity penalty and must be accounted for.",
+      "practical_design": "For small N, enumerate candidate k-subsets and construct valid CS for their aggregate directional score using uniform rounds. Combine with mean-order feasibility; use the same delta budget. This avoids claiming an advantage created solely by a loose gradient interval.",
+      "scope": "Fresh samples across task streams; within-task return/score correlation is allowed. Adaptive irregular-count aggregate inference needs separate justification."
+    },
+    {
+      "priority": 2,
+      "name": "Generic alternative-based GLR / Track-and-Stop on small models",
+      "rationale": "Benchmark against the complete sign decision, not exact ranking. Optimize divergence to alternatives that reverse F.",
+      "practical_design": "For Gaussian paired data use the full known 2x2 covariance in each task's Mahalanobis divergence. Enumerate k-subset alternatives at small N or use a checked optimization oracle. Report allocation and solver cost.",
+      "caveat": "The previously derived independent-coordinate rank-plus-gradient projection is invalid with nonzero covariance. Generic formula alone is established; extracting an efficient special oracle may be a contribution."
+    },
+    {
+      "priority": 3,
+      "name": "Fixed pilot allocation and scalar one-sided stopping",
+      "rationale": "Test whether online lookahead is needed beyond a sensible allocation estimated from a separate pilot. Pilot task ranking and score noise must be included in total cost.",
+      "practical_design": "Allocate by estimated score variance/decision-sensitive boundary alternatives, then use a valid fixed-schedule functional test. For positive-only certification, compare minimizing distance to zero of the lower bound with current two-sided width reduction."
+    }
+  ],
+  "minimum_paper_scope": {
+    "estimand": "Fixed finite task pool, fixed policy and independently chosen direction; lower-tail mean directional derivative. State explicitly whether ties are excluded or the nonsmooth minimum-over-active-tails derivative is used.",
+    "statistical_model": "Initially bounded paired (return, unbiased directional score) observations from resettable finite-horizon tasks; optional known-covariance Gaussian model for a sharp lower-bound/oracle analysis.",
+    "contribution_to_prove": "An instance-dependent characterization showing when rank ambiguity is harmless and when it necessarily costs inverse-square rank-gap samples, plus an implementable allocation with a bound tied to sign-changing tail alternatives rather than exact-tail identification.",
+    "contribution_not_enough": "A generic confidence inversion theorem, a restatement of standard characteristic time, the endpoint-sweep box oracle alone, or synthetic all-positive g examples.",
+    "acceptable_first_theoretical_milestone": "A nontrivial explicit bound or near-optimal special-case theorem for mixed-sign gradients, several simultaneous ambiguous boundary tasks, and noisy g, supported by a lower-bound family. A full general instance-optimal theorem need not be promised before its computational difficulty is understood.",
+    "empirical_package": "All favorable and adverse synthetic families; bounded MDP trajectories with an exact derivative reference; then at least one realistic resettable RL task family using independently proposed directions. Measure paired rollouts, wall time, abstention and wrong-sign frequency, including pilot and score-variance estimation costs.",
+    "limitation": "Positive derivative is local. Do not call this a finite-step safe policy improvement algorithm unless a separate curvature/step or direct before-after value argument is established."
+  },
+  "two_week_gate": {
+    "continue_if": "A problem-specific theorem or convincing proof outline survives the static-query and generic-pure-exploration overlaps, and the method has meaningful rollout savings over aggregate-functional and generic-allocation baselines under real directional-score noise.",
+    "reframe_or_stop_if": "Only the already-established static oracle plus generic CI validity remains, or apparent gains disappear after aggregate-score inference / a fixed pilot allocation, or real PG noise makes certification more costly than evaluating/training the proposed update.",
+    "decision_language": "A selected research direction with a defined contribution to prove, not a publish-ready method or confirmed novelty."
+  },
+  "search_limit": "Targeted searches for derivatives of ordered means, bandit concomitants, sequential induced order statistics and uncertain ranked aggregates found the component overlaps above. No confirmed exact duplicate of the complete sequential paired-observation sign-certification problem was identified; absence in this bounded search is not proof of novelty."
+}

@@ -1,0 +1,18 @@
+{
+  "date": "2026-10-12",
+  "role": "Small negative-control/strong-baseline audit, not a new algorithm or paper result",
+  "frozen_before_samples": true,
+  "seed": 261012901,
+  "samples_per_epsilon": 200000,
+  "epsilons": [0.1, 0.03, 0.01, 0.003],
+  "bandit": "A_p(U)=1{U<p}, R=A+Z, Z uniform[-.1,.1]. Old p=.5, candidate p=.5+epsilon. True gain epsilon. Return range[-.1,1.1].",
+  "methods": ["independent_current_candidate", "common_random_numbers", "existing_delta_IPS_with_fixed_baseline"],
+  "data_access": "Independent comparison uses different U/Z for current/candidate. CRN deliberately shares both action and reward exogenous randomness. Delta-IPS uses only the current logged trajectory, known policy propensities, fixed reward baseline .5, and full support. These are distinct access models, not interchangeable methods with identical new-data access.",
+  "same_logged_prefix": "Current return is shared for bookkeeping across comparisons; actual unique generation is three one-step trajectories per sample (old, independent new, CRN new). Logical costs per comparison are 2,2,1 respectively.",
+  "analytics": "Variances are .5-epsilon^2+2/300, epsilon*(1-epsilon), and epsilon^2/75 respectively. No policy fitting or hyperparameter selection.",
+  "fixed_time_empirical_bernstein": "Maurer-Pontil2009 Theorem4 applied twice at delta/2, radius=sqrt(2*s2*log(4/delta)/n)+7*range*log(4/delta)/(3*(n-1)); delta=.05. This diagnostic does not claim simultaneous coverage across epsilon/method choices.",
+  "negative_crn": "Native same-U mapping Rold=.25U, Rnew=.02+.25(1-U), independent counterpart uses different uniforms. True gain .02, CRN variance exactly twice independent. n200000.",
+  "adaptive_reuse_counterexample": "Exact Binomial calculation:64 fixed null candidates with independent n256 Bernoulli(.5) logs, choose largest empiricalmean, apply selected candidate's pointwise two-sided Hoeffding .05 bound. No Monte Carlo needed; contrast policy-selection family correction.",
+  "robust_tail_counterexample": "Two four-task worlds share exactly the same policy increments, but have opposite bottom2 risk gain; demonstrates that taskwise paired increments alone do not determine robust gain when tail identities change.",
+  "scope": "A variance reduction by CRN, delta-IPS or empirical Bernstein is established methodology. No old experiment source is imported or modified. CPU only; no learning or broad grid. An interesting residual structural question would still require new prior comparison and proof before topic selection."
+}

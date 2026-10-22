@@ -1,0 +1,67 @@
+{
+  "started_utc": "2026-10-12T08:34:00.118817+00:00",
+  "source_hashes": {
+    "model.py": "6abb1a7114afd4eee25c8f5c58de57cb5e7198407959ef8b12dd401b48aea337",
+    "sampler.py": "2909638cee0acaaedc0877cb8fb77f18100b66eb7f6ffde403f2698b208f848d",
+    "reference.py": "8717f2cda1a06b43e25bc9d3b646595ca911ea0c236b24fc010e1fa308c9069c",
+    "risk.py": "d61ca54f1fb3298a917547dbb68a9e843e92298f38c662e444b8ba1239a3c74b",
+    "confidence.py": "460c119dc323069e3378784c56082e89dfe8c313d1a23dff7b6222016926923d",
+    "methods.py": "d8044c7c649a4c8171b462f31e8f9ef54edbd8141520c0bc37e3c87b6c4a2e50",
+    "evaluation.py": "045a3bbb61efc5b9559404f29fcc316fd14534dd555ff6f3cbde105b2c650250",
+    "run_stage1.py": "b3d21ddb7ac7c205436fb507aceaaf2f09f7088883e3288795f4e8e0d69c95b9",
+    "alternatives.py": "3b240870ced57a38d149f93172b4f4a09a96fea581e6ed43c3a034e6a96bfc01",
+    "schedule_confidence.py": "c3b1ac5943814c47b5f721171888688e5b289222405cedb446854421ecaa968e",
+    "allocation_stage2.py": "7be362392e3f8e9b105678f16ae3c6090cba6a97b9d053e034799b6be4cf534c",
+    "stage2_evaluation.py": "a1d6c7d2727a91bdff660e0c4bbc2f0bde5928ba7ee6bad2f17156d752fc8117",
+    "run_stage2.py": "d0caea8092ec793c340668c4a58bd8d551937055615b2e88bc3599297f7d79c4",
+    "protocol_stage2_confirmation_2026-10-12.json": "34b7c0db0a9965a6cb033b6650686e0aa5ac3d5faac61c8727516be7ae5385c1"
+  },
+  "protocol": {
+    "date": "2026-10-12",
+    "stage": "Stage2 independent-seed confirmation of frozen development methods; no hyperparameter changes",
+    "frozen_before_sampling": true,
+    "conditions": [
+      "positive_boundary",
+      "conflicting_boundary"
+    ],
+    "epsilons": [
+      0.03,
+      0.01,
+      0.003
+    ],
+    "tasks": 4,
+    "tail_count": 2,
+    "seeds": 64,
+    "seed_base": 261012101,
+    "methods": [
+      "uniform_functional",
+      "lookahead_functional",
+      "tail_identification_first",
+      "oracle_tail_known",
+      "uniform_subset_sum",
+      "portfolio_independent",
+      "block_functional",
+      "uniform_pilot_schedule",
+      "gaussian_pilot_schedule"
+    ],
+    "initial_samples_per_task": 256,
+    "maximum_batch": 1024,
+    "max_total_samples": 1000000,
+    "delta": 0.05,
+    "portfolio_quantum": 4096,
+    "block_budget": 4096,
+    "allocation_floor": 0.0625,
+    "allocation_iterations": 8,
+    "workers": 4,
+    "confirmation_scope": "64newseed identifiers not used in32original or8development runs. Same6constructed conditions and frozen9methods. Environment-family generalization is not established.",
+    "comparison": "Primary allocation comparison gaussian_pilot_schedule vs uniform_pilot_schedule at identical pilot cost,fresh-score exclusion,checkpoint schedule type,confidence construction anddelta. Restricted mean includes allcensoredarms; rates and uppercost tails must accompany means. Separate old-vs-newuniform comparison is inference-design difference,not allocation gain.",
+    "block": "Same15group width prediction and sqrt(total cost)forced exploration candidate as development. Does not isolate which combined change fixes starvation.",
+    "fixed_pilot": "Pilot256/task. Full deterministic count schedule selected frompilot only,includingfinalpartial. Pooledmeanfamilydelta/2. Freshscore-subset/roundfamilydelta/2 with V=sum(L_i^2/n_i)/k^2 and sqrt(.5*V*log(2*C*pi^2*m^2/(3delta))). No fresh-data-adaptive weights.",
+    "gaussian_allocation": "Same diagonal range surrogate and verified closed Gaussian projection, floor.0625,approxFrank-Wolfe8iterations,bestvisited allocation,fallback. Gaussian mathematics is allocation-only forMDP; no GLR stopping or trueMDPKL claim.",
+    "expected_scope": "Validate localized gains and failures identified indevelopment. Clear-gap gain is not evidence of an allocation benefit from skippingtailID. No new algorithm novelty or real-policy-learning claim.",
+    "primary_endpoints": "Pairedrestrictedmean costratio and bootstrap95%interval,certificatecounts,censoring,P90cost,tailIDever,wrongsign/observedCIviolations,source/datahashpreservation.",
+    "limitations": "Fixedtheta0/direction,finiteN4/k2,constructedH4,all6true initialderivativespositive. 64seeds test randomsampling stability; no simultaneous95%familywise guarantee acrosscases/methods; no taskpopulation or finite-step guarantee."
+  },
+  "numpy": "2.2.6",
+  "python": "3.10.21 | packaged by conda-forge | (main, Aug 21 2026, 22:38:44) [MSC v.1944 64 bit (AMD64)]"
+}

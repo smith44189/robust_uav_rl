@@ -1,0 +1,158 @@
+--- C:\Minsuk\robust_uav_rl\research_review_2026-09-09\phase6_followup\before\train_phase2.py
++++ C:\Minsuk\robust_uav_rl\experiments\phase6_fourarm_full_s1_20260911\source\robust_uav_rl\train_phase2.py
+@@ -43,6 +43,8 @@
+ from robust_uav_rl.envs import JammingDroneEnv, CornerSpoofer, RandomSpoofer, SlowDriftSpoofer
+ from robust_uav_rl.algos import RDDPGAsym
+ from robust_uav_rl.utils.logger import Logger
++from robust_uav_rl.training_dr import episode_spoofer
++from robust_uav_rl.utils.run_manifest import write_run_manifest
+ 
+ 
+ # ------------------------------------------------------------------ #
+@@ -434,6 +436,7 @@
+     # 일반화가 아니라 암기를 재는 셈이 된다).
+     env.reset(seed=args.seed)
+     env_eval.reset(seed=args.seed + 10_000)
++    write_run_manifest(run_dir, args, env)
+ 
+     # --- 차원 정보 ---
+     state_dim = env.observation_space.shape[0]  # 진짜 x 스택 52 (= 13차원 × 4프레임)
+@@ -468,6 +471,8 @@
+     agent = RDDPGAsym(
+         state_dim=state_dim,
+         obs_dim=obs_dim,
++        buffer_size=args.buffer_size,
++        device=args.device,
+         user_dim=user_dim,
+         adv_dim=adv_dim,
+         user_max_action=1.0,       # 정규화된 행동 범위
+@@ -491,6 +496,11 @@
+         dt=env._ctrl_dt,
+         mu_box=mu_box,
+         actor_delay=args.actor_delay,  # 크리틱 워밍업 (warm-start 보호)
++        lr_actor=args.lr_actor,
++        policy_freq=args.policy_freq,
++        actor_anchor_coef=args.actor_anchor_coef,
++        actor_grad_clip=args.actor_grad_clip,
++        actor_residual_scale=args.actor_residual_scale,
+         gamma=args.gamma,          # 할인율 (기본 0.99 = RDDPGAsym 기본값과 동일)
+         lr_adv=args.lr_adv,        # 적대자 감속(two-timescale) — 아래 인자 설명 참조
+     )
+@@ -506,6 +516,12 @@
+         #   프레임 단위로 0 채워 확장할 때 필요하다 (프레임 수는 형상만으로
+         #   유일하게 정해지지 않는다).
+         agent.warmstart_user(args.warmstart, n_frames=env._n_frames)
++        if args.warmstart_critic:
++            agent.warmstart_critic(args.warmstart_critic)
++
++    # Candidate zero: preserves the exact common actor before any critic gradient.
++    # Validation may select this if fine-tuning only damages nominal flight.
++    agent.save(os.path.join(ckpt_dir, "rddpg_asym_init.pt"))
+ 
+     # ---- 워밍업: 버퍼 채우기 ---------------------------------------- #
+     # 학습 초반 버퍼가 비어 있으면 배치를 못 만들므로, 먼저 경험을 쌓는다.
+@@ -527,7 +543,8 @@
+             u = agent.select_user_action(obs, add_noise=True)
+         else:
+             u = np.random.uniform(-1.0, 1.0, user_dim).astype(np.float32)
+-        mu_req = np.random.uniform(-adv_max, adv_max).astype(np.float32)
++        mu_req = (np.zeros(3, dtype=np.float32) if args.warmup_attack == "none" else
++                  np.random.uniform(-adv_max, adv_max).astype(np.float32))
+         next_state, next_obs, cost, term, trunc, info = env.step(u, mu_req)
+         adv_a = np.array(info["mu_dot" if args.adv_action_mode == "velocity" else "mu"],
+                          dtype=np.float32)
+@@ -600,25 +617,9 @@
+         #   최악/최선 비가 RDDPG 3.6배 vs TD3 1.4배였다.
+         #   ★시작점만 흔드는 것으로는 부족하다 — 적대자가 1.7초면 자기 선호 방향으로
+         #   되돌아가므로 20초 에피소드의 8%만 노출된다. 에피소드 전체를 바꿔야 한다.
+-        dr_ep = (args.dr_corner_prob > 0.0
+-                 and np.random.rand() < args.dr_corner_prob)
+-        if dr_ep:
+-            # ★방향을 어떻게 뽑는가 — 임의성 비판의 핵심 (2026-09-01)
+-            #   "8개 모서리" 는 상자가 정육면체라 생긴 인공물이고, 평가도 모서리로
+-            #   하면 학습과 평가가 같은 방향을 써서 순환이 된다.
+-            #   실측(step1_corner): 모서리로 학습한 정책을 모서리로 평가하면
+-            #   TD3 대비 4.1배 우세인데, 구면 균등으로 평가하면 1.26배로 준다.
+-            #   → 학습도 평가도 **구면 균등**으로 바꿔 순환을 끊는다.
+-            #   (지속 기만은 축별 clip 때문에 어차피 꼭짓점으로 수렴하지만,
+-            #    도달 경로가 달라 정책이 보는 분포가 달라진다.)
+-            if args.dr_uniform:
+-                dr_spoofer = SlowDriftSpoofer(
+-                    mu_max_xy=env._mu_max_xy, mu_max_z=env._mu_max_z,
+-                    drift_rate=env._pull_rate, ctrl_freq=int(env.CTRL_FREQ))
+-            else:
+-                dr_spoofer = CornerSpoofer(mu_max_xy=env._mu_max_xy,
+-                                           mu_max_z=env._mu_max_z)
+-            dr_spoofer.reset()
++        dr_spoofer = episode_spoofer(
++            env, args.seed, ep, args.dr_corner_prob, args.dr_uniform)
++        dr_ep = dr_spoofer is not None
+ 
+         # --- 한 에피소드 진행 ---
+         while not done:
+@@ -648,6 +649,11 @@
+             agent.store(state, obs, u, mu_exec, cost,
+                         next_state, next_obs, float(term), adv_mu_prev=mu_pv)
+             step_metrics = agent.train()
++            if not all(np.isfinite(v) for v in step_metrics.values()):
++                raise FloatingPointError(f"Non-finite training metrics at update {agent._total_it}")
++            if agent._total_it >= next_save:
++                agent.save(os.path.join(ckpt_dir, f"rddpg_asym_s{next_save//1000}k.pt"))
++                next_save += args.save_freq
+ 
+             # 적대자 왜곡 크기 ‖μ‖ 추이 기록 (검증 기준 4: clip 경계에 붙박이면
+             # cost 부호/η 문제 신호, 0에 붙박이면 η 과대 신호. 전략적으로 변해야 정상).
+@@ -660,11 +666,18 @@
+             #   실험 자체에는 영향이 없다.
+             step_metrics["mu_abs_norm"] = float(
+                 np.linalg.norm(np.asarray(info["mu"], dtype=np.float64)))
++            step_metrics.update(c_user=float(env._last_c_user), c_game=float(cost),
++                                dr_episode=float(dr_ep),
++                                mu_request_norm=float(np.linalg.norm(mu)),
++                                mu_executed_rate_norm=float(np.linalg.norm(info["mu_dot"])),
++                                z_box_hit=float(abs(info["mu"][2]) >= env._mu_max_z - 1e-5))
+             logger.step(step_metrics)
+ 
+             ep_cost += cost
+             n_steps += 1
+             state, obs = next_state, next_obs
++            if args.max_steps is not None and agent._total_it >= args.max_steps:
++                break
+ 
+         extra = {}   # 이 에피소드의 추가 기록(평가 지표 등)
+ 
+@@ -718,6 +731,10 @@
+ if __name__ == "__main__":
+     # 커맨드라인 인자 정의 (모든 하이퍼파라미터를 실행 시 조절 가능).
+     p = argparse.ArgumentParser()
++    p.add_argument("--buffer_size", type=int, default=1_000_000)
++    p.add_argument("--warmup_attack", default="random", choices=["random", "none"],
++                   help="Use none for a common clean warmup across the matched ablations")
++    p.add_argument("--device", default="auto", choices=["auto", "cpu", "cuda"])
+     p.add_argument("--critic",        default="both", choices=["obs", "true", "both"],
+                    help="크리틱 입력 (3단 ablation): obs=(a) 대칭 baseline / "
+                         "true=(b) state-only 비대칭(biased baseline) / "
+@@ -836,6 +853,8 @@
+     p.add_argument("--warmstart",     default=None,
+                    help="Phase 1 RDDPG 체크포인트 경로 — 사용자 액터만 가져와 "
+                         "초기화 (from-scratch hover 습득 실패 대책)")
++    p.add_argument("--warmstart_critic", default=None,
++                   help="clean checkpoint의 critic도 이식. 새 적대자 입력 열은 0으로 확장")
+     p.add_argument("--actor_delay",   type=int, default=20000,
+                    help="크리틱 워밍업: 처음 N 그래디언트 스텝은 크리틱만 학습 "
+                         "(무작위 초기화 크리틱이 warm-start 액터를 파괴하는 것 "
+@@ -960,4 +979,14 @@
+                         "느리게(예: 2.5e-5) 두는 two-timescale 감속이 안정화 수단 "
+                         "— 적대자가 천천히 강해져 사용자가 따라갈 시간을 확보. "
+                         "★ ablation 공정성: (a)/(b)/(c)에 반드시 같은 값 사용")
++    p.add_argument("--lr_actor", type=float, default=1e-4,
++                   help="사용자 actor 학습률. 모든 대조군에 동일하게 적용")
++    p.add_argument("--policy_freq", type=int, default=2,
++                   help="actor/target 갱신 간격. 기본 2는 기존 동작")
++    p.add_argument("--actor_anchor_coef", type=float, default=0.0,
++                   help="warm-start 초기 정책 행동에 대한 MSE 고정 항 계수. 0=끔")
++    p.add_argument("--actor_grad_clip", type=float, default=0.0,
++                   help="사용자 actor gradient global-norm clip. 0=끔")
++    p.add_argument("--actor_residual_scale", type=float, default=1.0,
++                   help="초기 정책에서 허용할 residual 행동 비율 [0,1]. 1=기존 동작")
+     main(p.parse_args())

@@ -1,0 +1,89 @@
+{
+  "date": "2026-10-12",
+  "auditor": "independent experimental design review",
+  "timing": "Written after the stage1 stopping probe and before stage2 producer outputs were supplied to this auditor. This is a skeptical design audit, not a preregistered claim of improvement.",
+  "scope": "Binary one-action prompt model and exact finite-group update calculations; no language model, tokenizer, PPO clipping, KL regularization or repeated use of stale rollout groups.",
+  "primary_question": "Does preserving the expected finite-K GRPO update have a measurable optimization or reward benefit that survives strong cheaper fixed-group and RLOO alternatives, once all rollout costs are included?",
+  "scientific_status": "Open screen. Target preservation alone is not a reason to retain K=8, and generic roulette is known methodology rather than a novelty claim.",
+  "must_preserve_target_distinctions": [
+    {
+      "family": "fixed-K unclipped standardized binary group update",
+      "single_group": "a*h_K(S), h_K(S)=sqrt((S/K)*(1-S/K))*sqrt((K-ddof)/K)",
+      "expectation": "a*H_K(p), H_K(p)=E_Binomial(K,p)[h_K(S)]",
+      "meaning": "The expected fixed-K GRPO update at the current policy. Changing K or ddof changes the prompt weighting. This is generally not the mean-reward policy gradient."
+    },
+    {
+      "family": "RLOO without group standard-deviation normalization",
+      "single_group": "a*S*(n-S)/(n*(n-1)), n>=2",
+      "expectation": "a*p*(1-p)",
+      "variance": "a^2*(v*(1-4*v)/n + 2*v^2/(n*(n-1))), v=p*(1-p)",
+      "derivation": "The estimator equals the order-2 U-statistic with kernel (a/2)*(R_i-R_j)^2. It is the unbiased true mean-reward gradient in this toy model.",
+      "meaning": "Evaluate RLOO MSE against its own policy-gradient target. Compare actual reward after updates across families. Do not claim RLOO is a biased or inferior estimator merely because it differs from H_8."
+    },
+    {
+      "family": "roulette continuation correction",
+      "single_group": "Z=h_m(C)+I/q_C*(h_8(S)-h_m(C)) with the coin drawn before suffix generation",
+      "expectation": "H_8(p) for every prefix-measurable q_C>0",
+      "meaning": "Unbiasedness concerns the mean update, not Adam updates, finite-step reward changes, prompt scheduling, a stopped batch mean, or the distribution of optimizer trajectories."
+    }
+  ],
+  "strong_comparators": [
+    "Fixed groups n=2,4,8,16 with all-same groups retained as zero updates and fully charged",
+    "RLOO for n=2,4,8,16, with identical prompt attempt distribution and no zero-reward group filtering",
+    "All predeclared hard stopping and generic roulette settings, not only the best observed one",
+    "Count-conditioned true-p oracle continuation probabilities, restricted to the stated roulette family and marked privileged",
+    "For learning, matched total sampled binary actions and equal prompt sampling law; paired initial parameters/seeds or exact expectation references"
+  ],
+  "cost_accounting": {
+    "unit": "One executed Bernoulli action/reward sample; constant proxy length=1. Calling this real LLM token or wall-clock savings is invalid.",
+    "include": ["Pilot/prefix observations", "Every generated suffix", "Abandoned or all-same groups", "All prompts attempted before any data-dependent filtering", "Any allocation or continuation-estimation samples"],
+    "equal_cost_options": "A fixed update-count experiment must report its unequal sample cost. A fixed total sample-budget experiment must state whether the last group is completed, dropped, or charged as overshoot. Dropping/normalizing groups based on a data-dependent stopping total can alter the target.",
+    "cost_variance": "E[cost]*Var(Z) is an asymptotic independent-group efficiency diagnostic. It is not the exact fixed-budget MSE, finite-step utility, or optimizer performance. Prompt-mixture variance must include between-prompt mean variation."
+  },
+  "oracle_continuation_audit": {
+    "input": "Only known analytical p and prefix success count, never realized suffix outcomes or optimizer test returns.",
+    "conditional_second_moment": "d_c=E[(h_8-h_m)^2 | prefix count c]",
+    "formula": "Var(Z)=Var(h_8)+sum_c P(C=c)*(1/q_c-1)*d_c; E[cost]=m+(8-m)*sum_c P(C=c)*q_c.",
+    "fixed_cost_frontier": "For a given continuation mass, minimize sum_c P(C=c)*d_c/q_c under the linear cost constraint and 0<q_c<=1. Check the clipped square-root solution or an independent constrained optimizer; report numerical residuals and endpoint cases.",
+    "not_an_unrestricted_oracle": "Knowing true p would also allow computing H_8(p) analytically with zero Monte Carlo variance. The oracle q therefore measures limits of this chosen randomized estimator family, not optimal estimation over all algorithms.",
+    "learning_scope": "Recomputing oracle q from current true p during training is privileged throughout and must stay separately labeled. A practical q learned from data incurs additional cost and uncertainty."
+  },
+  "optimizer_and_learning_audit": [
+    "SGD: E[theta+eta*Z] depends only on E[Z], but E[J(theta+eta*Z)] depends on the entire update distribution. Report both.",
+    "Adam: even its first bias-corrected scalar step is eta*Z/(abs(Z)+epsilon). Equal E[Z] does not imply equal expected parameter step. Freeze beta1, beta2, epsilon, learning-rate schedule and clipping before outcomes.",
+    "One positive-slope prompt is a weak learning test: many estimators induce the same sign step, and deterministic sign ascent can be near-trivial. Include shared-parameter prompts with opposing slopes.",
+    "Shared opposing prompts require preserving their fixed attempt distribution. Per-prompt normalization, accepted-group resampling and sampling until a mixed group change the objective unless explicitly weighted.",
+    "Do not label a constructed sign-reversal pair as a held-out typical task. Retain symmetric and nonconflicting controls and all planned probability points.",
+    "Report learning against true expected reward, and report the finite-K surrogate separately. No method should be selected only by a target-MSE figure for a target that itself has no observed utility.",
+    "Use common initial conditions and paired randomness when valid, but retain actual generation costs. Do not call padded/unexecuted suffixes sampled episodes."
+  ],
+  "binary_potential_diagnostic": {
+    "definition": "H_K(p) is a polynomial with zeros at p=0 and p=1; hence H_K(p)/(p*(1-p)) is a polynomial. Define F_K(p) by integrating this quotient.",
+    "identity": "For p_i(theta)=sigmoid(b_i+a_i*theta), d/dtheta sum_i w_i F_K(p_i(theta))=sum_i w_i*a_i*H_K(p_i(theta)).",
+    "use": "An exact diagnostic for what fixed-K mean updates optimize in this restricted binary model; compare it with J(theta)=sum_i w_i*p_i(theta).",
+    "limitation": "Not asserted to be a general clipped/KL-regularized/token-level GRPO objective or a new theorem."
+  },
+  "decision_gates": [
+    "Close the method candidate if cheaper fixed n=2 or n=4, or RLOO, achieves equal or better true-reward learning under the same full sample budget and reasonable optimizer controls.",
+    "Close the claimed efficiency mechanism if only true-p oracle q helps or if the gain disappears after counting continuation-estimation cost.",
+    "If H_8 preservation improves its own surrogate while hurting J, describe a change of objective rather than improved policy-gradient accuracy.",
+    "A positive binary result remains a mechanism check. No LLM or GPU training budget is justified until overlap with current adaptive-group RLVR methods and a realistic variable-length cost model is addressed."
+  ],
+  "completed_reference_sanity": {
+    "rloo_moments": "Independent Binomial count sums against U-statistic first/second moments",
+    "group_sizes": [2, 4, 8, 16],
+    "probabilities": [0.01, 0.05, 0.1, 0.25, 0.5, 0.75, 0.9, 0.95, 0.99],
+    "slopes": [-2.0, -1.0, 0.5, 1.0, 3.0],
+    "checks": 360,
+    "maximum_absolute_error": 1.1102230246251565e-16,
+    "producer_implementation_imported": false
+  },
+  "verification_plan_when_producer_ready": [
+    "Independently enumerate Binomial prefix/suffix counts and conditional moments without importing producer formulas as the reference",
+    "Verify RLOO first/second moments using the U-statistic formula and brute count sums",
+    "Check fixed-cost oracle feasibility/KKT conditions and q=1 reduction to fixed8",
+    "Reconstruct shared-prompt mean, total variance and exact SGD/Adam first-step distributions",
+    "Replay selected learning seeds with independent update arithmetic and compare all cost/curve summaries",
+    "Verify source/protocol hashes and that all predeclared settings, controls and failed runs are retained"
+  ]
+}

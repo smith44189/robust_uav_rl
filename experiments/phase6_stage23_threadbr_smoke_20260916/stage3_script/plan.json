@@ -1,0 +1,85 @@
+{
+  "env": {
+    "randomize_target": true,
+    "target_xy_range": 6.0,
+    "target_z_range": [
+      1.0,
+      3.0
+    ],
+    "fail_radius": 14.0,
+    "episode_len_sec": 20.0,
+    "zeta": 28000.0,
+    "eta": 2.0,
+    "mu_max_xy": 1.0,
+    "mu_max_z": 0.3,
+    "pull_rate": 1.0,
+    "adv_action_mode": "velocity"
+  },
+  "candidates": [
+    {
+      "id": "d00_v0",
+      "direction_name": "E",
+      "direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "rate": 0.05
+    },
+    {
+      "id": "d17_v5",
+      "direction_name": "corner_-1_-1_-1",
+      "direction": [
+        -0.6917144638660746,
+        -0.6917144638660746,
+        -0.20751433915982237
+      ],
+      "rate": 1.0
+    }
+  ],
+  "policies": [
+    {
+      "id": "clean_sq_s1",
+      "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\clean_sq_s1\\checkpoints\\td3_s2000k.pt",
+      "checkpoint_sha256": "aabb2ad4445be8e79fe9512074dbfd99f6194d4b3e475b0b3c0d12a881febc5a",
+      "arm": "clean_sq",
+      "seed": 1
+    },
+    {
+      "id": "dr30_sq_s1",
+      "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\dr30_sq_s1\\checkpoints\\td3_s2000k.pt",
+      "checkpoint_sha256": "2fde532215ae7575d0047bf94a0fde183c48111dbbe5ba70e88eb81f9c84bfb5",
+      "arm": "dr30_sq",
+      "seed": 1
+    },
+    {
+      "id": "dr100_sq_s1",
+      "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_dr100_s1s2_20260915\\runs\\dr100_sq_s1\\checkpoints\\td3_s2000k.pt",
+      "checkpoint_sha256": "3c952148dd15f8d2fb1f95eed75001d8ed46ea0d982106c91ec846dbeecc913b",
+      "arm": "dr100_sq",
+      "seed": 1
+    },
+    {
+      "id": "rarl30_s1",
+      "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\rarl30_s1\\checkpoints\\rddpg_asym_final.pt",
+      "checkpoint_sha256": "30bcf1d9f9f6c2479c78df792473e0e0705f9c4394796ce9802561e369c97e67",
+      "arm": "rarl30",
+      "seed": 1
+    },
+    {
+      "id": "rddpg30_s1",
+      "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\rddpg30_s1\\checkpoints\\rddpg_asym_final.pt",
+      "checkpoint_sha256": "f43d6fc8fce87176342b89f1b237d8163041ab02b0364af119df950a08b94b59",
+      "arm": "rddpg30",
+      "seed": 1
+    }
+  ],
+  "validation_seeds": [
+    10300000,
+    10300001
+  ],
+  "test_seeds": [
+    10400000,
+    10400001
+  ]
+}

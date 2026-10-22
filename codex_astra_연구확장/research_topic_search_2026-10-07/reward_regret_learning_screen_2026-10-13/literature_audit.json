@@ -1,0 +1,235 @@
+{
+  "audit_date": "2026-10-13",
+  "purpose": "Endpoint robust-value-regret policy selection under unknown tabular transitions: primary-source overlap and limits of shared-reference contrast allocation.",
+  "status": "No research topic selected. Generic shared-model plug-in, direct policy comparisons, and adaptive transition-row allocation are established principles. A problem-specific theorem or computational contribution remains unproved.",
+  "reading_scope": "Primary full-text sections/theorems listed below were inspected; not a claim of exhaustive literature coverage or complete proof verification.",
+  "current_experiment_scope_from_root": {
+    "model": "Three next-state outcomes per transition row (two free parameters), finite menu of 125 stationary policies, unknown reference occupancy q induced by the same unknown P.",
+    "access": "Generative state-action row sampling.",
+    "methods": [
+      "uniform",
+      "model-variance allocation",
+      "value-sensitive finite-difference variance",
+      "decision-sensitive finite-difference contrast with gap + 0.01"
+    ],
+    "protection": "20% uniform exploration.",
+    "guarantee": "Fixed-budget heuristic comparison; no valid confidence certificate or fixed-confidence stopping guarantee is presently claimed."
+  },
+  "primary_sources": [
+    {
+      "id": "correlated_proxy_2026",
+      "title": "Robust Optimization for Mitigating Reward Hacking with Correlated Proxies",
+      "authors": [
+        "Zixuan Liu",
+        "Xiaolin Sun",
+        "Zizhan Zheng"
+      ],
+      "publication": "ICLR 2026; arXiv first submitted 2026-04-13.",
+      "urls": [
+        "https://arxiv.org/abs/2604.12086",
+        "https://arxiv.org/html/2604.12086",
+        "https://www.cs.tulane.edu/~zzheng3/publication/reward_hacking_iclr26.pdf"
+      ],
+      "inspected": [
+        "Section 3.3",
+        "Appendix I",
+        "occupancy-ratio assumptions and convergence discussion"
+      ],
+      "exact_overlap": "Appendix I already defines J_r(pi)=min_R J(pi,R), Reg(pi,r)=max_pi* J_r(pi*)-J_r(pi), and proposes minimax regret over uncertain r. It explicitly identifies occupancy estimation as an obstacle. Section 3.3 estimates current/reference occupancy ratios with a discriminator.",
+      "distinction": "The present endpoint reduction concerns this robust-value regret, not regret evaluated against one common realized reward. Unknown-transition finite-menu sampling and contrast allocation are additional restrictions, not a new minimax-regret objective.",
+      "unsupported_claims_to_avoid": [
+        "first uncertainty-in-correlation regret objective",
+        "first identification of occupancy estimation as the bottleneck",
+        "occupancy estimation is absent from the source"
+      ]
+    },
+    {
+      "id": "perp_2024",
+      "title": "Sample Complexity Reduction via Policy Difference Estimation in Tabular Reinforcement Learning",
+      "authors": [
+        "Adhyyan Narang",
+        "Andrew Wagenmaker",
+        "Lillian J. Ratliff",
+        "Kevin Jamieson"
+      ],
+      "publication": "NeurIPS 2024; arXiv v1 2024-06-11.",
+      "urls": [
+        "https://proceedings.neurips.cc/paper_files/paper/2024/hash/28795419a644f41ede3fa058b13fc622-Abstract-Conference.html",
+        "https://papers.nips.cc/paper_files/paper/2024/file/28795419a644f41ede3fa058b13fc622-Paper-Conference.pdf",
+        "https://arxiv.org/html/2406.06856"
+      ],
+      "inspected": [
+        "Conference paper Sections 3, 4.1, 4.2, 5",
+        "Theorem 1",
+        "Lemma 1",
+        "Equations 4.1 and 4.4"
+      ],
+      "assumptions": "Episodic finite-horizon tabular MDP; unknown stage-dependent transitions/reward distributions in [0,1]; finite policy collection; online exploratory episodes from a fixed start.",
+      "theorem_scope": "Theorem 1 gives 1-2delta policy-identification success. Its bound combines policy-occupancy-difference design cost, reference-estimation cost max_pi H U(pi,pi*)/max(epsilon^2,Delta(pi)^2) times a logarithm, and C_poly/max(epsilon^(5/3),Delta_min^(5/3)). U is the reference-occupancy expectation of squared Q-action differences.",
+      "direct_overlap": "PERP directly estimates differences relative to a reference policy and allocates exploration accordingly. Lemma 1 shows occupancy differences alone need not capture transition-learning cost: bounded difference-design complexity can coexist with an Omega(epsilon^-1 log(1/delta)) requirement.",
+      "limitation": "Expected cumulative reward, not the current nonlinear occupancy-ratio regret; online episodic access differs from row-generative sampling. No direct transfer of its rates is claimed.",
+      "severity": "Strongest direct prior against generic shared-reference cancellation novelty."
+    },
+    {
+      "id": "klb_ts_2021",
+      "title": "Adaptive Sampling for Best Policy Identification in Markov Decision Processes",
+      "authors": [
+        "Aymen Al Marjani",
+        "Alexandre Proutiere"
+      ],
+      "publication": "ICML 2021, PMLR 139:7459-7468.",
+      "urls": [
+        "https://proceedings.mlr.press/v139/marjani21a.html",
+        "https://proceedings.mlr.press/v139/marjani21a/marjani21a.pdf"
+      ],
+      "inspected": [
+        "Assumption 1",
+        "Proposition 1",
+        "Theorem 1",
+        "Corollary 1",
+        "Theorems 2 and 3"
+      ],
+      "assumptions": "Finite discounted MDP with generative access to any state-action row and bounded rewards; unique optimal stationary policy; fixed-confidence identification.",
+      "exact_rates": [
+        "Proposition 1: E_phi[tau] >= T*(phi) kl(delta,1-delta).",
+        "T*(phi)^-1 = sup_w inf_psi_in_Alt(phi) sum_sa w_sa KL_phi|psi(sa).",
+        "Theorem 3: limsup_(delta->0) E_phi[tau_delta]/log(1/delta) <= 4 U(phi), for KL-ball stopping with C-tracking."
+      ],
+      "exact_overlap": "Adaptive row allocation is already driven by decision gaps and next-state-value variance; an explicit allocation upper-bounds the difficult model-alternative optimization.",
+      "limitation": "Bellman expected-return objective differs from nonlinear robust regret. The guarantee is asymptotic fixed-confidence, not a finite-budget guarantee for the current finite-difference heuristic. The factor 4 must not be silently omitted."
+    },
+    {
+      "id": "general_answers_2019",
+      "title": "Pure Exploration with Multiple Correct Answers",
+      "authors": [
+        "Rémy Degenne",
+        "Wouter M. Koolen"
+      ],
+      "publication": "NeurIPS 2019.",
+      "urls": [
+        "https://papers.nips.cc/paper_files/paper/2019/hash/60cb558c40e4f18479664069d9642d5a-Abstract.html",
+        "https://proceedings.neurips.cc/paper_files/paper/2019/file/60cb558c40e4f18479664069d9642d5a-Paper.pdf"
+      ],
+      "inspected": [
+        "Section 2",
+        "Theorems 1, 7, 10, 11"
+      ],
+      "assumptions": "Independent arms from a one-parameter, one-dimensional canonical exponential family; structured mean domain M; finite answer set and arbitrary correct-answer map i*(mu). Positive information distance is needed for finite identification.",
+      "theorem_scope": "Theorem 1: asymptotic lower bound T*=1/D, where D=max_correct_i sup_w inf_lambda_in_not_i sum_k w_k d(mu_k,lambda_k). C-tracking handles single-answer problems; Sticky Track-and-Stop is delta-correct and asymptotically achieves T* under the paper's setting.",
+      "faithful_reduction": "A two-outcome transition-row subfamily gives Bernoulli arms, with the robust-regret minimizer as the answer map; the general principle then contains this decision problem.",
+      "limitation": "The actual three-outcome categorical rows are two-parameter distributions, outside the stated one-parameter theorem. Nor does the theorem supply an efficient nonlinear alternative-model oracle or the current fixed-budget heuristic's guarantee."
+    },
+    {
+      "id": "plug_in_2020",
+      "title": "Model-Based Reinforcement Learning with a Generative Model is Minimax Optimal",
+      "authors": [
+        "Alekh Agarwal",
+        "Sham Kakade",
+        "Lin F. Yang"
+      ],
+      "publication": "COLT 2020, PMLR 125:67-83.",
+      "urls": [
+        "https://proceedings.mlr.press/v125/agarwal20b.html",
+        "https://proceedings.mlr.press/v125/agarwal20b/agarwal20b.pdf"
+      ],
+      "inspected": [
+        "Section 2",
+        "Theorem 1",
+        "Section 4.2"
+      ],
+      "assumptions": "Finite discounted MDP; known deterministic reward in [0,1]; N independent generative samples per state-action pair; an empirical-MDP planning oracle.",
+      "theorem_scope": "Theorem 1 uses N of order log(SA/((1-gamma)delta))/((1-gamma)^3 epsilon^2) per row, for epsilon <= (1-gamma)^(-1/2), and yields true Q-suboptimality at most epsilon + 5 epsilon_opt/(1-gamma) with probability 1-delta.",
+      "exact_overlap": "One empirical transition model is reused for planning. Dependence between the selected policy and that same empirical model is explicitly analyzed; independent per-policy model fits are unnecessary.",
+      "limitation": "This is a bounded linear-return theorem. Its rate cannot be assigned to occupancy-ratio robust regret without controlling support, nonlinear sensitivity and reference/proxy normalization."
+    },
+    {
+      "id": "pedel_2022",
+      "title": "Instance-Dependent Near-Optimal Policy Identification in Linear MDPs via Online Experiment Design",
+      "authors": [
+        "Andrew Wagenmaker",
+        "Kevin Jamieson"
+      ],
+      "publication": "NeurIPS 2022.",
+      "urls": [
+        "https://papers.nips.cc/paper_files/paper/2022/hash/27bf08fe91a31495099a0b9febcc9592-Abstract-Conference.html",
+        "https://arxiv.org/pdf/2207.02575"
+      ],
+      "inspected": [
+        "Definition 3.1",
+        "Assumption 1",
+        "Theorem 1"
+      ],
+      "assumptions": "Finite-horizon linear MDP, known features, bounded rewards, unknown transitions/reward coefficients; full-rank achievable feature covariance; finite Markovian policy collection.",
+      "theorem_scope": "Theorem 1 selects an epsilon-optimal policy with probability 1-delta. Its leading episode cost is C0 H^4 sum_h inf_Lambda max_pi ||phi_pi,h||^2_(Lambda^-1)/max(gap_pi,Delta_min,epsilon)^2 times (log|Pi|+log(1/delta)), plus a polynomial lower-order exploration term.",
+      "overlap": "Exploration focused on policy-relevant directions and decision gaps predates the current proposal.",
+      "limitation": "Expected-return linear MDP with online navigation; neither an exact implementation baseline for the present nonlinear objective nor proof that every robust-regret extension is trivial. PERP is the more direct difference-estimation comparator."
+    },
+    {
+      "id": "active_model_2020",
+      "title": "Active Model Estimation in Markov Decision Processes",
+      "authors": [
+        "Jean Tarbouriech",
+        "Shubhanshu Shekhar",
+        "Matteo Pirotta",
+        "Mohammad Ghavamzadeh",
+        "Alessandro Lazaric"
+      ],
+      "publication": "UAI 2020, PMLR 124:1019-1028.",
+      "urls": [
+        "https://proceedings.mlr.press/v124/tarbouriech20a.html",
+        "https://proceedings.mlr.press/v124/tarbouriech20a/tarbouriech20a.pdf"
+      ],
+      "inspected": [
+        "Section 2",
+        "Assumptions 1 and 2",
+        "Theorem 1",
+        "maximum weighted-entropy discussion"
+      ],
+      "assumptions": "Reward-free finite MDP, online interactions, ergodicity with positive minimum pseudo-spectral gap, and a positive occupancy restriction for the analyzed algorithm.",
+      "theorem_scope": "FW-MODEST controls average/worst-row L1 transition error with a leading O_tilde(n^-1/2) term determined by an optimized sampling objective and a lower-order O_tilde(n^-5/6) term.",
+      "overlap": "Sampling noisier transition rows and comparing to uniform/model-variance allocation are established.",
+      "limitation": "Its objective is model accuracy rather than robust policy selection; its navigation/mixing assumptions are unnecessary under the current generative access."
+    }
+  ],
+  "independent_mathematical_scope_checks": {
+    "attribution": "The following are local algebra/statistical-design observations, not new theorems attributed to the papers.",
+    "shared_plugin": "Using one estimated P to compute q(P), every candidate occupancy, proxy centering/scaling and endpoint benchmarks already preserves their shared sampling dependence. A direct contrast estimator must beat or sharpen this baseline; comparison against independent per-policy fits would be weak.",
+    "endpoint_cancellation": "Let C_i(P)=max_e[B_e(P)-F_e,i(P)]. If candidates i,j share the same active endpoint e, C_i-C_j=F_e,j-F_e,i: B_e cancels exactly. If endpoints differ, this cancellation generally fails. Even with a common endpoint, q appears differently inside each F and need not cancel.",
+    "local_variance": "At regular points, for a fixed contrast c_ij(P), multinomial row r with covariance Sigma_r=diag(p_r)-p_r p_r^T contributes a_r/n_r, where a_r=(grad_r c_ij)^T Sigma_r (grad_r c_ij). This is the standard first-order delta-method variance. It includes q and candidate-occupancy changes through the same P.",
+    "simple_allocation": "For one known contrast and equal row costs, minimizing sum_r a_r/n_r at fixed total N gives n_r proportional to sqrt(a_r). Multiple gap-normalized contrasts produce standard minimax experimental design. Finite differences are numerical derivative estimates, not a new statistical principle.",
+    "nonregular_regions": [
+      "endpoint benchmark ties",
+      "candidate active-endpoint ties",
+      "zero norm y",
+      "small or zero reference occupancy",
+      "vanishing proxy variance",
+      "near policy-selection ties"
+    ],
+    "regularity_warning": "A local covariance calculation is not a uniform or anytime confidence certificate. Forced exploration plus an arbitrary gap floor does not establish delta-correctness.",
+    "categorical_scope": "Do not replace one categorical row observation by several independently sampleable Bernoulli coordinates: their correlations and joint sampling cost matter."
+  },
+  "comparison_requirements": [
+    "All methods use one shared empirical transition model and identical policy menu, reference policy, proxy normalization and endpoint solver.",
+    "Count pilot, forced-exploration and main samples together. Report computation for finite differences and repeated policy evaluation separately.",
+    "Keep finite-budget risk/probability-of-correct-selection claims distinct from fixed-confidence sample-complexity claims.",
+    "A value-sensitive adaptive baseline is needed in addition to uniform and raw model-variance allocation; a result only against uniform does not establish a new mechanism.",
+    "Use exact P only for evaluation or explicitly labeled oracle diagnostics. Plug-in q must be recomputed as P changes.",
+    "Report endpoint-switching and small-q failure cases, not only instances deliberately designed for cancellation.",
+    "Do not label the proposed finite-difference heuristic as KLB-TS, PERP or a reproduction of either."
+  ],
+  "contribution_gate": {
+    "insufficient": [
+      "The existing robust-regret objective plus an endpoint lemma and generic occupancy concentration.",
+      "A counterexample showing cancellation or a finite-difference allocation outperforming uniform in selected small MDPs.",
+      "Writing the generic KL characteristic time with a new answer map, without solving or simplifying its alternative oracle.",
+      "Replacing absolute error by contrast error in a smooth delta-method bound.",
+      "A successful fixed-budget heuristic with no distinct structural result, despite good measured performance."
+    ],
+    "potentially_substantive_but_unproved": [
+      "An efficient global alternative-model or confidence-contrast oracle exploiting this reward-regret geometry, with controlled reference-occupancy uncertainty and a validity/complexity theorem unavailable by direct PERP/KLB substitution.",
+      "A precisely stated instance class with a matching lower/upper bound showing which shared-reference errors can be ignored and which remain necessary, including endpoint changes; the class must expose more than ordinary smooth functional experimental design."
+    ],
+    "next_gate": "Complete the already-authorized unknown-MDP comparison and error audit. If its explanation is entirely common-model covariance plus standard gap-weighted design, retain it as a diagnostic and do not promote to a three-month paper project. Reopening requires a specific structural proposition and strongest-baseline separation, not another larger toy grid.",
+    "assessment": "Strong overlap on the proposed general mechanism; exact nonlinear objective-specific theory not located or established. This is a bounded audit conclusion, not proof of absence of all relevant work."
+  }
+}

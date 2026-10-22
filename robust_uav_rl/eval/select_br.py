@@ -43,6 +43,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspa
 from robust_uav_rl.envs import JammingDroneEnv
 from robust_uav_rl.eval.evaluation_matrix import (load_policy, load_br_attacker,
                                                   rollout_cell)
+from robust_uav_rl.train_phase2 import (add_env_sensor_args,  # noqa: E402
+                                        env_sensor_kwargs)
 
 
 def br_candidates(br_dir: str):
@@ -75,6 +77,9 @@ def br_candidates(br_dir: str):
 def main(args):
     target = np.array([0.0, 0.0, 1.0], dtype=np.float32)
     env = JammingDroneEnv(target_pos=target, gui=False,
+          # ★환경 센서·상자 인자는 학습과 같은 단일 출처에서 온다.
+          #   없으면 52차원 기본 환경이 만들어져 68차원 정책과 맞지 않는다.
+          **env_sensor_kwargs(args),
                           episode_len_sec=args.episode_len, zeta=args.zeta,
                           randomize_target=not args.fixed_target,
                           # ★피해자·공격자가 학습된 상자와 일치해야 한다.
@@ -147,4 +152,5 @@ if __name__ == "__main__":
     p.add_argument("--criterion", default="step_cost", choices=["step_cost", "crash"])
     p.add_argument("--link", action="store_true",
                    help="최강 BR을 br_selected.pt로 심볼릭 링크")
+    add_env_sensor_args(p)
     main(p.parse_args())

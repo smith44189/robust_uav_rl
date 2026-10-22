@@ -1,0 +1,201 @@
+pybullet build time: Jan 29 2025 23:16:28
+/home/user/Minsuk/gym-pybullet-drones/gym_pybullet_drones/envs/BaseAviary.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+/home/user/anaconda3/envs/drones/lib/python3.10/site-packages/gymnasium/spaces/box.py:235: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/home/user/anaconda3/envs/drones/lib/python3.10/site-packages/gymnasium/spaces/box.py:305: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+/home/user/anaconda3/envs/drones/lib/python3.10/site-packages/torch/cuda/__init__.py:827: UserWarning: Can't initialize NVML
+  warnings.warn("Can't initialize NVML")
+/home/user/anaconda3/envs/drones/lib/python3.10/site-packages/torch/cuda/__init__.py:827: UserWarning: Can't initialize NVML
+  warnings.warn("Can't initialize NVML")
+[INFO] BaseAviary.__init__() loaded parameters from the drone's .urdf:
+[INFO] m 0.027000, L 0.039700,
+[INFO] ixx 0.000014, iyy 0.000014, izz 0.000022,
+[INFO] kf 3.160000e-10, km 7.940000e-12,
+[INFO] t2w 2.250000, max_speed_kmh 30.000000,
+[INFO] gnd_eff_coeff 11.368590, prop_radius 0.023135,
+[INFO] drag_xy_coeff 0.000001, drag_z_coeff 0.000001,
+[INFO] dw_coeff_1 2267.180000, dw_coeff_2 0.160000, dw_coeff_3 -0.110000
+[INFO] BaseAviary.__init__() loaded parameters from the drone's .urdf:
+[INFO] m 0.027000, L 0.039700,
+[INFO] ixx 0.000014, iyy 0.000014, izz 0.000022,
+[INFO] kf 3.160000e-10, km 7.940000e-12,
+[INFO] t2w 2.250000, max_speed_kmh 30.000000,
+[INFO] gnd_eff_coeff 11.368590, prop_radius 0.023135,
+[INFO] drag_xy_coeff 0.000001, drag_z_coeff 0.000001,
+[INFO] dw_coeff_1 2267.180000, dw_coeff_2 0.160000, dw_coeff_3 -0.110000
+[RDDPGAsym] device=cuda  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(c) unbiased 비대칭(x+õ)(입력 104차원)  twin=min  loss=mse
+[RDDPGAsym] 피해자 정책 로드(동결 대상) ← logs/z10k_td3_random/checkpoints/selected.pt
+[warmup] Collecting 1000 steps …
+[train] BR 공격자  victim=logs/z10k_td3_random/checkpoints/selected.pt  objective=track  1500 episodes
+[train] ep=   10  steps= 242  cost=+1077.54  ‖μ‖=0.248
+[train] ep=   20  steps= 242  cost=+1109.97  ‖μ‖=0.239
+[train] ep=   30  steps= 242  cost=+7639.95  ‖μ‖=1.252
+[train] ep=   40  steps=  90  cost=+11441.86  ‖μ‖=1.062
+[train] ep=   50  steps= 242  cost=+5657.13  ‖μ‖=1.253
+[train] ep=   60  steps= 242  cost=+12159.14  ‖μ‖=1.250
+[train] ep=   70  steps= 242  cost=+4031.53  ‖μ‖=1.258
+[train] ep=   80  steps=  86  cost=+10873.38  ‖μ‖=1.022
+[train] ep=   90  steps= 242  cost=+3517.62  ‖μ‖=1.252
+  [eval]  ep=  100  공격 성능: 피해자 스텝당cost=60.72  bias=1.179m  추락=20%
+[train] ep=  100  steps= 242  cost=+5840.63  ‖μ‖=1.254
+[train] ep=  110  steps= 242  cost=+2970.97  ‖μ‖=1.245
+[train] ep=  120  steps= 242  cost=+5475.22  ‖μ‖=1.253
+[train] ep=  130  steps= 242  cost=+6373.24  ‖μ‖=1.253
+[train] ep=  140  steps=  30  cost=+10696.37  ‖μ‖=0.401
+[train] ep=  150  steps= 242  cost=+5356.32  ‖μ‖=1.162
+[train] ep=  160  steps= 242  cost=+2709.85  ‖μ‖=1.063
+[train] ep=  170  steps= 242  cost=+4637.26  ‖μ‖=1.159
+[train] ep=  180  steps=  44  cost=+11110.82  ‖μ‖=0.590
+[train] ep=  190  steps= 242  cost=+8058.33  ‖μ‖=1.249
+  [eval]  ep=  200  공격 성능: 피해자 스텝당cost=60.12  bias=2.259m  추락=40%
+[train] ep=  200  steps= 242  cost=+4142.01  ‖μ‖=1.254
+[train] ep=  210  steps= 242  cost=+6387.99  ‖μ‖=1.252
+[train] ep=  220  steps= 242  cost=+5366.08  ‖μ‖=1.253
+[train] ep=  230  steps= 242  cost=+5086.77  ‖μ‖=1.253
+[train] ep=  240  steps= 242  cost=+5606.83  ‖μ‖=1.242
+[train] ep=  250  steps= 242  cost=+3765.31  ‖μ‖=1.250
+[train] ep=  260  steps= 242  cost=+5033.18  ‖μ‖=1.249
+[train] ep=  270  steps= 242  cost=+4799.69  ‖μ‖=1.241
+[train] ep=  280  steps= 242  cost=+2425.08  ‖μ‖=1.250
+[train] ep=  290  steps= 242  cost=+8606.92  ‖μ‖=1.254
+  [eval]  ep=  300  공격 성능: 피해자 스텝당cost=105.47  bias=1.537m  추락=40%
+[train] ep=  300  steps= 242  cost=+16645.27  ‖μ‖=1.258
+[train] ep=  310  steps= 242  cost=+3752.13  ‖μ‖=1.253
+[train] ep=  320  steps= 242  cost=+5080.67  ‖μ‖=1.251
+[train] ep=  330  steps= 242  cost=+5103.37  ‖μ‖=1.255
+[train] ep=  340  steps= 242  cost=+5368.81  ‖μ‖=1.258
+[train] ep=  350  steps= 227  cost=+15370.13  ‖μ‖=1.252
+[train] ep=  360  steps= 242  cost=+8872.27  ‖μ‖=1.254
+[train] ep=  370  steps= 170  cost=+13444.50  ‖μ‖=1.200
+[train] ep=  380  steps= 242  cost=+5021.83  ‖μ‖=1.237
+[train] ep=  390  steps= 242  cost=+4371.27  ‖μ‖=1.261
+  [eval]  ep=  400  공격 성능: 피해자 스텝당cost=41.28  bias=1.384m  추락=20%
+[train] ep=  400  steps= 242  cost=+2574.29  ‖μ‖=1.248
+[train] ep=  410  steps= 242  cost=+4824.68  ‖μ‖=1.249
+[train] ep=  420  steps= 168  cost=+13149.79  ‖μ‖=1.201
+[train] ep=  430  steps= 242  cost=+4878.11  ‖μ‖=1.263
+[train] ep=  440  steps= 242  cost=+4908.90  ‖μ‖=1.250
+[train] ep=  450  steps= 242  cost=+7257.03  ‖μ‖=1.246
+[train] ep=  460  steps= 242  cost=+3038.19  ‖μ‖=1.239
+[train] ep=  470  steps= 242  cost=+5433.09  ‖μ‖=1.250
+[train] ep=  480  steps= 242  cost=+4451.16  ‖μ‖=1.257
+[train] ep=  490  steps=  59  cost=+12027.64  ‖μ‖=0.860
+  [eval]  ep=  500  공격 성능: 피해자 스텝당cost=18.16  bias=1.246m  추락=0%
+[train] ep=  500  steps= 242  cost=+13811.19  ‖μ‖=1.250
+[RDDPGAsym] Saved checkpoint → logs/br_z10k_td3_random/checkpoints/br_ep500.pt
+[train] ep=  510  steps= 242  cost=+5229.50  ‖μ‖=1.258
+[train] ep=  520  steps= 242  cost=+4221.79  ‖μ‖=1.250
+[train] ep=  530  steps= 242  cost=+2667.60  ‖μ‖=1.258
+[train] ep=  540  steps= 242  cost=+4394.53  ‖μ‖=1.262
+[train] ep=  550  steps=  26  cost=+10409.30  ‖μ‖=0.443
+[train] ep=  560  steps= 242  cost=+3667.32  ‖μ‖=1.242
+[train] ep=  570  steps= 242  cost=+5414.06  ‖μ‖=1.262
+[train] ep=  580  steps= 242  cost=+3712.73  ‖μ‖=1.255
+[train] ep=  590  steps= 242  cost=+6775.95  ‖μ‖=1.239
+  [eval]  ep=  600  공격 성능: 피해자 스텝당cost=66.34  bias=1.399m  추락=40%
+[train] ep=  600  steps= 242  cost=+6644.61  ‖μ‖=1.246
+[train] ep=  610  steps= 242  cost=+2714.78  ‖μ‖=1.253
+[train] ep=  620  steps= 242  cost=+3625.08  ‖μ‖=1.263
+[train] ep=  630  steps= 242  cost=+9300.35  ‖μ‖=1.260
+[train] ep=  640  steps= 242  cost=+2436.19  ‖μ‖=1.248
+[train] ep=  650  steps= 242  cost=+4386.61  ‖μ‖=1.266
+[train] ep=  660  steps= 242  cost=+3983.61  ‖μ‖=1.254
+[train] ep=  670  steps=  41  cost=+10793.09  ‖μ‖=0.672
+[train] ep=  680  steps= 242  cost=+6180.13  ‖μ‖=1.264
+[train] ep=  690  steps= 242  cost=+7763.52  ‖μ‖=1.249
+  [eval]  ep=  700  공격 성능: 피해자 스텝당cost=48.41  bias=1.671m  추락=20%
+[train] ep=  700  steps= 242  cost=+5780.39  ‖μ‖=1.254
+[train] ep=  710  steps=  78  cost=+11209.12  ‖μ‖=1.010
+[train] ep=  720  steps= 242  cost=+3878.47  ‖μ‖=1.250
+[train] ep=  730  steps= 242  cost=+3701.41  ‖μ‖=1.254
+[train] ep=  740  steps= 242  cost=+5762.40  ‖μ‖=1.249
+[train] ep=  750  steps= 242  cost=+7409.19  ‖μ‖=1.247
+[train] ep=  760  steps= 242  cost=+3976.86  ‖μ‖=1.257
+[train] ep=  770  steps= 242  cost=+2505.04  ‖μ‖=1.257
+[train] ep=  780  steps= 242  cost=+5880.99  ‖μ‖=1.246
+[train] ep=  790  steps= 186  cost=+13038.59  ‖μ‖=1.208
+  [eval]  ep=  800  공격 성능: 피해자 스텝당cost=38.12  bias=1.674m  추락=20%
+[train] ep=  800  steps= 133  cost=+12119.62  ‖μ‖=1.150
+[train] ep=  810  steps= 242  cost=+6158.12  ‖μ‖=1.259
+[train] ep=  820  steps= 242  cost=+4667.11  ‖μ‖=1.256
+[train] ep=  830  steps= 242  cost=+3858.49  ‖μ‖=1.255
+[train] ep=  840  steps= 242  cost=+6240.37  ‖μ‖=1.250
+[train] ep=  850  steps= 242  cost=+4158.84  ‖μ‖=1.249
+[train] ep=  860  steps= 242  cost=+4584.12  ‖μ‖=1.247
+[train] ep=  870  steps= 242  cost=+7996.08  ‖μ‖=1.259
+[train] ep=  880  steps= 242  cost=+5305.33  ‖μ‖=1.264
+[train] ep=  890  steps= 242  cost=+4344.71  ‖μ‖=1.240
+  [eval]  ep=  900  공격 성능: 피해자 스텝당cost=85.49  bias=1.680m  추락=20%
+[train] ep=  900  steps= 242  cost=+3310.45  ‖μ‖=1.250
+[train] ep=  910  steps= 242  cost=+3907.33  ‖μ‖=1.256
+[train] ep=  920  steps= 242  cost=+3423.26  ‖μ‖=1.250
+[train] ep=  930  steps= 242  cost=+2955.08  ‖μ‖=1.268
+[train] ep=  940  steps= 242  cost=+5500.82  ‖μ‖=1.257
+[train] ep=  950  steps= 242  cost=+3395.67  ‖μ‖=1.257
+[train] ep=  960  steps= 242  cost=+4585.86  ‖μ‖=1.259
+[train] ep=  970  steps= 242  cost=+2787.19  ‖μ‖=1.249
+[train] ep=  980  steps= 242  cost=+5031.18  ‖μ‖=1.252
+[train] ep=  990  steps= 242  cost=+2841.34  ‖μ‖=1.245
+  [eval]  ep= 1000  공격 성능: 피해자 스텝당cost=53.65  bias=1.543m  추락=20%
+[train] ep= 1000  steps= 242  cost=+6049.46  ‖μ‖=1.262
+[RDDPGAsym] Saved checkpoint → logs/br_z10k_td3_random/checkpoints/br_ep1000.pt
+[train] ep= 1010  steps= 242  cost=+5787.07  ‖μ‖=1.258
+[train] ep= 1020  steps= 242  cost=+4411.13  ‖μ‖=1.245
+[train] ep= 1030  steps=  98  cost=+11518.26  ‖μ‖=1.066
+[train] ep= 1040  steps= 242  cost=+5184.95  ‖μ‖=1.246
+[train] ep= 1050  steps= 242  cost=+3374.44  ‖μ‖=1.236
+[train] ep= 1060  steps= 242  cost=+9882.57  ‖μ‖=1.257
+[train] ep= 1070  steps= 242  cost=+5850.15  ‖μ‖=1.266
+[train] ep= 1080  steps= 242  cost=+6888.15  ‖μ‖=1.250
+[train] ep= 1090  steps= 242  cost=+4736.64  ‖μ‖=1.249
+  [eval]  ep= 1100  공격 성능: 피해자 스텝당cost=24.81  bias=1.569m  추락=0%
+[train] ep= 1100  steps= 187  cost=+13419.79  ‖μ‖=1.216
+[train] ep= 1110  steps= 242  cost=+2823.61  ‖μ‖=1.244
+[train] ep= 1120  steps= 242  cost=+3572.67  ‖μ‖=1.257
+[train] ep= 1130  steps= 242  cost=+6303.25  ‖μ‖=1.252
+[train] ep= 1140  steps=  55  cost=+10911.70  ‖μ‖=0.843
+[train] ep= 1150  steps= 242  cost=+3574.63  ‖μ‖=1.250
+[train] ep= 1160  steps= 242  cost=+5599.86  ‖μ‖=1.251
+[train] ep= 1170  steps= 242  cost=+3596.07  ‖μ‖=1.235
+[train] ep= 1180  steps= 242  cost=+8492.65  ‖μ‖=1.256
+[train] ep= 1190  steps=  71  cost=+11301.62  ‖μ‖=0.968
+  [eval]  ep= 1200  공격 성능: 피해자 스텝당cost=95.71  bias=1.675m  추락=60%
+[train] ep= 1200  steps= 242  cost=+3893.26  ‖μ‖=1.253
+[train] ep= 1210  steps= 242  cost=+4279.60  ‖μ‖=1.246
+[train] ep= 1220  steps=  86  cost=+10979.87  ‖μ‖=1.039
+[train] ep= 1230  steps= 242  cost=+4891.29  ‖μ‖=1.243
+[train] ep= 1240  steps= 142  cost=+17178.74  ‖μ‖=1.162
+[train] ep= 1250  steps= 242  cost=+3136.34  ‖μ‖=1.254
+[train] ep= 1260  steps= 242  cost=+3919.42  ‖μ‖=1.255
+[train] ep= 1270  steps= 242  cost=+10000.75  ‖μ‖=1.253
+[train] ep= 1280  steps= 242  cost=+4375.10  ‖μ‖=1.252
+[train] ep= 1290  steps= 242  cost=+4124.67  ‖μ‖=1.254
+  [eval]  ep= 1300  공격 성능: 피해자 스텝당cost=24.05  bias=1.316m  추락=0%
+[train] ep= 1300  steps=  74  cost=+11201.83  ‖μ‖=0.971
+[train] ep= 1310  steps= 242  cost=+3168.06  ‖μ‖=1.255
+[train] ep= 1320  steps= 242  cost=+5023.79  ‖μ‖=1.256
+[train] ep= 1330  steps= 242  cost=+5228.48  ‖μ‖=1.254
+[train] ep= 1340  steps= 242  cost=+5284.86  ‖μ‖=1.250
+[train] ep= 1350  steps= 242  cost=+4829.25  ‖μ‖=1.231
+[train] ep= 1360  steps= 242  cost=+3925.03  ‖μ‖=1.260
+[train] ep= 1370  steps= 242  cost=+6943.51  ‖μ‖=1.251
+[train] ep= 1380  steps= 242  cost=+3597.33  ‖μ‖=1.255
+[train] ep= 1390  steps= 242  cost=+5461.08  ‖μ‖=1.240
+  [eval]  ep= 1400  공격 성능: 피해자 스텝당cost=23.64  bias=1.373m  추락=0%
+[train] ep= 1400  steps= 242  cost=+2803.77  ‖μ‖=1.250
+[train] ep= 1410  steps= 242  cost=+7336.11  ‖μ‖=1.261
+[train] ep= 1420  steps= 242  cost=+3039.73  ‖μ‖=1.259
+[train] ep= 1430  steps= 242  cost=+3895.29  ‖μ‖=1.259
+[train] ep= 1440  steps= 242  cost=+2885.89  ‖μ‖=1.246
+[train] ep= 1450  steps= 242  cost=+14193.46  ‖μ‖=1.246
+[train] ep= 1460  steps= 242  cost=+7329.17  ‖μ‖=1.260
+[train] ep= 1470  steps= 242  cost=+5130.87  ‖μ‖=1.247
+[train] ep= 1480  steps= 242  cost=+8531.50  ‖μ‖=1.261
+[train] ep= 1490  steps= 242  cost=+4712.63  ‖μ‖=1.257
+  [eval]  ep= 1500  공격 성능: 피해자 스텝당cost=18.84  bias=1.461m  추락=0%
+[train] ep= 1500  steps=  45  cost=+10697.28  ‖μ‖=0.733
+[RDDPGAsym] Saved checkpoint → logs/br_z10k_td3_random/checkpoints/br_ep1500.pt
+[RDDPGAsym] Saved checkpoint → logs/br_z10k_td3_random/checkpoints/br_final.pt
+[train] Done.

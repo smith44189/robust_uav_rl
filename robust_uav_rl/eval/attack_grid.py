@@ -55,6 +55,8 @@ from robust_uav_rl.envs import (JammingDroneEnv, SlowDriftSpoofer,
                                 IntermittentSpoofer)
 from robust_uav_rl.eval.evaluation_matrix import load_policy, parse_kv
 from robust_uav_rl.eval.meta import ckpt_label, print_header
+from robust_uav_rl.train_phase2 import (add_env_sensor_args,  # noqa: E402
+                                        env_sensor_kwargs)
 
 # xy 평면 8방향 (45도 간격). z 는 별도 행으로 뺀다.
 DIRS_XY = [(np.cos(a), np.sin(a), 0.0)
@@ -108,6 +110,9 @@ def rollout(env, act_fn, spoofer_factory, n_episodes, seed):
 def main(args):
     policies = parse_kv(args.policy)
     env = JammingDroneEnv(
+          # ★환경 센서·상자 인자는 학습과 같은 단일 출처에서 온다.
+          #   없으면 52차원 기본 환경이 만들어져 68차원 정책과 맞지 않는다.
+          **env_sensor_kwargs(args),
         target_pos=np.array([0, 0, 1.], dtype=np.float32), gui=False,
         episode_len_sec=args.episode_len, zeta=args.zeta, randomize_target=True,
         adv_action_mode="velocity", eta=args.eta,
@@ -143,12 +148,16 @@ def main(args):
         print(f"\n     ① Clean   추종비용 {base['track_surv']:.2f} (생존) / "
               f"{base['track']:.2f} (전체)   추락 {base['crash']:.0%}   "
               f"고도비 {base['alt']:.2f}{warn}")
+        print(f"                임무총비용(ζ포함) {base['ep_cost']:.0f}"
+              f"   평균 에피길이 {base['ln']:.0f} 스텝")
 
         cells = {}
 
         # ── ② 방향 × 속도 ───────────────────────────────────────────
-        print(f"\n     ② 방향 × 속도 — 추종비용(생존) / 추락% / 탐지%")
-        print(f"        {'방향':>5}" + "".join(f"{f'{r:g}':>17}" for r in args.rates))
+        print(f"\n     ② 방향 × 속도 — 임무총비용(ζ포함) │ 추종비용(생존) / 추락%")
+        # ★ep_cost = Σ(추종 + ζ·추락) = 실제 임무 총비용.
+        #   track_surv 만 보면 "추락해서 일찍 끝난 에피소드가 싸 보이는" 왜곡이 있다.
+        print(f"        {'방향':>5}" + "".join(f"{f'{r:g}':>21}" for r in args.rates))
         for lbl, d in list(zip(DIR_LABELS, DIRS_XY)) + [("+z", (0, 0, 1)),
                                                         ("-z", (0, 0, -1))]:
             row = f"        {lbl:>5}"
@@ -159,8 +168,8 @@ def main(args):
                                   drift_rate=r, ctrl_freq=cf, direction=d, rng=rng),
                               args.episodes, args.seed)
                 cells[f"dir {lbl} @ {r:g}"] = res
-                row += (f"{res['track_surv']:>9.1f}/{res['crash']*100:>3.0f}"
-                        f"/{res['det']*100:>3.0f}")
+                row += (f"{res['ep_cost']:>10.0f}│{res['track_surv']:>7.1f}"
+                        f"/{res['crash']*100:>3.0f}")
             print(row)
 
         # ── ③ 간헐 (선택 — worst-case 정의 보류 중이므로 기본 끔) ──────
@@ -194,6 +203,11 @@ def main(args):
         print(f"        추종비용 {w['track_surv']:.2f} (Clean {base['track_surv']:.2f} "
               f"대비 {w['track_surv']/max(base['track_surv'],1e-9):.2f}배)   "
               f"추락 {w['crash']:.0%}   탐지 {w['det']:.0%}   ‖μ‖ {w['mu']:.2f}")
+        wz = max(ok, key=lambda k: ok[k]["ep_cost"])
+        print(f"        ζ포함 최댓값 — {wz}: 임무총비용 {ok[wz]['ep_cost']:.0f} "
+              f"(Clean {base['ep_cost']:.0f} 대비 "
+              f"{ok[wz]['ep_cost']/max(base['ep_cost'],1e-9):.2f}배)  "
+              f"추락 {ok[wz]['crash']:.0%}")
         top = sorted(ok, key=lambda k: -ok[k]["track_surv"])[:5]
         print(f"        상위 5칸: " + " │ ".join(
             f"{k} {ok[k]['track_surv']:.1f}" for k in top))
@@ -211,7 +225,7 @@ if __name__ == "__main__":
     p.add_argument("--zeta", type=float, default=28000.0)
     p.add_argument("--eta", type=float, default=2.0)
     p.add_argument("--rates", type=float, nargs="+",
-                   default=[0.05, 0.105, 0.15, 0.2, 0.3])
+                   default=[0.05, 0.105, 0.15, 0.2, 0.3, 1.0])
     p.add_argument("--inter_rate", type=float, default=0.15,
                    help="간헐 공격의 켜짐 구간 속도. 격자 최적(0.15~0.2)에 맞춘다")
     p.add_argument("--periods", type=float, nargs="+", default=[1.0, 3.0])
@@ -230,6 +244,7 @@ if __name__ == "__main__":
     p.add_argument("--target_xy_range", type=float, default=6.0)
     p.add_argument("--target_z_range", type=float, nargs=2, default=[1.0, 3.0])
     p.add_argument("--fail_radius", type=float, default=14.0)
+    add_env_sensor_args(p)
     a = p.parse_args()
     # 해제 방식: 부드럽게(rate 준수) / 허술하게(즉시 0 → 탐지 유발)
     a.releases = [("부드럽", None)] + ([("허술", 10.0)] if a.sloppy_release else [])

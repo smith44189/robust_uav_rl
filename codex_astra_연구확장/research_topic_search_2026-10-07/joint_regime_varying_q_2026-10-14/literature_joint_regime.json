@@ -1,0 +1,71 @@
+{
+  "reviewer": "/root/literature",
+  "check_date_local": "2026-10-15",
+  "requested_literature_cutoff": "2026-10-14",
+  "question": "Does an anisotropic transition-error theorem for the SAME eta-safe full correlated-proxy robust-value-regret optimum directly follow from the original proxy paper or existing strict-CMDP/sharpness theorems?",
+  "status": "primary_source_scope_audit_completed_new_proof_review_pending",
+  "scope": "Three close primary papers and their relevant original theorem/proof sections. No broad survey, new training or edits to prior artifacts. All inspected versions predate the requested cutoff.",
+  "sources": [
+    {
+      "id": "liu_sun_zheng_2026",
+      "title": "Robust Optimization for Mitigating Reward Hacking with Correlated Proxies",
+      "publication": "ICLR 2026, official proceedings verified",
+      "version": "arXiv:2604.12086v1, 2026-04-13; submission history currently lists only v1. Relevant statements also checked in the 60-page official proceedings PDF. No later revision date was found or inferred.",
+      "urls": [
+        "https://arxiv.org/abs/2604.12086",
+        "https://arxiv.org/html/2604.12086v1",
+        "https://proceedings.iclr.cc/paper_files/paper/2026/hash/0904c7edde20d7134a77fc7f9cd86ea2-Abstract-Conference.html",
+        "https://proceedings.iclr.cc/paper_files/paper/2026/file/0904c7edde20d7134a77fc7f9cd86ea2-Paper-Conference.pdf"
+      ],
+      "read_scope": "Theorem 1 and E.9; Section 3.3; G.1 Assumption 1/Theorem 3; G.2 Assumptions 2-3/Theorem 4; Appendix I. Official PDF pages 5,35,50-52,59-60.",
+      "already_proved": "Theorem 1 lower-bounds true improvement by the correlated robust utility. G.1 DOES give finite-sample occupancy-ratio error: O(sqrt(cover_error+sqrt(log(M/delta)/n))), with realizability, bounded positive ratios, a finite optimistic cover and independent i.i.d. samples from both occupancies. G.2 gives expected squared-gradient stationarity for its smooth utility, with optimization, gradient-batch and occupancy-error terms, using full-support differentiable policies, bounded scores and a positive reference-occupancy floor. Appendix I defines interval minimax robust-value-regret and proposes it as future work.",
+      "q_scope": "The paper does not globally assume reference occupancy is known: it estimates ratios from reference/current-policy samples. Its convergence analysis uses the underlying reference occupancy in defining the population utility; this is not a transition-model confidence-set theorem for varying q(P).",
+      "not_supplied_by_inspected_results": "No same-eta full safe-regret PAC learner, critical transition projector, anisotropic actual-deployment modulus, or joint eta-epsilon transition sample theorem appears in these inspected sections. This is a scoped comparison, not an exhaustive novelty claim."
+    },
+    {
+      "id": "vaswani_yang_szepesvari_2022",
+      "title": "Near-Optimal Sample Complexity Bounds for Constrained MDPs",
+      "publication": "NeurIPS 2022",
+      "version": "arXiv:2206.06270v2, 2022-11-19; first submitted 2022-06-13",
+      "urls": ["https://arxiv.org/abs/2206.06270", "https://arxiv.org/html/2206.06270v2"],
+      "read_scope": "Section 2 comparator definitions; Theorem 5.1; Appendix C Lemmas C.1-C.2 and proof; Section 6 fixed-reward assumption; previously read Theorem 7.1/Appendix E.1.",
+      "already_proved": "For discounted generative CMDPs with linear reward/constraint returns, strict feasibility retains the original constraint's optimum. Lemma C.2 bounds the value loss between thresholds b-Delta and b+Delta by 2*Delta*lambda_star. Theorem 5.1 gives total transition samples of order SA/[(1-gamma)^5*zeta^2*epsilon^2], up to logs, where zeta is the Slater margin. Their relaxed-feasibility objective uses the original stricter comparator, not the optimum over the relaxed feasible class. Their concentration argument treats reward coefficients as independent of transition sampling.",
+      "equivalence_assessment": "Dual sensitivity and safety tightening are directly relevant prior tools. Simply writing normal_error/sqrt(eta) as multiplier times constraint error is not a new principle. The theorem does not itself compute that multiplier for the nonlinear proxy utility, varying normalization or model-dependent full-regret comparator. Ordinary CMDP substitution would require proving such a reduction with its assumptions and constants."
+    },
+    {
+      "id": "hutchinson_turan_alizadeh_2023",
+      "title": "The Impact of the Geometric Properties of the Constraint Set in Safe Optimization with Bandit Feedback",
+      "publication": "L4DC 2023, PMLR 211:497-508",
+      "version": "Full arXiv:2305.00889v1, 2023-05-01; official 12-page proceedings and full 21-page proof version inspected",
+      "urls": [
+        "https://proceedings.mlr.press/v211/hutchinson23a.html",
+        "https://proceedings.mlr.press/v211/hutchinson23a/hutchinson23a.pdf",
+        "https://arxiv.org/pdf/2305.00889"
+      ],
+      "read_scope": "Setup and Assumptions 1-4; Definitions 2-4; Theorem 12/Lemma 14; full Appendix B.1 erosion argument and interior justification.",
+      "already_proved": "Unknown full-rank linear response Theta*x, known Lipschitz objective and compact safety set, sub-Gaussian response noise, and an initial robust-safe set with nonempty interior. A confidence set induces safe-set erosion. Lemma 14 bounds conservatism by M*Sharp_Y(radius), and Theorem 12 incorporates this into cumulative regret. Sharpness includes the feasible response geometry, not merely the ambient safety set.",
+      "equivalence_assessment": "Geometry-dependent loss from conservative safety is established. A generic norm can encode anisotropy, so replacing a spherical radius by a weighted radius alone is weak novelty. The inspected result does not derive eta-dependent tangent/normal rates for nonlinear discounted occupancies and the same full safe-regret comparator. Absence of interior at eta=0 alone is not a sufficient distinction when our target eta is positive."
+    }
+  ],
+  "independent_mathematical_comparison": {
+    "status": "Reasoning about the proposed claim; not attributed as a theorem of the cited papers and not a proof of the new result",
+    "fixed_model_optimization": "For known P, the correlated utility has a concave affine-minus-norm occupancy representation. Safety superlevel sets and full-regret sublevel sets admit convex/conic descriptions, possibly with a continuous correlation index. Ordinary convex sensitivity is therefore an expected tool, not something intrinsically unavailable here.",
+    "why_fixed_model_reformulation_is_insufficient": "A transition estimate changes the occupancy-flow constraints, reference q(P), reward centering/scaling, and the robust-value comparator. The nominal occupancy is not generally the actual occupancy of its induced policy in the true model. A claimed CMDP/conic corollary must account for all four dependencies.",
+    "anisotropic_claim_to_prove": "In a declared local regime, quantify an actual-deployment safety modulus of the schematic form C1*sqrt(eta)*e_tangent+C2*e_tangent^2+C3*e_normal, and retain the SAME true eta-safe full optimum after tightening. Derive rather than assume the performance term corresponding to e_normal/sqrt(eta). Constants, cross-terms and the usable safety reserve must be stated.",
+    "definition_gate": "Define tangent/normal errors intrinsically, for example through the derivative of the critical scalar and corresponding projected occupancy coordinates, or as explicitly controlled model-effect coordinates. A label attached to an arbitrary transition-row perturbation is not a classification. If Ds(P)[H]=0 is used, prove uniform second-order control of s(P+H)-s(P) and all varying-q terms.",
+    "joint_regime_gate": "An additive eta^-1+epsilon^-2 order on a shrinking small-calibration class and a product eta^-2*epsilon^-2 lower bound on a wider class are compatible. They do not by themselves classify the intermediate joint regime. Keep the true/estimated class promises and eta-epsilon-dependent tube width explicit.",
+    "novelty_boundary": "Taylor expansion, normal/tangent coordinates, confidence sets, convex occupancy mixing, dual sensitivity and generic Slater amplification remain standard. The potentially substantive content is a sharp problem-specific modulus with actual deployment, varying normalization, the same constrained comparator, and a justified class-dependent statistical implication. No publication novelty is established by these three sources."
+  },
+  "recommended_claim": "Study when transition estimation error changes the same-eta safe robust-regret decision at first versus second order. Present the original occupancy/statistical guarantees fairly, prove the new comparator-specific modulus, and validate it against direct robust optimization over the same model confidence set.",
+  "not_supported_claims": [
+    "The original proxy paper has no finite-sample or learning guarantees.",
+    "The original proxy paper assumes q is known throughout.",
+    "Using confidence sets or a dual multiplier is a new algorithmic idea.",
+    "No direct theorem in three inspected papers proves publication novelty.",
+    "A two-coordinate fixed-q demonstration automatically establishes arbitrary varying-q classification.",
+    "A standard norm-weighted confidence set alone establishes new adaptive sampling complexity."
+  ],
+  "next_proof_review": "Read the new anisotropic theorem when available; inspect actual-policy transfer, comparator movement, error-coordinate definitions, local regime and finite-confidence implementation separately.",
+  "access_limits": "The official supplemental link returned an internal retrieval error. The accessible official 60-page paper includes the relevant appendices and was checked directly. No challenge bypass was attempted.",
+  "modifications": "Only this new literature_joint_regime.json. Existing files remain unchanged."
+}

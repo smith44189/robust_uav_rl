@@ -1,0 +1,116 @@
+{
+  "date": "2026-10-13",
+  "owner": "/root/hinf_evidence",
+  "branch": "2: offline RL, structured collection shifts and identifiable model uncertainty",
+  "candidate_title": "Source-conditioned coverage for policy selection from heterogeneous offline datasets",
+  "decision": {
+    "status": "reject_as_current_three_month_topic",
+    "selectable_now": false,
+    "priority": "Below a candidate with an already distinct theorem and nontrivial algorithmic route",
+    "reason": "The attractive easy claims are covered by model-based partial-coverage pessimism, heterogeneous-source RL, exogenous-model augmentation, or sensitivity/mixture OPE. Relaxing their assumptions produces a real identification obstruction, but the exact obstruction checked here is elementary. No precise new positive theorem with a credible three-month proof route emerged from the bounded search.",
+    "not_a_claim": "This is not a proof that the offline RL field is closed, or that no related paper topic exists. It is a decision not to promote this branch on the present evidence."
+  },
+  "precise_question_screened": "Suppose logged trajectories come from observed heterogeneous sources, the source-specific dynamics remain correlated across an episode, and different sources cover different state-action rows. Can one select a good policy for a separately specified deployment model using collective row coverage, rather than source-conditioned coverage or a known transfer model?",
+  "why_it_was_plausible": "Domain-randomized datasets naturally couple a source parameter to both visitation and later dynamics. Pooling can estimate a visitation-selected source average instead of the desired target transition. This connects to the original simulation experience without requiring UAV or barrier methods.",
+  "closest_primary_sources": [
+    {
+      "title": "Provably Efficient Offline Reinforcement Learning with Perturbed Data Sources",
+      "authors": "Shi, Xiong, Shen, Yang",
+      "venue_year": "ICML 2023",
+      "url": "https://proceedings.mlr.press/v202/shi23h/shi23h.pdf",
+      "read_sections": "Assumption 2.1; Sections 2.4-5; Theorems 3.1 and 5.1; collective-coverage Assumption 5.2",
+      "assumptions_and_result": "Source reward/transition components are independent over source and stage and have target-MDP means. K trajectories are logged per source. With collective coverage, a source-diversity term and a sample term remain: HetPEVI's gap is tilde-O(sqrt(Cdagger*H^4*S/(Ldagger*K)) + sqrt(H^4/Ldagger)), with K at least an inverse-positive-occupancy burn-in. Its lower bound separately requires enough useful sources and samples.",
+      "overlap": "Collective coverage and two-level source/sample uncertainty are already central contributions, including robust-RL extensions. Merely introducing multiple random data-collection environments is not a new question.",
+      "limit": "A persistent source factor correlated across stages is outside Assumption 2.1. The local counterexample uses exactly that difference and does not refute this theorem."
+    },
+    {
+      "title": "Pessimistic Model-based Offline Reinforcement Learning under Partial Coverage",
+      "authors": "Uehara, Sun",
+      "venue_year": "ICLR 2022; arXiv source",
+      "url": "https://arxiv.org/pdf/2107.06226",
+      "read_sections": "Definition 1; CPPO-TV Algorithm 1 and Theorem 1; CPPO-LR Theorem 2; structured-model discussion",
+      "assumptions_and_result": "The true transition belongs to a realizable model class. A likelihood/model confidence set and pessimistic policy optimization compete with any covered comparator. For finite model class M, Theorem 1 gives c*(1-gamma)^(-2)*sqrt(Cdagger_pi*log(c|M|/delta)/n). Cdagger is model-dependent, comparing squared-TV errors under comparator occupancy and logged data; it can be smaller than raw density-ratio coverage. The confidence event is uniform over policies.",
+      "overlap": "A known source-to-target parametric structure plus a model confidence set is already captured at a generic statistical level. A different uncertainty penalty or linear-algebra coverage quantity alone is insufficient.",
+      "limit": "This does not automatically provide efficient planning for an arbitrary coupled model class or identify a target whose required source rows are completely unconstrained."
+    },
+    {
+      "title": "Exploiting Action Impact Regularity and Exogenous State Variables for Offline Reinforcement Learning",
+      "authors": "Liu, Wright, White",
+      "venue_year": "JAIR 77, 2023",
+      "url": "https://arxiv.org/pdf/2111.08066",
+      "read_sections": "Definition 1; Assumptions 1-2; FQI-AIR Theorem 1; policy-evaluation Theorem 2",
+      "assumptions_and_result": "A supplied endogenous/exogenous factorization, known rewards and uniformly accurate endogenous model permit counterfactual action transitions. Exogenous transitions vary by at most epsilon_air across actions. Theorem 1 combines finite-class Bellman approximation, sampling error and 2*vmax*H*(epsilon_air+epsilon_p). For a data-independent fixed policy, Theorem 2 bounds evaluation error by vmax*(H*epsilon_air+H*epsilon_p+sqrt(log(2/zeta)/(2N))).",
+      "overlap": "Using a physically structured simulator component to avoid action coverage is established. Adding a learned residual to this construction needs a new identifiable structural claim, not just a new implementation.",
+      "limit": "The state split and uniform endogenous-model accuracy are supplied assumptions; they are not certified from unsupported action data."
+    },
+    {
+      "title": "Offline Policy Evaluation and Optimization under Confounding",
+      "authors": "Kausik, Lu, Tan, Makar, Wang, Tewari",
+      "venue_year": "AISTATS 2024",
+      "url": "https://proceedings.mlr.press/v238/kausik24a/kausik24a.pdf",
+      "read_sections": "Assumptions 1-2 and 4-6; Theorems 6-8; Sections 4.1 and 5",
+      "assumptions_and_result": "Theorem 6 gives an infinite-data FQE failure with confounder memory even for unconfounded behavior/evaluation policies with bounded action ratio. For a persistent episode-level confounder, Theorem 7 combines clustering with per-cluster OPE, requiring mixing, cross-cluster separation, sufficient horizon, and state/action coverage. Its sample terms include clustering, mixture-weight estimation, H^2*tau_a*tau_s*S*A/epsilon^2, and an exploration burn-in. Policy-gradient guarantees are also given under additional smoothness/gradient-estimation assumptions.",
+      "overlap": "Persistent heterogeneous dynamics and repairing naive pooling by separating source contexts are already analyzed. Adding latent memory or source labels alone is not a new contribution.",
+      "limit": "Its target is an episode-mixture policy value, not automatically the value of a stagewise mean transition kernel; the local probe explicitly distinguishes them."
+    },
+    {
+      "title": "Generalizing off-policy learning under sample selection bias",
+      "authors": "Hatt, Tschernutter, Feuerriegel",
+      "venue_year": "UAI 2022",
+      "url": "https://proceedings.mlr.press/v180/hatt22a/hatt22a.pdf",
+      "read_sections": "Sections 3.1-3.3; Theorems 1-2; nuisance and calibration qualifications",
+      "assumptions_and_result": "Training is a selected subpopulation. Bounded selection odds imply bounded target/training density weights. With the true ratio in the chosen set and bounded outcomes, Theorem 1 gives a uniform worst-case target-cost upper bound plus Rademacher and root-n terms, using true nuisances with qualified estimation extensions. Theorem 2 solves the interval-weight worst case through sorted scores. Positivity is required; zero-support strata are not recovered.",
+      "overlap": "Unknown source-selection propensity plus sensitivity-bounded robust policy learning is established even before adding sequential dynamics. A generic inverse-propensity/sensitivity wrapper is not enough.",
+      "limit": "This is a contextual decision setup; a nontrivial sequential computational result could differ, but it has not been identified here."
+    },
+    {
+      "title": "Distributionally Robust Model-Based Offline Reinforcement Learning with Near-Optimal Sample Complexity",
+      "authors": "Shi, Chi",
+      "venue_year": "JMLR 25, 2024",
+      "url": "https://www.jmlr.org/papers/volume25/22-1482/22-1482.pdf",
+      "read_sections": "Robust clipped-concentrability Assumption 1; DRVI-LCB; finite-horizon Theorems 3-4",
+      "assumptions_and_result": "The finite-horizon model uses a specified rectangular KL neighborhood of a nominal transition kernel and offline nominal trajectories. Robust single-policy coverage controls the optimal robust policy's occupancy across models in that neighborhood. Theorem 3 has gap proportional to H^2/sigma * sqrt(S*Crob*log^2(KHS/delta)/(Pmin_star*K)), plus an inverse-positive-probability burn-in requirement. Theorem 4 supplies complementary lower bounds.",
+      "overlap": "Joint statistical uncertainty, deployment transition uncertainty and partial coverage are established. Robust Bellman pessimism around estimated dynamics is not a fresh contribution.",
+      "limit": "A known uncertainty-set radius and relevant robust-policy coverage remain assumptions. A genuinely different coupled uncertainty geometry would require a tractable new result, not relabeling the set."
+    }
+  ],
+  "exact_local_kill_test": {
+    "source": "offline_source_identifiability_probe.py",
+    "results": "offline_source_identifiability_results.json",
+    "checks": 72,
+    "random_draws": 0,
+    "description": "H=3, known common terminal reward, observed source Z in {0,1}, and uniform action logging. Source0 reaches A; source1 reaches B. Source1's A/risky row is never visited. Two worlds differ only in that missing row, yet have identical complete observed trajectory laws and collectively cover A/B times both actions.",
+    "exact_values_for_gap_one_quarter": "For the stagewise mean-MDP target, safe value is 1/4 in both worlds; risky value is 3/16 or 5/16. Thus policy order flips by +/-1/16 despite unlimited logged data. For the unchanged episode-mixture target, risky value is 1/4 in BOTH worlds.",
+    "standard_baseline": "Model-set maximin already chooses safe with value1/4. Standard minimax regret chooses a half-risky policy with worst regret1/32. Neither construction is proposed as novel.",
+    "positive_access_repair": "A newly available independent reset sends source1 to A with probability eta. Then the two trajectory laws have TV=eta*gap/2 and KL=eta*gap/2*log((1/2+gap)/(1/2-gap)), asymptotic to 2*eta*gap^2. This yields ordinary inverse-overlap testing difficulty and explicitly changes data access.",
+    "meaning": "The obstacle is missing identifying information, not a loose confidence interval. The easy positive repair is a familiar overlap/experimental-design argument. This is an elementary disconfirmation of an overbroad candidate, not a new lower-bound paper."
+  },
+  "potential_new_result_required_but_not_established": {
+    "minimum_claim": "An explicit, operational source-transport structure that permits target policy learning despite some source-conditioned missing rows, together with a matching information bound and an efficient algorithm outperforming the exact generic model-set baseline under that SAME structure.",
+    "why_not_ready": "Known linear source features largely reduce to realizable model-based partial coverage. Unknown persistent context adds existing mixture/confounding inference. Bounded selection sensitivity adds existing robust weighting. Shared policy-difference cancellation returns to the previously closed generic comparison branch. No remaining parameterization presently supports a distinct nontrivial theorem.",
+    "not_sufficient": [
+      "A counterexample to pooling outside an existing paper's assumptions.",
+      "A new confidence radius or union bound around an existing estimator.",
+      "A common uncertainty term cancelling in a two-policy toy.",
+      "Appending history/source identity to the state and calling the result a new POMDP method.",
+      "Beating only a deliberately naive pooled-data baseline."
+    ]
+  },
+  "conditional_two_week_plan_if_reopened": {
+    "status": "Not recommended to execute now; no experiment or compute commitment is authorized by this report.",
+    "days_1_to_3": "Specify the deployment target and extra observable transport information. Prove that the two-world obstruction is excluded for a substantive reason. Map the resulting model to CPPO/HetPEVI/confounded-OPE assumptions. Kill immediately if the claimed theorem is a direct substitution.",
+    "day_4_gate": "Require a written theorem with a nontrivial statistical or computational separation from an exact likelihood/model-set baseline, plus a proof skeleton and a nearest-prior comparison. Without all three, stop before neural experiments.",
+    "days_5_to_7": "Implement tiny exact tabular models and an exhaustive or certified model-set oracle. Check every claimed identification condition with indistinguishable-world searches, including source-dependent missingness and weak-overlap limits.",
+    "days_8_to_14": "Only after the theorem gate, freeze a bounded CPU sample pilot with independent confirmation seeds. Compare to source-aware model-set pessimism, correct per-source OPE/weighting where its assumptions hold, and a structured-model plug-in baseline. Count source acquisition separately from trajectories per source.",
+    "pass_criteria": "A real proof step unavailable from the six direct templates; correct target definition; interval/decision validity under misspecification within the declared class; and a predeclared nontrivial cost or regret advantage over the strongest applicable baseline, not just pooling.",
+    "kill_criteria": "An observationally equivalent model reverses the asserted decision; the remedy assumes unlogged target information; the result reduces to standard weighted estimation/model pessimism; only parameter tuning or a favorable toy creates a gain; or computation becomes generic intractable coupled robust planning with no tractable restricted class."
+  },
+  "three_month_resource_assessment": "Four24GB GPUs are not the limiting resource here. Identification assumptions, source-level data access, and a distinct proof are. The existing UAV/MuJoCo assets do not currently provide verified transport metadata or source intervention logs sufficient to justify a new theorem. Starting a broad confounded/structured offline RL project now would be a high-risk reset.",
+  "search_scope": {
+    "as_of": "2026-10-13",
+    "deep_primary_papers": 6,
+    "method": "Bounded title/topic searches including 2025-2026 terms, followed by primary-paper assumption/theorem reading. Search snippets, aggregator-generated hypotheses and unofficial summaries are not evidence for the conclusions.",
+    "limitation": "Not exhaustive and not proof of absence of a new result. Full technical detail was checked only in the cited sections, not every appendix of every paper. No claim about unverified 2026 venue decisions."
+  },
+  "file_integrity": "Only candidate_offline.json and the new standalone exact probe/source result are created in this new screening directory. Prior experiment files are unchanged. No training, simulator trajectories, GPU work, or policy responses were generated."
+}

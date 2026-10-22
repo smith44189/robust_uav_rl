@@ -1,0 +1,112 @@
+{
+  "date": "2026-10-13",
+  "audit_kind": "Independent static source and mathematical review; no main experiment replay or empirical coverage certification",
+  "reviewed_sources": {
+    "run_learning_screen.py": "4e954816e6b70ec3e59d74190d31421a0bb6d65e602877d78581533897f4b86a",
+    "protocol_learning.json": "9fb7242d9fe0814df5ce0e77c02449e91835d4d5eda1b8a53d6516d30128c866"
+  },
+  "blocking_scientific_bug_found": false,
+  "disposition": "Proceed with the fixed-budget unknown-MDP generative-row policy-menu selection screen. No novelty, actual policy-gradient training, unknown-MDP global optimality, or confidence-coverage claim is supported by this code review.",
+  "reviewed_subjects": [
+    {
+      "subject": "True-model dataflow",
+      "line": 150,
+      "status": "pass",
+      "detail": "P_true is used by the sampler and evaluation construction. Allocation and selection read estimated P and public parameters. Truth reads in run_arm occur only after the selected index is assigned and populate diagnostics. Simulator definitions remain present in cfg, so this is source-level dataflow separation, not capability isolation."
+    },
+    {
+      "subject": "Unknown reference occupancy and proxy geometry",
+      "line": 37,
+      "status": "pass",
+      "detail": "q_hat, proxy centering/scaling, candidate occupancies and orthogonal geometry all use the same P_hat. No exact q or true normalized proxy is used for allocation. z=(mu-q)/sqrt(q) is already orthogonal to sqrt(q), since both occupancy masses equal one; only the normalized-proxy direction needs explicit removal."
+    },
+    {
+      "subject": "Normalized occupancy equation",
+      "line": 28,
+      "status": "pass",
+      "detail": "Solves (I-gamma*P_pi^T)d=(1-gamma)initial and forms mu(s,a)=d(s)pi(a|s). Policies are stationary randomized policies from the fixed menu."
+    },
+    {
+      "subject": "Row-stochastic finite differences",
+      "line": 104,
+      "status": "pass",
+      "detail": "Each perturbation adds to one successor and subtracts from an anchor in the same row. Step is at most a quarter of either affected positive probability, preserving positivity and row sum. Positive pseudocount ensures a positive step."
+    },
+    {
+      "subject": "Categorical gradient variance",
+      "line": 83,
+      "status": "pass",
+      "detail": "Setting the anchor component to zero is a valid row-simplex gradient representative. E[g^2]-E[g]^2 is invariant to an additive row constant. Broadcasting matches row, policy and endpoint axes."
+    },
+    {
+      "subject": "Allocation score scale and nonsmoothness",
+      "line": 91,
+      "status": "pass_with_scope",
+      "detail": "The omitted batch-size multiplier is common across candidate rows at each allocation step and cannot change argmax. The scores are plug-in rankings, not calibrated uncertainty: pseudocount effective counts and max-function kinks are not covered by a confidence or asymptotic theorem."
+    },
+    {
+      "subject": "Exact continuum regret within the menu",
+      "line": 63,
+      "status": "pass",
+      "detail": "For a*r+b*sqrt(1-r^2), an interior maximum in the configured positive interval requires a,b>0 and r=a/hypot(a,b), with value hypot(a,b). Other maxima are endpoints. Taking the maximum over pairwise menu alternatives then gives exact continuum regret for that finite menu."
+    },
+    {
+      "subject": "Menu benchmark versus full-occupancy benchmark",
+      "line": 203,
+      "status": "pass",
+      "detail": "All learning arms and the primary true optimum use the same 125 policies. Continuous refers to the r interval, not continuous policy optimization. The separately certified full-occupancy reference does not change this learning target."
+    },
+    {
+      "subject": "Dense comparison uses shared sufficient statistics",
+      "line": 76,
+      "status": "pass",
+      "detail": "Uniform and dense uniform request identical row-count vectors and prefixes. All 129 r values reuse one estimated x,y pair per policy and include endpoints. Numerical ties may select distinct indices; identical index claims require output checking."
+    },
+    {
+      "subject": "Fixed logical transition budgets",
+      "line": 150,
+      "status": "pass",
+      "detail": "Initial 6*64=384. The next 24 allocations per stage have batch sizes 48,192,768, reaching 1536,6144,24576 exactly. Finite differences and exact diagnostics generate no transitions. Skipping unused intermediate estimates for uniform/model-variance does not change the sampling rule."
+    },
+    {
+      "subject": "Shared physical generation and charge",
+      "line": 232,
+      "status": "pass",
+      "detail": "The sampler generates exactly missing prefix entries. Physical count is the sum over rowwise maximum requested counts across arms. Logical charge is 5*24576 per case/seed, or 31457280 total. Intermediate checkpoint budgets are cumulative, not extra samples."
+    },
+    {
+      "subject": "Endpoint-model call accounting",
+      "line": 150,
+      "status": "pass_with_scope",
+      "detail": "The counter tracks actual endpoint_model invocations inside each arm, including FD calls. It excludes the dense 129-point arithmetic, transition generation, diagnostic arithmetic and oracle construction. It is not total FLOPs or general compute cost."
+    },
+    {
+      "subject": "Equal information and unequal computation",
+      "line": 91,
+      "status": "pass_with_scope",
+      "detail": "All four allocation rules have the same public information and equal transition budgets. Value/decision-sensitive arms perform extra computations. This is matched transition count, not matched total compute."
+    }
+  ],
+  "material_timing_finding": {
+    "found_before_main": true,
+    "original_field": "cpu_seconds_so_far",
+    "current_field": "wall_seconds_so_far_shared_sampler",
+    "corrected_by_root_before_main": true,
+    "issue": "perf_counter records elapsed wall time. Sequential arms share one Streams cache: earlier arms pay generation costs while later arms can reuse cached prefixes. Four concurrent workers add load effects.",
+    "allowed_interpretation": "Cache/order-confounded wall time; no scientific speedup claim. Model-call comparison is limited to endpoint_model calls, and does not measure dense grid arithmetic.",
+    "protocol_clarification_needed": "The original protocol secondary metric still says CPU seconds. Root acknowledged a separate clarification, preserving the protocol rather than silently changing frozen text."
+  },
+  "scope_limits": [
+    "The rare_visits case changes reference occupancy geometry while still allowing unrestricted generative access to any state-action row. It does not measure the cost of reaching a rarely visited state in trajectories.",
+    "This code selects an existing stationary policy; it performs no actor or neural policy-gradient update.",
+    "No hidden true reward realization is sampled or recovered: the target is robust-value regret over a specified reward ambiguity model.",
+    "The paired-t intervals and practical gate are finite pilot comparisons, not an anytime or formal confidence-coverage theorem.",
+    "Static review verifies current dataflow, not a security boundary against future code changes."
+  ],
+  "expected_logical_transitions": 31457280,
+  "scientific_sources_modified_by_reviewer": false,
+  "main_experiments_reexecuted": false,
+  "failed_audit_output_attempt": {
+    "description": "Initial JSON-write helper failed before reading any source because PowerShell stdin converted the Korean path. No scientific file or audit file was written by that failed helper."
+  }
+}

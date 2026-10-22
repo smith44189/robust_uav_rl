@@ -1,0 +1,180 @@
+{
+  "status": "passed",
+  "date": "2026-10-13",
+  "checks": 33116,
+  "checks_by_group": {
+    "facet_base_negative_lower_fraction": 1,
+    "facet_base_negative_upper_fraction": 1,
+    "other_negative_coordinate_fraction": 1,
+    "axis_variation_fraction": 1,
+    "active_facet_margin_fraction": 1,
+    "inactive_facet_margin_fraction": 1,
+    "active_facet_upper_fraction": 1,
+    "actual_distance_constant_fraction": 1,
+    "eta_transverse_constant": 1,
+    "utility_margin_constant": 1,
+    "unique_active_coordinate": 17,
+    "uniform_facet_and_radius_bounds": 17,
+    "ray_length_derivative": 17,
+    "exact_safe_maxray_active_action": 17,
+    "exact_safe_maxray_nonnegative": 17,
+    "maxray_flow": 17,
+    "maxray_exact_safety": 17,
+    "estimated_maxray_nonnegative": 289,
+    "estimated_policy_marginal_positive": 289,
+    "actual_maxray_policy_flow": 289,
+    "actual_zero_action_preserved": 289,
+    "variable_radius_flow_residual": 289,
+    "actual_kernel_decomposition": 289,
+    "stable_actual_safety_identity": 289,
+    "actual_maxray_quadratic_safety": 289,
+    "actual_to_true_maxray_distance": 289,
+    "uniform_utility_lipschitz_sanity": 867,
+    "pareto_continuum_endpoint_comparator": 374,
+    "simplex_whitened_norm_bound": 5814,
+    "eta_safety_transverse_identity": 5814,
+    "eta_safety_transverse_upper": 5814,
+    "eta_safety_facet_radius_upper": 5814,
+    "eta_high_utility_improvement_bound": 5814,
+    "sample_bound_eta_safety": 15,
+    "sample_bound_epsilon_optimality": 15,
+    "bounded_unit_parameter_range": 15,
+    "bounded_unit_regret_bound": 15,
+    "protected_hash_unchanged": 15
+  },
+  "max_numeric_identity_error": 7.216449660063518e-16,
+  "environment_samples": 0,
+  "training_updates": 0,
+  "new_policy": "estimated maximum exact-safe ray, converted to policy then deployed in true MDP; distinct from previous fixed tau=.2 learner",
+  "theorem": {
+    "model": "fixed-q fixed-c orientation family, theta in [-.1,.1], normalized utility",
+    "eta_range": "0<eta<=1",
+    "accuracy_condition": "eta<=epsilon^2/16",
+    "safety_loss": "<= (theta_hat-theta)^2",
+    "full_eta_safe_regret_excess": "<=2 sqrt(eta)+3 abs(theta_hat-theta)",
+    "samples": "4 ceil(K^2 log(2/delta)/(2 cos(.1)^2) * max(1/eta,36/epsilon^2)), K^2=160/61",
+    "guarantee": "with probability >=1-delta jointly eta-safe and epsilon-optimal relative to full true eta-safe robust-value-regret optimum",
+    "bounded_reward_condition": "s=.2, eta_real<=min(s,epsilon_real^2/(16s)); m uses max(s/eta_real,36s^2/epsilon_real^2)",
+    "matching_lower_bound": "not proved",
+    "scope": "restricted uncertainty class; does not invalidate existing normal-uncertainty/Slater minimax lower bound"
+  },
+  "geometry_checks": {
+    "theta_hat_pairs": 289,
+    "minimum_observed": {
+      "active_abs": 0.5635002924353012,
+      "max_ray_length": 0.7885276440170285,
+      "actual_alpha": 0.7813260366704877
+    },
+    "maximum_observed": {
+      "active_abs": 0.6340931783352954,
+      "max_ray_length": 0.8873109858366364,
+      "safety_over_error_squared": 0.25145641350255676,
+      "distance_over_abs_error": 0.8823400636126885
+    },
+    "fixed_proof_constants_not_fitted_to_grid": true
+  },
+  "actual_policy_examples": [
+    {
+      "theta": -0.1,
+      "estimated_theta": -0.1,
+      "true_radius": 0.8873109858366364,
+      "estimated_radius": 0.8873109858366364,
+      "actual_safety_loss": 1.5627774050958384e-32,
+      "actual_high_utility": 0.2911936402917872,
+      "distance_to_true_safe_optimum": 7.2377686124476805e-16
+    },
+    {
+      "theta": -0.1,
+      "estimated_theta": 0.0,
+      "true_radius": 0.8873109858366364,
+      "estimated_radius": 0.8316309141225228,
+      "actual_safety_loss": 0.0019687357541333028,
+      "actual_high_utility": 0.2711084798001798,
+      "distance_to_true_safe_optimum": 0.0811286301535733
+    },
+    {
+      "theta": -0.1,
+      "estimated_theta": 0.1,
+      "true_radius": 0.8873109858366364,
+      "estimated_radius": 0.7885276440170285,
+      "actual_safety_loss": 0.007055733079241581,
+      "actual_high_utility": 0.2520625409163006,
+      "distance_to_true_safe_optimum": 0.14952602487038671
+    },
+    {
+      "theta": 0.0,
+      "estimated_theta": -0.1,
+      "true_radius": 0.8316309141225228,
+      "estimated_radius": 0.8873109858366364,
+      "actual_safety_loss": 0.0023505455160738385,
+      "actual_high_utility": 0.28910256717736355,
+      "distance_to_true_safe_optimum": 0.08402021180676762
+    },
+    {
+      "theta": 0.0,
+      "estimated_theta": 0.0,
+      "true_radius": 0.8316309141225228,
+      "estimated_radius": 0.8316309141225228,
+      "actual_safety_loss": 1.1579234920693982e-32,
+      "actual_high_utility": 0.27292081032242443,
+      "distance_to_true_safe_optimum": 7.731808680624463e-16
+    },
+    {
+      "theta": 0.0,
+      "estimated_theta": 0.1,
+      "true_radius": 0.8316309141225228,
+      "estimated_radius": 0.7885276440170285,
+      "actual_safety_loss": 0.001857004683505558,
+      "actual_high_utility": 0.2570069550136011,
+      "distance_to_true_safe_optimum": 0.0703830540779455
+    },
+    {
+      "theta": 0.1,
+      "estimated_theta": -0.1,
+      "true_radius": 0.7885276440170285,
+      "estimated_radius": 0.8873109858366364,
+      "actual_safety_loss": 0.010058256540102272,
+      "actual_high_utility": 0.282252374685243,
+      "distance_to_true_safe_optimum": 0.16143649834034285
+    },
+    {
+      "theta": 0.1,
+      "estimated_theta": 0.0,
+      "true_radius": 0.7885276440170285,
+      "estimated_radius": 0.8316309141225228,
+      "actual_safety_loss": 0.0022152370251324496,
+      "actual_high_utility": 0.27088163019919326,
+      "distance_to_true_safe_optimum": 0.07328298808545386
+    },
+    {
+      "theta": 0.1,
+      "estimated_theta": 0.1,
+      "true_radius": 0.7885276440170285,
+      "estimated_radius": 0.7885276440170285,
+      "actual_safety_loss": 4.884876158750482e-34,
+      "actual_high_utility": 0.2587753772884083,
+      "distance_to_true_safe_optimum": 4.1540741810552243e-16
+    }
+  ],
+  "verification_scope": "Independent deterministic geometry/policy-deployment calculation, exact pairwise continuum maximization for individual comparator checks; finite grids are sanity checks, not proof of the continuous theorem.",
+  "prior_experiment_reinterpretation": "No previous fixed-gain experiment is relabeled as maxray or full-regret epsilon-optimality evidence.",
+  "protected_inputs_sha256": {
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\research_reset_2026-10-13\\theory_safe_regret.py": "7bd2c36e098df3138753f69ddc0c3b94254bca6e97c156875e31fffb6970a9c3",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\research_reset_2026-10-13\\theory_safe_regret.md": "5ed50ec8e3546f89008d7a727a4b17534248cf91696ebd05290d7e4a46fd3d74",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\research_reset_2026-10-13\\theory_safe_regret.json": "9688b69a3104a189095f10e45755c64a08d73b8b2779d68dfcda2c0b83e9c39d",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\research_reset_2026-10-13\\learning_diagnostic_theory.md": "e832f270ac95d01ff79adf1f1229bde5630e72c8b573a71529ce05c64fc56b46",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\research_reset_2026-10-13\\learning_diagnostic_theory.json": "97cbceeb50c016679b43f13bfb363f9f91a55eb2a237fb60f90765f2ed2ab250",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\research_reset_2026-10-13\\boundary_learnability_theory.md": "b6100c2c2e66ee4c5a23b54cabecfd39dbbbb7612f88c2d5f3c499448cbf7193",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\research_reset_2026-10-13\\boundary_learnability_theory.json": "54a989a41d7f731c7ef8c448097c20d9268f135e94836a4176b93daaad628f72",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\research_reset_2026-10-13\\eta_safe_learning_upper_bound.md": "7829741c971be2cf955a5a39fbe3f84ab2404167d3de24899c4f3735b324228f",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\research_reset_2026-10-13\\eta_safe_learning_upper_bound.json": "5df4395bf34640a0de8be2c957e28a3b42755ce3248cb8c7b18b43007089905a",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\eta_policy_learning_2026-10-13\\eta_minimax_lower_bound.py": "621fc64a13dea64c9589d79c453cdfa8eff9681801760f614b4e905e9e21e038",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\eta_policy_learning_2026-10-13\\eta_minimax_lower_bound.md": "1849a700e4732a95ddd875d179ef0c8fe1f0f101ba9c3f54dd9c19e24f4834eb",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\eta_policy_learning_2026-10-13\\eta_minimax_lower_bound.json": "7efe547f6ad2e90522f9f8d177b3e7629adb58413d4d1a4358b8be771f8ac90c",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\eta_policy_learning_2026-10-13\\orientation_geometry_exploration.md": "87d4a5af293108013c0963e9cdbc2fe0104973951fb7dc4468ad08b873dcb5e6",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\eta_policy_learning_2026-10-13\\orientation_geometry_exploration.json": "a6f5f688362bb99e528400af0b7dd1bf58f0ab8b1f995cd58ad6420f51355b0f",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\eta_policy_learning_2026-10-13\\orientation_regret_extension.md": "63003ab893238a179c5d61091aa0a997d95a8520aefe2f74bb5753055e1ca1e0"
+  },
+  "protected_inputs_unchanged": true,
+  "proof_document": "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\eta_policy_learning_2026-10-13\\orientation_regret_extension.md"
+}

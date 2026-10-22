@@ -1,0 +1,110 @@
+{
+  "date": "2026-10-13",
+  "status_at_creation": "frozen_before_environment_draws",
+  "scope": "One unknown Bernoulli root transition in known 3-state family; bounded true reward .5+.2Z with mean .5/std .2 and prescribed Pearson interval.",
+  "gamma": 0.8,
+  "correlation_interval": [
+    0.6123724356957945,
+    0.9
+  ],
+  "cases": [
+    {
+      "id": "active_cap_half_eta0.0005",
+      "kind": "active_cap_half",
+      "eta_bounded": 0.0005,
+      "p_simulator_and_evaluation": 0.48757417337436354,
+      "p_not_an_inference_argument": true
+    },
+    {
+      "id": "boundary_eta0.0005",
+      "kind": "boundary",
+      "eta_bounded": 0.0005,
+      "p_simulator_and_evaluation": 0.5,
+      "p_not_an_inference_argument": true
+    },
+    {
+      "id": "positive_eta0.0005",
+      "kind": "positive",
+      "eta_bounded": 0.0005,
+      "p_simulator_and_evaluation": 0.55,
+      "p_not_an_inference_argument": true
+    },
+    {
+      "id": "active_cap_half_eta0.001",
+      "kind": "active_cap_half",
+      "eta_bounded": 0.001,
+      "p_simulator_and_evaluation": 0.4747773421822457,
+      "p_not_an_inference_argument": true
+    },
+    {
+      "id": "boundary_eta0.001",
+      "kind": "boundary",
+      "eta_bounded": 0.001,
+      "p_simulator_and_evaluation": 0.5,
+      "p_not_an_inference_argument": true
+    },
+    {
+      "id": "positive_eta0.001",
+      "kind": "positive",
+      "eta_bounded": 0.001,
+      "p_simulator_and_evaluation": 0.55,
+      "p_not_an_inference_argument": true
+    },
+    {
+      "id": "active_cap_half_eta0.0025",
+      "kind": "active_cap_half",
+      "eta_bounded": 0.0025,
+      "p_simulator_and_evaluation": 0.4339142011221045,
+      "p_not_an_inference_argument": true
+    },
+    {
+      "id": "boundary_eta0.0025",
+      "kind": "boundary",
+      "eta_bounded": 0.0025,
+      "p_simulator_and_evaluation": 0.5,
+      "p_not_an_inference_argument": true
+    },
+    {
+      "id": "positive_eta0.0025",
+      "kind": "positive",
+      "eta_bounded": 0.0025,
+      "p_simulator_and_evaluation": 0.55,
+      "p_not_an_inference_argument": true
+    }
+  ],
+  "seeds": 64,
+  "seed_base": 27413000,
+  "checkpoints": [
+    256,
+    1024,
+    4096,
+    16384,
+    65536,
+    262144,
+    1048576
+  ],
+  "methods": [
+    "reference",
+    "plugin_uncertified",
+    "point_tightening_global",
+    "point_tightening_sharp",
+    "ci_safe_point_objective",
+    "ci_minimax"
+  ],
+  "epsilon_perf_bounded": 0.005,
+  "alpha_runwise": 0.05,
+  "alpha_per_checkpoint": 0.0071428571428571435,
+  "confidence_scope": "Union over seven fixed checkpoints of one case-seed run, not joint across all576runs or population reward estimation.",
+  "evaluation_tolerance": 1e-10,
+  "fixed_core_sha256": "6571be8eea4a9e495fe574ccd5397a69bb0b2075e1288f906b92286103c115d8",
+  "sampling": "IID uniform to observed root successor; each case-seed uses SeedSequence([seed,case_index]); packed raw little bits retained. No binomial sufficient-statistic simulation shortcut.",
+  "shared_data": "All six methods use exactly the same observed count prefix; one dataset, six logical method charges.",
+  "actual_planned_transitions": 603979776,
+  "logical_planned_method_charges": 3623878656,
+  "known_quantities": "family structure, raw proxy, initial, reference policy, gamma, correlation interval, eta. True p/q/optimum only sampling or evaluation.",
+  "primary_reporting": "At every budget report safety, performance gap and joint success. Uncertified plugin is a misuse diagnostic, not an equal-safety competitor.",
+  "fairness": "Include strong CI-safe point objective, and analytically sharper tightening L=.208 bounded vs old L=1.04 bounded. Identical policies or a stronger baseline are retained.",
+  "resource_reporting": "All runs full budget, no oracle-based stopping. First evaluated success is not a stopping rule or incurred early-stop cost.",
+  "primary_contribution_guard": "Slater product-rate mechanism is known. No new rate/learning-algorithm novelty or empirical rate exponent claim from this experiment.",
+  "no_tuning": "All methods/cases/seeds/budgets/epsilon/alpha fixed before new draws; changes require separate named protocol/run."
+}

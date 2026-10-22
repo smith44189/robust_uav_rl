@@ -1,0 +1,11 @@
+{
+  "date": "2026-10-07",
+  "purpose": "Stronger baseline suggested by independent literature reviewer after Gaussian screen. Original results preserved.",
+  "base": "directional_certificate_protocol_01.json",
+  "method": "uniform_direct_subset_cs",
+  "scope": "Same known-variance Gaussian paired observation model and all original games/seeds/budget. Equal sample count per task at each check, deterministic rounds. No adaptively chosen unequal counts.",
+  "confidence": "Allocate delta/2 to N mean-coordinate streams and delta/2 to C(N,k) gradient-subset-average streams, each union over all integer counts. Gradient average radius=sigma_G*sqrt(2*log(2*C(N,k)*pi^2*n^2/(3*delta))/(k*n)). Task means use original radius. Correlation within R,G pair permitted because coverage union does not assume their independence.",
+  "stopping": "Find min/max subset-center gradient over mean-interval-feasible tail sets, then subtract/add the common aggregate radius. Stop if interval excludes zero.",
+  "schedule": "Equal counts 16,24,32,48,64,96,... (powers of two and three times powers of two), ending at maximum common count under original total budget.",
+  "comparison": "Report against original uniform_functional, lookahead_functional, tail_identification_first. Do not claim the first lookahead dominates if the aggregate baseline is better."
+}

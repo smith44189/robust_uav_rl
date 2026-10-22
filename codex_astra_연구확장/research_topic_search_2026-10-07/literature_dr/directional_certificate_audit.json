@@ -1,0 +1,194 @@
+{
+  "date": "2026-10-07",
+  "question": "Fixed independent-pilot policy direction d: certify the sign of the lower task-CVaR directional derivative F=(1/k) sum_{i in bottom_k(mu)} g_i from adaptively allocated paired noisy observations with means (mu_i,g_i), without exact tail identification.",
+  "verdict": "A precise candidate remains for a problem-specific computational/statistical contribution, not established novelty. Generic confidence-region stopping and KL alternative-set lower bounds are existing pure-exploration machinery. The meaningful target is efficient treatment of rank-by-mu/evaluate-by-g alternatives and an instance-complexity separation that depends on which aggregate gradient contrasts can reverse the sign. This is not rejected merely because it lies in general pure exploration.",
+  "sources": [
+    {
+      "title": "Pure Exploration with Multiple Correct Answers",
+      "authors": [
+        "Rémy Degenne",
+        "Wouter M. Koolen"
+      ],
+      "venue": "NeurIPS 2019",
+      "urls": [
+        "https://arxiv.org/pdf/1902.03475",
+        "https://papers.nips.cc/paper_files/paper/2019/hash/60cb558c40e4f18479664069d9642d5a-Abstract.html"
+      ],
+      "inspected": "Full primary PDF: Section 2, Theorem 1, Algorithm 1 and alternative-set definitions.",
+      "assumptions": "Presented model uses a given one-parameter one-dimensional canonical exponential family per arm, finite answer set, and an arbitrary correct-answer correspondence. Theorem 1 states an asymptotic lower bound with sub-Gaussian arm distributions.",
+      "overlap": "Defines alternatives where an answer is incorrect; stopping when a valid confidence region excludes those alternatives; characteristic-time optimization. Therefore sign certification with unresolved ranks is conceptually within this approach.",
+      "distinction": "Two paired attributes per pull are not literally the stated scalar sampling model. Separately observable coordinates can encode the answer map, but coupled observations and their cost/covariance require a checked extension. The paper does not give the ranked-mu/aggregate-g alternative oracle or its contrast-sensitive special-case complexity.",
+      "threat": "A general answer-map reformulation alone is not a new theorem."
+    },
+    {
+      "title": "Posterior Tracking Algorithm for Classification Bandits",
+      "authors": [
+        "Koji Tabata",
+        "Junpei Komiyama",
+        "Atsuyoshi Nakamura",
+        "Tamiki Komatsuzaki"
+      ],
+      "venue": "AISTATS 2023",
+      "urls": [
+        "https://proceedings.mlr.press/v206/tabata23a.html",
+        "https://proceedings.mlr.press/v206/tabata23a/tabata23a.pdf"
+      ],
+      "inspected": "Primary PDF Section 2, Section 3/Theorem 1/Proposition 2, correctness theorem and discussion.",
+      "assumptions": "Bernoulli arms; classify whether at least L arms exceed a known threshold xi; fixed-confidence positive/negative answer.",
+      "overlap": "Explicitly explains why full threshold classification or top-L selection can waste samples. Derives a special alternative-set optimization, an efficient allocation computation, and asymptotic optimality despite inclusion in generic pure exploration.",
+      "distinction": "Only one mean per arm, threshold-count answer; no noisy secondary attribute averaged over arms ranked by another mean.",
+      "implication": "Closest positive precedent for pursuing a specific functional and computational oracle rather than dismissing it as a generic confidence-bound application."
+    },
+    {
+      "title": "Adaptive Multiple-Arm Identification",
+      "authors": [
+        "Jiecao Chen",
+        "Xi Chen",
+        "Qin Zhang",
+        "Yuan Zhou"
+      ],
+      "venue": "ICML 2017",
+      "urls": [
+        "https://proceedings.mlr.press/v70/chen17b.html",
+        "https://proceedings.mlr.press/v70/chen17b/chen17b.pdf"
+      ],
+      "inspected": "Primary conference PDF introduction, Section 1.1, gap and hardness definitions.",
+      "assumptions": "PAC selection of K arms whose average expected reward is within epsilon of the best K; bounded rewards in the studied formulation.",
+      "overlap": "Exact top-K identification is unnecessary when near-boundary exchanges have negligible aggregate effect. Instance hardness can stay bounded as individual rank gaps vanish.",
+      "distinction": "The same mean ranks and evaluates the set. Our derivative uses a separate signed g attribute, and arbitrarily small mu exchanges may have large or harmless g effects.",
+      "threat": "Do not claim the generic insight that exact top-K identification is wasteful as new."
+    },
+    {
+      "title": "Structured Best Arm Identification with Fixed Confidence",
+      "authors": [
+        "Ruitong Huang",
+        "Mohammad M. Ajallooeian",
+        "Csaba Szepesvari",
+        "Martin Muller"
+      ],
+      "venue": "2017 arXiv preprint; final publication status not verified here",
+      "urls": [
+        "https://arxiv.org/pdf/1706.05198"
+      ],
+      "inspected": "Primary PDF confidence-region construction, Assumption 2, LUCB-micro and Theorem 10.",
+      "assumptions": "Structured reward maps of micro-observable means; sub-Gaussian observations. The algorithmic upper bound uses regular reward maps, including componentwise monotonicity and an interval-witness condition.",
+      "overlap": "Propagating confidence boxes through a structured functional is explicit prior machinery.",
+      "distinction": "Rank-by-mu/evaluate-by-g is generally nonmonotone and discontinuous in mu when crossing a ranking boundary with unequal g. Do not directly invoke its regular-map upper bound.",
+      "threat": "A confidence-box image alone is not a contribution, but its generic theorem does not settle our special functional."
+    },
+    {
+      "title": "Maximin Action Identification: A New Bandit Framework for Games",
+      "authors": [
+        "Aurelien Garivier",
+        "Emilie Kaufmann",
+        "Wouter M. Koolen"
+      ],
+      "venue": "COLT 2016",
+      "urls": [
+        "https://proceedings.mlr.press/v49/garivier16b.html",
+        "https://proceedings.mlr.press/v49/garivier16b.pdf"
+      ],
+      "inspected": "Primary PDF fixed-confidence problem, Theorem 1, Appendix A stopping proof.",
+      "assumptions": "Noisy action-pair payoff observations; identify a maximin first action. M-LUCB propagates leaf confidence intervals through minima.",
+      "overlap": "Identify an outer decision without fully resolving inner argmin identities; complexity reflects multiple decision-relevant gaps.",
+      "distinction": "One payoff field determines both the nested extremum and decision value. It does not return the sign of a separate g sum over a mu-defined tail.",
+      "threat": "The broad phrase 'avoid identifying the exact worst case' is established and cannot carry novelty."
+    },
+    {
+      "title": "Constrained Pure Exploration Multi-Armed Bandits with a Fixed Budget",
+      "authors": [
+        "Fathima Zarin Faizal",
+        "Jayakrishnan Nair"
+      ],
+      "venue": "2022 arXiv preprint; final publication status not verified here",
+      "urls": [
+        "https://arxiv.org/abs/2211.14768",
+        "https://arxiv.org/pdf/2211.14768"
+      ],
+      "inspected": "Primary PDF problem definition, attribute concentration assumption (1), lower-bound scope and gap definitions.",
+      "assumptions": "Possibly multivariate arm outcomes, multiple attributes estimated with suitable concentration; fixed-budget constrained best-arm selection and feasibility flag. Information-theoretic lower bound established for two-arm Gaussian instances, then used in algorithm design.",
+      "overlap": "Multiple attributes from one arm sample and decision complexity involving more than a reward-ranking gap are already considered.",
+      "distinction": "Per-arm feasibility constraints plus best feasible arm differ from an aggregate signed attribute over the k arms ranked by a separate mean.",
+      "threat": "Paired attributes by themselves are not new; the rank-conditioned aggregate target must do the work."
+    },
+    {
+      "title": "Pure Exploration with Infinite Answers",
+      "authors": [
+        "Riccardo Poiani",
+        "Martino Bernasconi",
+        "Andrea Celli"
+      ],
+      "venue": "arXiv 2025, revised 2026-03-10; final venue not verified here",
+      "urls": [
+        "https://arxiv.org/abs/2505.22473",
+        "https://arxiv.org/html/2505.22473v1"
+      ],
+      "inspected": "Primary v1 HTML formulation and regularity assumptions; abstract page checked for v2 date, but v2 body not audited.",
+      "assumptions": "General correct-answer correspondences, possibly infinite answer sets; compactness/learnability regularity; scalar arm observations in the presented setup.",
+      "overlap": "Functional estimation and answer-space generalization are not unexplored. Finite sign certification needs no infinite-answer extension.",
+      "distinction": "No direct ranked-mean/secondary-gradient oracle established by this read.",
+      "limitation": "Included for recent-scope awareness, not cited as a theorem directly covering paired trajectory outcomes."
+    }
+  ],
+  "candidate_formal_claim": {
+    "prerequisites": [
+      "Fixed policy theta and direction d selected independently of certification data, or a separately valid uniform/adaptive inference treatment.",
+      "Resettable finite tasks; within each task, fresh conditionally iid paired return and unbiased directional-PG observations.",
+      "Explicit boundedness/sub-Gaussian/moment assumptions for both observations; clipping or PPO surrogate is not automatically unbiased PG.",
+      "Anytime-valid joint confidence coverage under adaptive task sampling, not repeatedly reused fixed-time intervals."
+    ],
+    "main_goal": "An efficient certificate and adaptive allocation whose instance complexity tracks the closest parameter alternative reversing the tail-gradient sign, rather than the closest alternative changing the exact tail set.",
+    "stopping_rule": "For a simultaneous confidence set C_t on (mu,g), compute L_t=min_{(m,h) in C_t} F(m,h), U_t=max_{(m,h) in C_t} F(m,h). Stop positive when L_t>0, negative when U_t<0. Validity is standard confidence-set inversion; the functional oracle and allocation/complexity remain the substantive work.",
+    "lower_bound_template": "For theta=(mu,g), positive F, Alt(theta)={theta':F(theta')<=0}; characteristic time inverse sup_{w in simplex} inf_{theta' in Alt(theta)} sum_i w_i KL(P_theta_i,P_theta'_i). This is standard change-of-measure structure, not a proposed new general result.",
+    "alternative_structure": "Alt closure is a union over k-subsets T: mu'_i<=mu'_j for every i in T,j outside T, and sum_{i in T} g'_i<=0. Multiple swaps may matter; pairwise gradient contrasts alone need not characterize complexity.",
+    "gaussian_special_case_derived_not_prior_theorem": {
+      "assumptions": "One observation of both independent Gaussian coordinates per pull, known positive marginal variances, allocation w_i>0. Actual correlated PG-return data do not satisfy coordinate independence in general.",
+      "rank_cost": "R_T(w)=min_c 0.5*[sum_{i in T}(w_i/sigma_mu_i^2)*(mu_i-c)_+^2 + sum_{j outside T}(w_j/sigma_mu_j^2)*(c-mu_j)_+^2].",
+      "gradient_cost": "G_T(w)=(sum_{i in T} g_i)_+^2 / [2*sum_{i in T} sigma_g_i^2/w_i].",
+      "inner_oracle": "inf over Alt sum_i w_i KL_i = min_{|T|=k} [R_T(w)+G_T(w)], under the stated Gaussian/closure assumptions. This is a derived structural target for independent checking, not an already-proved paper contribution. For non-diagonal covariance, separability fails."
+    },
+    "computational_box_hint": "A k-set T can be a lower tail under independent mu intervals iff max_{i in T} L_mu_i <= min_{j outside T} U_mu_j, allowing ties. Equivalently sweep a threshold c: U_mu_i<c forces inclusion; L_mu_i>c forces exclusion; remaining intervals straddle c. For each feasible c choose remaining k slots by the smallest L_g (or largest U_g). An endpoint sweep can avoid enumerating every k-subset; endpoint/tie handling must be verified.",
+    "caution": "The exact box oracle is likely an elementary useful component, not enough alone for a top-tier paper."
+  },
+  "falsification_instances": [
+    {
+      "name": "Harmless unresolved rank with mixed signed gradients",
+      "n": 4,
+      "k": 2,
+      "mu": "(0,1,1+epsilon,3)",
+      "g": [
+        -1,
+        2,
+        2,
+        -10
+      ],
+      "F": 0.5,
+      "result": "Once arm 1 is forced in and arm 4 out, either arm 2 or 3 yields positive F. For example mu radii 0.1 and g radii 0.1 suffice for a lower bound 0.4 while epsilon may be arbitrarily small. Exact tail identification requires resolving the epsilon gap. The example avoids the trivial all-g-positive case."
+    },
+    {
+      "name": "Dangerous unresolved rank",
+      "n": 4,
+      "k": 2,
+      "mu": "(0,1,1+epsilon,3)",
+      "g": [
+        -1,
+        2,
+        -2,
+        -10
+      ],
+      "F": 0.5,
+      "result": "Swapping arms 2/3 produces negative F. With noisy mu, a near alternative can reverse sign at O(epsilon) parameter distance, requiring order epsilon^-2 samples in standard Gaussian models. An algorithm claiming gap independence here is invalid."
+    }
+  ],
+  "limitations_and_promotion_gates": [
+    "A positive directional derivative guarantees only sufficiently small local ascent under differentiability. It does not certify a preselected finite policy step; rank crossings and curvature matter.",
+    "At a mu tie at the k boundary, arbitrary lexicographic top-k g is not the true directional derivative. Lower-k average is a pointwise minimum of subset averages, so its directional derivative is the minimum g-average over currently minimizing subsets. Either assume unique tail or explicitly use this nonsmooth target.",
+    "The goal is not to estimate every g accurately: even gradient inference should target the aggregate. Coordinate boxes can be overly conservative and wasteful relative to an ellipsoidal/GLR baseline.",
+    "At fixed k/N, finite task pool derivative and population task-CVaR derivative are different estimands; finite-pool evidence does not settle task-distribution generalization.",
+    "Prove a nontrivial contrast-sensitive bound or oracle structure beyond generic CI inversion, including both harmless- and dangerous-boundary cases.",
+    "Use a strong functional-sign baseline (uniform sampling plus the same exact certificate, and ideally generic alternative-based allocation), not only exact top-k identification.",
+    "Verify whether certification costs fit actual PG noise and policy-step timescales. If realistic data require more rollouts than simply testing the candidate finite policy update or training longer, the practical contribution fails.",
+    "A reasonable three-month package would need one clear structural theorem plus an implementable allocation and genuine policy-update evidence; synthetic all-positive examples alone do not justify topic selection."
+  ],
+  "search_scope": "Targeted primary-source audit. No exact identical ranked-mu/secondary-g sign-certificate method was confirmed in these sources; that is a bounded search result, not a novelty guarantee."
+}

@@ -1,0 +1,38 @@
+{
+  "date": "2026-10-15",
+  "reviewer": "/root/literature",
+  "status": "passed",
+  "document": "reference_anchor_rate_map.md",
+  "proof_sha256": "1f47ac05478670432c49bce53986a5cbabb5b4e3efb3d1e091ced30a241baf05",
+  "material_blockers": [],
+  "read_scope": "Entire Sections 1-5; independent analytic and scope review. Companion verification metadata read without rerunning its calculations.",
+  "arguments_checked": [
+    "Uniform actual-policy utility error Delta transports V_r by Delta and full robust-value regret by 2*Delta because the two models share the stationary policy class.",
+    "Feasible nominal beta=eta-Delta safety transfers to true eta safety. A true eta-optimum becomes eta+Delta safe in Q.",
+    "Mixing that nominal occupancy with q(Q) at lambda=2*Delta/(eta+Delta) gives safety budget eta-Delta. The proof uses feasible occupancy mixing and recovery of a stationary policy, not an incorrect action-probability linearity assumption.",
+    "The reference has zero utility for every correlation. The bound norm(z)^2=sum(mu_i^2/q_i)-1<=1/q0-1 yields R_Q(reference)<=Z. Nonnegative full regret and convexity bound the objective cost by lambda*Z.",
+    "Two full-regret transfers, feasible global xi-optimality, and reference mixing give exactly 4*Delta+2*Z*Delta/(eta+Delta)+xi. Delta=0 and Delta=eta are handled correctly.",
+    "The sufficient resolution e<=min(eta/L_F,epsilon/[2*L_F*(4+2*Z/eta)]) with xi<=epsilon/2 gives the displayed conditional eta^-2*epsilon^-2 order for eta,epsilon<=1 and fixed problem constants.",
+    "Changing q and raw-proxy normalization must be included in the uniform utility bound. The proof explicitly requires this rather than treating either as known truth.",
+    "The three-row rate map preserves distinct model-class promises and explicit lower-bound ranges. The narrow lower obstructs a universal additive joint bound only in its stated small-epsilon regime; the wide hard pair's prior inclusion caveat is retained.",
+    "The current experimental tolerances are outside the narrow lower regime. Finite correlation/comparator arithmetic checks are not described as proving the full continuum theorem."
+  ],
+  "prior_and_novelty_scope": "This is a correct general occupancy form of the previously recorded reference-anchor argument. The inverse-margin dependence is standard Slater sensitivity. It is appropriately presented as a baseline/theorem comparison tool rather than a new algorithm, estimator or exponent.",
+  "verification_metadata": {
+    "source": "reference_anchor_rate_map_checks.json",
+    "reported_status": "passed",
+    "reported_checks": 3125,
+    "reported_exact_rational_cases": 90,
+    "reported_population_mixture_cases": 1435,
+    "reported_environment_observations_generated": 0,
+    "metadata_proof_hash_matches_current_document": true,
+    "independently_rerun_in_this_review": false
+  },
+  "limitations": [
+    "Global nominal objective accuracy does not waive safety feasibility; both are expressly required.",
+    "A valid model estimate or class/confidence projection and a global optimizer remain assumptions.",
+    "No practical sample-optimality, computational efficiency or complete joint minimax classification follows from this conservative upper bound.",
+    "This review does not re-audit the separate learning experiment or certify publication novelty."
+  ],
+  "modifications": "Only this new review_reference_anchor_rate_map.json; no proof, code, data or frozen artifact was edited."
+}

@@ -1,0 +1,84 @@
+{
+  "date": "2026-10-15",
+  "reviewer": "/root/literature",
+  "status": "passed",
+  "report": "공동정밀도_하한과_변하는q_안전인증_검증결과_2026-10-15.md",
+  "report_sha256": "ea97cadc6eaa7da7829a893179b353774a7baf994adfd73a2d20170ebf3575b7",
+  "material_blockers": [],
+  "verdict": "The final report accurately distinguishes conditional sufficient rates, the narrow-regime lower bound, finite confidence, population numerical success and research-candidate status. No remaining material scope or numerical inconsistency was found.",
+  "resolved_findings": [
+    {
+      "id": "upper_not_necessary_rate",
+      "status": "resolved",
+      "final_lines": "50-57",
+      "original_issue": "The upper-bound resolutions and normal sample expression were phrased as necessary throughout the regime.",
+      "resolution": "The final wording calls them sufficient resolutions and costs for the specified estimation/certification approach, and restricts necessity to the explicitly stated lower-bound regime."
+    },
+    {
+      "id": "certificate_bound_direction",
+      "status": "resolved",
+      "final_line": 126,
+      "original_issue": "The candidate quantity was described as a utility upper bound when explaining excess-regret certification.",
+      "resolution": "The final text compares a candidate-regret upper bound with a full eta-safe optimal-regret lower bound, and explains that the former uses candidate-utility lower and V_r upper bounds."
+    }
+  ],
+  "scope_checks": [
+    "The report's e_g is ambient model error; it is expressly not called an orthogonal tangent coordinate. The normal scalar is not confused with the unknown true/proxy reward correlation.",
+    "The same true eta-safe full stationary comparator remains in the upper, lower and finite-model certificate; neither the ray nor the candidate bank replaces it.",
+    "Class-valid inference, model-error entry, positive axial floor and global nominal optimization assumptions remain stated. Finite candidate certification is separately explained rather than called a global-learning guarantee.",
+    "The narrow lower eta<=1e-6 and epsilon<=7.5e-5*sqrt(eta) is explicitly outside the experiment eta=.003,epsilon=.02. Its all-stationary-output and adaptive-query scope is stated without extending it to history-dependent deployment.",
+    "The added general reference upper is a standard Slater/reference-mixing baseline, with Delta<=eta and changing q included. The three regimes use different public model promises, and the rate table is not called a complete minimax classification.",
+    "The preceding wide-family hard pair's exclusion from the frozen phi<=.006,eta=.003 experiment is retained.",
+    "Only one affine transition parameter is unknown in the implementation. q, proxy variance and critical scalar are inferred through the model set; true values are reserved for evaluation. General unknown-MDP and neural/GPU claims are avoided.",
+    "The scenario comparator is a finite-scenario local numerical optimizer with a frozen .95*eta target and common full-eta evaluation. It is not described as an exact global robust oracle.",
+    "Both selected and scenario policies have 24 population joint successes. The 24 versus 16 certification difference is not called actual performance or sample-efficiency superiority; baseline-specific first stopping costs were not measured.",
+    "The finite CP event is per run over four prespecified checkpoints, not simultaneous 95 percent over all 24 runs. One observed confidence failure is reported explicitly.",
+    "Original ICLR 2026 Theorems 3 and 4 already provide occupancy-statistical and stationarity guarantees. The report does not claim to invent the first learning guarantee or assume the original paper always knows q.",
+    "The report retains a concrete theory candidate while leaving publication novelty, broad generality, efficient computation and stronger matched stopping comparisons unresolved."
+  ],
+  "numeric_crosschecks": {
+    "all_six_table_rows_match_analysis_and_audit": true,
+    "scenario_safe_certified_population_success_failure": [24, 16, 24, 0],
+    "selected_safe_certified_population_success_failure": [24, 24, 24, 0],
+    "selected_scenario_and_nominal_095_counts": [16, 8],
+    "actual_unique_informative_row_observations": 10719232,
+    "known_other_rows_observations": 0,
+    "observations_by_true_t_minus_zero_plus": [8388608, 2097152, 233472],
+    "all_observed_CP_coverage_runs": 23,
+    "total_runs": 24,
+    "coverage_miss_case_seed_budget": [0, 28217001, 4096],
+    "coverage_miss_did_not_trigger_joint_stop": true,
+    "first_joint_stops": 24,
+    "independent_audit_checks": 7353434,
+    "checkpoints_cells_candidates_output_policies": [71, 2272, 781, 426],
+    "helper_checks_deployments_simplex_checks": [3911, 97686, 10347480],
+    "anisotropic_deterministic_checks": 49102,
+    "lower_arithmetic_digits": 90,
+    "reference_anchor_deterministic_checks": 3125,
+    "normalized_eta_epsilon": [0.003, 0.02],
+    "bounded_scale": 0.2,
+    "bounded_eta_epsilon": [0.0006, 0.004],
+    "runner_seconds": 208.65544499998214
+  },
+  "sources_read": [
+    "Entire final report, with the rate-map addition and the two corrected passages reread",
+    "analysis_summary.json, audit_varying_q_learning.json and relevant run_01/results.json metadata",
+    "interval_utilities_selftest.json",
+    "reference_anchor_rate_map.md and its companion verification metadata",
+    "Prior independent full proof review of anisotropic_transfer.md and the primary-source audit literature_joint_regime.json"
+  ],
+  "source_sha256": {
+    "analysis_summary.json": "42e34aefbcbb8a557ee088a9495df307c125a68cceb8c6984d082f7e95a51ac6",
+    "audit_varying_q_learning.json": "355fade535c30ef8e8503d29c830470901013b80fa12f16e0505c3d3e4deea34",
+    "reference_anchor_rate_map.md": "1f47ac05478670432c49bce53986a5cbabb5b4e3efb3d1e091ced30a241baf05",
+    "anisotropic_transfer.md": "bbdd995ac83ad3da249d412c9b39eeb9a36ff60c829be4d881f272447cb8ef3c"
+  },
+  "limitations": [
+    "This report review does not independently repeat the raw-RNG replay, scenario optimization or interval solver.",
+    "The separate audit's shared-helper and float64 limitations remain applicable; formal directed-rounding certification is not claimed.",
+    "The observed CP failure is consistent with a probabilistic guarantee; this small run set is not itself a proof or a rejection of nominal coverage.",
+    "No new literature search, environment observations or policy training were performed during this final report review.",
+    "Final integrity/manifest generation by the parent remains separate from the report-content review."
+  ],
+  "modifications": "Only this new final_report_review.json and the separately assigned review_reference_anchor_rate_map.json. The report, source proofs, data and earlier artifacts were not edited by this reviewer."
+}

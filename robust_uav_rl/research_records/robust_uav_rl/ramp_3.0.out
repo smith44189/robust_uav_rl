@@ -1,0 +1,57 @@
+pybullet build time: Jan 29 2025 23:16:28
+/home/user/Minsuk/gym-pybullet-drones/gym_pybullet_drones/envs/BaseAviary.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+[INFO] BaseAviary.__init__() loaded parameters from the drone's .urdf:
+[INFO] m 0.027000, L 0.039700,
+[INFO] ixx 0.000014, iyy 0.000014, izz 0.000022,
+[INFO] kf 3.160000e-10, km 7.940000e-12,
+[INFO] t2w 2.250000, max_speed_kmh 30.000000,
+[INFO] gnd_eff_coeff 11.368590, prop_radius 0.023135,
+[INFO] drag_xy_coeff 0.000001, drag_z_coeff 0.000001,
+[INFO] dw_coeff_1 2267.180000, dw_coeff_2 0.160000, dw_coeff_3 -0.110000
+/home/user/anaconda3/envs/drones/lib/python3.10/site-packages/gymnasium/spaces/box.py:235: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/home/user/anaconda3/envs/drones/lib/python3.10/site-packages/gymnasium/spaces/box.py:305: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+박스 대각 ‖μ‖max = 1.446 m   램프 3.0 m/s  ★물리 제약 우회   정상상태 = 뒤쪽 50%
+
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/dr_rddpg_s3/checkpoints/selected.pt  (it=2000258)
+=== RDDPG_DR_s3 (RDDPGAsym(true,velocity))   방향 (1, 1, -1) ===
+     배율     ‖μ‖    bias  bias/‖μ‖      추종비용    추락%
+   0.00   0.000   0.467       nan      3.77   2.5%
+   0.50   0.723   0.543     0.751      4.20   2.5%
+   1.00   1.446   0.784     0.542      9.55   7.5%
+  → 원점 통과 기울기 0.584   자유 적합 기울기 0.334, 절편 +0.302
+     해석: 부분 거부 — μ 추정 시사
+
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/dr_rddpg_s2/checkpoints/selected.pt  (it=1850479)
+=== RDDPG_DR_s2 (RDDPGAsym(true,velocity))   방향 (1, 1, -1) ===
+     배율     ‖μ‖    bias  bias/‖μ‖      추종비용    추락%
+   0.00   0.000   1.151       nan     11.82   0.0%
+   0.50   0.723   1.363     1.885     16.87   0.0%
+   1.00   1.446   0.919     0.636     11.94   2.5%
+  → 원점 통과 기울기 0.886   자유 적합 기울기 -0.613, 절편 +1.806
+     해석: 추종(보정 없음)
+
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/dr_rddpg_s1/checkpoints/selected.pt  (it=2000308)
+=== RDDPG_DR_s1 (RDDPGAsym(true,velocity))   방향 (1, 1, -1) ===
+     배율     ‖μ‖    bias  bias/‖μ‖      추종비용    추락%
+   0.00   0.000   0.456       nan      3.84   0.0%
+   0.50   0.723   0.864     1.195      7.89  10.0%
+   1.00   1.446   0.622     0.430      5.93  17.5%
+  → 원점 통과 기울기 0.583   자유 적합 기울기 -0.335, 절편 +1.106
+     해석: 부분 거부 — μ 추정 시사
+
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s3/checkpoints/selected.pt  (it=2000338)
+=== TD3_s3 (TD3)   방향 (1, 1, -1) ===
+     배율     ‖μ‖    bias  bias/‖μ‖      추종비용    추락%
+   0.00   0.000   0.184       nan      0.95   2.5%
+   0.50   0.723   0.847     1.172      7.45   0.0%
+   1.00   1.446   1.593     1.102     24.39   0.0%
+  → 원점 통과 기울기 1.116   자유 적합 기울기 1.032, 절편 +0.102
+     해석: 추종(보정 없음)
+

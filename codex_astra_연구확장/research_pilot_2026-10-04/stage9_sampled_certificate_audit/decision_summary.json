@@ -1,0 +1,35 @@
+{
+  "date":"2026-10-07",
+  "status":"completed_sampled_certificate_audit",
+  "candidate":"Imperfect-attacker-aware defender learning",
+  "decision":"Do not adopt the current broad candidate as the primary paper direction. Preserve diagnostics; stop automatic variant experiments until a precise improvement beyond existing sampled game learning and policy certification is specified.",
+  "primary_sources_audited":8,
+  "frozen_policy_pairs":16,
+  "certificate_records":2400,
+  "independent_replicates":30,
+  "exact_br_controls_per_budget":240,
+  "controls_certified_at_epsilon_0_05":{
+    "1200_samples_per_game":0,
+    "12000_samples_per_game":0,
+    "120000_samples_per_game":0,
+    "1200000_samples_per_game":120,
+    "12000000_samples_per_game":240
+  },
+  "observed_invalid_upper_bounds":0,
+  "observed_false_acceptances":0,
+  "confidence_scope":"95 percent simultaneous model confidence per replicate, across all4games,48joint rows and5prespecified sample sizes; not across30replicates and not arbitrary stopping times.",
+  "key_findings":[
+    "Sample-based nonconcave Markov-game time-scale learning and observable policy certificates are direct prior art.",
+    "Without action coverage, identical data can conceal a true attacker gap of0 versus2.",
+    "Empirical policy-evaluation residual near0 does not imply attack optimality.",
+    "The implemented standard certificate was valid on this sample corpus but did not certify any exact-BR control within the declared120000-transition budget.",
+    "The maximum-state residual also has structural looseness: truegap0.023327 can coexist with populationbound0.083836."
+  ],
+  "not_claimed":["New theorem or method","Universal certification sample lower bound","All gradient diagnostics invalid","Actual sampled-RL training or UAV gain","Millions of executed rollouts","Evidence that candidate2 is superior"],
+  "sampling_implementation":"Direct cumulative binomial/multinomial sufficient-statistic sampling, distribution-equivalent to the reported IID generative data counts.",
+  "verification":{"independent_checks":78015,"exact_theory_checks":66,"all_passed":true,"maximum_numeric_error":3.33e-15},
+  "next_recommended_screen":"Candidate2: finite-budget domain-randomization condition selection, starting with closest prior work and a precise falsifiable benefit; no automatic claim of novelty.",
+  "reopening_condition":"An observable valid criterion with provably or reliably lower certification/data cost than appropriate prior methods under matched access assumptions, and a benefit to robust defender learning including all evaluation data in the budget.",
+  "gpu_or_server_jobs":false,
+  "upstream_modified":false
+}

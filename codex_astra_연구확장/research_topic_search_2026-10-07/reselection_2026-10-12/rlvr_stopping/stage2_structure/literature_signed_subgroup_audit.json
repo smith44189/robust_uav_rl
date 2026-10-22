@@ -1,0 +1,106 @@
+{
+  "audit_date": "2026-10-12",
+  "owner": "/root/literature",
+  "scope": "Additional narrow primary-source audit of exact fixed-K subgroup clipped-loss compression. The earlier literature_structure_audit.json is preserved.",
+  "decision": {
+    "selected_topic": false,
+    "defensible_current_claim": "The local finite-alphabet code is a reference implementation of an exact conditional averaging identity for the declared surrogate. This alone is not a new algorithm, statistical theorem, or demonstrated learning improvement.",
+    "novelty_status": "Unresolved at the exact implementation level; no evidence establishes novelty. Subgroup-normalized advantage aggregation and generic unbiased pruning already have direct RLVR predecessors.",
+    "important_distinction": "Averaging clipped subgroup losses and clipping a subgroup-averaged advantage define different targets when one response has both advantage signs across subgroups. Demonstrating this distinction does not prove that a prior method implements its own declared objective incorrectly."
+  },
+  "primary_papers": [
+    {
+      "title": "Multi-Scale Group Relative Policy Optimization for Large Language Models",
+      "primary_url": "https://openreview.net/pdf?id=ktHj6YazEE",
+      "status": "Indexed primary manuscript says under review as a conference paper at ICLR 2026. Final acceptance, author list, exact release date, and final version are not verified.",
+      "read_level": "Primary PDF search-index excerpts: introduction, Section 3.1 and Section 3.1.1 through the beginning of hierarchical aggregation, including subgroup construction and normalization. Full PDF remained behind a challenge; no bypass attempted.",
+      "verified": [
+        "Computes normalized advantages within response subsets at multiple sizes, then averages within each size and combines across sizes.",
+        "The resulting aggregate advantage is described as the advantage signal used in policy optimization.",
+        "The indexed normalization definition refers to token rewards and subgroup token-level moments.",
+        "The introduction describes dilated scale sampling and diverse group sampling as approximations to combinatorial enumeration."
+      ],
+      "not_verified": [
+        "The exact final clipped policy-objective equation and treatment of mixed advantage signs.",
+        "An official implementation, finite-alphabet histogram compression, or exact all-subgroup clipped-loss implementation."
+      ],
+      "mapping": "Direct predecessor for subgroup-normalized advantage aggregation. It does not establish identity with the local fixed-K mean-of-clipped-loss target. Token-level subgroup moments also require care when mapping variable-length responses to one outcome reward per response.",
+      "consequence": "Do not claim subgroup averaging is new. Do not claim signed compression is absent from the complete paper or code. Do not call the local implementation an exact MS-GRPO reproduction."
+    },
+    {
+      "title": "Unbiased Dynamic Pruning for Efficient Group-Based Policy Optimization",
+      "authors": [
+        "Haodong Zhu",
+        "Yangyang Ren",
+        "Yanjing Li",
+        "Mingbao Lin",
+        "Linlin Yang",
+        "Xuhui Liu",
+        "Xiantong Zhen",
+        "Haiguang Liu",
+        "Baochang Zhang"
+      ],
+      "primary_url": "https://arxiv.org/html/2603.04135v1",
+      "metadata_url": "https://arxiv.org/abs/2603.04135",
+      "status": "arXiv v1, 2026-03-04. A final venue was not verified from a primary venue page.",
+      "read_level": "Sections 3, 4.1 and 4.2, equations 1-18.",
+      "verified": "DPPO corrects prompt and completion pruning with importance factors. Section 4.1 analyzes the advantage component, excludes KL, and adopts an unclipped surrogate. Section 4.2 generates all G completions and their advantages before completion pruning; prompt pruning uses historical difficulty.",
+      "exact_overlap": "Objective-preserving importance correction for adaptive data selection is already explicit prior work.",
+      "scope_limit": "This is not a verified theorem for optional stopping of rollout generation, all-K-subset normalization, signed clipped-loss compression, or equality of Adam trajectories. The paper's derivation writes the advantage inside a per-completion integrand; no claim is made here that it separately resolves every finite-group dependence issue.",
+      "consequence": "Include as a close baseline/reference if the project returns to generic unbiased GRPO pruning; it does not independently decide the narrow histogram implementation question."
+    },
+    {
+      "title": "Demystifying Group Relative Policy Optimization: Its Policy Gradient is a U-Statistic",
+      "primary_url": "https://arxiv.org/html/2603.01162v3",
+      "pdf_url": "https://arxiv.org/pdf/2603.01162v3",
+      "metadata_url": "https://arxiv.org/abs/2603.01162",
+      "status": "First submission 2026-03-01; v3 2026-03-22. Final venue unverified.",
+      "read_level": "Main Algorithm 1, Appendix A Algorithm 2/Lemma 11/Theorem 12/Proposition 13, and Appendix B.3 proofs in v3.",
+      "correction_to_prior_audit": "Only Algorithm 1 removes normalization. The paper includes a normalization extension; the earlier main-algorithm description must not be read as a paper-wide exclusion.",
+      "exact_overlap": "Algorithm 2 uses LOO-centered rewards divided by sample standard deviation, token importance ratios, KL, and SGD. Lemma 11 assumes bounded rewards/scores, coverage pi>=epsilon, and population reward standard deviation bounded away from zero. As G grows, replacement by population standard deviation yields asymptotic equivalence to a second-order U-statistic.",
+      "theorem_12_as_printed": "MSE = O(m^2 eta^2/epsilon) + O(kappa^2 m^2 eta^2/epsilon^3) + trace(Sigma_1)/G + O(1/(epsilon G^2)).",
+      "proposition_13_scope": "Binary reward, value separated from zero/one, smoothness/PL/compactness and decreasing step sizes; claimed consistency for expected 2*arcsin(sqrt(V)) minus KL.",
+      "scope_limit": "Not an exact finite-G second-order U-statistic identity: empirical normalization is data-dependent. No active-clipping or exact all-K-subgroup histogram compression result was identified. Population-normalizer replacement alone must not be cited as exact finite-K unbiasedness; that stronger inference was not validated. Length normalization and sophisticated optimizers are explicitly left outside. Generic normalized-U-statistic extension is not a new contribution."
+    },
+    {
+      "title": "PAIR: Pairwise-Aware Inclusion Reweighting for Adaptive Rollout Allocation in RLVR",
+      "primary_url": "https://arxiv.org/html/2608.11368v1",
+      "status": "arXiv v1, 2026-08-11; final venue not verified.",
+      "read_level": "Previously audited full primary HTML, including design-unbiasedness and covariance conditions.",
+      "exact_overlap": "Inclusion-corrected adaptive rollout allocation with pairwise covariance for an unstandardized, unclipped on-policy leave-one-out target.",
+      "scope_limit": "Its stated exclusions include empirical group-standard-deviation normalization and active clipping. This limits the exact mapping, but does not make a finite-alphabet subgroup identity novel."
+    }
+  ],
+  "local_mathematical_audit": {
+    "source_file": "subgroup_loss.py",
+    "target": "For a fixed observed n-response group and fixed K, average the K-response normalized clipped surrogate over all size-K response subsets.",
+    "assumptions": [
+      "Rewards, sampling-policy quantities, and subgroup normalization coefficients are frozen during policy differentiation.",
+      "The response ratio and token weighting used for one response do not change with its chosen subgroup.",
+      "Response-level reward moments use the same ddof, epsilon, and zero-variance convention in both implementations.",
+      "A per-response mean token loss or a fixed global denominator is supported. A subgroup-dependent total-token denominator is not covered by count-only compression.",
+      "At most four exact reward values are supported by this reference implementation; approximate reward quantization would generally change the target."
+    ],
+    "identity": "Let P_i=E_S[max(A_i(S),0)] and N_i=E_S[min(A_i(S),0)] conditional on i being included. With c_i=clip(rho_i), the exact term is P_i*min(rho_i,c_i)+N_i*max(rho_i,c_i). Focal inclusion probability K/n changes the subgroup mean into a 1/n response mean.",
+    "mean_before_clip_difference": "The mean-before-clipping term exceeds or equals the exact subgroup-average term by abs(rho_i-c_i)*min(P_i,-N_i). Thus a discrepancy requires both signs and an active clipping region. This is a direct piecewise-linear identity, not a claimed literature novelty.",
+    "binary_case": "Centered binary outcome rewards fix a focal response's sign across subgroups; the difference above is zero.",
+    "nonbinary_case": "An intermediate reward can have both signs across subgroups. Separate signed coefficients preserve the declared mean-of-clipped-loss target.",
+    "gradients": "Pointwise equality with frozen coefficients preserves derivatives wherever defined, and the matching framework subgradient convention at clip kinks. It does not imply that averaging random gradients preserves expected Adam updates.",
+    "sampling_target": "A complete fixed-K U-statistic from fixed n>=K iid responses has the same expectation as one fixed-K kernel. An outcome-dependent n or sample selection requires an additional argument.",
+    "complexity_note": "Admissible B-level histogram states grow as O(K^(B-1)) for fixed B, before count limits. Current code visits the Cartesian product of B ranges and filters their sum, so its worst-case enumeration work is O(K^B), not O(K^(B-1)); histogram_states records accepted states only.",
+    "novelty_limit": "The signed decomposition, multivariate hypergeometric weights, and complete U-statistic conditional averaging are classical ingredients. No independent new statistical or optimization theorem follows merely from their correct composition."
+  },
+  "search_scope_and_limits": {
+    "targeted_terms": [
+      "MS-GRPO final clipped objective",
+      "MS-GRPO hierarchical aggregation",
+      "GRPO hypergeometric subgroup",
+      "GRPO histogram normalization subset",
+      "GRPO Rao-Blackwell clipped"
+    ],
+    "exact_official_code_found": false,
+    "exact_finite_alphabet_prior_confirmed": false,
+    "interpretation": "No exact primary implementation was confirmed in this bounded search. This is an evidence limit, not proof that such a method does not exist.",
+    "next_decision": "Treat the compression as a useful reference/strong baseline until a substantive algorithmic or learning claim is established. Neither a local variance reduction nor a mixed-sign counterexample alone warrants LLM training or a three-month topic commitment."
+  }
+}

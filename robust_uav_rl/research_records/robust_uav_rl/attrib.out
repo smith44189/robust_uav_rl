@@ -1,0 +1,46 @@
+pybullet build time: Jan 29 2025 23:16:28
+/home/user/Minsuk/gym-pybullet-drones/gym_pybullet_drones/envs/BaseAviary.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+[INFO] BaseAviary.__init__() loaded parameters from the drone's .urdf:
+[INFO] m 0.027000, L 0.039700,
+[INFO] ixx 0.000014, iyy 0.000014, izz 0.000022,
+[INFO] kf 3.160000e-10, km 7.940000e-12,
+[INFO] t2w 2.250000, max_speed_kmh 30.000000,
+[INFO] gnd_eff_coeff 11.368590, prop_radius 0.023135,
+[INFO] drag_xy_coeff 0.000001, drag_z_coeff 0.000001,
+[INFO] dw_coeff_1 2267.180000, dw_coeff_2 0.160000, dw_coeff_3 -0.110000
+/home/user/anaconda3/envs/drones/lib/python3.10/site-packages/gymnasium/spaces/box.py:235: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/home/user/anaconda3/envs/drones/lib/python3.10/site-packages/gymnasium/spaces/box.py:305: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(c) unbiased 비대칭(x+õ)(입력 104차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/v20_both2/checkpoints/selected.pt  (it=690426)
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(c) unbiased 비대칭(x+õ)(입력 104차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/v20_both2/checkpoints/selected.pt  (it=690426)
+v20_both2 학습 적대자 모서리: {(-1, 1, -1): 3, (1, -1, -1): 4, (1, -1, 1): 8, (1, 1, -1): 13, (1, 1, 1): 2}
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/phase1_rddpg_v3/checkpoints/rddpg_final.pt  (it=425935)
+
+phase1_RDDPG(warmstart 원본)
+  최악 (-1, 1, -1) = 29.02   최선 (1, -1, 1) = 19.58   비대칭 1.5x
+    (-1, -1, -1)     24.21
+    (-1, -1, 1)     23.68
+    (-1, 1, -1)     29.02
+    (-1, 1, 1)     28.39
+    (1, -1, -1)     20.11
+    (1, -1, 1)     19.58
+    (1, 1, -1)     24.46
+    (1, 1, 1)     23.76
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/phase1_td3/checkpoints/td3_ep3000.pt  (it=406735)
+
+phase1_TD3 (warmstart 원본)
+  최악 (-1, 1, -1) = 26.14   최선 (1, -1, 1) = 15.12   비대칭 1.7x
+    (-1, -1, -1)     20.52
+    (-1, -1, 1)     19.70
+    (-1, 1, -1)     26.14
+    (-1, 1, 1)     24.71
+    (1, -1, -1)     15.61
+    (1, -1, 1)     15.12
+    (1, 1, -1)     20.87
+    (1, 1, 1)     19.88

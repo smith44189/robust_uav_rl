@@ -1,0 +1,89 @@
+{
+  "date": "2026-10-07",
+  "status": "Conditional research question, novelty not established",
+  "question": "For task-conditional-mean CVaR, does reusing finite task rollouts for empirical tail selection and likelihood-ratio policy gradients create practically material selection-score covariance; can cross-fitted selection remove that term at equal rollout cost without intolerable classification error?",
+  "scope": "Read-only primary literature and official-code audit. No paper reproduction or training performed by this agent.",
+  "sources": [
+    {
+      "title": "Train Hard, Fight Easy: Robust Meta Reinforcement Learning",
+      "venue": "NeurIPS 2023",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/d74e6bfe9ce029526e69db14d2c281ec-Paper-Conference.pdf",
+      "code": "https://github.com/ido90/RobustMetaRL",
+      "read": "Definition 1, Theorem 1, Corollary 1, equations 7-8, Algorithm 1, sections 3-5 in arXiv v2",
+      "overlap": "Direct target CVaR across task-conditional expected returns. M independent meta-rollouts per task form task means; all rollouts of selected tasks are used. Repeated task evaluation and this estimand are established.",
+      "remaining_audit": "Population baseline-independence does not automatically transfer to finite-M same-sample empirical selection. Establish the precise covariance term and avoid claiming a contradiction of the population theorem. Meta-rollouts, rather than dependent episodes within one adaptation history, are the independent units."
+    },
+    {
+      "title": "Efficient Risk-Averse Reinforcement Learning",
+      "venue": "NeurIPS 2022",
+      "url": "https://papers.nips.cc/paper/2022/file/d2511dfb731fa336739782ba825cd98c-Paper-Conference.pdf",
+      "code": "https://github.com/ido90/CeSoR",
+      "read": "Sections 2 and 4, Algorithm 1; official GCVaR.py",
+      "overlap": "CEM context selection, importance weighting and soft risk scheduling already address rare-tail sample efficiency. Its target is joint context-trajectory return CVaR, not CVaR of task-conditional means.",
+      "implementation": "GCVaR.py consumes per-trajectory scores, selects by quantile and multiplies log probability by selected importance-weighted (return minus quantile). It is not a drop-in estimator of the nested task-mean objective."
+    },
+    {
+      "title": "Fast and Robust: Task Sampling with Posterior and Diversity Synergies for Adaptive Decision-Makers in Randomized Environments",
+      "venue": "ICML 2025",
+      "url": "https://proceedings.mlr.press/v267/qu25f.html",
+      "body": "https://arxiv.org/html/2504.19139v2",
+      "code": "https://github.com/thu-rllab/PDTS",
+      "read": "Sections 2-3, appendices A.1/A.2/A.4/B.3 and official DR training/evaluation code",
+      "code_commit": "a78d52dcce05d2ced05b0c3571537739aed77332",
+      "overlap": "Predictive task risk with posterior uncertainty and diversity selects fixed-cost training tasks. Task-mean risk is already intended; do not describe the method as explicitly targeting pooled trajectory CVaR.",
+      "implementation": "RL/DR args.py:110 defaults episodes-per-instance to 1. rollout_evaluation.py averages per-instance returns, but the normal non-frozen branch can update the policy within rollouts (:244-245). svpg_simulator_agent.py:296 averages five evaluation returns per task; :349-358 computes lower-tail averages of these task means. DDPG/replay means it is not a formula-matched on-policy LR estimator baseline.",
+      "feasibility": "Official DR README requires Python 3.7, legacy Gym/MuJoCo and TensorFlow-era dependencies. Porting the full repository is unnecessary for the first covariance test."
+    },
+    {
+      "title": "Model Predictive Task Sampling for Efficient and Robust Adaptation",
+      "venue": "arXiv preprint; audited v6",
+      "url": "https://arxiv.org/html/2501.11039v6",
+      "code": "https://github.com/thu-rllab/MPTS",
+      "read": "Latest introduction, section 2 and relevant theorem/appendix excerpts; not entire paper",
+      "overlap": "Predictive loss plus uncertainty and temporal task-ranking stability are established. Latest analysis controls ranking changes under smoothness, bounded-gradient and task-gap assumptions.",
+      "limit": "Do not claim the paper lacks any finite-sample analysis. The inspected rank-stability result is not by itself an analysis of same-rollout task-tail selection-score covariance."
+    },
+    {
+      "title": "Multilevel Nested Simulation for Efficient Risk Estimation",
+      "venue": "SIAM/ASA Journal on Uncertainty Quantification, 2019",
+      "url": "https://epubs.siam.org/doi/10.1137/18M1173186",
+      "preprint": "https://arxiv.org/abs/1802.05016",
+      "read": "Adaptive nested estimation, assumptions 2.1 and 2.4; not every CVaR proof",
+      "overlap": "Adaptive inner simulation allocation near a risk boundary is established. Moment and boundary-density assumptions matter. Generic repeat-more-near-quantile proposals are insufficient novelty.",
+      "limit": "Risk estimation is not automatically a policy-gradient result with policy-dependent samples. Any learning theorem must account for this explicitly."
+    },
+    {
+      "title": "Sample Complexity of CVaR Based Risk Sensitive Policy Learning",
+      "venue": "Inspected anonymous PDF marked under review at ICLR 2026; final acceptance status not verified",
+      "url": "https://openreview.net/pdf?id=fclJPWwXcd",
+      "indexed_pdf": "https://openreview.net/pdf/881009e6e16717873086e72e2d4b1680ea9ae742.pdf",
+      "read": "Primary PDF text indexed in search: abstract, model, assumptions 3.2-3.3, Theorem 3.5, section 4 and Algorithm 2. Direct PDF/forum hit browser verification.",
+      "overlap": "Cross-fitted conditional-mean and quantile nuisance estimates target CVaR_X(mu^pi(X)) from offline bandit observations. The estimator has asymptotic inference and policy-class regret guarantees under assumptions.",
+      "difference": "Algorithm 2 optimizes a fixed observational-data empirical objective, not an online rollout LR-PG selector. Its cross-fitting principle is still strong prior art; merely adding sample splitting is not a novel contribution."
+    },
+    {
+      "title": "OrderGrad: Optimizing Beyond the Mean with Order-Statistic Policy Gradient Estimation",
+      "venue": "arXiv preprint, 2026-06-04, v1",
+      "url": "https://arxiv.org/abs/2606.06096",
+      "code": "https://github.com/paavo5/ordergrad",
+      "read": "Sections 1-3, equations 1 and 9-15",
+      "overlap": "Unbiased LR gradients for fixed-k L-statistics use include-one order-statistic values minus leave-one-out baselines. It explicitly states the score-baseline independence principle.",
+      "difference": "The target is expected finite-sample ranked reward, not population CVaR over task-conditional means. LOO baseline centering differs from LOO task-membership selection. Treat a vector of inner task rollouts as a sample and the finite-M noisy-mean ranked objective also falls under its general score-function framework, so that objective alone offers no clear new estimator claim."
+    }
+  ],
+  "formal_guardrails": [
+    "LOO selection removes a conditional covariance term, not all task-tail misclassification bias.",
+    "Use fixed normalization for the first theorem. A random total number/weight of selected LOO samples can depend on the held-out trajectory through other selectors.",
+    "Baselines, advantage normalization, critic fitting and shared randomness must satisfy the required independence separately.",
+    "The expected LOO update need not be the exact gradient of some other finite-M scalar objective: selection probabilities depend on policy parameters.",
+    "An all-equal-task-mean null example is valid as a constant-objective diagnostic, but does not satisfy every continuous-quantile assumption of a population theorem. Add a continuous task-mean null family if asserting a theorem-assumption-compatible counterexample.",
+    "Independent episodes within an adaptive meta-rollout cannot be assumed; use independent meta-rollouts or explicitly reset memory.",
+    "Generic nested CVaR, cross-fitting, leave-one-out baselines and adaptive inner sampling are existing methods. Novelty must be in a precise surviving learning claim."
+  ],
+  "bounded_test": {
+    "mechanism": "Exact or high-precision null and non-null controlled cases; quantify covariance separately from task-tail misclassification.",
+    "baselines": ["same-sample finite-M RoML-style selector", "equal-cost split-sample selector", "LOO selector with fixed normalization", "larger-M allocation at the same total rollout budget", "true task-tail oracle diagnostic"],
+    "measurements": ["bias and variance of the mean policy gradient", "baseline-shift invariance", "held-out high-replication task-mean CVaR", "pooled trajectory CVaR separately", "total trajectory and environment-step cost"],
+    "gate": "Escalate only if the covariance causes meaningful wrong learning and LOO/cross-fitting improves task-mean robustness at matched cost beyond simple splitting or reallocating M. A null-case identity alone is not a top-venue paper."
+  }
+}

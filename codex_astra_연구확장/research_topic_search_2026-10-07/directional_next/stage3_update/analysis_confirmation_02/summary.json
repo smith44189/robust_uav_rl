@@ -1,0 +1,1501 @@
+{
+  "protocol": {
+    "date": "2026-10-12",
+    "stage": "Stage3 independent-seed confirmation of frozen one-policy-update methods",
+    "frozen_before_sampling": true,
+    "conditions": [
+      "positive_boundary",
+      "conflicting_boundary"
+    ],
+    "epsilons": [
+      0.03,
+      0.01,
+      0.003
+    ],
+    "seeds": 64,
+    "seed_base": 261012301,
+    "workers": 4,
+    "theta_current": 0.0,
+    "proposal_per_task": 256,
+    "primary_step": 0.3,
+    "steps": [
+      0.3,
+      1.0
+    ],
+    "stress_step": 1.0,
+    "proposal_namespace": 10,
+    "screen_namespace": 20,
+    "current_value_namespace": 30,
+    "candidate_value_namespace": 31,
+    "methods": [
+      "direct_value",
+      "direct_value_half",
+      "screened_value"
+    ],
+    "total_delta": 0.05,
+    "screen_delta": 0.025,
+    "finite_screened_delta": 0.025,
+    "improvement_threshold": 0.0,
+    "max_total_samples": 1000000,
+    "screen_budget": 131072,
+    "screen_block": 4096,
+    "finite_block": 4096,
+    "proposal": "Fixed 256 sampled current-policy trajectories/task; empirical bottom-k return ranks then sign of average +theta score; d=+/-1, zero maps+1. Independently generated/charged; no exact reference for selection.",
+    "screen": "Static public-support union uniform allocation with inactive minimum1; existing return-all-count/fixed-checkpoint aggregate score bound. If negative, locally screen out; if positive proceed finite; if undecided at cap, proceed finite as fallback. Gate complete before any finite observation. It does not certify finite nonimprovement.",
+    "finite": "Strong static-support-pruned direct subset-pair mean-difference Hoeffding intervals. Candidate/current independent streams. Entire conditional schedule precommitted, including partialfinal. Candidate andcurrent getequalcounts per task; weakrank ties included. Accept lower>0, reject upper<=0, else censored at budget. No tail identification requirement.",
+    "fairness": "Every route charged proposal+screen+bothcurrent/candidatefinite evaluation, including failures and censored. Direct totaldelta.05; screened .025+.025. Direct .025 is diagnostic. Same proposal and sharedfinite prefixes for paired comparisons, but policies/tasks independent. No reuse of direction/proposal data in finite means.",
+    "primary_endpoints": "Paired ratioofmean totalcost; all-proposal acceptance, harmful accepted, beneficial missed, retained-risk/gain. 5000seed-paired bootstrap95% intervals conditionbycondition. No familywise interval claim.",
+    "practical_success_gate": "Initial feasibility only: upper95%costratio<1 AND lower95% acceptance-rate difference >=-0.05 AND lower95%mean-retained-gain difference >=-0.00025 AND no observedharmfulacceptance. A learning-efficiency direction requires this in at least2conditions with >=25% trulybeneficialproposals; allharmfulcase savings countonly rejectionefficiency. No success fromrejecting/censoringmore. Thresholds are internalresearchcriteria,not conferenceacceptancecriteria.",
+    "independence": "Newdevelopmentseed IDs disjoint prior8/32/64seeds. Steps shareproposal seed bydesign; allsixconditions retained. Confirmation64newseeds planned aftersource andprotocolfreeze; no favorableseed selection.",
+    "scope": "One sampled scalar categorical policy update in constructedN4,k2,H4MDP. No recurrenttraining or neuralpolicy, no taskpopulationguarantee, no noveltyclaim. Primary.3 step andstress1 fixed before development. Evaluation-onlyDP inspected to quantify step reversals; no conditions removed based on it.",
+    "compute_budget": "Atmost96developmentjobs/288routes; ifcorrect,768confirmationjobs/2304routes,1Mchargedtrajectorycapperroute. Actualuniquegenerationcached andreportedseparately;3actions/transitionspertrajectory. CPU4workers, no GPUservertraining."
+  },
+  "groups": [
+    {
+      "case": "conflicting_boundary_eps0.003",
+      "step": 0.3,
+      "method": "direct_value",
+      "runs": 64,
+      "mean_total_samples": 771139.0,
+      "mean_finite_samples": 770115.0,
+      "mean_screen_samples": 0.0,
+      "accepted": 0,
+      "censored": 26,
+      "finite_rejected": 38,
+      "locally_screened_out": 0,
+      "harmful_accepted": 0,
+      "beneficial_proposals": 0,
+      "beneficial_missed": 0,
+      "mean_retained_gain": 0.0,
+      "mean_retained_risk": 0.375
+    },
+    {
+      "case": "conflicting_boundary_eps0.003",
+      "step": 0.3,
+      "method": "direct_value_half",
+      "runs": 64,
+      "mean_total_samples": 788725.0,
+      "mean_finite_samples": 787701.0,
+      "mean_screen_samples": 0.0,
+      "accepted": 0,
+      "censored": 29,
+      "finite_rejected": 35,
+      "locally_screened_out": 0,
+      "harmful_accepted": 0,
+      "beneficial_proposals": 0,
+      "beneficial_missed": 0,
+      "mean_retained_gain": 0.0,
+      "mean_retained_risk": 0.375
+    },
+    {
+      "case": "conflicting_boundary_eps0.003",
+      "step": 0.3,
+      "method": "screened_value",
+      "runs": 64,
+      "mean_total_samples": 854603.0,
+      "mean_finite_samples": 722507.0,
+      "mean_screen_samples": 131072.0,
+      "accepted": 0,
+      "censored": 35,
+      "finite_rejected": 29,
+      "locally_screened_out": 0,
+      "harmful_accepted": 0,
+      "beneficial_proposals": 0,
+      "beneficial_missed": 0,
+      "mean_retained_gain": 0.0,
+      "mean_retained_risk": 0.375
+    },
+    {
+      "case": "conflicting_boundary_eps0.003",
+      "step": 1.0,
+      "method": "direct_value",
+      "runs": 64,
+      "mean_total_samples": 27008.0,
+      "mean_finite_samples": 25984.0,
+      "mean_screen_samples": 0.0,
+      "accepted": 0,
+      "censored": 0,
+      "finite_rejected": 64,
+      "locally_screened_out": 0,
+      "harmful_accepted": 0,
+      "beneficial_proposals": 0,
+      "beneficial_missed": 0,
+      "mean_retained_gain": 0.0,
+      "mean_retained_risk": 0.375
+    },
+    {
+      "case": "conflicting_boundary_eps0.003",
+      "step": 1.0,
+      "method": "direct_value_half",
+      "runs": 64,
+      "mean_total_samples": 28160.0,
+      "mean_finite_samples": 27136.0,
+      "mean_screen_samples": 0.0,
+      "accepted": 0,
+      "censored": 0,
+      "finite_rejected": 64,
+      "locally_screened_out": 0,
+      "harmful_accepted": 0,
+      "beneficial_proposals": 0,
+      "beneficial_missed": 0,
+      "mean_retained_gain": 0.0,
+      "mean_retained_risk": 0.375
+    },
+    {
+      "case": "conflicting_boundary_eps0.003",
+      "step": 1.0,
+      "method": "screened_value",
+      "runs": 64,
+      "mean_total_samples": 159232.0,
+      "mean_finite_samples": 27136.0,
+      "mean_screen_samples": 131072.0,
+      "accepted": 0,
+      "censored": 0,
+      "finite_rejected": 64,
+      "locally_screened_out": 0,
+      "harmful_accepted": 0,
+      "beneficial_proposals": 0,
+      "beneficial_missed": 0,
+      "mean_retained_gain": 0.0,
+      "mean_retained_risk": 0.375
+    },
+    {
+      "case": "conflicting_boundary_eps0.01",
+      "step": 0.3,
+      "method": "direct_value",
+      "runs": 64,
+      "mean_total_samples": 609202.0,
+      "mean_finite_samples": 608178.0,
+      "mean_screen_samples": 0.0,
+      "accepted": 58,
+      "censored": 1,
+      "finite_rejected": 5,
+      "locally_screened_out": 0,
+      "harmful_accepted": 0,
+      "beneficial_proposals": 59,
+      "beneficial_missed": 1,
+      "mean_retained_gain": 0.0017849738766498417,
+      "mean_retained_risk": 0.3767849738766499
+    },
+    {
+      "case": "conflicting_boundary_eps0.01",
+      "step": 0.3,
+      "method": "direct_value_half",
+      "runs": 64,
+      "mean_total_samples": 632299.0,
+      "mean_finite_samples": 631275.0,
+      "mean_screen_samples": 0.0,
+      "accepted": 56,
+      "censored": 3,
+      "finite_rejected": 5,
+      "locally_screened_out": 0,
+      "harmful_accepted": 0,
+      "beneficial_proposals": 59,
+      "beneficial_missed": 3,
+      "mean_retained_gain": 0.0017234230533170886,
+      "mean_retained_risk": 0.3767234230533172
+    },
+    {
+      "case": "conflicting_boundary_eps0.01",
+      "step": 0.3,
+      "method": "screened_value",
+      "runs": 64,
+      "mean_total_samples": 683599.0,
+      "mean_finite_samples": 596751.0,
+      "mean_screen_samples": 85824.0,
+      "accepted": 53,
+      "censored": 6,
+      "finite_rejected": 0,
+      "locally_screened_out": 5,
+      "harmful_accepted": 0,
+      "beneficial_proposals": 59,
+      "beneficial_missed": 6,
+      "mean_retained_gain": 0.0016310968183179588,
+      "mean_retained_risk": 0.376631096818318
+    },
+    {
+      "case": "conflicting_boundary_eps0.01",
+      "step": 1.0,
+      "method": "direct_value",
+      "runs": 64,
+      "mean_total_samples": 96000.0,
+      "mean_finite_samples": 94976.0,
+      "mean_screen_samples": 0.0,
+      "accepted": 0,
+      "censored": 0,
+      "finite_rejected": 64,
+      "locally_screened_out": 0,
+      "harmful_accepted": 0,
+      "beneficial_proposals": 0,
+      "beneficial_missed": 0,
+      "mean_retained_gain": 0.0,
+      "mean_retained_risk": 0.375
+    },
+    {
+      "case": "conflicting_boundary_eps0.01",
+      "step": 1.0,
+      "method": "direct_value_half",
+      "runs": 64,
+      "mean_total_samples": 102656.0,
+      "mean_finite_samples": 101632.0,
+      "mean_screen_samples": 0.0,
+      "accepted": 0,
+      "censored": 0,
+      "finite_rejected": 64,
+      "locally_screened_out": 0,
+      "harmful_accepted": 0,
+      "beneficial_proposals": 0,
+      "beneficial_missed": 0,
+      "mean_retained_gain": 0.0,
+      "mean_retained_risk": 0.375
+    },
+    {
+      "case": "conflicting_boundary_eps0.01",
+      "step": 1.0,
+      "method": "screened_value",
+      "runs": 64,
+      "mean_total_samples": 185792.0,
+      "mean_finite_samples": 98944.0,
+      "mean_screen_samples": 85824.0,
+      "accepted": 0,
+      "censored": 0,
+      "finite_rejected": 59,
+      "locally_screened_out": 5,
+      "harmful_accepted": 0,
+      "beneficial_proposals": 0,
+      "beneficial_missed": 0,
+      "mean_retained_gain": 0.0,
+      "mean_retained_risk": 0.375
+    },
+    {
+      "case": "conflicting_boundary_eps0.03",
+      "step": 0.3,
+      "method": "direct_value",
+      "runs": 64,
+      "mean_total_samples": 411904.0,
+      "mean_finite_samples": 410880.0,
+      "mean_screen_samples": 0.0,
+      "accepted": 63,
+      "censored": 0,
+      "finite_rejected": 1,
+      "locally_screened_out": 0,
+      "harmful_accepted": 0,
+      "beneficial_proposals": 63,
+      "beneficial_missed": 0,
+      "mean_retained_gain": 0.0023357793605064247,
+      "mean_retained_risk": 0.37733577936050633
+    },
+    {
+      "case": "conflicting_boundary_eps0.03",
+      "step": 0.3,
+      "method": "direct_value_half",
+      "runs": 64,
+      "mean_total_samples": 435456.0,
+      "mean_finite_samples": 434432.0,
+      "mean_screen_samples": 0.0,
+      "accepted": 63,
+      "censored": 0,
+      "finite_rejected": 1,
+      "locally_screened_out": 0,
+      "harmful_accepted": 0,
+      "beneficial_proposals": 63,
+      "beneficial_missed": 0,
+      "mean_retained_gain": 0.0023357793605064247,
+      "mean_retained_risk": 0.37733577936050633
+    },
+    {
+      "case": "conflicting_boundary_eps0.03",
+      "step": 0.3,
+      "method": "screened_value",
+      "runs": 64,
+      "mean_total_samples": 460224.0,
+      "mean_finite_samples": 430144.0,
+      "mean_screen_samples": 29056.0,
+      "accepted": 63,
+      "censored": 0,
+      "finite_rejected": 0,
+      "locally_screened_out": 1,
+      "harmful_accepted": 0,
+      "beneficial_proposals": 63,
+      "beneficial_missed": 0,
+      "mean_retained_gain": 0.0023357793605064247,
+      "mean_retained_risk": 0.37733577936050633
+    },
+    {
+      "case": "conflicting_boundary_eps0.03",
+      "step": 1.0,
+      "method": "direct_value",
+      "runs": 64,
+      "mean_total_samples": 50112.0,
+      "mean_finite_samples": 49088.0,
+      "mean_screen_samples": 0.0,
+      "accepted": 63,
+      "censored": 0,
+      "finite_rejected": 1,
+      "locally_screened_out": 0,
+      "harmful_accepted": 0,
+      "beneficial_proposals": 63,
+      "beneficial_missed": 0,
+      "mean_retained_gain": 0.005733850741772907,
+      "mean_retained_risk": 0.38073385074177296
+    },
+    {
+      "case": "conflicting_boundary_eps0.03",
+      "step": 1.0,
+      "method": "direct_value_half",
+      "runs": 64,
+      "mean_total_samples": 54464.0,
+      "mean_finite_samples": 53440.0,
+      "mean_screen_samples": 0.0,
+      "accepted": 63,
+      "censored": 0,
+      "finite_rejected": 1,
+      "locally_screened_out": 0,
+      "harmful_accepted": 0,
+      "beneficial_proposals": 63,
+      "beneficial_missed": 0,
+      "mean_retained_gain": 0.005733850741772907,
+      "mean_retained_risk": 0.38073385074177296
+    },
+    {
+      "case": "conflicting_boundary_eps0.03",
+      "step": 1.0,
+      "method": "screened_value",
+      "runs": 64,
+      "mean_total_samples": 83136.0,
+      "mean_finite_samples": 53056.0,
+      "mean_screen_samples": 29056.0,
+      "accepted": 63,
+      "censored": 0,
+      "finite_rejected": 0,
+      "locally_screened_out": 1,
+      "harmful_accepted": 0,
+      "beneficial_proposals": 63,
+      "beneficial_missed": 0,
+      "mean_retained_gain": 0.005733850741772907,
+      "mean_retained_risk": 0.38073385074177296
+    },
+    {
+      "case": "positive_boundary_eps0.003",
+      "step": 0.3,
+      "method": "direct_value",
+      "runs": 64,
+      "mean_total_samples": 438720.0,
+      "mean_finite_samples": 437696.0,
+      "mean_screen_samples": 0.0,
+      "accepted": 63,
+      "censored": 0,
+      "finite_rejected": 1,
+      "locally_screened_out": 0,
+      "harmful_accepted": 0,
+      "beneficial_proposals": 63,
+      "beneficial_missed": 0,
+      "mean_retained_gain": 0.0023357793605064247,
+      "mean_retained_risk": 0.37733577936050633
+    },
+    {
+      "case": "positive_boundary_eps0.003",
+      "step": 0.3,
+      "method": "direct_value_half",
+      "runs": 64,
+      "mean_total_samples": 460160.0,
+      "mean_finite_samples": 459136.0,
+      "mean_screen_samples": 0.0,
+      "accepted": 63,
+      "censored": 0,
+      "finite_rejected": 1,
+      "locally_screened_out": 0,
+      "harmful_accepted": 0,
+      "beneficial_proposals": 63,
+      "beneficial_missed": 0,
+      "mean_retained_gain": 0.0023357793605064247,
+      "mean_retained_risk": 0.37733577936050633
+    },
+    {
+      "case": "positive_boundary_eps0.003",
+      "step": 0.3,
+      "method": "screened_value",
+      "runs": 64,
+      "mean_total_samples": 484416.0,
+      "mean_finite_samples": 454336.0,
+      "mean_screen_samples": 29056.0,
+      "accepted": 63,
+      "censored": 0,
+      "finite_rejected": 0,
+      "locally_screened_out": 1,
+      "harmful_accepted": 0,
+      "beneficial_proposals": 63,
+      "beneficial_missed": 0,
+      "mean_retained_gain": 0.0023357793605064247,
+      "mean_retained_risk": 0.37733577936050633
+    },
+    {
+      "case": "positive_boundary_eps0.003",
+      "step": 1.0,
+      "method": "direct_value",
+      "runs": 64,
+      "mean_total_samples": 32576.0,
+      "mean_finite_samples": 31552.0,
+      "mean_screen_samples": 0.0,
+      "accepted": 63,
+      "censored": 0,
+      "finite_rejected": 1,
+      "locally_screened_out": 0,
+      "harmful_accepted": 0,
+      "beneficial_proposals": 63,
+      "beneficial_missed": 0,
+      "mean_retained_gain": 0.007249914190802794,
+      "mean_retained_risk": 0.3822499141908028
+    },
+    {
+      "case": "positive_boundary_eps0.003",
+      "step": 1.0,
+      "method": "direct_value_half",
+      "runs": 64,
+      "mean_total_samples": 34624.0,
+      "mean_finite_samples": 33600.0,
+      "mean_screen_samples": 0.0,
+      "accepted": 63,
+      "censored": 0,
+      "finite_rejected": 1,
+      "locally_screened_out": 0,
+      "harmful_accepted": 0,
+      "beneficial_proposals": 63,
+      "beneficial_missed": 0,
+      "mean_retained_gain": 0.007249914190802794,
+      "mean_retained_risk": 0.3822499141908028
+    },
+    {
+      "case": "positive_boundary_eps0.003",
+      "step": 1.0,
+      "method": "screened_value",
+      "runs": 64,
+      "mean_total_samples": 63296.0,
+      "mean_finite_samples": 33216.0,
+      "mean_screen_samples": 29056.0,
+      "accepted": 63,
+      "censored": 0,
+      "finite_rejected": 0,
+      "locally_screened_out": 1,
+      "harmful_accepted": 0,
+      "beneficial_proposals": 63,
+      "beneficial_missed": 0,
+      "mean_retained_gain": 0.007249914190802794,
+      "mean_retained_risk": 0.3822499141908028
+    },
+    {
+      "case": "positive_boundary_eps0.01",
+      "step": 0.3,
+      "method": "direct_value",
+      "runs": 64,
+      "mean_total_samples": 438720.0,
+      "mean_finite_samples": 437696.0,
+      "mean_screen_samples": 0.0,
+      "accepted": 63,
+      "censored": 0,
+      "finite_rejected": 1,
+      "locally_screened_out": 0,
+      "harmful_accepted": 0,
+      "beneficial_proposals": 63,
+      "beneficial_missed": 0,
+      "mean_retained_gain": 0.0023357793605064247,
+      "mean_retained_risk": 0.37733577936050633
+    },
+    {
+      "case": "positive_boundary_eps0.01",
+      "step": 0.3,
+      "method": "direct_value_half",
+      "runs": 64,
+      "mean_total_samples": 460160.0,
+      "mean_finite_samples": 459136.0,
+      "mean_screen_samples": 0.0,
+      "accepted": 63,
+      "censored": 0,
+      "finite_rejected": 1,
+      "locally_screened_out": 0,
+      "harmful_accepted": 0,
+      "beneficial_proposals": 63,
+      "beneficial_missed": 0,
+      "mean_retained_gain": 0.0023357793605064247,
+      "mean_retained_risk": 0.37733577936050633
+    },
+    {
+      "case": "positive_boundary_eps0.01",
+      "step": 0.3,
+      "method": "screened_value",
+      "runs": 64,
+      "mean_total_samples": 484416.0,
+      "mean_finite_samples": 454336.0,
+      "mean_screen_samples": 29056.0,
+      "accepted": 63,
+      "censored": 0,
+      "finite_rejected": 0,
+      "locally_screened_out": 1,
+      "harmful_accepted": 0,
+      "beneficial_proposals": 63,
+      "beneficial_missed": 0,
+      "mean_retained_gain": 0.0023357793605064247,
+      "mean_retained_risk": 0.37733577936050633
+    },
+    {
+      "case": "positive_boundary_eps0.01",
+      "step": 1.0,
+      "method": "direct_value",
+      "runs": 64,
+      "mean_total_samples": 32832.0,
+      "mean_finite_samples": 31808.0,
+      "mean_screen_samples": 0.0,
+      "accepted": 63,
+      "censored": 0,
+      "finite_rejected": 1,
+      "locally_screened_out": 0,
+      "harmful_accepted": 0,
+      "beneficial_proposals": 63,
+      "beneficial_missed": 0,
+      "mean_retained_gain": 0.007249914190802794,
+      "mean_retained_risk": 0.3822499141908028
+    },
+    {
+      "case": "positive_boundary_eps0.01",
+      "step": 1.0,
+      "method": "direct_value_half",
+      "runs": 64,
+      "mean_total_samples": 34944.0,
+      "mean_finite_samples": 33920.0,
+      "mean_screen_samples": 0.0,
+      "accepted": 63,
+      "censored": 0,
+      "finite_rejected": 1,
+      "locally_screened_out": 0,
+      "harmful_accepted": 0,
+      "beneficial_proposals": 63,
+      "beneficial_missed": 0,
+      "mean_retained_gain": 0.007249914190802794,
+      "mean_retained_risk": 0.3822499141908028
+    },
+    {
+      "case": "positive_boundary_eps0.01",
+      "step": 1.0,
+      "method": "screened_value",
+      "runs": 64,
+      "mean_total_samples": 63616.0,
+      "mean_finite_samples": 33536.0,
+      "mean_screen_samples": 29056.0,
+      "accepted": 63,
+      "censored": 0,
+      "finite_rejected": 0,
+      "locally_screened_out": 1,
+      "harmful_accepted": 0,
+      "beneficial_proposals": 63,
+      "beneficial_missed": 0,
+      "mean_retained_gain": 0.007249914190802794,
+      "mean_retained_risk": 0.3822499141908028
+    },
+    {
+      "case": "positive_boundary_eps0.03",
+      "step": 0.3,
+      "method": "direct_value",
+      "runs": 64,
+      "mean_total_samples": 411904.0,
+      "mean_finite_samples": 410880.0,
+      "mean_screen_samples": 0.0,
+      "accepted": 63,
+      "censored": 0,
+      "finite_rejected": 1,
+      "locally_screened_out": 0,
+      "harmful_accepted": 0,
+      "beneficial_proposals": 63,
+      "beneficial_missed": 0,
+      "mean_retained_gain": 0.0023357793605064247,
+      "mean_retained_risk": 0.37733577936050633
+    },
+    {
+      "case": "positive_boundary_eps0.03",
+      "step": 0.3,
+      "method": "direct_value_half",
+      "runs": 64,
+      "mean_total_samples": 435456.0,
+      "mean_finite_samples": 434432.0,
+      "mean_screen_samples": 0.0,
+      "accepted": 63,
+      "censored": 0,
+      "finite_rejected": 1,
+      "locally_screened_out": 0,
+      "harmful_accepted": 0,
+      "beneficial_proposals": 63,
+      "beneficial_missed": 0,
+      "mean_retained_gain": 0.0023357793605064247,
+      "mean_retained_risk": 0.37733577936050633
+    },
+    {
+      "case": "positive_boundary_eps0.03",
+      "step": 0.3,
+      "method": "screened_value",
+      "runs": 64,
+      "mean_total_samples": 460224.0,
+      "mean_finite_samples": 430144.0,
+      "mean_screen_samples": 29056.0,
+      "accepted": 63,
+      "censored": 0,
+      "finite_rejected": 0,
+      "locally_screened_out": 1,
+      "harmful_accepted": 0,
+      "beneficial_proposals": 63,
+      "beneficial_missed": 0,
+      "mean_retained_gain": 0.0023357793605064247,
+      "mean_retained_risk": 0.37733577936050633
+    },
+    {
+      "case": "positive_boundary_eps0.03",
+      "step": 1.0,
+      "method": "direct_value",
+      "runs": 64,
+      "mean_total_samples": 29952.0,
+      "mean_finite_samples": 28928.0,
+      "mean_screen_samples": 0.0,
+      "accepted": 63,
+      "censored": 0,
+      "finite_rejected": 1,
+      "locally_screened_out": 0,
+      "harmful_accepted": 0,
+      "beneficial_proposals": 63,
+      "beneficial_missed": 0,
+      "mean_retained_gain": 0.007249914190802794,
+      "mean_retained_risk": 0.3822499141908028
+    },
+    {
+      "case": "positive_boundary_eps0.03",
+      "step": 1.0,
+      "method": "direct_value_half",
+      "runs": 64,
+      "mean_total_samples": 32576.0,
+      "mean_finite_samples": 31552.0,
+      "mean_screen_samples": 0.0,
+      "accepted": 63,
+      "censored": 0,
+      "finite_rejected": 1,
+      "locally_screened_out": 0,
+      "harmful_accepted": 0,
+      "beneficial_proposals": 63,
+      "beneficial_missed": 0,
+      "mean_retained_gain": 0.007249914190802794,
+      "mean_retained_risk": 0.3822499141908028
+    },
+    {
+      "case": "positive_boundary_eps0.03",
+      "step": 1.0,
+      "method": "screened_value",
+      "runs": 64,
+      "mean_total_samples": 61248.0,
+      "mean_finite_samples": 31168.0,
+      "mean_screen_samples": 29056.0,
+      "accepted": 63,
+      "censored": 0,
+      "finite_rejected": 0,
+      "locally_screened_out": 1,
+      "harmful_accepted": 0,
+      "beneficial_proposals": 63,
+      "beneficial_missed": 0,
+      "mean_retained_gain": 0.007249914190802794,
+      "mean_retained_risk": 0.3822499141908028
+    }
+  ],
+  "comparisons": [
+    {
+      "case": "conflicting_boundary_eps0.003",
+      "step": 0.3,
+      "primary_step": true,
+      "baseline": "direct_value",
+      "runs": 64,
+      "mean_screened_cost": 854603.0,
+      "mean_direct_cost": 771139.0,
+      "cost_ratio": 1.1082347021743162,
+      "cost_ratio_95_interval": [
+        1.078654200772517,
+        1.143142210575185
+      ],
+      "screened_acceptance": 0,
+      "direct_acceptance": 0,
+      "acceptance_difference": 0.0,
+      "acceptance_difference_95_interval": [
+        0.0,
+        0.0
+      ],
+      "mean_retained_gain_difference": 0.0,
+      "mean_retained_gain_difference_95_interval": [
+        0.0,
+        0.0
+      ],
+      "beneficial_proposals": 0,
+      "passes_cost_performance_criteria": false,
+      "learning_efficiency_eligible": false,
+      "eligible_success": false,
+      "paired_same_approvals": true
+    },
+    {
+      "case": "conflicting_boundary_eps0.003",
+      "step": 0.3,
+      "primary_step": true,
+      "baseline": "direct_value_half",
+      "runs": 64,
+      "mean_screened_cost": 854603.0,
+      "mean_direct_cost": 788725.0,
+      "cost_ratio": 1.0835246759009793,
+      "cost_ratio_95_interval": [
+        1.0597940407837654,
+        1.111363315204409
+      ],
+      "screened_acceptance": 0,
+      "direct_acceptance": 0,
+      "acceptance_difference": 0.0,
+      "acceptance_difference_95_interval": [
+        0.0,
+        0.0
+      ],
+      "mean_retained_gain_difference": 0.0,
+      "mean_retained_gain_difference_95_interval": [
+        0.0,
+        0.0
+      ],
+      "beneficial_proposals": 0,
+      "passes_cost_performance_criteria": false,
+      "learning_efficiency_eligible": false,
+      "eligible_success": false,
+      "paired_same_approvals": true
+    },
+    {
+      "case": "conflicting_boundary_eps0.003",
+      "step": 1.0,
+      "primary_step": false,
+      "baseline": "direct_value",
+      "runs": 64,
+      "mean_screened_cost": 159232.0,
+      "mean_direct_cost": 27008.0,
+      "cost_ratio": 5.895734597156398,
+      "cost_ratio_95_interval": [
+        5.533862144420131,
+        6.314432989690721
+      ],
+      "screened_acceptance": 0,
+      "direct_acceptance": 0,
+      "acceptance_difference": 0.0,
+      "acceptance_difference_95_interval": [
+        0.0,
+        0.0
+      ],
+      "mean_retained_gain_difference": 0.0,
+      "mean_retained_gain_difference_95_interval": [
+        0.0,
+        0.0
+      ],
+      "beneficial_proposals": 0,
+      "passes_cost_performance_criteria": false,
+      "learning_efficiency_eligible": false,
+      "eligible_success": false,
+      "paired_same_approvals": true
+    },
+    {
+      "case": "conflicting_boundary_eps0.003",
+      "step": 1.0,
+      "primary_step": false,
+      "baseline": "direct_value_half",
+      "runs": 64,
+      "mean_screened_cost": 159232.0,
+      "mean_direct_cost": 28160.0,
+      "cost_ratio": 5.654545454545454,
+      "cost_ratio_95_interval": [
+        5.29350104821803,
+        6.05679012345679
+      ],
+      "screened_acceptance": 0,
+      "direct_acceptance": 0,
+      "acceptance_difference": 0.0,
+      "acceptance_difference_95_interval": [
+        0.0,
+        0.0
+      ],
+      "mean_retained_gain_difference": 0.0,
+      "mean_retained_gain_difference_95_interval": [
+        0.0,
+        0.0
+      ],
+      "beneficial_proposals": 0,
+      "passes_cost_performance_criteria": false,
+      "learning_efficiency_eligible": false,
+      "eligible_success": false,
+      "paired_same_approvals": true
+    },
+    {
+      "case": "conflicting_boundary_eps0.01",
+      "step": 0.3,
+      "primary_step": true,
+      "baseline": "direct_value",
+      "runs": 64,
+      "mean_screened_cost": 683599.0,
+      "mean_direct_cost": 609202.0,
+      "cost_ratio": 1.1221220547535957,
+      "cost_ratio_95_interval": [
+        1.073698485087347,
+        1.1646338651860877
+      ],
+      "screened_acceptance": 53,
+      "direct_acceptance": 58,
+      "acceptance_difference": -0.078125,
+      "acceptance_difference_95_interval": [
+        -0.140625,
+        -0.015625
+      ],
+      "mean_retained_gain_difference": -0.0001538770583318829,
+      "mean_retained_gain_difference_95_interval": [
+        -0.00027697870499738923,
+        -3.077541166637658e-05
+      ],
+      "beneficial_proposals": 59,
+      "passes_cost_performance_criteria": false,
+      "learning_efficiency_eligible": true,
+      "eligible_success": false,
+      "paired_same_approvals": false
+    },
+    {
+      "case": "conflicting_boundary_eps0.01",
+      "step": 0.3,
+      "primary_step": true,
+      "baseline": "direct_value_half",
+      "runs": 64,
+      "mean_screened_cost": 683599.0,
+      "mean_direct_cost": 632299.0,
+      "cost_ratio": 1.0811325021864655,
+      "cost_ratio_95_interval": [
+        1.0365989713722867,
+        1.1184648458245752
+      ],
+      "screened_acceptance": 53,
+      "direct_acceptance": 56,
+      "acceptance_difference": -0.046875,
+      "acceptance_difference_95_interval": [
+        -0.109375,
+        0.0
+      ],
+      "mean_retained_gain_difference": -9.232623499912974e-05,
+      "mean_retained_gain_difference_95_interval": [
+        -0.00021542788166463607,
+        0.0
+      ],
+      "beneficial_proposals": 59,
+      "passes_cost_performance_criteria": false,
+      "learning_efficiency_eligible": true,
+      "eligible_success": false,
+      "paired_same_approvals": false
+    },
+    {
+      "case": "conflicting_boundary_eps0.01",
+      "step": 1.0,
+      "primary_step": false,
+      "baseline": "direct_value",
+      "runs": 64,
+      "mean_screened_cost": 185792.0,
+      "mean_direct_cost": 96000.0,
+      "cost_ratio": 1.9353333333333333,
+      "cost_ratio_95_interval": [
+        1.8688726149104977,
+        2.0117551629331083
+      ],
+      "screened_acceptance": 0,
+      "direct_acceptance": 0,
+      "acceptance_difference": 0.0,
+      "acceptance_difference_95_interval": [
+        0.0,
+        0.0
+      ],
+      "mean_retained_gain_difference": 0.0,
+      "mean_retained_gain_difference_95_interval": [
+        0.0,
+        0.0
+      ],
+      "beneficial_proposals": 0,
+      "passes_cost_performance_criteria": false,
+      "learning_efficiency_eligible": false,
+      "eligible_success": false,
+      "paired_same_approvals": true
+    },
+    {
+      "case": "conflicting_boundary_eps0.01",
+      "step": 1.0,
+      "primary_step": false,
+      "baseline": "direct_value_half",
+      "runs": 64,
+      "mean_screened_cost": 185792.0,
+      "mean_direct_cost": 102656.0,
+      "cost_ratio": 1.809850374064838,
+      "cost_ratio_95_interval": [
+        1.7562963664338975,
+        1.8724008669804424
+      ],
+      "screened_acceptance": 0,
+      "direct_acceptance": 0,
+      "acceptance_difference": 0.0,
+      "acceptance_difference_95_interval": [
+        0.0,
+        0.0
+      ],
+      "mean_retained_gain_difference": 0.0,
+      "mean_retained_gain_difference_95_interval": [
+        0.0,
+        0.0
+      ],
+      "beneficial_proposals": 0,
+      "passes_cost_performance_criteria": false,
+      "learning_efficiency_eligible": false,
+      "eligible_success": false,
+      "paired_same_approvals": true
+    },
+    {
+      "case": "conflicting_boundary_eps0.03",
+      "step": 0.3,
+      "primary_step": true,
+      "baseline": "direct_value",
+      "runs": 64,
+      "mean_screened_cost": 460224.0,
+      "mean_direct_cost": 411904.0,
+      "cost_ratio": 1.1173088875077688,
+      "cost_ratio_95_interval": [
+        1.0877728552148513,
+        1.1444829777336545
+      ],
+      "screened_acceptance": 63,
+      "direct_acceptance": 63,
+      "acceptance_difference": 0.0,
+      "acceptance_difference_95_interval": [
+        0.0,
+        0.0
+      ],
+      "mean_retained_gain_difference": 0.0,
+      "mean_retained_gain_difference_95_interval": [
+        0.0,
+        0.0
+      ],
+      "beneficial_proposals": 63,
+      "passes_cost_performance_criteria": false,
+      "learning_efficiency_eligible": true,
+      "eligible_success": false,
+      "paired_same_approvals": true
+    },
+    {
+      "case": "conflicting_boundary_eps0.03",
+      "step": 0.3,
+      "primary_step": true,
+      "baseline": "direct_value_half",
+      "runs": 64,
+      "mean_screened_cost": 460224.0,
+      "mean_direct_cost": 435456.0,
+      "cost_ratio": 1.056878306878307,
+      "cost_ratio_95_interval": [
+        1.0353398480752454,
+        1.0711814668860236
+      ],
+      "screened_acceptance": 63,
+      "direct_acceptance": 63,
+      "acceptance_difference": 0.0,
+      "acceptance_difference_95_interval": [
+        0.0,
+        0.0
+      ],
+      "mean_retained_gain_difference": 0.0,
+      "mean_retained_gain_difference_95_interval": [
+        0.0,
+        0.0
+      ],
+      "beneficial_proposals": 63,
+      "passes_cost_performance_criteria": false,
+      "learning_efficiency_eligible": true,
+      "eligible_success": false,
+      "paired_same_approvals": true
+    },
+    {
+      "case": "conflicting_boundary_eps0.03",
+      "step": 1.0,
+      "primary_step": false,
+      "baseline": "direct_value",
+      "runs": 64,
+      "mean_screened_cost": 83136.0,
+      "mean_direct_cost": 50112.0,
+      "cost_ratio": 1.6590038314176245,
+      "cost_ratio_95_interval": [
+        1.5995365483849349,
+        1.731269070592116
+      ],
+      "screened_acceptance": 63,
+      "direct_acceptance": 63,
+      "acceptance_difference": 0.0,
+      "acceptance_difference_95_interval": [
+        0.0,
+        0.0
+      ],
+      "mean_retained_gain_difference": 0.0,
+      "mean_retained_gain_difference_95_interval": [
+        0.0,
+        0.0
+      ],
+      "beneficial_proposals": 63,
+      "passes_cost_performance_criteria": false,
+      "learning_efficiency_eligible": true,
+      "eligible_success": false,
+      "paired_same_approvals": true
+    },
+    {
+      "case": "conflicting_boundary_eps0.03",
+      "step": 1.0,
+      "primary_step": false,
+      "baseline": "direct_value_half",
+      "runs": 64,
+      "mean_screened_cost": 83136.0,
+      "mean_direct_cost": 54464.0,
+      "cost_ratio": 1.526439482961222,
+      "cost_ratio_95_interval": [
+        1.4848815704638774,
+        1.5747166549973743
+      ],
+      "screened_acceptance": 63,
+      "direct_acceptance": 63,
+      "acceptance_difference": 0.0,
+      "acceptance_difference_95_interval": [
+        0.0,
+        0.0
+      ],
+      "mean_retained_gain_difference": 0.0,
+      "mean_retained_gain_difference_95_interval": [
+        0.0,
+        0.0
+      ],
+      "beneficial_proposals": 63,
+      "passes_cost_performance_criteria": false,
+      "learning_efficiency_eligible": true,
+      "eligible_success": false,
+      "paired_same_approvals": true
+    },
+    {
+      "case": "positive_boundary_eps0.003",
+      "step": 0.3,
+      "primary_step": true,
+      "baseline": "direct_value",
+      "runs": 64,
+      "mean_screened_cost": 484416.0,
+      "mean_direct_cost": 438720.0,
+      "cost_ratio": 1.1041575492341356,
+      "cost_ratio_95_interval": [
+        1.077149307313813,
+        1.1277018348997858
+      ],
+      "screened_acceptance": 63,
+      "direct_acceptance": 63,
+      "acceptance_difference": 0.0,
+      "acceptance_difference_95_interval": [
+        0.0,
+        0.0
+      ],
+      "mean_retained_gain_difference": 0.0,
+      "mean_retained_gain_difference_95_interval": [
+        0.0,
+        0.0
+      ],
+      "beneficial_proposals": 63,
+      "passes_cost_performance_criteria": false,
+      "learning_efficiency_eligible": true,
+      "eligible_success": false,
+      "paired_same_approvals": true
+    },
+    {
+      "case": "positive_boundary_eps0.003",
+      "step": 0.3,
+      "primary_step": true,
+      "baseline": "direct_value_half",
+      "runs": 64,
+      "mean_screened_cost": 484416.0,
+      "mean_direct_cost": 460160.0,
+      "cost_ratio": 1.052712100139082,
+      "cost_ratio_95_interval": [
+        1.0302707067864783,
+        1.0674741787399846
+      ],
+      "screened_acceptance": 63,
+      "direct_acceptance": 63,
+      "acceptance_difference": 0.0,
+      "acceptance_difference_95_interval": [
+        0.0,
+        0.0
+      ],
+      "mean_retained_gain_difference": 0.0,
+      "mean_retained_gain_difference_95_interval": [
+        0.0,
+        0.0
+      ],
+      "beneficial_proposals": 63,
+      "passes_cost_performance_criteria": false,
+      "learning_efficiency_eligible": true,
+      "eligible_success": false,
+      "paired_same_approvals": true
+    },
+    {
+      "case": "positive_boundary_eps0.003",
+      "step": 1.0,
+      "primary_step": false,
+      "baseline": "direct_value",
+      "runs": 64,
+      "mean_screened_cost": 63296.0,
+      "mean_direct_cost": 32576.0,
+      "cost_ratio": 1.9430255402750491,
+      "cost_ratio_95_interval": [
+        1.8533221601489758,
+        2.0450839502908513
+      ],
+      "screened_acceptance": 63,
+      "direct_acceptance": 63,
+      "acceptance_difference": 0.0,
+      "acceptance_difference_95_interval": [
+        0.0,
+        0.0
+      ],
+      "mean_retained_gain_difference": 0.0,
+      "mean_retained_gain_difference_95_interval": [
+        0.0,
+        0.0
+      ],
+      "beneficial_proposals": 63,
+      "passes_cost_performance_criteria": false,
+      "learning_efficiency_eligible": true,
+      "eligible_success": false,
+      "paired_same_approvals": true
+    },
+    {
+      "case": "positive_boundary_eps0.003",
+      "step": 1.0,
+      "primary_step": false,
+      "baseline": "direct_value_half",
+      "runs": 64,
+      "mean_screened_cost": 63296.0,
+      "mean_direct_cost": 34624.0,
+      "cost_ratio": 1.8280961182994455,
+      "cost_ratio_95_interval": [
+        1.753898146913745,
+        1.9117096646720109
+      ],
+      "screened_acceptance": 63,
+      "direct_acceptance": 63,
+      "acceptance_difference": 0.0,
+      "acceptance_difference_95_interval": [
+        0.0,
+        0.0
+      ],
+      "mean_retained_gain_difference": 0.0,
+      "mean_retained_gain_difference_95_interval": [
+        0.0,
+        0.0
+      ],
+      "beneficial_proposals": 63,
+      "passes_cost_performance_criteria": false,
+      "learning_efficiency_eligible": true,
+      "eligible_success": false,
+      "paired_same_approvals": true
+    },
+    {
+      "case": "positive_boundary_eps0.01",
+      "step": 0.3,
+      "primary_step": true,
+      "baseline": "direct_value",
+      "runs": 64,
+      "mean_screened_cost": 484416.0,
+      "mean_direct_cost": 438720.0,
+      "cost_ratio": 1.1041575492341356,
+      "cost_ratio_95_interval": [
+        1.0764350043077953,
+        1.127524860239126
+      ],
+      "screened_acceptance": 63,
+      "direct_acceptance": 63,
+      "acceptance_difference": 0.0,
+      "acceptance_difference_95_interval": [
+        0.0,
+        0.0
+      ],
+      "mean_retained_gain_difference": 0.0,
+      "mean_retained_gain_difference_95_interval": [
+        0.0,
+        0.0
+      ],
+      "beneficial_proposals": 63,
+      "passes_cost_performance_criteria": false,
+      "learning_efficiency_eligible": true,
+      "eligible_success": false,
+      "paired_same_approvals": true
+    },
+    {
+      "case": "positive_boundary_eps0.01",
+      "step": 0.3,
+      "primary_step": true,
+      "baseline": "direct_value_half",
+      "runs": 64,
+      "mean_screened_cost": 484416.0,
+      "mean_direct_cost": 460160.0,
+      "cost_ratio": 1.052712100139082,
+      "cost_ratio_95_interval": [
+        1.0299657990320155,
+        1.0673981968765938
+      ],
+      "screened_acceptance": 63,
+      "direct_acceptance": 63,
+      "acceptance_difference": 0.0,
+      "acceptance_difference_95_interval": [
+        0.0,
+        0.0
+      ],
+      "mean_retained_gain_difference": 0.0,
+      "mean_retained_gain_difference_95_interval": [
+        0.0,
+        0.0
+      ],
+      "beneficial_proposals": 63,
+      "passes_cost_performance_criteria": false,
+      "learning_efficiency_eligible": true,
+      "eligible_success": false,
+      "paired_same_approvals": true
+    },
+    {
+      "case": "positive_boundary_eps0.01",
+      "step": 1.0,
+      "primary_step": false,
+      "baseline": "direct_value",
+      "runs": 64,
+      "mean_screened_cost": 63616.0,
+      "mean_direct_cost": 32832.0,
+      "cost_ratio": 1.9376218323586745,
+      "cost_ratio_95_interval": [
+        1.8507109085458906,
+        2.0382206347697363
+      ],
+      "screened_acceptance": 63,
+      "direct_acceptance": 63,
+      "acceptance_difference": 0.0,
+      "acceptance_difference_95_interval": [
+        0.0,
+        0.0
+      ],
+      "mean_retained_gain_difference": 0.0,
+      "mean_retained_gain_difference_95_interval": [
+        0.0,
+        0.0
+      ],
+      "beneficial_proposals": 63,
+      "passes_cost_performance_criteria": false,
+      "learning_efficiency_eligible": true,
+      "eligible_success": false,
+      "paired_same_approvals": true
+    },
+    {
+      "case": "positive_boundary_eps0.01",
+      "step": 1.0,
+      "primary_step": false,
+      "baseline": "direct_value_half",
+      "runs": 64,
+      "mean_screened_cost": 63616.0,
+      "mean_direct_cost": 34944.0,
+      "cost_ratio": 1.8205128205128205,
+      "cost_ratio_95_interval": [
+        1.7465271707459207,
+        1.9031636491138593
+      ],
+      "screened_acceptance": 63,
+      "direct_acceptance": 63,
+      "acceptance_difference": 0.0,
+      "acceptance_difference_95_interval": [
+        0.0,
+        0.0
+      ],
+      "mean_retained_gain_difference": 0.0,
+      "mean_retained_gain_difference_95_interval": [
+        0.0,
+        0.0
+      ],
+      "beneficial_proposals": 63,
+      "passes_cost_performance_criteria": false,
+      "learning_efficiency_eligible": true,
+      "eligible_success": false,
+      "paired_same_approvals": true
+    },
+    {
+      "case": "positive_boundary_eps0.03",
+      "step": 0.3,
+      "primary_step": true,
+      "baseline": "direct_value",
+      "runs": 64,
+      "mean_screened_cost": 460224.0,
+      "mean_direct_cost": 411904.0,
+      "cost_ratio": 1.1173088875077688,
+      "cost_ratio_95_interval": [
+        1.0882729772078619,
+        1.1442564230751242
+      ],
+      "screened_acceptance": 63,
+      "direct_acceptance": 63,
+      "acceptance_difference": 0.0,
+      "acceptance_difference_95_interval": [
+        0.0,
+        0.0
+      ],
+      "mean_retained_gain_difference": 0.0,
+      "mean_retained_gain_difference_95_interval": [
+        0.0,
+        0.0
+      ],
+      "beneficial_proposals": 63,
+      "passes_cost_performance_criteria": false,
+      "learning_efficiency_eligible": true,
+      "eligible_success": false,
+      "paired_same_approvals": true
+    },
+    {
+      "case": "positive_boundary_eps0.03",
+      "step": 0.3,
+      "primary_step": true,
+      "baseline": "direct_value_half",
+      "runs": 64,
+      "mean_screened_cost": 460224.0,
+      "mean_direct_cost": 435456.0,
+      "cost_ratio": 1.056878306878307,
+      "cost_ratio_95_interval": [
+        1.036117879667128,
+        1.0711336632142192
+      ],
+      "screened_acceptance": 63,
+      "direct_acceptance": 63,
+      "acceptance_difference": 0.0,
+      "acceptance_difference_95_interval": [
+        0.0,
+        0.0
+      ],
+      "mean_retained_gain_difference": 0.0,
+      "mean_retained_gain_difference_95_interval": [
+        0.0,
+        0.0
+      ],
+      "beneficial_proposals": 63,
+      "passes_cost_performance_criteria": false,
+      "learning_efficiency_eligible": true,
+      "eligible_success": false,
+      "paired_same_approvals": true
+    },
+    {
+      "case": "positive_boundary_eps0.03",
+      "step": 1.0,
+      "primary_step": false,
+      "baseline": "direct_value",
+      "runs": 64,
+      "mean_screened_cost": 61248.0,
+      "mean_direct_cost": 29952.0,
+      "cost_ratio": 2.0448717948717947,
+      "cost_ratio_95_interval": [
+        1.9392139959432049,
+        2.1633169729661916
+      ],
+      "screened_acceptance": 63,
+      "direct_acceptance": 63,
+      "acceptance_difference": 0.0,
+      "acceptance_difference_95_interval": [
+        0.0,
+        0.0
+      ],
+      "mean_retained_gain_difference": 0.0,
+      "mean_retained_gain_difference_95_interval": [
+        0.0,
+        0.0
+      ],
+      "beneficial_proposals": 63,
+      "passes_cost_performance_criteria": false,
+      "learning_efficiency_eligible": true,
+      "eligible_success": false,
+      "paired_same_approvals": true
+    },
+    {
+      "case": "positive_boundary_eps0.03",
+      "step": 1.0,
+      "primary_step": false,
+      "baseline": "direct_value_half",
+      "runs": 64,
+      "mean_screened_cost": 61248.0,
+      "mean_direct_cost": 32576.0,
+      "cost_ratio": 1.880157170923379,
+      "cost_ratio_95_interval": [
+        1.8011360971345727,
+        1.9708333333333334
+      ],
+      "screened_acceptance": 63,
+      "direct_acceptance": 63,
+      "acceptance_difference": 0.0,
+      "acceptance_difference_95_interval": [
+        0.0,
+        0.0
+      ],
+      "mean_retained_gain_difference": 0.0,
+      "mean_retained_gain_difference_95_interval": [
+        0.0,
+        0.0
+      ],
+      "beneficial_proposals": 63,
+      "passes_cost_performance_criteria": false,
+      "learning_efficiency_eligible": true,
+      "eligible_success": false,
+      "paired_same_approvals": true
+    }
+  ],
+  "proposal_stats": [
+    {
+      "case": "conflicting_boundary_eps0.003",
+      "runs": 64,
+      "negative_direction_proposals": 16
+    },
+    {
+      "case": "conflicting_boundary_eps0.01",
+      "runs": 64,
+      "negative_direction_proposals": 5
+    },
+    {
+      "case": "conflicting_boundary_eps0.03",
+      "runs": 64,
+      "negative_direction_proposals": 1
+    },
+    {
+      "case": "positive_boundary_eps0.003",
+      "runs": 64,
+      "negative_direction_proposals": 1
+    },
+    {
+      "case": "positive_boundary_eps0.01",
+      "runs": 64,
+      "negative_direction_proposals": 1
+    },
+    {
+      "case": "positive_boundary_eps0.03",
+      "runs": 64,
+      "negative_direction_proposals": 1
+    }
+  ],
+  "screen_endpoint_counts": {
+    "fallback_undecided": 128,
+    "proceed_positive": 622,
+    "local_screen_out": 18
+  },
+  "harmful_accepted_routes": 0,
+  "finite_false_rejection_routes": 0,
+  "local_positive_nonbeneficial_routes": 465,
+  "primary_eligible_success_conditions": 0,
+  "bootstrap": {
+    "resamples": 5000,
+    "seed": 261012999,
+    "unit": "matched seed within each fixed case and step",
+    "scope": "condition-wise intervals, not a simultaneous familywise inference guarantee"
+  },
+  "cost_accounting": {
+    "charged_all_routes": 697187264,
+    "unique_actual_generated": 266618880,
+    "actual_action_transitions": 799856640
+  }
+}

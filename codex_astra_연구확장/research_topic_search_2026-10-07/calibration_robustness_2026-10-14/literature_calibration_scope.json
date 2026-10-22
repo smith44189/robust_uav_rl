@@ -1,0 +1,76 @@
+{
+  "audit_date": "2026-10-14",
+  "question": "Does extending the correlated-proxy fixed-critical learning result to |s(P)-ell|<=kappa, with the SAME true eta-safe full-regret comparator, directly follow from existing safe-optimization sharpness or CMDP results?",
+  "scope": "Four close primary sources, original theorem/proof sections inspected. No new broad topic search, no new experiment, no claim of exhaustive novelty clearance.",
+  "sources": [
+    {
+      "id": "hutchinson_turan_alizadeh_2023",
+      "title": "The Impact of the Geometric Properties of the Constraint Set in Safe Optimization with Bandit Feedback",
+      "publication": "L4DC 2023, PMLR 211:497-508; arXiv first submitted 2023-05-01",
+      "urls": ["https://proceedings.mlr.press/v211/hutchinson23a.html", "https://proceedings.mlr.press/v211/hutchinson23a/hutchinson23a.pdf", "https://arxiv.org/pdf/2305.00889"],
+      "read_scope": "Assumptions 1-4; Definitions 2-4; Theorem 12 and Lemma 14; full arXiv Appendix B.1 proof, including Lemma 18 and the erosion inclusion",
+      "precise_overlap": "Unknown full-rank linear response Theta*x, known Lipschitz objective and known nonlinear safety set. The proof encloses response uncertainty by an infinity-norm ball, erodes the feasible response set Y, and bounds lost objective by Lipschitz constant times Sharp_Y(radius). Theorem 12 incorporates this term in online cumulative regret. The safety set and initial robust-safe action set have nonempty interior; Appendix B.1 uses this to ensure Y has nonempty interior and positive erosion is defined.",
+      "direct_application_verdict": "Geometry-sensitive tightening is established. The theorem does not directly provide our shrinking critical-ray, nonlinear transition/occupancy, moving-comparator PAC result. At eta>0 an appropriately mapped problem could have interior; absence of interior at eta=0 alone does not establish novelty. A direct-corollary argument would still need the mapping and quantitative eta/kappa-dependent erosion or performance modulus."
+    },
+    {
+      "id": "vaswani_yang_szepesvari_2022",
+      "title": "Near-Optimal Sample Complexity Bounds for Constrained MDPs",
+      "publication": "NeurIPS 2022; arXiv:2206.06270v2, 2022-11-19, first submitted 2022-06-13",
+      "urls": ["https://arxiv.org/abs/2206.06270", "https://arxiv.org/html/2206.06270v2"],
+      "read_scope": "Section 2 objectives; Theorems 5.1 and 7.1; Appendix C Lemmas C.1-C.2 sensitivity argument; Appendix E.1 bandit mechanism and E.2 setup",
+      "precise_overlap": "Generative discounted CMDP, fixed linear reward/cost, unknown transitions. Strict feasibility compares against the same b-safe optimum. Lemma C.1 decomposes error into concentration, optimization and 2*Delta*lambda_star; positive Slater margin controls the dual sensitivity. Theorem 5.1 gives total samples of order SA/[(1-gamma)^5*zeta^2*epsilon^2], up to logarithms; Theorem 7.1 gives a matching worst-case order in its stated parameter range. Appendix E.1 explicitly shows constraint error changing the optimal mixture by order error/zeta.",
+      "direct_application_verdict": "The sensitivity mechanism and generic product-rate obstruction are prior, not a new discovery here. Their relaxed-feasibility comparator remains the original b-safe optimum, so merely allowing violation eta does not yield our optimum over eta-safe policies. The strict theorem has the closer comparator, but nonlinear F_r(P,pi), varying q and a moving regret comparator prevent direct substitution. Kappa is not their Slater zeta."
+    },
+    {
+      "id": "usmanova_krause_kamgarpour_2019",
+      "title": "Safe Convex Learning under Uncertain Constraints",
+      "publication": "AISTATS 2019, PMLR 89:2106-2114",
+      "urls": ["https://proceedings.mlr.press/v89/usmanova19a.html", "https://proceedings.mlr.press/v89/usmanova19a/usmanova19a.pdf"],
+      "read_scope": "Confidence/safety sets in equations 8-9; Lemma 1 and its initial-slack constants; Theorems 1-2; Proposition 1",
+      "precise_overlap": "Smooth convex optimization with noisy observations of unknown linear constraints. Intersecting constraints over an ellipsoidal parameter confidence set yields a robust safe set. Their finite-sample safety and convergence depend explicitly on initial slack and active-constraint geometry. Proposition 1 controls a linear-optimization subproblem's error by a constant divided by sqrt(number of observations).",
+      "direct_application_verdict": "Finite-data safe optimization and geometry-dependent confidence margins are established. The inspected theorem does not furnish a uniform critical-to-nearcritical limit with a transition-dependent nonlinear robust-regret objective. Reusing this confidence-set idea, by itself, is not a new method."
+    },
+    {
+      "id": "liu_sun_zheng_2026",
+      "title": "Robust Optimization for Mitigating Reward Hacking with Correlated Proxies",
+      "publication": "ICLR 2026; arXiv:2604.12086, first submitted 2026-04-13",
+      "urls": ["https://arxiv.org/abs/2604.12086", "https://arxiv.org/html/2604.12086", "https://www.cs.tulane.edu/~zzheng3/publication/reward_hacking_iclr26.pdf"],
+      "read_scope": "Theorem 1 / Appendix E.9 exact utility; Appendix I correlation inference and minimax-regret definition, revisited in this audit",
+      "precise_overlap": "The exact robust utility under correlated normalized rewards and the correlation-interval robust-value-regret objective originate here. Appendix I defines regret as the gap to the independently optimized robust value at each correlation, then proposes minimizing the maximum of that gap. It also describes estimating reward correlation from true-reward labels and notes occupancy-estimation difficulty.",
+      "direct_application_verdict": "Neither the objective nor generic robustness to misspecified correlation is a new definition. The inspected sections do not give the present critical occupancy calibration defect, same-eta safe learning, or its quantitative nearcritical sensitivity theorem. Their unknown reward correlation r and our transition-derived critical scalar s(P) are different uncertainties."
+    }
+  ],
+  "answer_to_direct_corollary_question": {
+    "verdict": "Not established as a direct theorem substitution; also not established as publication-novel. The generic sensitivity proof architecture is strongly covered by prior work.",
+    "already_covered_tools": [
+      "Enclose an unknown model or constraint parameter by a confidence set and optimize robustly inside it.",
+      "Pay a performance cost for shrinking a feasible set; express it via sharpness, dual multipliers or convex interpolation.",
+      "Bound a smooth coefficient perturbation by an additive calibration error.",
+      "Obtain a harder learning problem when a safety margin collapses and mixture selection becomes highly sensitive."
+    ],
+    "not_a_sufficient_contribution": "Adding an O(kappa) perturbation term to the old fixed-critical theorem, while changing the performance benchmark or leaving an uncontrolled calibration floor, is principally a robustness corollary. It should not by itself be advertised as a new learning principle.",
+    "specific_work_not_supplied_by_the_read_sources": "Quantify the calibration-versus-statistical-error tradeoff for this particular nonlinear occupancy functional, include actual deployed policies and q(P), and retain the SAME true eta-safe full-policy regret optimum. The useful result would specify the admissible kappa/eta coefficient, how the comparator moves, which error terms vanish with data, and which remain because only a tube promise is known."
+  },
+  "three_distinct_uncertainties": {
+    "reward_correlation": "r is the true/proxy reward correlation in the public ambiguity interval [ell,h]. Learning it would require extra information not present in transition samples alone.",
+    "calibration_defect": "kappa bounds |s(P)-ell|, where s(P) is derived from transition-dependent occupancy geometry. This is a model-class promise, not an observed reward-label confidence interval.",
+    "statistical_model_error": "e_P bounds the difference between the estimated and true transition model. A learned s(P) can be uncertain even when a public tube width kappa is known."
+  },
+  "theorem_gate": [
+    "Use the same public correlation interval and the same true eta-safe full-policy regret comparator throughout. Do not silently replace either by a model-specific critical interval or zero-safe benchmark.",
+    "State whether the true and estimated models both lie in the declared tube, whether class projection is available, and whether calibration is learned or only bounded by the tube.",
+    "Track the normal coefficient change as well as orientation change. A bound |s(P)-s(Q)|<=min(2*kappa,L_s*e_P) can restore a first-order term absent from the exact-critical class; a claimed cancellation needs proof.",
+    "Keep a nonzero fractional safety reserve explicit. Kappa=O(eta) alone omits the coefficient required to avoid exhausting the usable safety margin; the earlier broad-tube hard-family inclusion must remain consistent with the new assumptions.",
+    "Separate safety transfer from performance sensitivity. A uniform O(kappa) safety reserve may induce a term of order kappa/sqrt(eta), or another conditioning-dependent loss. This is a potential failure mode to check, not a proved universal lower bound.",
+    "Specify the eta, epsilon and kappa regime before giving a sample order. A fixed-critical eta^-1+epsilon^-2 rate cannot be asserted unchanged merely from a small calibration perturbation bound.",
+    "Disclose global optimization, confidence-set coverage, continuous-model enclosures, and the difference between a structured fixed-q prototype and a theorem allowing variable q."
+  ],
+  "comparison_recommendation": "The meaningful existing-method comparator is robust optimization over the SAME valid structured model confidence set and the SAME full eta-safe objective, with matched data and explicit solver bounds. A generic worst-case margin can be informative as a diagnostic, but its failure is not sufficient evidence of a new algorithm.",
+  "balanced_decision": "Continue this narrow proof gate because a uniform, quantitatively useful same-eta calibration result is more specific than the verified prior theorems. Preserve a modest contribution claim: the structure-dependent bound and its validity regime may be the result; confidence sets, Taylor perturbation, safety tightening and Slater amplification are not new. If the only addition is a direct O(kappa) corollary with no useful same-comparator implication, record it as a limitation/extension rather than elevating it to the paper's central contribution.",
+  "limits": [
+    "No absence-of-search-results argument is used to assert novelty.",
+    "No claim that all geometry-sensitive or nonlinear safe optimization literature is exhausted.",
+    "The new nearcritical proof had not been independently reviewed when this literature file was written.",
+    "No experimental observations, policy training, or edits to prior-stage artifacts occurred in this audit."
+  ]
+}

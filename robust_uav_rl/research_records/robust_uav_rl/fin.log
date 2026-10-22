@@ -1,0 +1,902 @@
+[fin] 본 실험 6런 + ζ탐침 2런 시작 08-14 22:18
+[fin] 학습 완료 — 이륙 판정 08-15 07:50
+pybullet build time: Jan 29 2025 23:16:28
+/home/user/Minsuk/gym-pybullet-drones/gym_pybullet_drones/envs/BaseAviary.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+[INFO] BaseAviary.__init__() loaded parameters from the drone's .urdf:
+[INFO] m 0.027000, L 0.039700,
+[INFO] ixx 0.000014, iyy 0.000014, izz 0.000022,
+[INFO] kf 3.160000e-10, km 7.940000e-12,
+[INFO] t2w 2.250000, max_speed_kmh 30.000000,
+[INFO] gnd_eff_coeff 11.368590, prop_radius 0.023135,
+[INFO] drag_xy_coeff 0.000001, drag_z_coeff 0.000001,
+[INFO] dw_coeff_1 2267.180000, dw_coeff_2 0.160000, dw_coeff_3 -0.110000
+/home/user/anaconda3/envs/drones/lib/python3.10/site-packages/gymnasium/spaces/box.py:235: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/home/user/anaconda3/envs/drones/lib/python3.10/site-packages/gymnasium/spaces/box.py:305: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+
+[RDDPG ζ=1k s1]  ζ=1000, 40개 체크포인트
+       스텝     고도비      추종비용    추락%    길이  판정
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s1/checkpoints/rddpg_asym_s50k.pt  (it=50000)
+     50k    0.12     29.30    100     3  미이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s1/checkpoints/rddpg_asym_s100k.pt  (it=100008)
+    100k    0.13     29.23    100     4  미이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s1/checkpoints/rddpg_asym_s150k.pt  (it=150422)
+    150k    0.99     27.96     88    80  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s1/checkpoints/rddpg_asym_s200k.pt  (it=200052)
+    200k    0.89     10.40     25   453  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s1/checkpoints/rddpg_asym_s250k.pt  (it=250273)
+    250k    0.86     17.68     88   154  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s1/checkpoints/rddpg_asym_s300k.pt  (it=300400)
+    300k    0.64     26.99     88    92  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s1/checkpoints/rddpg_asym_s350k.pt  (it=350154)
+    350k    1.09     14.96     75   234  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s1/checkpoints/rddpg_asym_s400k.pt  (it=400273)
+    400k    1.28      7.48     12   527  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s1/checkpoints/rddpg_asym_s450k.pt  (it=450441)
+    450k    1.12     18.79     25   460  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s1/checkpoints/rddpg_asym_s500k.pt  (it=500421)
+    500k    0.97      8.05     75   253  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s1/checkpoints/rddpg_asym_s550k.pt  (it=550579)
+    550k    0.98      1.53      0   602  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s1/checkpoints/rddpg_asym_s600k.pt  (it=600173)
+    600k    0.93      2.06     12   559  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s1/checkpoints/rddpg_asym_s650k.pt  (it=650457)
+    650k    0.90      5.05     12   530  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s1/checkpoints/rddpg_asym_s700k.pt  (it=700179)
+    700k    0.90      3.74     25   553  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s1/checkpoints/rddpg_asym_s750k.pt  (it=750282)
+    750k    0.93      2.02      0   602  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s1/checkpoints/rddpg_asym_s800k.pt  (it=800219)
+    800k    0.96      2.64     12   558  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s1/checkpoints/rddpg_asym_s850k.pt  (it=850408)
+    850k    1.19      1.79      0   602  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s1/checkpoints/rddpg_asym_s900k.pt  (it=900405)
+    900k    0.79      3.92     12   544  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s1/checkpoints/rddpg_asym_s950k.pt  (it=950495)
+    950k    0.77      5.21     25   548  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s1/checkpoints/rddpg_asym_s1000k.pt  (it=1000504)
+   1000k    0.91      3.04      0   602  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s1/checkpoints/rddpg_asym_s1050k.pt  (it=1050013)
+   1050k    1.05      5.66     25   464  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s1/checkpoints/rddpg_asym_s1100k.pt  (it=1100270)
+   1100k    1.01      2.04      0   602  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s1/checkpoints/rddpg_asym_s1150k.pt  (it=1150340)
+   1150k    1.07      3.09     12   563  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s1/checkpoints/rddpg_asym_s1200k.pt  (it=1200320)
+   1200k    1.12      7.25     50   554  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s1/checkpoints/rddpg_asym_s1250k.pt  (it=1250123)
+   1250k    0.97      3.54     25   501  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s1/checkpoints/rddpg_asym_s1300k.pt  (it=1300522)
+   1300k    1.03      1.33      0   602  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s1/checkpoints/rddpg_asym_s1350k.pt  (it=1350353)
+   1350k    0.90      2.08      0   602  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s1/checkpoints/rddpg_asym_s1400k.pt  (it=1400022)
+   1400k    0.90      1.91      0   602  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s1/checkpoints/rddpg_asym_s1450k.pt  (it=1450585)
+   1450k    1.04      6.50     25   466  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s1/checkpoints/rddpg_asym_s1500k.pt  (it=1500000)
+   1500k    1.09      1.95      0   602  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s1/checkpoints/rddpg_asym_s1550k.pt  (it=1550436)
+   1550k    0.94      4.12     50   465  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s1/checkpoints/rddpg_asym_s1600k.pt  (it=1600311)
+   1600k    0.97      1.64      0   602  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s1/checkpoints/rddpg_asym_s1650k.pt  (it=1650100)
+   1650k    0.80      2.78      0   602  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s1/checkpoints/rddpg_asym_s1700k.pt  (it=1700080)
+   1700k    0.92      3.15     12   554  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s1/checkpoints/rddpg_asym_s1750k.pt  (it=1750389)
+   1750k    0.97      3.83     12   533  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s1/checkpoints/rddpg_asym_s1800k.pt  (it=1800019)
+   1800k    1.00      2.13      0   602  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s1/checkpoints/rddpg_asym_s1850k.pt  (it=1850015)
+   1850k    1.14      5.90     25   473  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s1/checkpoints/rddpg_asym_s1900k.pt  (it=1900004)
+   1900k    0.93      2.51      0   602  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s1/checkpoints/rddpg_asym_s1950k.pt  (it=1950113)
+   1950k    1.07      7.47     88   338  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s1/checkpoints/rddpg_asym_s2000k.pt  (it=2000170)
+   2000k    1.01     11.66    100    82  이륙
+  ★ 최초 이륙 150k   최선 추종비용 1.33 @ 1300k
+[INFO] BaseAviary.__init__() loaded parameters from the drone's .urdf:
+[INFO] m 0.027000, L 0.039700,
+[INFO] ixx 0.000014, iyy 0.000014, izz 0.000022,
+[INFO] kf 3.160000e-10, km 7.940000e-12,
+[INFO] t2w 2.250000, max_speed_kmh 30.000000,
+[INFO] gnd_eff_coeff 11.368590, prop_radius 0.023135,
+[INFO] drag_xy_coeff 0.000001, drag_z_coeff 0.000001,
+[INFO] dw_coeff_1 2267.180000, dw_coeff_2 0.160000, dw_coeff_3 -0.110000
+/home/user/anaconda3/envs/drones/lib/python3.10/site-packages/gymnasium/spaces/box.py:235: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/home/user/anaconda3/envs/drones/lib/python3.10/site-packages/gymnasium/spaces/box.py:305: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+
+[RDDPG ζ=1k s2]  ζ=1000, 40개 체크포인트
+       스텝     고도비      추종비용    추락%    길이  판정
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s2/checkpoints/rddpg_asym_s50k.pt  (it=50002)
+     50k    0.12     29.20    100     3  미이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s2/checkpoints/rddpg_asym_s100k.pt  (it=100067)
+    100k    0.12     28.93    100     3  미이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s2/checkpoints/rddpg_asym_s150k.pt  (it=150373)
+    150k    0.11     29.45    100     5  미이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s2/checkpoints/rddpg_asym_s200k.pt  (it=200531)
+    200k    1.51     28.00     88    82  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s2/checkpoints/rddpg_asym_s250k.pt  (it=250212)
+    250k    0.96      6.11     12   528  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s2/checkpoints/rddpg_asym_s300k.pt  (it=300523)
+    300k    0.72      5.26     12   531  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s2/checkpoints/rddpg_asym_s350k.pt  (it=350590)
+    350k    1.03      2.16      0   602  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s2/checkpoints/rddpg_asym_s400k.pt  (it=400359)
+    400k    1.21      3.31      0   602  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s2/checkpoints/rddpg_asym_s450k.pt  (it=450332)
+    450k    1.26      4.47     12   531  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s2/checkpoints/rddpg_asym_s500k.pt  (it=500128)
+    500k    1.00      3.05      0   602  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s2/checkpoints/rddpg_asym_s550k.pt  (it=550085)
+    550k    0.77      3.93      0   602  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s2/checkpoints/rddpg_asym_s600k.pt  (it=600006)
+    600k    0.93      8.64     88   309  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s2/checkpoints/rddpg_asym_s650k.pt  (it=650530)
+    650k    1.06      3.99      0   602  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s2/checkpoints/rddpg_asym_s700k.pt  (it=700324)
+    700k    0.96      4.67      0   602  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s2/checkpoints/rddpg_asym_s750k.pt  (it=750224)
+    750k    1.31      6.93      0   602  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s2/checkpoints/rddpg_asym_s800k.pt  (it=800046)
+    800k    1.04      2.69      0   602  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s2/checkpoints/rddpg_asym_s850k.pt  (it=850200)
+    850k    1.14      3.88      0   602  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s2/checkpoints/rddpg_asym_s900k.pt  (it=900153)
+    900k    1.07      2.48      0   602  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s2/checkpoints/rddpg_asym_s950k.pt  (it=950478)
+    950k    1.08      1.59      0   602  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s2/checkpoints/rddpg_asym_s1000k.pt  (it=1000148)
+   1000k    1.13      2.46      0   602  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s2/checkpoints/rddpg_asym_s1050k.pt  (it=1050391)
+   1050k    1.00      6.80      0   602  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s2/checkpoints/rddpg_asym_s1100k.pt  (it=1100347)
+   1100k    1.25      3.46      0   602  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s2/checkpoints/rddpg_asym_s1150k.pt  (it=1150292)
+   1150k    1.15      3.83      0   602  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s2/checkpoints/rddpg_asym_s1200k.pt  (it=1200362)
+   1200k    1.07      2.06      0   602  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s2/checkpoints/rddpg_asym_s1250k.pt  (it=1250065)
+   1250k    1.10      4.02     12   529  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s2/checkpoints/rddpg_asym_s1300k.pt  (it=1300200)
+   1300k    1.11      3.52     12   548  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s2/checkpoints/rddpg_asym_s1350k.pt  (it=1350220)
+   1350k    1.13      3.60      0   602  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s2/checkpoints/rddpg_asym_s1400k.pt  (it=1400140)
+   1400k    1.12      7.25     75   256  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s2/checkpoints/rddpg_asym_s1450k.pt  (it=1450402)
+   1450k    1.11      9.55     25   454  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s2/checkpoints/rddpg_asym_s1500k.pt  (it=1500146)
+   1500k    1.01      2.69     25   564  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s2/checkpoints/rddpg_asym_s1550k.pt  (it=1550215)
+   1550k    1.02      4.83     25   500  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s2/checkpoints/rddpg_asym_s1600k.pt  (it=1600198)
+   1600k    1.14      4.02      0   602  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s2/checkpoints/rddpg_asym_s1650k.pt  (it=1650132)
+   1650k    1.03      7.51     25   456  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s2/checkpoints/rddpg_asym_s1700k.pt  (it=1700540)
+   1700k    0.81      2.36      0   602  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s2/checkpoints/rddpg_asym_s1750k.pt  (it=1750535)
+   1750k    1.05      2.21      0   602  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s2/checkpoints/rddpg_asym_s1800k.pt  (it=1800486)
+   1800k    0.95      1.74      0   602  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s2/checkpoints/rddpg_asym_s1850k.pt  (it=1850208)
+   1850k    0.96      1.99      0   602  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s2/checkpoints/rddpg_asym_s1900k.pt  (it=1900342)
+   1900k    1.00      7.18     12   574  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s2/checkpoints/rddpg_asym_s1950k.pt  (it=1950045)
+   1950k    1.12      1.37      0   602  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s2/checkpoints/rddpg_asym_s2000k.pt  (it=2000390)
+   2000k    1.22      5.82     25   462  이륙
+  ★ 최초 이륙 200k   최선 추종비용 1.37 @ 1950k
+[INFO] BaseAviary.__init__() loaded parameters from the drone's .urdf:
+[INFO] m 0.027000, L 0.039700,
+[INFO] ixx 0.000014, iyy 0.000014, izz 0.000022,
+[INFO] kf 3.160000e-10, km 7.940000e-12,
+[INFO] t2w 2.250000, max_speed_kmh 30.000000,
+[INFO] gnd_eff_coeff 11.368590, prop_radius 0.023135,
+[INFO] drag_xy_coeff 0.000001, drag_z_coeff 0.000001,
+[INFO] dw_coeff_1 2267.180000, dw_coeff_2 0.160000, dw_coeff_3 -0.110000
+
+[RDDPG ζ=1k s3]  ζ=1000, 40개 체크포인트
+       스텝     고도비      추종비용    추락%    길이  판정
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s3/checkpoints/rddpg_asym_s50k.pt  (it=50003)
+     50k    0.11     30.41    100     5  미이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s3/checkpoints/rddpg_asym_s100k.pt  (it=100379)
+    100k    0.09     29.09    100    10  미이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s3/checkpoints/rddpg_asym_s150k.pt  (it=150268)
+    150k    1.20     27.47     88    78  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s3/checkpoints/rddpg_asym_s200k.pt  (it=200197)
+    200k    0.72     13.35     38   380  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s3/checkpoints/rddpg_asym_s250k.pt  (it=250375)
+    250k    0.76     19.03    100   126  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s3/checkpoints/rddpg_asym_s300k.pt  (it=300195)
+    300k    0.71     22.15     75   187  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s3/checkpoints/rddpg_asym_s350k.pt  (it=350488)
+    350k    0.79     13.80     38   377  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s3/checkpoints/rddpg_asym_s400k.pt  (it=400040)
+    400k    0.66     23.70    100    25  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s3/checkpoints/rddpg_asym_s450k.pt  (it=450145)
+    450k    1.08      7.01     12   527  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s3/checkpoints/rddpg_asym_s500k.pt  (it=500143)
+    500k    1.00      6.88     38   407  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s3/checkpoints/rddpg_asym_s550k.pt  (it=550444)
+    550k    1.02      7.35     38   415  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s3/checkpoints/rddpg_asym_s600k.pt  (it=600238)
+    600k    0.88      3.93     25   485  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s3/checkpoints/rddpg_asym_s650k.pt  (it=650476)
+    650k    1.19      1.81      0   602  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s3/checkpoints/rddpg_asym_s700k.pt  (it=700567)
+    700k    1.12      1.92     12   557  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s3/checkpoints/rddpg_asym_s750k.pt  (it=750095)
+    750k    1.68     13.58     75   362  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s3/checkpoints/rddpg_asym_s800k.pt  (it=800413)
+    800k    1.31      4.56     25   464  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s3/checkpoints/rddpg_asym_s850k.pt  (it=850339)
+    850k    1.16      4.13      0   602  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s3/checkpoints/rddpg_asym_s900k.pt  (it=900112)
+    900k    1.07      1.42      0   602  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s3/checkpoints/rddpg_asym_s950k.pt  (it=950202)
+    950k    1.09      1.48      0   602  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s3/checkpoints/rddpg_asym_s1000k.pt  (it=1000203)
+   1000k    0.99      1.47      0   602  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s3/checkpoints/rddpg_asym_s1050k.pt  (it=1050154)
+   1050k    0.92      1.79      0   602  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s3/checkpoints/rddpg_asym_s1100k.pt  (it=1100374)
+   1100k    0.97      3.93     25   532  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s3/checkpoints/rddpg_asym_s1150k.pt  (it=1150140)
+   1150k    1.09      4.58     12   530  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s3/checkpoints/rddpg_asym_s1200k.pt  (it=1200478)
+   1200k    1.17      4.71     12   529  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s3/checkpoints/rddpg_asym_s1250k.pt  (it=1250293)
+   1250k    0.96      5.02     12   529  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s3/checkpoints/rddpg_asym_s1300k.pt  (it=1300536)
+   1300k    0.88      4.41     12   538  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s3/checkpoints/rddpg_asym_s1350k.pt  (it=1350579)
+   1350k    0.90      2.38      0   602  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s3/checkpoints/rddpg_asym_s1400k.pt  (it=1400037)
+   1400k    0.97      4.36     12   534  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s3/checkpoints/rddpg_asym_s1450k.pt  (it=1450349)
+   1450k    0.99      5.09      0   602  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s3/checkpoints/rddpg_asym_s1500k.pt  (it=1500525)
+   1500k    0.95      2.96      0   602  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s3/checkpoints/rddpg_asym_s1550k.pt  (it=1550499)
+   1550k    0.95      4.65     12   531  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s3/checkpoints/rddpg_asym_s1600k.pt  (it=1600491)
+   1600k    0.93      5.54     12   531  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s3/checkpoints/rddpg_asym_s1650k.pt  (it=1650561)
+   1650k    0.99      3.72      0   602  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s3/checkpoints/rddpg_asym_s1700k.pt  (it=1700209)
+   1700k    0.93      2.26      0   602  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s3/checkpoints/rddpg_asym_s1750k.pt  (it=1750430)
+   1750k    0.81      4.47     12   534  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s3/checkpoints/rddpg_asym_s1800k.pt  (it=1800506)
+   1800k    1.10      4.19     12   544  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s3/checkpoints/rddpg_asym_s1850k.pt  (it=1850341)
+   1850k    1.16      2.58      0   602  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s3/checkpoints/rddpg_asym_s1900k.pt  (it=1900251)
+   1900k    1.16      2.59      0   602  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s3/checkpoints/rddpg_asym_s1950k.pt  (it=1950285)
+   1950k    0.96      1.59      0   602  이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s3/checkpoints/rddpg_asym_s2000k.pt  (it=2000413)
+   2000k    1.14      6.54     25   573  이륙
+  ★ 최초 이륙 150k   최선 추종비용 1.42 @ 900k
+[INFO] BaseAviary.__init__() loaded parameters from the drone's .urdf:
+[INFO] m 0.027000, L 0.039700,
+[INFO] ixx 0.000014, iyy 0.000014, izz 0.000022,
+[INFO] kf 3.160000e-10, km 7.940000e-12,
+[INFO] t2w 2.250000, max_speed_kmh 30.000000,
+[INFO] gnd_eff_coeff 11.368590, prop_radius 0.023135,
+[INFO] drag_xy_coeff 0.000001, drag_z_coeff 0.000001,
+[INFO] dw_coeff_1 2267.180000, dw_coeff_2 0.160000, dw_coeff_3 -0.110000
+
+[TD3 ζ=1k s1]  ζ=1000, 40개 체크포인트
+       스텝     고도비      추종비용    추락%    길이  판정
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s1/checkpoints/td3_s50k.pt  (it=50270)
+     50k    0.48     13.11    100    88  미이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s1/checkpoints/td3_s100k.pt  (it=100559)
+    100k    0.60     12.98     62   288  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s1/checkpoints/td3_s150k.pt  (it=150191)
+    150k    1.15      2.25      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s1/checkpoints/td3_s200k.pt  (it=200282)
+    200k    0.91      3.07     12   534  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s1/checkpoints/td3_s250k.pt  (it=250441)
+    250k    0.60      2.34      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s1/checkpoints/td3_s300k.pt  (it=300385)
+    300k    1.09      1.89      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s1/checkpoints/td3_s350k.pt  (it=350483)
+    350k    1.53      9.44     25   550  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s1/checkpoints/td3_s400k.pt  (it=400510)
+    400k    0.90      1.06      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s1/checkpoints/td3_s450k.pt  (it=450298)
+    450k    1.00      1.97      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s1/checkpoints/td3_s500k.pt  (it=500264)
+    500k    0.71      1.64      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s1/checkpoints/td3_s550k.pt  (it=550314)
+    550k    1.04      1.11      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s1/checkpoints/td3_s600k.pt  (it=600325)
+    600k    1.03      1.10      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s1/checkpoints/td3_s650k.pt  (it=650291)
+    650k    1.09      1.12      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s1/checkpoints/td3_s700k.pt  (it=700237)
+    700k    0.85      0.91      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s1/checkpoints/td3_s750k.pt  (it=750203)
+    750k    1.14      1.36      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s1/checkpoints/td3_s800k.pt  (it=800179)
+    800k    1.15      1.31      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s1/checkpoints/td3_s850k.pt  (it=850145)
+    850k    1.10      1.00      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s1/checkpoints/td3_s900k.pt  (it=900262)
+    900k    1.09      1.61      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s1/checkpoints/td3_s950k.pt  (it=950280)
+    950k    0.80      1.16      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s1/checkpoints/td3_s1000k.pt  (it=1000246)
+   1000k    0.79      1.48      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s1/checkpoints/td3_s1050k.pt  (it=1050212)
+   1050k    0.85      2.33      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s1/checkpoints/td3_s1100k.pt  (it=1100078)
+   1100k    0.68      5.60     12   529  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s1/checkpoints/td3_s1150k.pt  (it=1150074)
+   1150k    1.06      0.84      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s1/checkpoints/td3_s1200k.pt  (it=1200073)
+   1200k    0.69      1.98      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s1/checkpoints/td3_s1250k.pt  (it=1250039)
+   1250k    1.01      0.76      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s1/checkpoints/td3_s1300k.pt  (it=1300480)
+   1300k    1.30      2.60      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s1/checkpoints/td3_s1350k.pt  (it=1350165)
+   1350k    1.05      2.16      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s1/checkpoints/td3_s1400k.pt  (it=1400372)
+   1400k    1.13      1.73      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s1/checkpoints/td3_s1450k.pt  (it=1450403)
+   1450k    1.01      0.87      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s1/checkpoints/td3_s1500k.pt  (it=1500409)
+   1500k    0.88      1.05      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s1/checkpoints/td3_s1550k.pt  (it=1550429)
+   1550k    0.88      1.29      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s1/checkpoints/td3_s1600k.pt  (it=1600477)
+   1600k    0.89      0.94      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s1/checkpoints/td3_s1650k.pt  (it=1650474)
+   1650k    0.93      1.31      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s1/checkpoints/td3_s1700k.pt  (it=1700525)
+   1700k    0.86      1.61      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s1/checkpoints/td3_s1750k.pt  (it=1750524)
+   1750k    0.89      0.87      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s1/checkpoints/td3_s1800k.pt  (it=1800456)
+   1800k    1.00      1.00      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s1/checkpoints/td3_s1850k.pt  (it=1850449)
+   1850k    0.96      1.68      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s1/checkpoints/td3_s1900k.pt  (it=1900494)
+   1900k    1.00      1.47      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s1/checkpoints/td3_s1950k.pt  (it=1950160)
+   1950k    0.92      0.84      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s1/checkpoints/td3_s2000k.pt  (it=2000126)
+   2000k    1.04      1.02      0   602  이륙
+  ★ 최초 이륙 100k   최선 추종비용 0.76 @ 1250k
+[INFO] BaseAviary.__init__() loaded parameters from the drone's .urdf:
+[INFO] m 0.027000, L 0.039700,
+[INFO] ixx 0.000014, iyy 0.000014, izz 0.000022,
+[INFO] kf 3.160000e-10, km 7.940000e-12,
+[INFO] t2w 2.250000, max_speed_kmh 30.000000,
+[INFO] gnd_eff_coeff 11.368590, prop_radius 0.023135,
+[INFO] drag_xy_coeff 0.000001, drag_z_coeff 0.000001,
+[INFO] dw_coeff_1 2267.180000, dw_coeff_2 0.160000, dw_coeff_3 -0.110000
+
+[TD3 ζ=1k s2]  ζ=1000, 40개 체크포인트
+       스텝     고도비      추종비용    추락%    길이  판정
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s2/checkpoints/td3_s50k.pt  (it=50276)
+     50k    0.84     16.70     50   307  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s2/checkpoints/td3_s100k.pt  (it=100460)
+    100k    0.83      1.31      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s2/checkpoints/td3_s150k.pt  (it=150354)
+    150k    0.78      4.92     12   530  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s2/checkpoints/td3_s200k.pt  (it=200490)
+    200k    0.77      2.03      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s2/checkpoints/td3_s250k.pt  (it=250336)
+    250k    1.12      3.43     12   531  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s2/checkpoints/td3_s300k.pt  (it=300106)
+    300k    1.08      3.88     12   531  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s2/checkpoints/td3_s350k.pt  (it=350050)
+    350k    1.08      2.21      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s2/checkpoints/td3_s400k.pt  (it=400047)
+    400k    0.82      1.94      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s2/checkpoints/td3_s450k.pt  (it=450485)
+    450k    1.06      1.28      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s2/checkpoints/td3_s500k.pt  (it=500005)
+    500k    0.96      0.77      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s2/checkpoints/td3_s550k.pt  (it=550022)
+    550k    0.94      1.33      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s2/checkpoints/td3_s600k.pt  (it=600590)
+    600k    1.07      1.32      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s2/checkpoints/td3_s650k.pt  (it=650287)
+    650k    0.87      5.36     12   529  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s2/checkpoints/td3_s700k.pt  (it=700575)
+    700k    0.90      1.58      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s2/checkpoints/td3_s750k.pt  (it=750541)
+    750k    0.75      1.94      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s2/checkpoints/td3_s800k.pt  (it=800507)
+    800k    1.14      1.15      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s2/checkpoints/td3_s850k.pt  (it=850473)
+    850k    1.06      0.99      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s2/checkpoints/td3_s900k.pt  (it=900526)
+    900k    0.87      1.22      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s2/checkpoints/td3_s950k.pt  (it=950523)
+    950k    1.09      1.14      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s2/checkpoints/td3_s1000k.pt  (it=1000489)
+   1000k    0.96      3.01     12   531  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s2/checkpoints/td3_s1050k.pt  (it=1050545)
+   1050k    1.14      1.17      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s2/checkpoints/td3_s1100k.pt  (it=1100356)
+   1100k    1.01      1.05      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s2/checkpoints/td3_s1150k.pt  (it=1150345)
+   1150k    0.92      1.31      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s2/checkpoints/td3_s1200k.pt  (it=1200065)
+   1200k    0.89      1.16      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s2/checkpoints/td3_s1250k.pt  (it=1250059)
+   1250k    0.93      3.63     12   531  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s2/checkpoints/td3_s1300k.pt  (it=1300131)
+   1300k    0.74      1.39      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s2/checkpoints/td3_s1350k.pt  (it=1350209)
+   1350k    0.98      1.39      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s2/checkpoints/td3_s1400k.pt  (it=1400121)
+   1400k    1.14      4.10     12   532  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s2/checkpoints/td3_s1450k.pt  (it=1450037)
+   1450k    1.01      0.81      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s2/checkpoints/td3_s1500k.pt  (it=1500476)
+   1500k    1.00      0.93      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s2/checkpoints/td3_s1550k.pt  (it=1550194)
+   1550k    1.06     20.40     38   415  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s2/checkpoints/td3_s1600k.pt  (it=1600444)
+   1600k    1.37      6.42      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s2/checkpoints/td3_s1650k.pt  (it=1650381)
+   1650k    0.79      2.26      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s2/checkpoints/td3_s1700k.pt  (it=1700373)
+   1700k    1.07      3.25      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s2/checkpoints/td3_s1750k.pt  (it=1750310)
+   1750k    1.02      2.72      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s2/checkpoints/td3_s1800k.pt  (it=1800276)
+   1800k    0.96      1.70      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s2/checkpoints/td3_s1850k.pt  (it=1850470)
+   1850k    0.90      1.96      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s2/checkpoints/td3_s1900k.pt  (it=1900436)
+   1900k    1.02      0.89      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s2/checkpoints/td3_s1950k.pt  (it=1950483)
+   1950k    0.85      0.91      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s2/checkpoints/td3_s2000k.pt  (it=2000492)
+   2000k    1.12      3.40      0   602  이륙
+  ★ 최초 이륙 50k   최선 추종비용 0.77 @ 500k
+[INFO] BaseAviary.__init__() loaded parameters from the drone's .urdf:
+[INFO] m 0.027000, L 0.039700,
+[INFO] ixx 0.000014, iyy 0.000014, izz 0.000022,
+[INFO] kf 3.160000e-10, km 7.940000e-12,
+[INFO] t2w 2.250000, max_speed_kmh 30.000000,
+[INFO] gnd_eff_coeff 11.368590, prop_radius 0.023135,
+[INFO] drag_xy_coeff 0.000001, drag_z_coeff 0.000001,
+[INFO] dw_coeff_1 2267.180000, dw_coeff_2 0.160000, dw_coeff_3 -0.110000
+
+[TD3 ζ=1k s3]  ζ=1000, 40개 체크포인트
+       스텝     고도비      추종비용    추락%    길이  판정
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s3/checkpoints/td3_s50k.pt  (it=50104)
+     50k    0.71     24.53     88    92  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s3/checkpoints/td3_s100k.pt  (it=100028)
+    100k    1.35     14.22     62   251  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s3/checkpoints/td3_s150k.pt  (it=150481)
+    150k    0.57      8.57     25   470  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s3/checkpoints/td3_s200k.pt  (it=200438)
+    200k    1.01      8.39     25   458  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s3/checkpoints/td3_s250k.pt  (it=250571)
+    250k    0.81      4.26      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s3/checkpoints/td3_s300k.pt  (it=300263)
+    300k    0.84      5.22     12   529  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s3/checkpoints/td3_s350k.pt  (it=350442)
+    350k    0.95      1.72      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s3/checkpoints/td3_s400k.pt  (it=400427)
+    400k    1.14      3.16     12   532  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s3/checkpoints/td3_s450k.pt  (it=450368)
+    450k    1.12      3.22     12   532  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s3/checkpoints/td3_s500k.pt  (it=500509)
+    500k    0.67      1.67      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s3/checkpoints/td3_s550k.pt  (it=550557)
+    550k    0.77      1.56      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s3/checkpoints/td3_s600k.pt  (it=600594)
+    600k    1.00      1.77      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s3/checkpoints/td3_s650k.pt  (it=650016)
+    650k    1.10      2.19      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s3/checkpoints/td3_s700k.pt  (it=700157)
+    700k    0.98      3.27     12   530  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s3/checkpoints/td3_s750k.pt  (it=750137)
+    750k    0.74      1.92      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s3/checkpoints/td3_s800k.pt  (it=800126)
+    800k    0.83      1.23      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s3/checkpoints/td3_s850k.pt  (it=850120)
+    850k    0.88      2.28      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s3/checkpoints/td3_s900k.pt  (it=900374)
+    900k    1.07      0.97      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s3/checkpoints/td3_s950k.pt  (it=950255)
+    950k    0.96      1.21      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s3/checkpoints/td3_s1000k.pt  (it=1000221)
+   1000k    0.91      1.25      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s3/checkpoints/td3_s1050k.pt  (it=1050229)
+   1050k    0.86      1.93      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s3/checkpoints/td3_s1100k.pt  (it=1100214)
+   1100k    0.79      1.71      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s3/checkpoints/td3_s1150k.pt  (it=1150069)
+   1150k    0.93      2.59      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s3/checkpoints/td3_s1200k.pt  (it=1200192)
+   1200k    0.99      2.35      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s3/checkpoints/td3_s1250k.pt  (it=1250158)
+   1250k    1.07      0.96      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s3/checkpoints/td3_s1300k.pt  (it=1300210)
+   1300k    0.98      1.33      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s3/checkpoints/td3_s1350k.pt  (it=1350267)
+   1350k    1.02      1.92      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s3/checkpoints/td3_s1400k.pt  (it=1400274)
+   1400k    0.92      0.89      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s3/checkpoints/td3_s1450k.pt  (it=1450311)
+   1450k    0.80      4.26     12   529  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s3/checkpoints/td3_s1500k.pt  (it=1500329)
+   1500k    0.93      4.12     12   529  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s3/checkpoints/td3_s1550k.pt  (it=1550323)
+   1550k    0.77      1.51      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s3/checkpoints/td3_s1600k.pt  (it=1600306)
+   1600k    0.70      1.52      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s3/checkpoints/td3_s1650k.pt  (it=1650300)
+   1650k    0.96      1.24      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s3/checkpoints/td3_s1700k.pt  (it=1700292)
+   1700k    1.15      1.29      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s3/checkpoints/td3_s1750k.pt  (it=1750258)
+   1750k    1.00      0.97      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s3/checkpoints/td3_s1800k.pt  (it=1800258)
+   1800k    1.11      1.37      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s3/checkpoints/td3_s1850k.pt  (it=1850249)
+   1850k    0.99      5.58     12   534  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s3/checkpoints/td3_s1900k.pt  (it=1900284)
+   1900k    1.12      8.58     12   533  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s3/checkpoints/td3_s1950k.pt  (it=1950283)
+   1950k    0.85      0.92      0   602  이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s3/checkpoints/td3_s2000k.pt  (it=2000338)
+   2000k    0.91      0.92      0   602  이륙
+  ★ 최초 이륙 50k   최선 추종비용 0.89 @ 1400k
+[INFO] BaseAviary.__init__() loaded parameters from the drone's .urdf:
+[INFO] m 0.027000, L 0.039700,
+[INFO] ixx 0.000014, iyy 0.000014, izz 0.000022,
+[INFO] kf 3.160000e-10, km 7.940000e-12,
+[INFO] t2w 2.250000, max_speed_kmh 30.000000,
+[INFO] gnd_eff_coeff 11.368590, prop_radius 0.023135,
+[INFO] drag_xy_coeff 0.000001, drag_z_coeff 0.000001,
+[INFO] dw_coeff_1 2267.180000, dw_coeff_2 0.160000, dw_coeff_3 -0.110000
+
+[RDDPG 흡수 ζ=100k]  ζ=100000, 12개 체크포인트
+       스텝     고도비      추종비용    추락%    길이  판정
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_absorb/checkpoints/rddpg_asym_s50k.pt  (it=50104)
+     50k    0.03     32.64     12   558  미이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_absorb/checkpoints/rddpg_asym_s100k.pt  (it=100161)
+    100k    0.02     30.17     12   538  미이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_absorb/checkpoints/rddpg_asym_s150k.pt  (it=150432)
+    150k    0.24     40.64     88   205  미이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_absorb/checkpoints/rddpg_asym_s200k.pt  (it=200142)
+    200k    0.03     32.52     12   594  미이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_absorb/checkpoints/rddpg_asym_s250k.pt  (it=250561)
+    250k    0.03     48.48      0   602  미이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_absorb/checkpoints/rddpg_asym_s300k.pt  (it=300203)
+    300k    0.02     32.65      0   602  미이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_absorb/checkpoints/rddpg_asym_s350k.pt  (it=350599)
+    350k    0.05     51.02     12   528  미이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_absorb/checkpoints/rddpg_asym_s400k.pt  (it=400477)
+    400k    0.04     55.27     25   548  미이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_absorb/checkpoints/rddpg_asym_s450k.pt  (it=450273)
+    450k    0.02     30.58      0   602  미이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_absorb/checkpoints/rddpg_asym_s500k.pt  (it=500239)
+    500k    0.02     29.01      0   602  미이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_absorb/checkpoints/rddpg_asym_s550k.pt  (it=550491)
+    550k    0.02     29.29      0   602  미이륙
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_absorb/checkpoints/rddpg_asym_s600k.pt  (it=600009)
+    600k    0.02     37.56      0   602  미이륙
+  ★ 최초 이륙 없음
+[INFO] BaseAviary.__init__() loaded parameters from the drone's .urdf:
+[INFO] m 0.027000, L 0.039700,
+[INFO] ixx 0.000014, iyy 0.000014, izz 0.000022,
+[INFO] kf 3.160000e-10, km 7.940000e-12,
+[INFO] t2w 2.250000, max_speed_kmh 30.000000,
+[INFO] gnd_eff_coeff 11.368590, prop_radius 0.023135,
+[INFO] drag_xy_coeff 0.000001, drag_z_coeff 0.000001,
+[INFO] dw_coeff_1 2267.180000, dw_coeff_2 0.160000, dw_coeff_3 -0.110000
+
+[TD3 흡수 ζ=100k]  ζ=100000, 12개 체크포인트
+       스텝     고도비      추종비용    추락%    길이  판정
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_absorb/checkpoints/td3_s50k.pt  (it=50284)
+     50k    0.04     32.97     75   302  미이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_absorb/checkpoints/td3_s100k.pt  (it=100426)
+    100k    0.04     30.61     12   530  미이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_absorb/checkpoints/td3_s150k.pt  (it=150033)
+    150k    0.03     27.36     12   589  미이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_absorb/checkpoints/td3_s200k.pt  (it=200297)
+    200k    0.03     83.33     25   495  미이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_absorb/checkpoints/td3_s250k.pt  (it=250161)
+    250k    0.04     36.90     38   392  미이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_absorb/checkpoints/td3_s300k.pt  (it=300432)
+    300k    0.03     62.62     38   475  미이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_absorb/checkpoints/td3_s350k.pt  (it=350014)
+    350k    0.07     36.63     50   413  미이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_absorb/checkpoints/td3_s400k.pt  (it=400209)
+    400k    0.12     32.57     25   536  미이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_absorb/checkpoints/td3_s450k.pt  (it=450328)
+    450k    0.05     69.57     38   401  미이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_absorb/checkpoints/td3_s500k.pt  (it=500207)
+    500k    0.03     76.85     38   424  미이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_absorb/checkpoints/td3_s550k.pt  (it=550299)
+    550k    0.08     47.27     62   251  미이륙
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_absorb/checkpoints/td3_s600k.pt  (it=600573)
+    600k    0.11     89.91     62   286  미이륙
+  ★ 최초 이륙 없음
+[fin] 전체 종료 08-15 07:55

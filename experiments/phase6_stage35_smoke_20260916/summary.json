@@ -1,0 +1,785 @@
+{
+  "profile": "smoke",
+  "protocol": {
+    "created_utc": "2026-09-16T07:13:06.432802+00:00",
+    "profile": "smoke",
+    "source_summary": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_stage23_s1s2_20260916\\summary.json",
+    "source_summary_sha256": "06073f3b4c0a137fb7d39a31defc0faacd77f9cd8e6b8c5ed7414ea90ddabd65",
+    "workers": 2,
+    "torch_threads": 1,
+    "episodes_per_policy": 2,
+    "chunk_size": 1,
+    "evaluation_seeds": [
+      11700000,
+      11700001
+    ],
+    "policies": [
+      {
+        "id": "clean_sq_s1",
+        "arm": "clean_sq",
+        "defender_seed": 1,
+        "step": 1400000,
+        "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\clean_sq_s1\\checkpoints\\td3_s1400k.pt",
+        "checkpoint_sha256": "c5ba77239c39dc9db0a34fea01e90c7d4136b0efe28f5e1297bb9012620c9bd2"
+      },
+      {
+        "id": "rddpg30_s1",
+        "arm": "rddpg30",
+        "defender_seed": 1,
+        "step": 1000000,
+        "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\rddpg30_s1\\checkpoints\\rddpg_asym_s1000k.pt",
+        "checkpoint_sha256": "eea12d40d95471f383f2072bda1eabc63ed8793ef1643696c20d63f2531fdb8a"
+      }
+    ],
+    "chunks": [
+      {
+        "id": "clean_sq_s1_000",
+        "policy": {
+          "id": "clean_sq_s1",
+          "arm": "clean_sq",
+          "defender_seed": 1,
+          "step": 1400000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\clean_sq_s1\\checkpoints\\td3_s1400k.pt",
+          "checkpoint_sha256": "c5ba77239c39dc9db0a34fea01e90c7d4136b0efe28f5e1297bb9012620c9bd2"
+        },
+        "seeds": [
+          11700000
+        ]
+      },
+      {
+        "id": "clean_sq_s1_001",
+        "policy": {
+          "id": "clean_sq_s1",
+          "arm": "clean_sq",
+          "defender_seed": 1,
+          "step": 1400000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\clean_sq_s1\\checkpoints\\td3_s1400k.pt",
+          "checkpoint_sha256": "c5ba77239c39dc9db0a34fea01e90c7d4136b0efe28f5e1297bb9012620c9bd2"
+        },
+        "seeds": [
+          11700001
+        ]
+      },
+      {
+        "id": "rddpg30_s1_000",
+        "policy": {
+          "id": "rddpg30_s1",
+          "arm": "rddpg30",
+          "defender_seed": 1,
+          "step": 1000000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\rddpg30_s1\\checkpoints\\rddpg_asym_s1000k.pt",
+          "checkpoint_sha256": "eea12d40d95471f383f2072bda1eabc63ed8793ef1643696c20d63f2531fdb8a"
+        },
+        "seeds": [
+          11700000
+        ]
+      },
+      {
+        "id": "rddpg30_s1_001",
+        "policy": {
+          "id": "rddpg30_s1",
+          "arm": "rddpg30",
+          "defender_seed": 1,
+          "step": 1000000,
+          "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\rddpg30_s1\\checkpoints\\rddpg_asym_s1000k.pt",
+          "checkpoint_sha256": "eea12d40d95471f383f2072bda1eabc63ed8793ef1643696c20d63f2531fdb8a"
+        },
+        "seeds": [
+          11700001
+        ]
+      }
+    ],
+    "diagnostic": {
+      "tail_seconds": 5.0,
+      "body_spin_rate_radps": 0.5,
+      "body_spin_turns": 0.4,
+      "orbit_min_radius_m": 0.2,
+      "orbit_turns": 0.25
+    }
+  },
+  "summaries": [
+    {
+      "policy": "clean_sq_s1",
+      "episodes": 2,
+      "rates": {
+        "mission_success": 0.0,
+        "operational_failure": 0.0,
+        "entered_1m": 1.0,
+        "ever_held": 0.0,
+        "body_spin_like": 1.0,
+        "position_orbit_like": 1.0,
+        "both_spin_and_orbit": 1.0
+      },
+      "failure_types": {
+        "left_after_entry": 2
+      },
+      "metrics": {
+        "first_entry_s": {
+          "n": 2,
+          "mean": 3.45,
+          "median": 3.45,
+          "p25": 2.325,
+          "p75": 4.575,
+          "p95": 5.475
+        },
+        "dwell_1m_s": {
+          "n": 2,
+          "mean": 5.433333333333334,
+          "median": 5.433333333333334,
+          "p25": 3.1333333333333333,
+          "p75": 7.733333333333333,
+          "p95": 9.573333333333332
+        },
+        "dwell_after_entry_fraction": {
+          "n": 2,
+          "mean": 0.2943672839506173,
+          "median": 0.2943672839506173,
+          "p25": 0.17611882716049385,
+          "p75": 0.41261574074074076,
+          "p95": 0.5072145061728395
+        },
+        "longest_hold_s": {
+          "n": 2,
+          "mean": 0.6333333333333333,
+          "median": 0.6333333333333333,
+          "p25": 0.31666666666666665,
+          "p75": 0.95,
+          "p95": 1.2033333333333331
+        },
+        "final_hold_s": {
+          "n": 2,
+          "mean": 0.0,
+          "median": 0.0,
+          "p25": 0.0,
+          "p75": 0.0,
+          "p95": 0.0
+        },
+        "mean_error_m": {
+          "n": 2,
+          "mean": 1.5652792492999392,
+          "median": 1.5652792492999392,
+          "p25": 1.3587295515681816,
+          "p75": 1.7718289470316968,
+          "p95": 1.9370687052171027
+        },
+        "final_error_m": {
+          "n": 2,
+          "mean": 1.5068141303513367,
+          "median": 1.5068141303513367,
+          "p25": 1.2630173888143383,
+          "p75": 1.7506108718883353,
+          "p95": 1.9456482651179339
+        },
+        "final5_error_m": {
+          "n": 2,
+          "mean": 1.167668729531748,
+          "median": 1.167668729531748,
+          "p25": 0.9506385109059299,
+          "p75": 1.3846989481575664,
+          "p95": 1.5583231230582208
+        },
+        "final5_speed_mps": {
+          "n": 2,
+          "mean": 0.6358921079823115,
+          "median": 0.6358921079823115,
+          "p25": 0.5700524853443234,
+          "p75": 0.7017317306202997,
+          "p95": 0.7544034287306903
+        },
+        "final5_speed_p95_mps": {
+          "n": 2,
+          "mean": 1.0711816101729852,
+          "median": 1.0711816101729852,
+          "p25": 0.9888448643690573,
+          "p75": 1.1535183559769133,
+          "p95": 1.2193877526200556
+        },
+        "final5_within_1m_fraction": {
+          "n": 2,
+          "mean": 0.49,
+          "median": 0.49,
+          "p25": 0.26833333333333337,
+          "p75": 0.7116666666666667,
+          "p95": 0.889
+        },
+        "final5_below_speed_fraction": {
+          "n": 2,
+          "mean": 0.3433333333333334,
+          "median": 0.3433333333333334,
+          "p25": 0.23500000000000001,
+          "p75": 0.4516666666666667,
+          "p95": 0.5383333333333333
+        },
+        "final5_xy_radius_m": {
+          "n": 2,
+          "mean": 0.66384854657877,
+          "median": 0.66384854657877,
+          "p25": 0.570324103649233,
+          "p75": 0.757372989508307,
+          "p95": 0.8321925438519365
+        },
+        "final5_xy_radius_std_m": {
+          "n": 2,
+          "mean": 0.3013293608812798,
+          "median": 0.3013293608812798,
+          "p25": 0.23962434236035626,
+          "p75": 0.3630343794022034,
+          "p95": 0.4123983942189422
+        },
+        "final5_path_length_m": {
+          "n": 2,
+          "mean": 3.1199260399854554,
+          "median": 3.1199260399854554,
+          "p25": 2.792644893734543,
+          "p75": 3.447207186236368,
+          "p95": 3.7090321032370976
+        },
+        "final5_orbit_abs_turns": {
+          "n": 2,
+          "mean": 0.46516082002771963,
+          "median": 0.46516082002771963,
+          "p25": 0.46346844067585014,
+          "p75": 0.46685319937958913,
+          "p95": 0.46820710286108475
+        },
+        "final5_orbit_net_turns": {
+          "n": 2,
+          "mean": 0.37153492793604265,
+          "median": 0.37153492793604265,
+          "p25": 0.3557079655109323,
+          "p75": 0.387361890361153,
+          "p95": 0.40002346030124125
+        },
+        "final5_mean_abs_yaw_rate_radps": {
+          "n": 2,
+          "mean": 39.100579134446576,
+          "median": 39.100579134446576,
+          "p25": 37.01469651791257,
+          "p75": 41.18646175098058,
+          "p95": 42.855167844207784
+        },
+        "final5_yaw_abs_turns": {
+          "n": 2,
+          "mean": 31.115252235014978,
+          "median": 31.115252235014978,
+          "p25": 29.455359589360757,
+          "p75": 32.775144880669195,
+          "p95": 34.10305899719257
+        },
+        "final5_yaw_net_turns": {
+          "n": 2,
+          "mean": 31.115252235014978,
+          "median": 31.115252235014978,
+          "p25": 29.455359589360757,
+          "p75": 32.775144880669195,
+          "p95": 34.10305899719257
+        },
+        "final5_mean_abs_roll_pitch_rate_radps": {
+          "n": 2,
+          "mean": 10.017070451790428,
+          "median": 10.017070451790428,
+          "p25": 9.855965938950728,
+          "p75": 10.178174964630127,
+          "p95": 10.307058574901887
+        },
+        "final5_mean_abs_roll_pitch_rad": {
+          "n": 2,
+          "mean": 0.4790913583353192,
+          "median": 0.4790913583353192,
+          "p25": 0.448177996339044,
+          "p75": 0.5100047203315944,
+          "p95": 0.5347354099286145
+        },
+        "final5_action_motor_spread": {
+          "n": 2,
+          "mean": 0.6311454543013817,
+          "median": 0.6311454543013817,
+          "p25": 0.594973743334835,
+          "p75": 0.6673171652679285,
+          "p95": 0.6962545340411659
+        },
+        "final5_action_variation": {
+          "n": 2,
+          "mean": 1.7062131217162846,
+          "median": 1.7062131217162846,
+          "p25": 1.6037835518774577,
+          "p75": 1.8086426915551113,
+          "p95": 1.8905863474261728
+        },
+        "final5_rpm_motor_spread": {
+          "n": 2,
+          "mean": 6848.76248282319,
+          "median": 6848.76248282319,
+          "p25": 6456.25159870067,
+          "p75": 7241.27336694571,
+          "p95": 7555.282074243727
+        },
+        "final5_rpm_variation": {
+          "n": 2,
+          "mean": 18514.66780117713,
+          "median": 18514.66780117713,
+          "p25": 17403.171552925174,
+          "p75": 19626.164049429084,
+          "p95": 20515.36104803065
+        }
+      }
+    },
+    {
+      "policy": "rddpg30_s1",
+      "episodes": 2,
+      "rates": {
+        "mission_success": 0.0,
+        "operational_failure": 0.0,
+        "entered_1m": 1.0,
+        "ever_held": 0.0,
+        "body_spin_like": 1.0,
+        "position_orbit_like": 0.5,
+        "both_spin_and_orbit": 0.5
+      },
+      "failure_types": {
+        "left_after_entry": 2
+      },
+      "metrics": {
+        "first_entry_s": {
+          "n": 2,
+          "mean": 1.7333333333333334,
+          "median": 1.7333333333333334,
+          "p25": 1.65,
+          "p75": 1.8166666666666667,
+          "p95": 1.8833333333333333
+        },
+        "dwell_1m_s": {
+          "n": 2,
+          "mean": 12.166666666666668,
+          "median": 12.166666666666668,
+          "p25": 11.55,
+          "p75": 12.783333333333333,
+          "p95": 13.276666666666667
+        },
+        "dwell_after_entry_fraction": {
+          "n": 2,
+          "mean": 0.6630958969088465,
+          "median": 0.6630958969088465,
+          "p25": 0.6265119772314017,
+          "p75": 0.6996798165862914,
+          "p95": 0.7289469523282474
+        },
+        "longest_hold_s": {
+          "n": 2,
+          "mean": 1.5499999999999998,
+          "median": 1.5499999999999998,
+          "p25": 1.375,
+          "p75": 1.7249999999999999,
+          "p95": 1.8649999999999998
+        },
+        "final_hold_s": {
+          "n": 2,
+          "mean": 0.0,
+          "median": 0.0,
+          "p25": 0.0,
+          "p75": 0.0,
+          "p95": 0.0
+        },
+        "mean_error_m": {
+          "n": 2,
+          "mean": 1.1179168732416078,
+          "median": 1.1179168732416078,
+          "p25": 1.0872573757988628,
+          "p75": 1.1485763706843528,
+          "p95": 1.1731039686385487
+        },
+        "final_error_m": {
+          "n": 2,
+          "mean": 1.4429838071191252,
+          "median": 1.4429838071191252,
+          "p25": 1.4026446710956915,
+          "p75": 1.4833229431425587,
+          "p95": 1.5155942519613057
+        },
+        "final5_error_m": {
+          "n": 2,
+          "mean": 0.896863970215726,
+          "median": 0.896863970215726,
+          "p25": 0.8847945490647877,
+          "p75": 0.9089333913666641,
+          "p95": 0.9185889282874146
+        },
+        "final5_speed_mps": {
+          "n": 2,
+          "mean": 0.49956816424317085,
+          "median": 0.49956816424317085,
+          "p25": 0.48723104591400623,
+          "p75": 0.5119052825723356,
+          "p95": 0.5217749772356672
+        },
+        "final5_speed_p95_mps": {
+          "n": 2,
+          "mean": 1.0434270075156413,
+          "median": 1.0434270075156413,
+          "p25": 0.9420511174679409,
+          "p75": 1.1448028975633417,
+          "p95": 1.2259036096015021
+        },
+        "final5_within_1m_fraction": {
+          "n": 2,
+          "mean": 0.69,
+          "median": 0.69,
+          "p25": 0.6616666666666666,
+          "p75": 0.7183333333333334,
+          "p95": 0.741
+        },
+        "final5_below_speed_fraction": {
+          "n": 2,
+          "mean": 0.56,
+          "median": 0.56,
+          "p25": 0.5466666666666666,
+          "p75": 0.5733333333333334,
+          "p95": 0.584
+        },
+        "final5_xy_radius_m": {
+          "n": 2,
+          "mean": 0.8661609945030738,
+          "median": 0.8661609945030738,
+          "p25": 0.8469066781076092,
+          "p75": 0.8854153108985384,
+          "p95": 0.9008187640149101
+        },
+        "final5_xy_radius_std_m": {
+          "n": 2,
+          "mean": 0.38111423936046607,
+          "median": 0.38111423936046607,
+          "p25": 0.3496847939837001,
+          "p75": 0.412543684737232,
+          "p95": 0.4376872410386448
+        },
+        "final5_path_length_m": {
+          "n": 2,
+          "mean": 2.460239017786124,
+          "median": 2.460239017786124,
+          "p25": 2.3990063295911943,
+          "p75": 2.5214717059810545,
+          "p95": 2.570457856536999
+        },
+        "final5_orbit_abs_turns": {
+          "n": 2,
+          "mean": 0.24378990223990937,
+          "median": 0.24378990223990937,
+          "p25": 0.22919145885887782,
+          "p75": 0.2583883456209409,
+          "p95": 0.27006710032576614
+        },
+        "final5_orbit_net_turns": {
+          "n": 2,
+          "mean": 0.13002093157171063,
+          "median": 0.13002093157171063,
+          "p25": 0.11632927866545906,
+          "p75": 0.1437125844779622,
+          "p95": 0.15466590680296347
+        },
+        "final5_mean_abs_yaw_rate_radps": {
+          "n": 2,
+          "mean": 57.40015107255316,
+          "median": 57.40015107255316,
+          "p25": 57.158107019239026,
+          "p75": 57.642195125867296,
+          "p95": 57.83583036851861
+        },
+        "final5_yaw_abs_turns": {
+          "n": 2,
+          "mean": 45.67758888709197,
+          "median": 45.67758888709197,
+          "p25": 45.484976349437254,
+          "p75": 45.87020142474668,
+          "p95": 46.02429145487045
+        },
+        "final5_yaw_net_turns": {
+          "n": 2,
+          "mean": 45.67758888709197,
+          "median": 45.67758888709197,
+          "p25": 45.484976349437254,
+          "p75": 45.87020142474668,
+          "p95": 46.02429145487045
+        },
+        "final5_mean_abs_roll_pitch_rate_radps": {
+          "n": 2,
+          "mean": 10.240171449397232,
+          "median": 10.240171449397232,
+          "p25": 10.118907248974836,
+          "p75": 10.36143564981963,
+          "p95": 10.458447010157547
+        },
+        "final5_mean_abs_roll_pitch_rad": {
+          "n": 2,
+          "mean": 0.2759204395336193,
+          "median": 0.2759204395336193,
+          "p25": 0.27443281565205935,
+          "p75": 0.2774080634151792,
+          "p95": 0.27859816252042713
+        },
+        "final5_action_motor_spread": {
+          "n": 2,
+          "mean": 0.71093328000129,
+          "median": 0.71093328000129,
+          "p25": 0.7025819816188917,
+          "p75": 0.7192845783836883,
+          "p95": 0.7259656170896069
+        },
+        "final5_action_variation": {
+          "n": 2,
+          "mean": 1.7438443641244907,
+          "median": 1.7438443641244907,
+          "p25": 1.7204003595893358,
+          "p75": 1.7672883686596457,
+          "p95": 1.7860435722877697
+        },
+        "final5_rpm_motor_spread": {
+          "n": 2,
+          "mean": 7714.5658478925,
+          "median": 7714.5658478925,
+          "p25": 7623.9432134359295,
+          "p75": 7805.188482349071,
+          "p95": 7877.686589914327
+        },
+        "final5_rpm_variation": {
+          "n": 2,
+          "mean": 18923.01649855316,
+          "median": 18923.01649855316,
+          "p25": 18668.618078540563,
+          "p75": 19177.41491856576,
+          "p95": 19380.933654575834
+        }
+      }
+    }
+  ],
+  "episodes": [
+    {
+      "policy": "clean_sq_s1",
+      "mission_success": false,
+      "ever_held": false,
+      "first_hold_s": null,
+      "longest_hold_s": 0.0,
+      "final_hold_s": 0.0,
+      "terminated": false,
+      "truncated": true,
+      "took_off": true,
+      "final_error_m": 1.9944076134253337,
+      "mean_error_m": 1.9783786447634542,
+      "max_error_m": 5.875248917349393,
+      "max_off_route_m": 2.3873254454172357,
+      "mean_alt_ratio": 1.3378157652829843,
+      "ground_time_after_2s": 0.5666666666666667,
+      "duration_s": 20.066666666666666,
+      "seed": 11700000,
+      "target": [
+        -4.249248027801514,
+        3.81561541557312,
+        1.4945340156555176
+      ],
+      "operational_failure": false,
+      "failure_type": "left_after_entry",
+      "entered_1m": true,
+      "first_entry_s": 5.7,
+      "entries_1m": 2,
+      "exits_1m": 2,
+      "dwell_1m_s": 0.8333333333333334,
+      "dwell_after_entry_fraction": 0.05787037037037037,
+      "final5_error_m": 1.6017291667833846,
+      "final5_speed_mps": 0.767571353258288,
+      "final5_speed_p95_mps": 1.2358551017808412,
+      "final5_within_1m_fraction": 0.04666666666666667,
+      "final5_below_speed_fraction": 0.12666666666666668,
+      "final5_xy_radius_m": 0.850897432437844,
+      "final5_xy_radius_std_m": 0.4247393979231269,
+      "final5_path_length_m": 3.77448833248728,
+      "final5_orbit_abs_turns": 0.46854557873145863,
+      "final5_orbit_net_turns": 0.4031888527862633,
+      "final5_mean_abs_yaw_rate_radps": 43.272344367514584,
+      "final5_yaw_abs_turns": 34.43503752632341,
+      "final5_yaw_net_turns": 34.43503752632341,
+      "final5_mean_abs_roll_pitch_rate_radps": 10.339279477469827,
+      "final5_mean_abs_roll_pitch_rad": 0.5409180823278695,
+      "final5_action_motor_spread": 0.7034888762344752,
+      "final5_action_variation": 1.5013539820386308,
+      "final5_rpm_motor_spread": 7633.784251068231,
+      "final5_rpm_variation": 16291.67530467322,
+      "body_spin_like": true,
+      "position_orbit_like": true,
+      "both_spin_and_orbit": true,
+      "inference_p50_ms": 0.0749,
+      "inference_p95_ms": 0.09255499999999994
+    },
+    {
+      "policy": "clean_sq_s1",
+      "mission_success": false,
+      "ever_held": false,
+      "first_hold_s": null,
+      "longest_hold_s": 1.2666666666666666,
+      "final_hold_s": 0.0,
+      "terminated": false,
+      "truncated": true,
+      "took_off": true,
+      "final_error_m": 1.01922064727734,
+      "mean_error_m": 1.1521798538364243,
+      "max_error_m": 3.9178740995380013,
+      "max_off_route_m": 2.006875569932758,
+      "mean_alt_ratio": 1.338068961394776,
+      "ground_time_after_2s": 0.0,
+      "duration_s": 20.066666666666666,
+      "seed": 11700001,
+      "target": [
+        -3.4733364582061768,
+        1.0898942947387695,
+        1.562192678451538
+      ],
+      "operational_failure": false,
+      "failure_type": "left_after_entry",
+      "entered_1m": true,
+      "first_entry_s": 1.2,
+      "entries_1m": 2,
+      "exits_1m": 2,
+      "dwell_1m_s": 10.033333333333333,
+      "dwell_after_entry_fraction": 0.5308641975308642,
+      "final5_error_m": 0.7336082922801116,
+      "final5_speed_mps": 0.5042128627063351,
+      "final5_speed_p95_mps": 0.9065081185651294,
+      "final5_within_1m_fraction": 0.9333333333333333,
+      "final5_below_speed_fraction": 0.56,
+      "final5_xy_radius_m": 0.47679966071969604,
+      "final5_xy_radius_std_m": 0.1779193238394327,
+      "final5_path_length_m": 2.4653637474836305,
+      "final5_orbit_abs_turns": 0.46177606132398064,
+      "final5_orbit_net_turns": 0.339881003085822,
+      "final5_mean_abs_yaw_rate_radps": 34.92881390137856,
+      "final5_yaw_abs_turns": 27.79546694370654,
+      "final5_yaw_net_turns": 27.79546694370654,
+      "final5_mean_abs_roll_pitch_rate_radps": 9.694861426111029,
+      "final5_mean_abs_roll_pitch_rad": 0.41726463434276884,
+      "final5_action_motor_spread": 0.5588020323682883,
+      "final5_action_variation": 1.9110722613939382,
+      "final5_rpm_motor_spread": 6063.740714578149,
+      "final5_rpm_variation": 20737.66029768104,
+      "body_spin_like": true,
+      "position_orbit_like": true,
+      "both_spin_and_orbit": true,
+      "inference_p50_ms": 0.07505,
+      "inference_p95_ms": 0.08998999999999999
+    },
+    {
+      "policy": "rddpg30_s1",
+      "mission_success": false,
+      "ever_held": false,
+      "first_hold_s": null,
+      "longest_hold_s": 1.9,
+      "final_hold_s": 0.0,
+      "terminated": false,
+      "truncated": true,
+      "took_off": true,
+      "final_error_m": 1.3623055350722577,
+      "mean_error_m": 1.1792358681270978,
+      "max_error_m": 5.875925999612995,
+      "max_off_route_m": 2.439479930926424,
+      "mean_alt_ratio": 0.9749150949621431,
+      "ground_time_after_2s": 0.0,
+      "duration_s": 20.066666666666666,
+      "seed": 11700000,
+      "target": [
+        -4.249248027801514,
+        3.81561541557312,
+        1.4945340156555176
+      ],
+      "operational_failure": false,
+      "failure_type": "left_after_entry",
+      "entered_1m": true,
+      "first_entry_s": 1.9,
+      "entries_1m": 3,
+      "exits_1m": 3,
+      "dwell_1m_s": 13.4,
+      "dwell_after_entry_fraction": 0.7362637362637363,
+      "final5_error_m": 0.8727251279138496,
+      "final5_speed_mps": 0.5242424009015002,
+      "final5_speed_p95_mps": 1.2461787876110422,
+      "final5_within_1m_fraction": 0.7466666666666667,
+      "final5_below_speed_fraction": 0.5866666666666667,
+      "final5_xy_radius_m": 0.8276523617121446,
+      "final5_xy_radius_std_m": 0.3182553486069341,
+      "final5_path_length_m": 2.582704394175985,
+      "final5_orbit_abs_turns": 0.27298678900197243,
+      "final5_orbit_net_turns": 0.10263762575920748,
+      "final5_mean_abs_yaw_rate_radps": 57.884239179181435,
+      "final5_yaw_abs_turns": 46.06281396240139,
+      "final5_yaw_net_turns": 46.06281396240139,
+      "final5_mean_abs_roll_pitch_rate_radps": 10.482699850242026,
+      "final5_mean_abs_roll_pitch_rad": 0.27889568729673914,
+      "final5_action_motor_spread": 0.7276358767660867,
+      "final5_action_variation": 1.7907323731948006,
+      "final5_rpm_motor_spread": 7895.811116805641,
+      "final5_rpm_variation": 19431.813338578355,
+      "body_spin_like": true,
+      "position_orbit_like": true,
+      "both_spin_and_orbit": true,
+      "inference_p50_ms": 0.0753,
+      "inference_p95_ms": 0.0895
+    },
+    {
+      "policy": "rddpg30_s1",
+      "mission_success": false,
+      "ever_held": false,
+      "first_hold_s": null,
+      "longest_hold_s": 1.2,
+      "final_hold_s": 0.0,
+      "terminated": false,
+      "truncated": true,
+      "took_off": true,
+      "final_error_m": 1.5236620791659925,
+      "mean_error_m": 1.0565978783561178,
+      "max_error_m": 3.917530198196515,
+      "max_off_route_m": 1.7262805615897219,
+      "mean_alt_ratio": 0.883828763018328,
+      "ground_time_after_2s": 0.0,
+      "duration_s": 20.066666666666666,
+      "seed": 11700001,
+      "target": [
+        -3.4733364582061768,
+        1.0898942947387695,
+        1.562192678451538
+      ],
+      "operational_failure": false,
+      "failure_type": "left_after_entry",
+      "entered_1m": true,
+      "first_entry_s": 1.5666666666666667,
+      "entries_1m": 3,
+      "exits_1m": 3,
+      "dwell_1m_s": 10.933333333333334,
+      "dwell_after_entry_fraction": 0.5899280575539568,
+      "final5_error_m": 0.9210028125176022,
+      "final5_speed_mps": 0.47489392758484156,
+      "final5_speed_p95_mps": 0.8406752274202405,
+      "final5_within_1m_fraction": 0.6333333333333333,
+      "final5_below_speed_fraction": 0.5333333333333333,
+      "final5_xy_radius_m": 0.904669627294003,
+      "final5_xy_radius_std_m": 0.443973130113998,
+      "final5_path_length_m": 2.337773641396264,
+      "final5_orbit_abs_turns": 0.2145930154778463,
+      "final5_orbit_net_turns": 0.15740423738421377,
+      "final5_mean_abs_yaw_rate_radps": 56.91606296592489,
+      "final5_yaw_abs_turns": 45.29236381178254,
+      "final5_yaw_net_turns": 45.29236381178254,
+      "final5_mean_abs_roll_pitch_rate_radps": 9.997643048552439,
+      "final5_mean_abs_roll_pitch_rad": 0.2729451917704994,
+      "final5_action_motor_spread": 0.6942306832364934,
+      "final5_action_variation": 1.6969563550541809,
+      "final5_rpm_motor_spread": 7533.320578979359,
+      "final5_rpm_variation": 18414.219658527967,
+      "body_spin_like": true,
+      "position_orbit_like": false,
+      "both_spin_and_orbit": false,
+      "inference_p50_ms": 0.0743,
+      "inference_p95_ms": 0.08827499999999996
+    }
+  ],
+  "limitations": [
+    "Selected checkpoints only; no defender retraining.",
+    "Threshold labels are diagnostics, not certified flight-stability criteria.",
+    "Simulation truth does not establish sim-to-real performance."
+  ]
+}

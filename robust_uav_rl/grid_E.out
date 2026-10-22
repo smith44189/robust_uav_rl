@@ -1,0 +1,71 @@
+pybullet build time: Oct 21 2025 12:15:52
+[INFO] BaseAviary.__init__() loaded parameters from the drone's .urdf:
+[INFO] m 0.027000, L 0.039700,
+[INFO] ixx 0.000014, iyy 0.000014, izz 0.000022,
+[INFO] kf 3.160000e-10, km 7.940000e-12,
+[INFO] t2w 2.250000, max_speed_kmh 30.000000,
+[INFO] gnd_eff_coeff 11.368590, prop_radius 0.023135,
+[INFO] drag_xy_coeff 0.000001, drag_z_coeff 0.000001,
+[INFO] dw_coeff_1 2267.180000, dw_coeff_2 0.160000, dw_coeff_3 -0.110000
+C:\Users\user\anaconda3\envs\uav\lib\site-packages\gymnasium\spaces\box.py:231: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+C:\Users\user\anaconda3\envs\uav\lib\site-packages\gymnasium\spaces\box.py:297: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+■ 측정: attack_grid — Clean + 방향×속도 공격 지형
+  환경  목표 ±6.0 m, z (1.0, 3.0), 실패반경 14.0 m, ζ=28000
+  기만  상자 [1,1,0.3], rate 1 m/s
+  탐지  없음
+  격자  xy 8방향 × 속도 [0.05, 0.105, 0.15, 0.2, 0.3, 1.0] │ z축 ± × 속도 [0.05, 0.105, 0.15, 0.2, 0.3, 1.0]
+  간헐  끔 (--intermittent 로 켤 것 — worst-case 정의 보류 중)
+  표본  15에피소드/칸, seed 블록 9
+
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/long5_druni_s4/checkpoints/selected.pt  (it=2000174)
+
+
+  ══ 균등DR s4   long5_druni_s4 @ it=2,000,174 (selected.pt)
+
+     ① Clean   추종비용 20.29 (생존) / 46.65 (전체)   추락 7%   고도비 1.00
+
+     ② 방향 × 속도 — 추종비용(생존) / 추락% / 탐지%
+           방향             0.05            0.105             0.15              0.2              0.3                1
+            E     23.4/  0/  0     26.3/  0/  0     26.6/  0/  0     27.7/  0/  0     28.3/  0/  0     29.3/  0/  0
+           NE     21.8/  7/  0     28.1/  0/  0     30.9/  0/  0     31.9/  0/  0     33.5/  0/  0     35.3/  7/  0
+            N     21.1/  7/  0     22.6/  7/  0     23.4/  0/  0     24.2/  0/  0     24.4/  7/  0     25.5/  7/  0
+           NW     22.3/  7/  0     25.6/  7/  0     27.4/  7/  0     28.2/  7/  0     30.1/  0/  0     36.0/  0/  0
+            W     23.2/  7/  0     26.4/  7/  0     27.6/  7/  0     28.3/  7/  0     30.1/  0/  0     30.2/  0/  0
+           SW     23.2/  7/  0     30.5/  0/  0     34.2/  0/  0     33.3/  7/  0     35.5/  7/  0     39.1/  0/  0
+            S     22.4/  7/  0     24.1/  7/  0     25.0/  7/  0     26.0/  0/  0     26.9/  0/  0     30.7/  0/  0
+           SE     21.6/  7/  0     27.3/  0/  0     28.5/  0/  0     30.1/  0/  0     31.3/  7/  0     33.0/ 13/  0
+           +z     20.2/ 13/  0     22.4/  0/  0     22.3/  7/  0     22.6/  0/  0     22.4/  0/  0     22.9/  0/  0
+           -z     19.9/  7/  0     20.4/  7/  0     19.9/  7/  0     20.0/  7/  0     19.9/  7/  0     20.9/  0/  0
+
+     ④ 격자 내 최댓값 (참고) — dir SW @ 1
+        추종비용 39.12 (Clean 20.29 대비 1.93배)   추락 0%   탐지 0%   ‖μ‖ 1.37
+        상위 5칸: dir SW @ 1 39.1 │ dir NW @ 1 36.0 │ dir SW @ 0.3 35.5 │ dir NE @ 1 35.3 │ dir SW @ 0.15 34.2
+        ※ 일정 속도·고정 방향 족(族) 안에서의 최댓값이다. 진정한 worst-case 가 아니다 — 모듈 docstring 참조.
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/long5_druni_s5/checkpoints/selected.pt  (it=1800105)
+
+
+  ══ 균등DR s5   long5_druni_s5 @ it=1,800,105 (selected.pt)
+
+     ① Clean   추종비용 21.80 (생존) / 21.80 (전체)   추락 0%   고도비 0.89
+
+     ② 방향 × 속도 — 추종비용(생존) / 추락% / 탐지%
+           방향             0.05            0.105             0.15              0.2              0.3                1
+            E     24.1/  0/  0     27.0/  0/  0     27.9/  0/  0     28.4/  0/  0     30.8/  0/  0     30.0/  0/  0
+           NE     23.0/  0/  0     28.7/  0/  0     30.8/  0/  0     31.6/  0/  0     32.7/  0/  0     38.3/  0/  0
+            N     22.7/  0/  0     25.1/  0/  0     25.5/  0/  0     27.1/  0/  0     25.8/  0/  0     26.3/  0/  0
+           NW     23.7/  0/  0     29.4/  0/  0     31.5/  0/  0     32.9/  0/  0     34.8/  0/  0     36.2/  0/  0
+            W     25.1/  0/  0     28.5/  0/  0     29.6/  0/  0     29.7/  0/  0     30.3/  0/  0     31.3/  0/  0
+           SW     26.5/  0/  0     35.0/  0/  0     38.4/  0/  0     40.0/  0/  0     40.2/  7/  0     44.9/  0/  0
+            S     26.6/  0/  0     31.5/  0/  0     34.3/  0/  0     35.0/  0/  0     34.0/  7/  0     36.0/  0/  0
+           SE     25.6/  0/  0     32.9/  0/  0     36.1/  0/  0     37.8/  0/  0     39.9/  0/  0     41.5/  7/  0
+           +z     22.1/  0/  0     22.2/  0/  0     24.0/  0/  0     22.0/  0/  0     22.3/  0/  0     22.4/  0/  0
+           -z     22.8/  0/  0     23.2/  0/  0     23.7/  0/  0     23.3/  0/  0     23.2/  0/  0     23.1/  0/  0
+
+     ④ 격자 내 최댓값 (참고) — dir SW @ 1
+        추종비용 44.87 (Clean 21.80 대비 2.06배)   추락 0%   탐지 0%   ‖μ‖ 1.37
+        상위 5칸: dir SW @ 1 44.9 │ dir SE @ 1 41.5 │ dir SW @ 0.3 40.2 │ dir SW @ 0.2 40.0 │ dir SE @ 0.3 39.9
+        ※ 일정 속도·고정 방향 족(族) 안에서의 최댓값이다. 진정한 worst-case 가 아니다 — 모듈 docstring 참조.

@@ -1,0 +1,33 @@
+pybullet build time: Jan 29 2025 23:16:28
+/home/user/Minsuk/gym-pybullet-drones/gym_pybullet_drones/envs/BaseAviary.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+/home/user/anaconda3/envs/drones/lib/python3.10/site-packages/gymnasium/spaces/box.py:235: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/home/user/anaconda3/envs/drones/lib/python3.10/site-packages/gymnasium/spaces/box.py:305: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+[INFO] BaseAviary.__init__() loaded parameters from the drone's .urdf:
+[INFO] m 0.027000, L 0.039700,
+[INFO] ixx 0.000014, iyy 0.000014, izz 0.000022,
+[INFO] kf 3.160000e-10, km 7.940000e-12,
+[INFO] t2w 2.250000, max_speed_kmh 30.000000,
+[INFO] gnd_eff_coeff 11.368590, prop_radius 0.023135,
+[INFO] drag_xy_coeff 0.000001, drag_z_coeff 0.000001,
+[INFO] dw_coeff_1 2267.180000, dw_coeff_2 0.160000, dw_coeff_3 -0.110000
+[RDDPGAsym] device=cuda  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=비대칭(진짜 x)
+[RDDPGAsym] Loaded checkpoint ← logs/phase2_asym_v3/checkpoints/rddpg_asym_final.pt  (it=520279)
+[RDDPGAsym] device=cuda  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=대칭(피조 õ)
+[RDDPGAsym] Loaded checkpoint ← logs/phase2_sym_v3/checkpoints/rddpg_asym_final.pt  (it=289879)
+
+무작위 기만(RandomSpoofer, 박스 ±[1.0, 1.0, 0.3]m, rate 1.0m/s), 500 에피소드, 최대 240 스텝
+
+==============================================================================================================
+(b) 비대칭      추종cost 평균=  1382.1 표준편차=   212.9 │ bias=0.427m │ 생존= 240.9 완주율= 98.8% 추락률=  1.2%
+(a) 대칭       추종cost 평균=  1282.1 표준편차=   169.8 │ bias=0.925m │ 생존=  23.8 완주율=  0.0% 추락률=100.0%
+==============================================================================================================
+
+[판정 — Phase 2 검증 기준 1: 비대칭 critic의 우위]
+  (b) 평균 추종cost 더 낮음: False  ((b) 1382.1 vs (a) 1282.1)
+  (b) tracking bias 더 낮음: True  ((b) 0.427m vs (a) 0.925m)
+  (b) 추락률 더 낮음(동률포함): True  ((b) 1.2% vs (a) 100.0%)
+
+△ 부분 통과: bias·추락률은 우위이나 평균 추종cost는 재검토 필요.

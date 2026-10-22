@@ -1,0 +1,165 @@
+{
+  "protocol": {
+    "purpose": "paired DR30 versus DR100 comparison",
+    "training_difference": "uniform slow-drift attack on 30% versus 100% of training episodes",
+    "training_source_hashes": {
+      "robust_uav_rl\\algos\\networks.py": {
+        "DR30": "a9b9715983341f78606dffdb9a0c70f8daa8cefb217b8f970a7e1cca731aa33e",
+        "DR100": "a9b9715983341f78606dffdb9a0c70f8daa8cefb217b8f970a7e1cca731aa33e",
+        "match": true
+      },
+      "robust_uav_rl\\algos\\td3_baseline.py": {
+        "DR30": "7ddf41cac1ed07e49a26ecac4b15f854b61dd56fdca21d9e83ba8aad4c99e26d",
+        "DR100": "7ddf41cac1ed07e49a26ecac4b15f854b61dd56fdca21d9e83ba8aad4c99e26d",
+        "match": true
+      },
+      "robust_uav_rl\\envs\\jamming_drone_env.py": {
+        "DR30": "df633c701517436ccc0f47919d5ae0193d347601b69ba3fe633f313799590af7",
+        "DR100": "df633c701517436ccc0f47919d5ae0193d347601b69ba3fe633f313799590af7",
+        "match": true
+      },
+      "robust_uav_rl\\train_phase2_td3.py": {
+        "DR30": "2efe91b590755324b72cce6d475bc2785ccd89c1598f16d2e66b0a808a44055b",
+        "DR100": "2efe91b590755324b72cce6d475bc2785ccd89c1598f16d2e66b0a808a44055b",
+        "match": true
+      },
+      "robust_uav_rl\\training_dr.py": {
+        "DR30": "21f32105b61add8e1b78ee7c66883c00891d1b36c0335b48128ea77a274ce78d",
+        "DR100": "21f32105b61add8e1b78ee7c66883c00891d1b36c0335b48128ea77a274ce78d",
+        "match": true
+      }
+    },
+    "training_source_match": true,
+    "scenarios": [
+      "clean",
+      "uniform",
+      "delayed",
+      "reverse"
+    ],
+    "selection_rule": "highest mission success, lowest operational failure, lowest J_user, earliest update",
+    "validation_seed_start": 1420000,
+    "validation_seed_end": 1420009,
+    "validation_episodes_per_scenario": 10,
+    "test_seed_start": 1520000,
+    "test_seed_end": 1520049,
+    "test_episodes_per_scenario": 50,
+    "source_sha256": {
+      "mission_phase6.py": "e366ecec970f0e717e9db05eaea505ec53d56d29c816824c53a433ddc25af551",
+      "this_evaluator": "da0b0bfd2d965af5b1912ce0762953390531df0c287f5b74449fe88c038bed5d"
+    },
+    "runs": [
+      {
+        "name": "dr30_sq_s1",
+        "arm": "DR30",
+        "seed": 1,
+        "directory": "experiments/phase6_fourarm_full_s1_20260911/runs/dr30_sq_s1/checkpoints"
+      },
+      {
+        "name": "dr100_sq_s1",
+        "arm": "DR100",
+        "seed": 1,
+        "directory": "experiments/phase6_dr100_s1s2_20260915/runs/dr100_sq_s1/checkpoints"
+      },
+      {
+        "name": "dr30_sq_s2",
+        "arm": "DR30",
+        "seed": 2,
+        "directory": "experiments/phase6_fourarm_full_s2_20260911/runs/dr30_sq_s2/checkpoints"
+      },
+      {
+        "name": "dr100_sq_s2",
+        "arm": "DR100",
+        "seed": 2,
+        "directory": "experiments/phase6_dr100_s1s2_20260915/runs/dr100_sq_s2/checkpoints"
+      }
+    ]
+  },
+  "runs": {
+    "dr30_sq_s1": {
+      "arm": "DR30",
+      "seed": 1,
+      "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\dr30_sq_s1\\checkpoints\\td3_s2000k.pt",
+      "checkpoint_sha256": "2fde532215ae7575d0047bf94a0fde183c48111dbbe5ba70e88eb81f9c84bfb5",
+      "training_updates": 2000000,
+      "validation_score": [
+        -0.0,
+        0.025,
+        26671.56244581031,
+        2000000
+      ],
+      "candidate_count": 21
+    },
+    "dr100_sq_s1": {
+      "arm": "DR100",
+      "seed": 1,
+      "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_dr100_s1s2_20260915\\runs\\dr100_sq_s1\\checkpoints\\td3_s1500k.pt",
+      "checkpoint_sha256": "af62a7a479ec86389e42356f9f05f101bff16c0cf127931fd76887e2115bb55b",
+      "training_updates": 1500000,
+      "validation_score": [
+        -0.0,
+        0.0,
+        24217.937081148106,
+        1500000
+      ],
+      "candidate_count": 21
+    },
+    "dr30_sq_s2": {
+      "arm": "DR30",
+      "seed": 2,
+      "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\dr30_sq_s2\\checkpoints\\td3_s800k.pt",
+      "checkpoint_sha256": "b800522fa98f7a9bb0f7ab5e7cb49f1678dc49cf0871c366f096435b0f17d001",
+      "training_updates": 800000,
+      "validation_score": [
+        -0.0,
+        0.075,
+        39718.31523266631,
+        800000
+      ],
+      "candidate_count": 21
+    },
+    "dr100_sq_s2": {
+      "arm": "DR100",
+      "seed": 2,
+      "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_dr100_s1s2_20260915\\runs\\dr100_sq_s2\\checkpoints\\td3_s1500k.pt",
+      "checkpoint_sha256": "9a84c89d124b9490737e3908634605817050b2eff0fd905b045b1d4163007204",
+      "training_updates": 1500000,
+      "validation_score": [
+        -0.0,
+        0.075,
+        32201.726141152758,
+        1500000
+      ],
+      "candidate_count": 21
+    }
+  },
+  "endpoints": {
+    "dr30_sq_s1": {
+      "arm": "DR30",
+      "seed": 1,
+      "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\dr30_sq_s1\\checkpoints\\td3_s2000k.pt",
+      "checkpoint_sha256": "2fde532215ae7575d0047bf94a0fde183c48111dbbe5ba70e88eb81f9c84bfb5",
+      "training_updates": 2000000
+    },
+    "dr100_sq_s1": {
+      "arm": "DR100",
+      "seed": 1,
+      "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_dr100_s1s2_20260915\\runs\\dr100_sq_s1\\checkpoints\\td3_s2000k.pt",
+      "checkpoint_sha256": "3c952148dd15f8d2fb1f95eed75001d8ed46ea0d982106c91ec846dbeecc913b",
+      "training_updates": 2000000
+    },
+    "dr30_sq_s2": {
+      "arm": "DR30",
+      "seed": 2,
+      "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s2_20260911\\runs\\dr30_sq_s2\\checkpoints\\td3_s2000k.pt",
+      "checkpoint_sha256": "8e25106533f4ad34717756d7aa1d1b82b8e313e7d1089d726f2e83c06426e63e",
+      "training_updates": 2000000
+    },
+    "dr100_sq_s2": {
+      "arm": "DR100",
+      "seed": 2,
+      "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_dr100_s1s2_20260915\\runs\\dr100_sq_s2\\checkpoints\\td3_s2000k.pt",
+      "checkpoint_sha256": "56c10a37550088f44c8e5b4c69258b0a32df171cf1adf6f0d0697a39f6a98398",
+      "training_updates": 2000000
+    }
+  }
+}

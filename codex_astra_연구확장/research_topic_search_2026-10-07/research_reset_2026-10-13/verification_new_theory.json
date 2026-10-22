@@ -1,0 +1,311 @@
+{
+  "date": "2026-10-13",
+  "status": "mathematical_checks_pass_with_explicit_scope",
+  "reviewer": "uav_evidence",
+  "model": "Discounted finite MDP, fixed known full-support reference policy, positive initial-state floor, q(s,a)=d(s)pi_ref(a|s), fixed raw proxy normalized under q, moment/correlation reward ambiguity used by the original F_r formula.",
+  "principal_angle": {
+    "statement": "For full-row-rank A and Ahat of the same dimensions and rank, ||Pi_ker(A)-Pi_ker(Ahat)||_2 <= ||A-Ahat||_2 / sigma_min(Ahat).",
+    "proof": "Write Q and Qhat for row-space projectors. Equal rank implies ||Q-Qhat||_2=||(I-Q)Qhat||_2. Because (I-Q)A^T=0 and Qhat=Ahat^T(Ahat Ahat^T)^(-1)Ahat, the right-hand side is at most ||Ahat-A||_2/sigma_min(Ahat). Kernel projector difference has the same norm.",
+    "assumptions": "Equal rank is necessary for the one-sided cross-projector equality. Discounted E has full row rank, and positive q preserves this after multiplication by diag(sqrt(q))."
+  },
+  "qmin_free_operator_bound": {
+    "statement": "Let e_P=max_sa ||P_sa-P_hat_sa||_2 and D_q=diag(sqrt(q)). Then ||E D_q-Ehat D_qhat||_2 <= gamma*e_P+(1+gamma)||sqrt(d)-sqrt(dhat)||_2.",
+    "proof": "Split (E-Ehat)D_q + Ehat(D_q-D_qhat). The first weighted Frobenius square is gamma^2 sum_sa q_sa ||P_sa-P_hat_sa||_2^2 <= gamma^2 e_P^2. Each Ehat column has norm <=1+gamma, and sum_sa(sqrt(q_sa)-sqrt(qhat_sa))^2=sum_s(sqrt(d_s)-sqrt(dhat_s))^2 because pi_ref is the same known conditional distribution.",
+    "state_floor": "If d_s,dhat_s>=d_floor, then ||sqrt(d)-sqrt(dhat)||_2<=||d-dhat||_2/(2 sqrt(d_floor)). A valid public floor is (1-gamma)min_s rho_s when rho has full support.",
+    "transition_to_state": "||d-dhat||_1 <= gamma/(1-gamma) max_sa ||P_sa-P_hat_sa||_1. This gives a computable radius from simultaneous row confidence bounds; the unknown exact d difference need not be supplied to the procedure.",
+    "nondegeneracy": "For fixed finite S, sigma_min(Ahat)>=sqrt(d_floor)*(1-gamma)/sqrt(S), by Jensen over pi_ref and ||(I-gamma P_pi)lambda||_infinity >= (1-gamma)||lambda||_infinity. This bound is loose but does not involve min_a pi_ref.",
+    "no_claim": "No distribution-free coverage theorem is obtained merely by this deterministic calculation. The transition confidence event, adaptive query validity and budget allocation must be specified separately."
+  },
+  "threshold_and_proxy": {
+    "threshold": "rcrit=||Q_A v||_2, not merely sqrt(1-c^2) evaluated through an unstable scalar square-root bound. Hence |rcrit-rcrit_hat|<=||Q_A-Q_Ahat||_2+||v-vhat||_2.",
+    "proxy_normalization": "For |raw_proxy|<=B and both proxy standard deviations >=sigma0>0, set delta_sqrt=||sqrt(d)-sqrt(dhat)||_2 and delta_d=||d-dhat||_1. Then ||v-vhat||_2 <= (2/sigma0)*(2B*delta_sqrt+B*delta_d). The variance lower bound is separate from qmin and cannot be omitted.",
+    "computability": "A publicly justified sigma0 or a valid data-derived lower confidence bound is required. An unknown true variance must not be silently provided to the estimator.",
+    "interpretation": "The resulting fixed additive-accuracy threshold confidence radius can avoid min_a pi_ref. It still depends on state coverage, gamma, model dimension, proxy variance and confidence level. Its numerical usefulness is not established by the perturbation identity alone."
+  },
+  "lower_family": {
+    "parameters": {
+      "states": 2,
+      "actions": 2,
+      "initial": [
+        0.5,
+        0.5
+      ],
+      "gamma": 0.9,
+      "kappa": 0.2,
+      "reference_action1": "epsilon",
+      "proxy": "state indicator s",
+      "candidate_policy": "a=s"
+    },
+    "transition": "P(next_state=1|s,a)=p+kappa*a, independent of current s.",
+    "reference_state_probability": "d=(1-gamma)/2+gamma*(p+kappa*epsilon)",
+    "candidate_state_probability": "nu=((1-gamma)/2+gamma*p)/(1-gamma*kappa)",
+    "threshold_squared": "d*(1-d)/(d*(1-d)+(gamma*kappa)^2*epsilon*(1-epsilon))",
+    "proof_of_threshold": "Under q, state S and action A are independent. The nonconstant flow normal is S-d-gamma*kappa*(A-epsilon). Project the normalized state indicator v onto the span of this normal; orthogonality of centered S and A gives the stated ratio. The remaining row-space direction is sqrt(q), orthogonal to v.",
+    "x": "(nu-d)/sqrt(d*(1-d))",
+    "y_squared": "(1-nu)^2*epsilon/((1-d)*(1-epsilon)) + nu^2*(1-epsilon)/(d*epsilon)",
+    "fixed_r_value_difference": "For p_plus/minus=p0+/-t*sqrt(epsilon), fixed r in (0,1), F_r(p_plus)-F_r(p_minus) tends to -sqrt(1-r^2)*t*gamma/((1-gamma*kappa)*sqrt((1-gamma)/2+gamma*p0)). This is nonzero.",
+    "information": "For p0 bounded away from 0 and 1-kappa, each row's Bernoulli KL is O(epsilon). This holds for both actions and states. The chain rule therefore bounds KL under arbitrary adaptive generative row queries by O(epsilon)*E[T]. Estimating this candidate's value to a sufficiently small fixed absolute error at fixed confidence requires Omega(1/epsilon) expected transitions via binary testing.",
+    "shared_data": "The lower bound already allows arbitrary shared transition data and adaptive queries. It does not assume separate samples per policy or per correlation value.",
+    "crucial_limits": [
+      "This is a uniform-value-estimation lower bound (indeed one specified candidate suffices), not a minimax-policy-selection, safe-improvement, or actor-learning lower bound.",
+      "The difficult candidate becomes very poor as epsilon decreases. An optimal decision procedure may ignore it; no need to estimate it uniformly is established.",
+      "If r approaches rcrit and thus 1 with epsilon, sqrt(1-r^2) shrinks and the displayed constant value separation no longer holds.",
+      "Threshold estimation is at fixed additive precision or with a fixed decision margin. Resolving an arbitrarily shrinking margin near rcrit can require many samples.",
+      "The moment/correlation reward ambiguity permits rewards of order epsilon^(-1/2) at rare actions. A q-independent pointwise reward bound changes the ambiguity model and invalidates reuse of this particular divergence construction.",
+      "The separation is between different functionals on the same observation model. It is not automatically a practical speedup or a novel learning method."
+    ]
+  },
+  "relationship_to_previous_failures": "Neither the old directional-certificate route nor the failed finite-difference allocation heuristic is part of these identities. Their negative experiments do not refute the new structural statements. Conversely these new identities do not rehabilitate those learning claims.",
+  "contribution_status": "Valid narrow mathematical structure and a plausible, explicitly scoped statistical separation. Direct novelty against prior perturbation/flow-geometry results and importance for RL decision-making remain unestablished. Do not declare a selected top-conference paper from these checks alone.",
+  "deterministic_population_verification": {
+    "population_checks": {
+      "family_cases": 15,
+      "projection_cases": 5,
+      "lower_bound_sequences": 4,
+      "maximum_identity_error": 1.6653345369377348e-15
+    },
+    "family": [
+      {
+        "p": 0.1,
+        "epsilon": 0.1,
+        "rcrit": 0.9892174954900198,
+        "closed_rcrit": 0.9892174954900197,
+        "qmin": 0.015800000000000005,
+        "state_min": 0.15800000000000003,
+        "sigma_min": 0.07071067811865474
+      },
+      {
+        "p": 0.1,
+        "epsilon": 0.01,
+        "rcrit": 0.9986846904828109,
+        "closed_rcrit": 0.9986846904828108,
+        "qmin": 0.0014179999999999998,
+        "state_min": 0.14179999999999998,
+        "sigma_min": 0.07071067811865465
+      },
+      {
+        "p": 0.1,
+        "epsilon": 0.0001,
+        "rcrit": 0.9999865479154474,
+        "closed_rcrit": 0.9999865479154476,
+        "qmin": 0.000014001799999999999,
+        "state_min": 0.14001799999999998,
+        "sigma_min": 0.07071067811865471
+      },
+      {
+        "p": 0.1,
+        "epsilon": 0.000001,
+        "rcrit": 0.999999865448811,
+        "closed_rcrit": 0.9999998654488115,
+        "qmin": 1.4000017999999987e-7,
+        "state_min": 0.14000017999999986,
+        "sigma_min": 0.07071067811865468
+      },
+      {
+        "p": 0.1,
+        "epsilon": 1e-8,
+        "rcrit": 0.9999999986544853,
+        "closed_rcrit": 0.9999999986544851,
+        "qmin": 1.4000000180000003e-9,
+        "state_min": 0.14000000180000002,
+        "sigma_min": 0.07071067811865472
+      },
+      {
+        "p": 0.3,
+        "epsilon": 0.1,
+        "rcrit": 0.9935469776560576,
+        "closed_rcrit": 0.9935469776560577,
+        "qmin": 0.03380000000000003,
+        "state_min": 0.3380000000000003,
+        "sigma_min": 0.07071067811865468
+      },
+      {
+        "p": 0.3,
+        "epsilon": 0.01,
+        "rcrit": 0.9992659460403476,
+        "closed_rcrit": 0.9992659460403472,
+        "qmin": 0.003217999999999999,
+        "state_min": 0.3217999999999999,
+        "sigma_min": 0.07071067811865475
+      },
+      {
+        "p": 0.3,
+        "epsilon": 0.0001,
+        "rcrit": 0.9999925561963238,
+        "closed_rcrit": 0.9999925561963238,
+        "qmin": 0.0000320018,
+        "state_min": 0.320018,
+        "sigma_min": 0.07071067811865468
+      },
+      {
+        "p": 0.3,
+        "epsilon": 0.000001,
+        "rcrit": 0.9999999255515764,
+        "closed_rcrit": 0.9999999255515756,
+        "qmin": 3.2000017999999987e-7,
+        "state_min": 0.32000017999999986,
+        "sigma_min": 0.07071067811865474
+      },
+      {
+        "p": 0.3,
+        "epsilon": 1e-8,
+        "rcrit": 0.9999999992555144,
+        "closed_rcrit": 0.9999999992555147,
+        "qmin": 3.2000000179999983e-9,
+        "state_min": 0.3200000017999998,
+        "sigma_min": 0.07071067811865471
+      },
+      {
+        "p": 0.6,
+        "epsilon": 0.1,
+        "rcrit": 0.9939381537955673,
+        "closed_rcrit": 0.993938153795567,
+        "qmin": 0.039200000000000075,
+        "state_min": 0.39200000000000074,
+        "sigma_min": 0.07071067811865475
+      },
+      {
+        "p": 0.6,
+        "epsilon": 0.01,
+        "rcrit": 0.999336761055964,
+        "closed_rcrit": 0.9993367610559638,
+        "qmin": 0.004081999999999999,
+        "state_min": 0.40819999999999984,
+        "sigma_min": 0.07071067811865463
+      },
+      {
+        "p": 0.6,
+        "epsilon": 0.0001,
+        "rcrit": 0.9999933036650359,
+        "closed_rcrit": 0.9999933036650358,
+        "qmin": 0.00004099820000000002,
+        "state_min": 0.4099820000000002,
+        "sigma_min": 0.0707106781186547
+      },
+      {
+        "p": 0.6,
+        "epsilon": 0.000001,
+        "rcrit": 0.9999999330302427,
+        "closed_rcrit": 0.9999999330302425,
+        "qmin": 4.0999982000000034e-7,
+        "state_min": 0.40999982000000035,
+        "sigma_min": 0.07071067811865475
+      },
+      {
+        "p": 0.6,
+        "epsilon": 1e-8,
+        "rcrit": 0.9999999993303021,
+        "closed_rcrit": 0.9999999993303018,
+        "qmin": 4.099999981999997e-9,
+        "state_min": 0.40999999819999966,
+        "sigma_min": 0.07071067811865468
+      }
+    ],
+    "projection": [
+      {
+        "epsilon": 0.1,
+        "projector_error": 0.001482638579341135,
+        "sin_theta_bound": 0.10863265123968874,
+        "A_error": 0.007681488434985713,
+        "A_weighted_bound": 0.03074544075063501,
+        "rcrit_error": 0.00007996701608192769
+      },
+      {
+        "epsilon": 0.01,
+        "projector_error": 0.0005263336365141933,
+        "sin_theta_bound": 0.11221113099834215,
+        "A_error": 0.00793452516535397,
+        "A_weighted_bound": 0.030964025666137332,
+        "rcrit_error": 0.000010356363557950665
+      },
+      {
+        "epsilon": 0.0001,
+        "projector_error": 0.000053313656184770965,
+        "sin_theta_bound": 0.11262707927421237,
+        "A_error": 0.007963937150003035,
+        "A_weighted_bound": 0.030989893640013255,
+        "rcrit_error": 1.0650369730580422e-7
+      },
+      {
+        "epsilon": 0.000001,
+        "projector_error": 0.000005332051169358318,
+        "sin_theta_bound": 0.11263126168857819,
+        "A_error": 0.007964232891359021,
+        "A_weighted_bound": 0.03099015421224919,
+        "rcrit_error": 1.06533348809279e-9
+      },
+      {
+        "epsilon": 1e-8,
+        "projector_error": 5.332058028913821e-7,
+        "sin_theta_bound": 0.11263130351501995,
+        "A_error": 0.007964235848935073,
+        "A_weighted_bound": 0.03099015681816171,
+        "rcrit_error": 1.0654255255815315e-11
+      }
+    ],
+    "lower_bound": [
+      {
+        "epsilon": 0.01,
+        "utility_plus_minus": [
+          -0.16448933183412606,
+          -0.07870315936924399
+        ],
+        "limiting_difference": [
+          -0.16802902198969974,
+          -0.08457275308951341
+        ],
+        "maximum_row_KL": 0.0009465958306649133,
+        "KL_over_epsilon": 0.09465958306649133
+      },
+      {
+        "epsilon": 0.0001,
+        "utility_plus_minus": [
+          -0.16771405976307108,
+          -0.08401037637515074
+        ],
+        "limiting_difference": [
+          -0.16802902198969974,
+          -0.08457275308951341
+        ],
+        "maximum_row_KL": 0.00000951778924798653,
+        "KL_over_epsilon": 0.09517789247986529
+      },
+      {
+        "epsilon": 0.000001,
+        "utility_plus_minus": [
+          -0.16799784583724886,
+          -0.08451668152235925
+        ],
+        "limiting_difference": [
+          -0.16802902198969974,
+          -0.08457275308951341
+        ],
+        "maximum_row_KL": 9.523205106044667e-8,
+        "KL_over_epsilon": 0.09523205106044667
+      },
+      {
+        "epsilon": 1e-8,
+        "utility_plus_minus": [
+          -0.16802590753468394,
+          -0.08456714752810512
+        ],
+        "limiting_difference": [
+          -0.16802902198969974,
+          -0.08457275308951341
+        ],
+        "maximum_row_KL": 9.523748818281088e-10,
+        "KL_over_epsilon": 0.09523748818281087
+      }
+    ],
+    "actual_samples_generated": 0
+  },
+  "reproduction_python_inline": "import json,math\nimport numpy as np\ngamma=.9;kappa=.2;rho=np.array([.5,.5])\ndef model(p,eps):\n P=np.zeros((2,2,2))\n for s in range(2):\n  for a in range(2): P[s,a]=[1-p-kappa*a,p+kappa*a]\n pi=np.array([[1-eps,eps],[1-eps,eps]])\n T=sum(pi[:,a,None]*P[:,a,:] for a in range(2))\n ds=np.linalg.solve(np.eye(2)-gamma*T.T,(1-gamma)*rho)\n q=(ds[:,None]*pi).ravel()\n E=np.zeros((2,4))\n for s in range(2):\n  for a in range(2):E[:,2*s+a]=-gamma*P[s,a];E[s,2*s+a]+=1\n A=E*np.sqrt(q)[None,:]\n U,sv,Vh=np.linalg.svd(A,full_matrices=True)\n Q=Vh[:2].T@Vh[:2]\n raw=np.array([0.,0.,1.,1.]);v=np.sqrt(q)*(raw-q@raw)/np.sqrt(q@((raw-q@raw)**2))\n return dict(P=P,E=E,A=A,Q=Q,v=v,d=ds,q=q,sv=sv,crit=np.linalg.norm(Q@v))\nerr=[];res=[];projectiontests=[]\nfor p in [.1,.3,.6]:\n for eps in [.1,.01,.0001,.000001,.00000001]:\n  z=model(p,eps);d=(1-gamma)/2+gamma*(p+kappa*eps)\n  exact=d*(1-d)/(d*(1-d)+(gamma*kappa)**2*eps*(1-eps))\n  err.append(abs(z['crit']**2-exact))\n  nu=((1-gamma)/2+gamma*p)/(1-gamma*kappa)\n  mu=np.array([1-nu,0.,0.,nu])\n  x=float((mu-z['q'])@(z['v']/np.sqrt(z['q'])))\n  density=(mu-z['q'])/np.sqrt(z['q'])\n  y=float(np.linalg.norm(density-x*z['v']))\n  exact_y2=(1-nu)**2*eps/((1-d)*(1-eps))+nu**2*(1-eps)/(d*eps)\n  err.append(abs(y*y/exact_y2-1))\n  res.append({'p':p,'epsilon':eps,'rcrit':z['crit'],'closed_rcrit':math.sqrt(exact),'qmin':float(z['q'].min()),'state_min':float(z['d'].min()),'sigma_min':float(z['sv'].min())})\nfor eps in [.1,.01,.0001,.000001,.00000001]:\n z=model(.3,eps);zh=model(.31,eps)\n Delta=np.linalg.norm(z['A']-zh['A'],ord=2);gap=np.linalg.norm(z['Q']-zh['Q'],ord=2)\n cross=np.linalg.norm((np.eye(4)-z['Q'])@zh['Q'],ord=2)\n bound=Delta/zh['sv'].min()\n assert gap<=bound+1e-12\n err.append(abs(gap-cross))\n rowdiff=np.linalg.norm(z['P']-zh['P'],axis=2).max()\n first=np.linalg.norm((z['E']-zh['E'])*np.sqrt(z['q'])[None,:],ord='fro')\n remainder=(1+gamma)*np.linalg.norm(np.sqrt(z['d'])-np.sqrt(zh['d']))\n assert first<=gamma*rowdiff+1e-12\n assert Delta<=gamma*rowdiff+remainder+1e-12\n err.append(abs(np.linalg.norm(np.sqrt(z['q'])-np.sqrt(zh['q']))-np.linalg.norm(np.sqrt(z['d'])-np.sqrt(zh['d']))))\n assert abs(z['crit']-zh['crit'])<=gap+np.linalg.norm(z['v']-zh['v'])+1e-12\n projectiontests.append({'epsilon':eps,'projector_error':float(gap),'sin_theta_bound':float(bound),'A_error':float(Delta),'A_weighted_bound':float(gamma*rowdiff+remainder),'rcrit_error':float(abs(z['crit']-zh['crit']))})\ndef bernkl(x,y):return x*math.log(x/y)+(1-x)*math.log((1-x)/(1-y))\nlower=[]\np0=.3;t=.1\nfor eps in [.01,.0001,.000001,.00000001]:\n vals={}\n for sign in [-1,1]:\n  p=p0+sign*t*math.sqrt(eps);z=model(p,eps);d=z['d'][1];nu=((1-gamma)/2+gamma*p)/(1-gamma*kappa)\n  x=(nu-d)/math.sqrt(d*(1-d))\n  y=math.sqrt((1-nu)**2*eps/((1-d)*(1-eps))+nu**2*(1-eps)/(d*eps))\n  vals[sign]=[(r*x-math.sqrt(1-r*r)*y) for r in [.5,.9]]\n pm=p0-t*math.sqrt(eps);pp=p0+t*math.sqrt(eps)\n kl=max(bernkl(pm+kappa*a,pp+kappa*a) for a in [0,1])\n asym=[-math.sqrt(1-r*r)*t*gamma/((1-gamma*kappa)*math.sqrt((1-gamma)/2+gamma*p0)) for r in [.5,.9]]\n lower.append({'epsilon':eps,'utility_plus_minus':list(np.array(vals[1])-vals[-1]),'limiting_difference':asym,'maximum_row_KL':kl,'KL_over_epsilon':kl/eps})\nprint(json.dumps({'population_checks':{'family_cases':len(res),'projection_cases':len(projectiontests),'lower_bound_sequences':len(lower),'maximum_identity_error':max(err)},'family':res,'projection':projectiontests,'lower_bound':lower,'actual_samples_generated':0},allow_nan=False))\n",
+  "experiments": {
+    "new_random_samples": 0,
+    "training_updates": 0,
+    "GPU_used": false,
+    "producer_imported": false,
+    "historical_files_modified": false
+  },
+  "scope_of_review": "The producer code and a statistical certificate implementation have not yet been independently replayed in this audit. Numerical checks validate population formulas and are not a probability-coverage study."
+}

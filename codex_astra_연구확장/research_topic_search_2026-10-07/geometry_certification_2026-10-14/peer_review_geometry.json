@@ -1,0 +1,61 @@
+{
+  "date": "2026-10-14",
+  "reviewer": "/root/literature",
+  "review_type": "Independent mathematical and scientific-scope reading; no new experiments, no full implementation/data audit",
+  "verdict": "No material mathematical or scope blocker found in the two reviewed documents.",
+  "reviewed_documents": [
+    {"file": "geometry_safe_transfer.md", "sha256": "42472629d6f9482e5581def7781cae2e6e5155e11f2b484296e3e6725c5f888e", "lines": "1-236"},
+    {"file": "model_set_certificate.md", "sha256": "71760ca2876519c485af2487242853f9e1b0d66f42a5d60ed87339032f4614b4", "lines": "1-47"}
+  ],
+  "material_findings": [],
+  "independently_checked_arguments": [
+    {
+      "location": "geometry_safe_transfer.md:46-100",
+      "assessment": "The same-policy occupancy perturbation transports both deployed occupancy and reference occupancy. The whitening, normalized-proxy and projected-axis constants include q variation. Uniform same-policy value transfer implies transfer of V_r and the full continuum regret by maximization over a common stationary-policy class. It does not freeze the comparator."
+    },
+    {
+      "location": "geometry_safe_transfer.md:102-136",
+      "assessment": "Nominal near-safety implies a transverse norm bounded by K_e*sqrt(t). The displayed partial-derivative bounds for G are valid on the positive-alpha segment, including when its coordinates are not a feasible occupancy. Integrating them gives the mixed sqrt(t)*model_error plus quadratic term for actual deployed policies. The axial-floor and class-membership restrictions are essential and stated."
+    },
+    {
+      "location": "geometry_safe_transfer.md:138-174",
+      "assessment": "The maximal safe-axis point is Pareto efficient in utility coordinates. Endpoint reduction is used only for that point. Its h-endpoint deficit forces alpha>=tau for every exact full-regret optimizer, and supplies the stated relaxed floor for a globally near-optimal solution. The active nonnegativity facet bounds the exact-safe versus t-safe optimal-regret difference by C_gap*sqrt(t)."
+    },
+    {
+      "location": "geometry_safe_transfer.md:176-214",
+      "assessment": "The performance proof retains R_eta^*(P). It transfers the true eta-optimum into Q, then mixes its occupancy with the Q exact-safe optimum using lambda=2*Delta/(eta+Delta). Concavity supplies beta-safety and convexity of full regret bounds the interpolation cost. This yields the stated 4*L_F*model_error + 2*C_gap*Delta/sqrt(eta+Delta) + xi bound; it is not a comparison only with a reduced-budget optimum or the maximum ray."
+    },
+    {
+      "location": "geometry_safe_transfer.md:216-236",
+      "assessment": "When model_error<=k*sqrt(eta), the tightening price is linear in model_error. The conditional eta^-1 + epsilon^-2 row-sampling order is consistent with the preceding bound. The document correctly requires membership in a known fixed-critical class, a compact-class projection or equivalent structured estimator, and certified global full-regret optimization. It explicitly does not supply a general efficient projection/optimizer or practical constants."
+    },
+    {
+      "location": "model_set_certificate.md:5-25",
+      "assessment": "The implementation is explicitly a fixed-q, known one-angle family. A single valid model confidence event can cover all data-dependent candidate policies without candidate-wise error allocation. For each fixed policy, the analytic discounted-occupancy enclosure and concavity give continuous-model safety lower bounds. Outer flow inequalities and support-plane upper bounds have the correct directions."
+    },
+    {
+      "location": "model_set_certificate.md:27-43",
+      "assessment": "The epigraph LP is a relaxation: comparator witnesses lower-bound V_r, supporting planes upper-bound F_r, and the safety cuts are necessary. The additional axial/F_h cuts are necessary for every full optimum by the analytic theorem, so they do not substitute a bank benchmark. The angle-grid Lipschitz allowance and maximization over all model cells account for the continuum. Direct candidate quality certification avoids relying on local nominal optimizer status as a global-optimality proof."
+    }
+  ],
+  "scope_guards_to_preserve_in_final_reporting": [
+    "The changing-q theorem and the fixed-q prototype are different levels of generality. The prototype does not implement a general critical-class projection or the theorem's general optimizer.",
+    "The finite statistical model event is nonasymptotic; float64 guards and repaired numerical LP certificates are not a formal directed-rounding proof. A separate implementation audit remains necessary.",
+    "The certificate does not require a globally optimal candidate generator, but the general sampling corollary does require the stated optimization accuracy. These two logical routes must not be conflated.",
+    "A same-eta full-optimum bound is now present analytically. Claiming an efficient general algorithm, practical usefulness of the conservative constants, a joint minimax theorem, or publication novelty would still exceed these documents.",
+    "The new proof removes the old maximum-ray approximation term in its bound through model-conditional optimization and occupancy interpolation. It does not establish that exact-class assumptions hold for general unknown MDPs.",
+    "Normalized safety/performance tolerances must be divided by the bounded-reward scale when applying the theorem; utilities/regrets are multiplied by that scale."
+  ],
+  "prior_scope_assessment": {
+    "ledger": "literature_geometry_certification.json",
+    "standard_components": "Confidence-set robustification, safe-set tightening, convex interpolation, model perturbation, and geometry-sensitive optimization error are established tools.",
+    "specific_result_assessed": "The reviewed proof combines these tools for the stated correlated-reward fixed-critical class, with actual policy deployment, variable reference occupancy and the same full eta-safe regret comparator. No direct identical theorem was established by the four-source ledger, but that limited audit is not a novelty proof.",
+    "current_wording": "The documents' explicit project-proof and conditional-scope wording is appropriate; no mandatory novelty correction identified."
+  },
+  "limitations_of_this_review": [
+    "No experiment, RNG replay or independent optimizer run was performed in this review.",
+    "The reviewed code excerpts and existing numerical-check metadata were used for scope cross-checking, not treated as an independent implementation verification.",
+    "No new broad literature search was conducted; this review used the current primary-source ledger."
+  ],
+  "modifications": "Only this new peer-review JSON; reviewed documents, code, previous artifacts and data unchanged."
+}

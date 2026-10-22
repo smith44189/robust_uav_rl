@@ -1,0 +1,90 @@
+{
+  "audit_date": "2026-10-13",
+  "candidate": "Same-realized-reward regret under an exact Pearson-correlation ambiguity set",
+  "decision": "narrow_hardness_observation_only_novelty_not_established",
+  "executive_assessment_ko": "제시된 Pearson 제약에 특화된 reduction은 검증할 가치가 있다. 그러나 고정 해의 regret 평가가 nominal optimization보다 어렵다는 현상과 PARTITION 증명 패턴은 Chassein-Goerigk EJOR 2017에 이미 존재한다. 현재 관찰의 잠재적 차이는 매우 제한된 correlation geometry, 알려진 양의 상관, 단순 contextual bandit와 full-support randomized reference에서도 난해성이 남는다는 점이다. 이 제한형을 직접 포함한 선행 정리는 이번 짧은 조사에서 확인하지 못했으며, 따라서 신규라고 확정하지 않는다.",
+  "closest_primary_sources": [
+    {
+      "title": "Minmax regret combinatorial optimization problems with ellipsoidal uncertainty sets",
+      "authors": "Andre Chassein, Marc Goerigk",
+      "publication": "European Journal of Operational Research 258(1):58-69, 2017; preprint 2016",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0377221716309055",
+      "full_text": "https://arxiv.org/pdf/1606.01180",
+      "closest_theorems": "Theorem 3, Corollary 1, Theorem 5, Theorem 6 in the arXiv text",
+      "precise_result_ko": "Theorem 3은 unconstrained binary 선택에서 고정 해의 regret 평가가 axis-parallel ellipsoid 불확실성 아래 NP-complete임을 PARTITION으로 보인다. Theorem 5는 같은 axis-symmetric setting에서 최적해 자체는 midpoint로 쉽게 찾을 수 있음을 보인다. 일반 ellipsoid의 최적해 계산 난해성은 Theorem 6에서 별도로 증명한다.",
+      "overlap": "Fixed-solution regret evaluation hardness; easy nominal alternatives; ellipsoidal support-function reduction; PARTITION construction.",
+      "not_automatically_covered": "The cited construction uses chosen axis lengths and a fixed binary decision. The proposed construction restricts the reward set to a normalized sphere intersected with a mean hyperplane and one specified correlation hyperplane, with a uniform randomized reference. General ellipsoid hardness alone does not prove hardness of this special subclass."
+    },
+    {
+      "title": "Parametric regret in uncertain Markov decision processes",
+      "authors": "Huan Xu, Shie Mannor",
+      "publication": "IEEE CDC/CCC 2009, pages 3606-3613",
+      "url": "https://cris.technion.ac.il/en/publications/parametric-regret-in-uncertain-markov-decision-processes/",
+      "doi": "10.1109/CDC.2009.5400796",
+      "inspection_limit": "Official institutional publication record and abstract verified. Author-hosted full PDF fetch failed; the exact reduction was not inspected here.",
+      "scope_ko": "reward parameter가 불확실한 MDP의 minimax-regret 최적 정책 계산 난해성을 이미 주장한다. 일반적인 'reward uncertainty regret는 NP-hard'를 새 결과로 제시할 수 없다. 이 자료만으로 현재 제한형의 evaluation 정리를 직접 포함한다고 판단하지 않는다."
+    },
+    {
+      "title": "Correlated Proxies: A New Definition and Improved Mitigation for Reward Hacking",
+      "authors": "Cassidy Laidlaw, Shivam Singhal, Anca Dragan",
+      "publication": "ICLR 2025; first arXiv version 2024-03-05",
+      "url": "https://arxiv.org/html/2403.03185v4",
+      "conference_pdf": "https://proceedings.iclr.cc/paper_files/paper/2025/file/dbe2cfe4767f3255160b73a36ae3162e-Paper-Conference.pdf",
+      "inspected_scope": "Correlation definition; Section 5 and Theorem 5.1; regret mentions",
+      "scope_ko": "reference occupancy에서의 proxy-true correlation과 occupancy regularization을 통해 reference 대비 실제 보상 개선 하한을 다룬다. 읽은 정리에서 same-realized-reward minimax regret의 일반 tractability를 주장하지 않는다. 따라서 이번 난해성 관찰은 이 논문의 계산 보장을 반박하는 것이 아니다."
+    },
+    {
+      "title": "Robust Optimization for Mitigating Reward Hacking with Correlated Proxies",
+      "authors": "Zixuan Liu, Xiaolin Sun, Zizhan Zheng",
+      "publication": "ICLR 2026; arXiv 2026-04-13",
+      "url": "https://arxiv.org/html/2604.12086",
+      "conference_pdf": "https://www.cs.tulane.edu/~zzheng3/publication/reward_hacking_iclr26.pdf",
+      "inspected_scope": "Section 3.1, Theorem 1, Appendix I minimax-regret proposal",
+      "scope_ko": "고정 정책의 worst reward에는 닫힌 식이 있다. Appendix I는 각 정책별 worst-return J_r 사이의 regret를 정의하고 불확실 r의 최적화를 후속 과제로 제시한다. 이는 동일한 하나의 실제 reward 아래 비교하는 regret와 다르다. 난해성은 닫힌 inner worst-reward 식과 모순되지 않는다."
+    }
+  ],
+  "three_distinct_problems": {
+    "fixed_policy_worst_return": "min_{R in U_r} J(pi,R): a linear support-function problem with a closed form under the original assumptions.",
+    "robust_value_regret": "max_{r in interval} [max_nu min_R J(nu,R) - min_R J(pi,R)]: the two inner adversarial rewards need not coincide; endpoint reduction is a separate structural result.",
+    "same_realized_reward_regret": "max_{R in U_r} [max_nu J(nu,R)-J(pi,R)]: one common R evaluates the alternative and the fixed policy. This is the proposed hard evaluation problem."
+  },
+  "proposed_reduction_scope": {
+    "proof_status": "The detailed reduction is being audited separately by the root's theory reviewer. This file audits literature and claim scope, not a machine-checked proof.",
+    "instance": "Positive PARTITION integers a_1,...,a_n, B>sum_i a_i, m=n+1, a'=(a_1,...,a_n,B). Contexts uniform over m, two actions +/-, reference uniform over actions, raw proxy R0(i,+/-)=+/-a'_i.",
+    "normalization": "sigma^2=sum_i a'_i^2/m; standardized proxy R0/sigma; known correlation r=B/(m*sigma)>0; s=sqrt(1-r^2).",
+    "reference_regret_formula": "max_{t in [-1,1]^m} r*x(t)+s*y(t), with x(t)=sum_i a'_i*t_i/(m*sigma), y(t)=sqrt(sum_i t_i^2/m-x(t)^2).",
+    "equality_condition": "The expression is at most 1. Equality requires all |t_i|=1 and sum_i a'_i*t_i=B. Since B>sum_i a_i, this requires t_m=+1 and sum_{i<=n} a_i*t_i=0, precisely the PARTITION condition.",
+    "candidate_statement": "Exact threshold evaluation of the regret of the given uniform reference is NP-hard for a known, instance-dependent positive Pearson correlation in this full-support contextual-bandit subclass.",
+    "reference_is_not_optimized": true,
+    "positive_is_not_universal_constant": "r is fixed and known within each instance, but varies across inputs. Here r=B/sqrt(m*(B^2+sum_i a_i^2))<1/sqrt(m), so it approaches zero as dimension grows. Hardness for r=1/2, or r uniformly bounded away from zero, is not proved.",
+    "rational_input_encoding": "To avoid hiding irrational inputs, specify the raw integer proxy and constraints E_q[R]=0, E_q[R^2]=1, E_q[R*R0]=B/m. These have rational coefficients and imply the stated algebraic correlation. Alternatively explicitly declare an algebraic-number input representation.",
+    "why_continuous_policies_do_not_remove_this_evaluation_hardness": "The displayed objective is affine plus a norm, hence convex in t; maximizing it over the box has a vertex maximizer. Allowing the adversarial comparator to randomize does not improve beyond those vertices.",
+    "restricted_geometry": "After whitening, the uncertainty is a translated sphere in a subspace orthogonal to both the mean and the standardized proxy. Linear support functions agree with those of its convex-hull ball; this explains the connection to degenerate ellipsoidal regret. A general ellipsoid theorem alone is not a proof for this restricted geometry."
+  },
+  "claims_not_supported": [
+    "The first demonstration that evaluating regret can be NP-hard.",
+    "The first PARTITION reduction for ellipsoidal regret.",
+    "Minimax policy optimization is NP-hard merely because evaluation is hard.",
+    "Strong NP-hardness or hardness of constant-additive or multiplicative approximation.",
+    "Hardness at a dimension-independent prescribed correlation such as r=0.5.",
+    "A learning sample-complexity lower bound from this exact planning reduction.",
+    "An impossibility result for practical approximate reward-hacking mitigation.",
+    "A contradiction of ORPO or the ICLR 2026 fixed-r max-min closed form.",
+    "The same theorem automatically applies to bounded or feature-restricted reward sets not satisfying the construction."
+  ],
+  "strength_of_hardness": {
+    "current_level": "PARTITION-based NP-hardness; do not call it strong NP-hardness.",
+    "precision": "The exact threshold test can have a small numerical separation on NO instances. Numerical enumeration with a loose tolerance cannot certify the asymptotic complexity theorem.",
+    "pseudo_polynomial_caution": "For this integer construction the vertex objective depends only on the signed integer sum. Reachable sums can be enumerated by subset-sum dynamic programming with pseudo-polynomial dependence on the total integer weight. The reduction does not rule out useful approximation schemes.",
+    "NP_completeness": "Only state NP-complete after separately specifying the decision language, input encoding and polynomial certificate verification; the supplied reduction by itself establishes hardness."
+  },
+  "contribution_judgment": {
+    "potentially_useful": "A clean separation between tractable robust-value regret and hard same-realized-reward regret within one modern correlation model, with explicit assumptions and a transparent special-case reduction.",
+    "currently_insufficient": "The general phenomenon is known and the reduction closely resembles existing ellipsoidal regret hardness. The result alone does not establish a new practical algorithm, learnability boundary, or top-tier paper contribution.",
+    "next_literature_gate": "Check whether the Pearson-slice special case is a direct algebraic specialization of Chassein-Goerigk or known convex quadratic maximization over a box. Present the mapping explicitly before claiming a new restricted-class theorem.",
+    "next_technical_gate": "If the restricted distinction survives: characterize an approximation guarantee or a useful tractable regime for same-R regret, or prove finite-data end-to-end learning bounds for the robust-value objective. Keep these questions separate from exact evaluation hardness.",
+    "practical_baselines": "Shared-statistics endpoint optimization, ellipsoidal regret scenario separation, and small-instance exact integer/convex reference computations. Do not compare only against naive independent training at many correlations."
+  },
+  "new_experiments": [],
+  "old_files_modified": []
+}

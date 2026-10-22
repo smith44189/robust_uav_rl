@@ -1,0 +1,85 @@
+{
+  "status": "passed",
+  "date": "2026-10-15",
+  "checks": 3125,
+  "exact_rational_cases": 90,
+  "population_mixture_cases": 1435,
+  "max_numeric_equality_error": 6.661338147750939e-16,
+  "numeric_tolerance": 2e-13,
+  "note_sha256": "1f47ac05478670432c49bce53986a5cbabb5b4e3efb3d1e091ced30a241baf05",
+  "prior_sources_unchanged": {
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_\uc5f0\uad6c\ud655\uc7a5\\research_topic_search_2026-10-07\\joint_regime_varying_q_2026-10-14\\anisotropic_transfer.md": "bbdd995ac83ad3da249d412c9b39eeb9a36ff60c829be4d881f272447cb8ef3c",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_\uc5f0\uad6c\ud655\uc7a5\\research_topic_search_2026-10-07\\joint_regime_varying_q_2026-10-14\\anisotropic_transfer_checks.py": "8fc31ab4576a088e38390e098d5550bc2ae23b21083f13341924c2947592a206",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_\uc5f0\uad6c\ud655\uc7a5\\research_topic_search_2026-10-07\\joint_regime_varying_q_2026-10-14\\anisotropic_transfer_checks.json": "cf7898ba9336b071895b5f41e953f520ad5596f03dafb1b12ac1958cdc232833",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_\uc5f0\uad6c\ud655\uc7a5\\research_topic_search_2026-10-07\\research_reset_2026-10-13\\eta_safe_learning_upper_bound.md": "7829741c971be2cf955a5a39fbe3f84ab2404167d3de24899c4f3735b324228f",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_\uc5f0\uad6c\ud655\uc7a5\\research_topic_search_2026-10-07\\geometry_certification_2026-10-14\\geometry_safe_transfer.md": "42472629d6f9482e5581def7781cae2e6e5155e11f2b484296e3e6725c5f888e",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_\uc5f0\uad6c\ud655\uc7a5\\research_topic_search_2026-10-07\\calibration_robustness_2026-10-14\\normal_hard_pair_same_family.md": "61d18d9dbc151279237e8826ff213b4e6fde4e8ff3d4a1a4a66367bdda6fe5c6"
+  },
+  "environment_observations_generated": 0,
+  "policy_training_runs": 0,
+  "verification_spec": {
+    "exact_etas": [
+      "1/1000000",
+      "3/1000",
+      "1/10",
+      "1",
+      "10"
+    ],
+    "delta_over_eta": [
+      "0",
+      "1/100",
+      "1/4",
+      "1/2",
+      "3/4",
+      "1"
+    ],
+    "Zs": [
+      "1",
+      "3",
+      "10"
+    ],
+    "numeric_q": [
+      0.1,
+      0.2,
+      0.3,
+      0.4
+    ],
+    "raw_proxy": [
+      -2.0,
+      0.5,
+      1.0,
+      3.0
+    ],
+    "occupancy_menu": "all nonnegative four-coordinate integer compositions summing to10, divided by10, plus q",
+    "correlations": [
+      0.0,
+      0.1,
+      0.5,
+      0.7071067811865475,
+      0.9,
+      1.0
+    ],
+    "mixing_weights": [
+      0,
+      0.01,
+      0.2,
+      0.5,
+      1.0
+    ],
+    "equalities": [
+      "lambda=2Delta/(eta+Delta)",
+      "(1-lambda)(eta+Delta)=eta-Delta",
+      "positive homogeneous Fr under reference occupancy mixing"
+    ],
+    "inequalities": [
+      "Rref<=Z",
+      "Rmix<= (1-lambda)Rsource+lambda Rref",
+      "Rmix-Rsource<=lambda Z"
+    ]
+  },
+  "scope": [
+    "Finite comparator/correlation calculations verify algebra only; the analytic theorem is for full policy and correlation classes.",
+    "The earliest scalar reference-shrink bound was already present in eta_safe_learning_upper_bound.md Section3.",
+    "No claim of new Slater exponent, efficient global solver, empirical coverage, or complete minimax classification."
+  ]
+}

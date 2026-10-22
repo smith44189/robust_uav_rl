@@ -1,0 +1,59 @@
+{
+  "date": "2026-10-14",
+  "reviewer": "/root/literature",
+  "report": "기하조건_유한표본_안전성과_성능인증_2026-10-14.md",
+  "review_scope": "Read-only final scientific/numerical-claim review against the proof, analysis summary, population diagnostics, contribution-scope review and independent data-audit output. No new numerical experiment or literature search.",
+  "verdict": "Passed final read-only review. Numerical claims and main interpretation are supported; the theorem-scope clarification was applied and independently confirmed.",
+  "report_sha256": "2d8ce2975a9a2a63f3648129a3f840e87271e626dfde44a51db9718260ae92bb",
+  "material_blockers": [],
+  "findings": [
+    {
+      "id": "state_local_conditions_in_theorem_summary",
+      "severity": "scope_clarification",
+      "status": "resolved",
+      "resolution": "Confirmed final report line 38 explicitly states e_P<=a0/(2 L_alpha), Delta<=eta, 0<eta<=1/2 and xi<=a_h*tmin/2 before the performance bound.",
+      "report_lines": "30-48, especially line 38",
+      "issue": "The summary states the performance bound for optimization error xi without immediately mentioning the proof's upper restriction on xi and its local model-error/safety-budget conditions. The linked theorem states these correctly; the summary should not appear to cover arbitrary xi or arbitrary model error.",
+      "required_scope": "The theorem uses 0<eta<=1/2, e_P<=a0/(2 L_alpha), Delta<=eta and xi<=a_h*tmin/2. The finite-sample corollary also chooses k so A*k+D*k^2<1.",
+      "minimal_change": "Before the displayed bound, add that it holds under the local model-error, safety-budget and optimization-accuracy conditions explicitly stated in the proof, or list the relevant conditions in one sentence.",
+      "does_not_invalidate": "The full proof and previously reviewed model-set certificate are not affected; this is a condition-visibility issue in the Korean summary."
+    }
+  ],
+  "verified_claim_groups": [
+    {
+      "report_lines": "7-11, 70-96",
+      "assessment": "The selected method and fixed-half baseline both certify 40/40 at m=32768, and both certify 0/40 at m=4096. There are no new observations at m=262144. The report correctly declines adaptive-allocation or sample-efficiency superiority."
+    },
+    {
+      "report_lines": "78-88",
+      "assessment": "All five methods' safety/certificate/population-success counts agree with analysis_summary.json and audit_structured_learning.json. Max-ray results separate 8 definite failures and 16 inconclusive cases from 16 successes. The selected .75/.9 budget counts and certificate intervals match recorded results."
+    },
+    {
+      "report_lines": "58-68, 74, 92-94",
+      "assessment": "The known one-angle fixed-q family is separated from the varying-q theorem. Normalized eta=.003 and epsilon=.02 scale to .0006 and .004 at reward scale .2. The 5,242,880 observed transitions and 41,943,040 counterfactual maximum imply 1/8, explicitly not an 8x gain over the half-budget comparator. Per-run checkpoint coverage is not confused with joint coverage over all 40 runs."
+    },
+    {
+      "report_lines": "98-104",
+      "assessment": "The previous sufficient regime evaluates to eta<=.000025, so .003 is 120 times larger. The report does not infer failure from leaving that regime alone. The separate true-model max-ray diagnostic at theta=-.1 has excess-regret lower .020487571857480937 and upper .02604570586988356, supporting the stated definite failure at epsilon=.02 under the documented numerical-enclosure scope."
+    },
+    {
+      "report_lines": "26-54",
+      "assessment": "The result retains the same true full eta-safe optimum and includes moving q, normalization, actual deployment and comparator transport. The conditional eta^-1+epsilon^-2 sufficient order is not called joint minimax optimal. Large generic constants are explicitly sufficient-bound arithmetic, not actual sample use or a lower bound."
+    },
+    {
+      "report_lines": "15-24, 106-126",
+      "assessment": "The AI connection is honestly model-based RL with unknown transitions and proxy-reward uncertainty, rather than an unsupported neural/UAV result. The original correlated-proxy objective and generic robust-confidence/safety-tightening tools are credited. The remaining work is framed as a bounded problem-specific scope and computation investigation, not a completed top-conference contribution."
+    },
+    {
+      "report_lines": "128-134",
+      "assessment": "The audit counts match the saved independent audit: 912126 checks, 5242880 fully replayed observations, 80 checkpoints, 720 candidate certificates, 640 cells and 400 output-policy records. The text correctly excludes bitwise recreation of optimizer trajectories. The two final integrity/manifest files are declared planned outputs and their temporary absence was not treated as a broken-result finding."
+    }
+  ],
+  "limitations": [
+    "This review compares existing outputs and arguments; it does not re-execute the 912126-check audit or independently resample transitions.",
+    "Statistical finite-sample coverage remains conditional on the known model-family promise and valid fixed-checkpoint sampling protocol.",
+    "Float64 guards and numerical dual repairs are not formal directed-rounding certification, as the report states.",
+    "No exhaustive prior-art or publication-novelty verdict is implied."
+  ],
+  "modifications": "Only this new report_review.json. The report and all source/data/proof artifacts were left unchanged."
+}

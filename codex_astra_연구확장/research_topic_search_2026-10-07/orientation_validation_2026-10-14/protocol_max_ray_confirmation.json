@@ -1,0 +1,54 @@
+{
+  "client_date": "2026-10-14",
+  "status_at_creation": "frozen_before_new_draws",
+  "scope": "Same known two-state orientation family as prior proof; all raw rewards and reference q constant, only theta unknown.",
+  "theta_simulator_and_evaluation": [
+    -0.1,
+    -0.05,
+    0,
+    0.05,
+    0.1
+  ],
+  "theta_known_range": [
+    -0.1,
+    0.1
+  ],
+  "seeds": 32,
+  "seed_base": 27433000,
+  "checkpoints": [
+    {
+      "eta_bounded": 1e-06,
+      "per_row_m": 1268378,
+      "total_prefix_transitions": 5073512
+    },
+    {
+      "eta_bounded": 2e-06,
+      "per_row_m": 634189,
+      "total_prefix_transitions": 2536756
+    },
+    {
+      "eta_bounded": 3e-06,
+      "per_row_m": 422793,
+      "total_prefix_transitions": 1691172
+    }
+  ],
+  "epsilon_bounded": 0.005,
+  "methods": [
+    "reference",
+    "fixed_max_ray_zero",
+    "estimated_max_ray"
+  ],
+  "alpha_runwise": 0.05,
+  "alpha_per_checkpoint": 0.016666666666666666,
+  "known_reward_scale": 0.2,
+  "fixed_core_sha256": "8418bc13709d5d9ec06048b50e43ea82a4d3db950411e61fb6a0aaac1731870e",
+  "known_goal": "eta-safety and epsilon gap from true full-policy eta-safe optimal robust-value regret, using proven sufficient certificate.",
+  "performance_metric_guard": "Exact eta-safe optimum is not numerically computed; scores use valid population-error upper bounds and reference lower bounds. No unverified endpoint replacement.",
+  "confidence_scope": "Union of three fixed planned checkpoints of one theta-seed run; not joint95 across160runs.",
+  "sampling": "Each of four rows IID actual successors with SeedSequence([seed,case_index,row]); all raw little bits saved; no binomial sufficient-statistic shortcut.",
+  "input_guard": "Inference receives only observed count table and method. True theta/P/occupancy enters only simulator or evaluation.",
+  "resource_reporting": "Full maxprefix generated perrun; allthree methods share data. Prefix budgets not summed as actual cost; no oracle stopping.",
+  "no_tuning": "New disjoint seeds, all constants/goals/checkpoints fixed before draws. Revisions require a new protocol/run.",
+  "novelty_guard": "Test theorem in structured family; no new general algorithm superiority or empirical learning exponent claim.",
+  "actual_planned_transitions": 811761920
+}

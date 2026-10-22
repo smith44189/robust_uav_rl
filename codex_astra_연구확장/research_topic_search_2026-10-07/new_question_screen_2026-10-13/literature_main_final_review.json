@@ -1,0 +1,61 @@
+{
+  "review_date": "2026-10-13",
+  "role": "read-only skeptical literature and scientific-scope reviewer",
+  "verdict": "acceptable_with_current_qualifications",
+  "material_findings": [],
+  "reviewed_snapshots": [
+    {
+      "file": "새연구후보_비교와_우선판별_2026-10-13.md",
+      "sha256": "D1F536E60CC6E761C78E9DE0171E544EE49FD0E0ACB985096AC86E496FBEF388"
+    },
+    {
+      "file": "끝점_축약_구조명제와_적용범위_2026-10-13.md",
+      "sha256": "C676BE4EB2523CF6EF5557A3E1CE40589031EA0E8092BB4B9BE14FF381D4D5CE"
+    }
+  ],
+  "checked_and_acceptable": [
+    {
+      "location": "Main lines 7-9, 15-17; structure note lines 3-17",
+      "assessment": "The report correctly attributes the robust-value-regret objective to the ICLR 2026 paper's Appendix I. It distinguishes max_r[max_q min_R J(q,R)-min_R J(p,R)] from regret using one common realized reward. It does not claim to have introduced the minimax-regret objective."
+    },
+    {
+      "location": "Structure note lines 21-50",
+      "assessment": "The endpoint argument excludes strictly improving alternatives in both payoff coordinates, treats dominated alternatives as nonpositive, and uses monotonicity for opposite-sign differences. The stated reduction concerns the optimization problem, not every fixed policy. The approximate bound explicitly uses global endpoint optimization error and a common policy set, with fixed normalization/support conditions. No material mathematical scope error was found on this conceptual review; the independent mathematical audit remains the primary proof check."
+    },
+    {
+      "location": "Main lines 33-37; structure note lines 54-64",
+      "assessment": "The 125-policy/12-condition known-model check is kept distinct from optimization over the full occupancy polytope, new training, and publication novelty. Verification metadata confirms 962800 checks, maximum equality error 2.4424906541753444e-15, unchanged producer inputs, and the fixed-policy counterexample 0.5 versus 0.6403124237432848. This review did not rerun those checks."
+    },
+    {
+      "location": "Main lines 41-45",
+      "assessment": "The report explicitly disallows a claimed 9/2 generation-speed gain, lets dense-r baselines share occupancy statistics, includes benchmark and tuning costs, and acknowledges equality of exact grid and endpoint optima when endpoints are included. This is the necessary strong-comparator scope."
+    },
+    {
+      "location": "Main lines 49-57",
+      "assessment": "The 48-72-hour gate requires a new statistical/learning proposition beyond combining existing occupancy estimation and convex optimization bounds. The subsequent two-week tests are conditional. This is not a selected three-month topic or a claimed new learning algorithm."
+    },
+    {
+      "location": "Structure note line 62; main line 35",
+      "assessment": "The PARTITION claim is restricted to weak hardness of exact fixed-reference evaluation with instance-dependent known positive correlation and rational moment constraints. The report avoids extending this to approximation hardness, policy-optimization hardness, or a universal constant correlation, and acknowledges the existing ellipsoidal-regret hardness pattern. This review does not certify literature uniqueness of the restricted reduction."
+    },
+    {
+      "location": "Main lines 24, 61",
+      "assessment": "The observation candidate is correctly downgraded: standard full-window and conditional importance sampling are preserved as existing solutions to generic objective correction. The local-weighting counterexample is not advertised as a new representation algorithm."
+    }
+  ],
+  "primary_source_verification": {
+    "title": "Robust Optimization for Mitigating Reward Hacking with Correlated Proxies",
+    "authors": ["Zixuan Liu", "Xiaolin Sun", "Zizhan Zheng"],
+    "arxiv_first_submission": "2026-04-13",
+    "venue_check": "ICLR 2026 stated in the arXiv primary record; author-hosted conference PDF retrieved",
+    "urls": [
+      "https://arxiv.org/abs/2604.12086",
+      "https://arxiv.org/html/2604.12086",
+      "https://www.cs.tulane.edu/~zzheng3/publication/reward_hacking_iclr26.pdf"
+    ],
+    "passages_checked": "Section 3.1 equations (4) and (9), Appendix I minimax-regret definition and explicit future-work paragraph, and occupancy-estimation challenge.",
+    "novelty_limit": "The source's explicit future-work statement motivates a bounded check but is not proof that the endpoint proposition or a statistical extension is new. The reports already state this correctly."
+  },
+  "decision_scope": "A defensible priority for the next short falsification step, because a precise objective and testable structure exist. It does not yet support a three-month primary-project commitment or a claim of superior learning efficiency.",
+  "actions": "Read reports and audit metadata, verified the directly cited primary source, and created only this new review JSON. No report/source edits, experiments, or broad literature searches were performed."
+}

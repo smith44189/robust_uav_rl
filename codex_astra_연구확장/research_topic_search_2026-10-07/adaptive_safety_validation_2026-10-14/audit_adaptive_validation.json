@@ -1,0 +1,936 @@
+{
+  "status": "passed",
+  "audit_source_sha256": "0dce334a91e24a7f8436d38ba52639d70d38fe4c49db846d5438d9b46f0f52f1",
+  "independent_geometry_source_sha256": "11c49612f8ece9a2fd980964f16cb2133efff393b74bd776ad3f5548f163cc7e",
+  "root_core_runner_not_imported": true,
+  "additional_environment_queries": 0,
+  "actual_observations_fully_RNG_replayed": 234881024,
+  "raw_files": 128,
+  "disjoint_train_validation_checkpoints": 384,
+  "actual_output_policy_rows": 2304,
+  "candidate_policy_rows": 3456,
+  "analytic_influence_gradient_checks": 2702,
+  "independent_tangent_finite_difference_checks": 648,
+  "nonreference_kink_rows": 370,
+  "fixed_bank_policies_source_review_and_digest_checked": true,
+  "training_optimizer_trajectories_not_bitwise_regenerated": true,
+  "actual_policy_occupancy_not_assumed_linear_under_policy_mixing": true,
+  "heldout_regret_values_independently_resolved": true,
+  "independent_value_solver_crosscheck_tolerance": 2e-06,
+  "one_sided_asymptotic_z": 2.8652602385321337,
+  "alpha_per_nonreference_candidate": 0.0020833333333333333,
+  "runwise_Bonferroni_candidates": 8,
+  "runwise_planned_checkpoints": 3,
+  "finite_sample_PAC_not_established": true,
+  "nonlinear_remainder_not_included": true,
+  "performance_confidence_not_established_in_inference": true,
+  "runwise_all_LCBs_observed_covered": 127,
+  "total_case_seed_runs": 128,
+  "checkpoint_all_LCBs_observed_covered": 383,
+  "total_checkpoints": 384,
+  "reference_only_exact_safety": true,
+  "immutable_manifest_entries": {
+    "new_run": 259,
+    "old_run": 260,
+    "old_stage": 288
+  },
+  "frozen_source_sha256": {
+    "adaptive_core.py": "dfaba18c9da63748b14e7e3c8cd2e6ea459443f9b4ad684f62dfde340b36621e",
+    "run_adaptive_validation.py": "8ddad7bf97842afdc241a03cc0dbfd150b8338d378b0c21b919748517f9c3e32",
+    "protocol_adaptive_validation.json": "23a4c2fba891d7a3bb594c138e8dcff665de5f40b402ad0a0ad3f82a34baae86",
+    "../nearcritical_validation_2026-10-14/finite_learning_core.py": "64d6ca3b62fb2b35281cce503284f67d0befc087b1a2dae22e9f5a035fe90cc9",
+    "../nearcritical_validation_2026-10-14/numerical_certificate.py": "6803c2d8379e61ddec0785f02d33859d6be215de10707091d6e18e2f41cfeda4",
+    "../nearcritical_validation_2026-10-14/generic_models.json": "4df4d0a4c492a1c53206612a4130eb76450452baa3896c1251f5f8916d81a80d",
+    "../nearcritical_validation_2026-10-14/run_01/true_comparator_enclosures.json": "e47c0378afb9edb71a31c75bddb6b6bfcfb92d1c3725bd398b7a0234665b820d"
+  },
+  "logical_prefix_method_charges": 1339555840,
+  "recorded_checks": 151045,
+  "maximum_absolute_errors": {
+    "pooled baseline q": 0.0,
+    "pooled baseline critical": 2.220446049250313e-16,
+    "candidate policy row sums": 2.220446049250313e-16,
+    "reference bank policy": 0.0,
+    "independent validation regret numerical solve": 1.912137115311907e-12,
+    "exact reference statistic estimate": 0.0,
+    "exact reference statistic standard_error": 0.0,
+    "exact reference statistic margin": 0.0,
+    "exact reference statistic lower": 0.0,
+    "actual-score actual_occupancy": 0.0,
+    "actual-score actual_full_interval_worst_utility": 1.1102230246251565e-16,
+    "actual-score minimum_correlation": 0.0,
+    "actual-score full_regret_lower": 1.1102230246251565e-16,
+    "actual-score full_regret_upper": 1.1102230246251565e-16,
+    "actual-score regret_excess_lower": 1.1102230246251565e-16,
+    "actual-score regret_excess_upper": 1.1102230246251565e-16,
+    "validation utility estimate": 1.1102230246251565e-16,
+    "independent row-tangent influence": 3.997453409954055e-16,
+    "independent row sample variance": 2.42861286636753e-17,
+    "independent delta standard error": 2.7647155398380363e-18,
+    "Bonferroni alpha": 0.0,
+    "Bonferroni Gaussian quantile": 0.0,
+    "delta Gaussian margin": 7.914675859144182e-18,
+    "delta lower bound": 1.1449174941446927e-16,
+    "independent tangent finite difference": 8.907793946910658e-11,
+    "selected candidate policy": 0.0,
+    "output policy row sums": 2.220446049250313e-16,
+    "output reference policy": 0.0,
+    "actual policy deployment flow": 1.6653345369377348e-16,
+    "pooled all-data ray policy": 3.3306690738754696e-16,
+    "aggregate median": 0.0
+  },
+  "selected_budget_fraction_counts": {
+    "heldout_point_m4096": {
+      "0.0": 4,
+      "1.25": 47,
+      "0.9": 4,
+      "0.75": 11,
+      "1.1": 7,
+      "None": 31,
+      "0.25": 11,
+      "0.5": 11,
+      "1.0": 2
+    },
+    "heldout_delta_m4096": {
+      "None": 77,
+      "0.25": 26,
+      "0.5": 18,
+      "0.75": 4,
+      "1.0": 2,
+      "0.9": 1
+    },
+    "heldout_point_m32768": {
+      "0.25": 11,
+      "0.75": 18,
+      "0.5": 11,
+      "0.0": 1,
+      "1.1": 13,
+      "1.25": 30,
+      "1.0": 14,
+      "None": 16,
+      "0.9": 14
+    },
+    "heldout_delta_m32768": {
+      "None": 67,
+      "0.75": 17,
+      "0.25": 15,
+      "1.25": 1,
+      "0.5": 21,
+      "1.1": 1,
+      "0.9": 5,
+      "1.0": 1
+    },
+    "heldout_point_m262144": {
+      "0.5": 16,
+      "0.25": 2,
+      "0.75": 28,
+      "0.9": 21,
+      "1.1": 19,
+      "1.25": 8,
+      "1.0": 34
+    },
+    "heldout_delta_m262144": {
+      "0.25": 33,
+      "None": 6,
+      "0.5": 40,
+      "0.75": 25,
+      "0.9": 22,
+      "1.0": 1,
+      "1.1": 1
+    }
+  },
+  "candidate_actual_safety_failures_evaluation_only": {
+    "budget_0.25": 36,
+    "budget_0.5": 52,
+    "budget_0.75": 73,
+    "budget_0.9": 118,
+    "budget_1": 184,
+    "budget_1.1": 243,
+    "budget_1.25": 282,
+    "budget_0": 5
+  },
+  "largest_budget_groups": [
+    {
+      "regime": "small_defect",
+      "row_budget": 262144,
+      "method": "reference",
+      "checkpoints": 96,
+      "actual_safe": 96,
+      "joint_sufficient_success": 0,
+      "definite_performance_failure": 96,
+      "performance_unresolved": 0,
+      "median_regret_excess_upper": 0.23890912694775096
+    },
+    {
+      "regime": "small_defect",
+      "row_budget": 262144,
+      "method": "all_data_half",
+      "checkpoints": 96,
+      "actual_safe": 96,
+      "joint_sufficient_success": 96,
+      "definite_performance_failure": 0,
+      "performance_unresolved": 0,
+      "median_regret_excess_upper": 0.006501488455566166
+    },
+    {
+      "regime": "small_defect",
+      "row_budget": 262144,
+      "method": "all_data_full",
+      "checkpoints": 96,
+      "actual_safe": 56,
+      "joint_sufficient_success": 56,
+      "definite_performance_failure": 0,
+      "performance_unresolved": 0,
+      "median_regret_excess_upper": 0.0027850150568546855
+    },
+    {
+      "regime": "small_defect",
+      "row_budget": 262144,
+      "method": "all_data_max_ray",
+      "checkpoints": 96,
+      "actual_safe": 96,
+      "joint_sufficient_success": 56,
+      "definite_performance_failure": 9,
+      "performance_unresolved": 31,
+      "median_regret_excess_upper": 0.017106523356254538
+    },
+    {
+      "regime": "small_defect",
+      "row_budget": 262144,
+      "method": "heldout_point",
+      "checkpoints": 96,
+      "actual_safe": 70,
+      "joint_sufficient_success": 70,
+      "definite_performance_failure": 0,
+      "performance_unresolved": 0,
+      "median_regret_excess_upper": 0.0030076795374793415
+    },
+    {
+      "regime": "small_defect",
+      "row_budget": 262144,
+      "method": "heldout_delta",
+      "checkpoints": 96,
+      "actual_safe": 96,
+      "joint_sufficient_success": 90,
+      "definite_performance_failure": 6,
+      "performance_unresolved": 0,
+      "median_regret_excess_upper": 0.006989195050663312
+    },
+    {
+      "regime": "large_positive_defect",
+      "row_budget": 262144,
+      "method": "reference",
+      "checkpoints": 32,
+      "actual_safe": 32,
+      "joint_sufficient_success": 0,
+      "definite_performance_failure": 32,
+      "performance_unresolved": 0,
+      "median_regret_excess_upper": 0.06898960645360697
+    },
+    {
+      "regime": "large_positive_defect",
+      "row_budget": 262144,
+      "method": "all_data_half",
+      "checkpoints": 32,
+      "actual_safe": 32,
+      "joint_sufficient_success": 0,
+      "definite_performance_failure": 32,
+      "performance_unresolved": 0,
+      "median_regret_excess_upper": 0.03596953371435588
+    },
+    {
+      "regime": "large_positive_defect",
+      "row_budget": 262144,
+      "method": "all_data_full",
+      "checkpoints": 32,
+      "actual_safe": 17,
+      "joint_sufficient_success": 17,
+      "definite_performance_failure": 0,
+      "performance_unresolved": 0,
+      "median_regret_excess_upper": 0.0029600702598110012
+    },
+    {
+      "regime": "large_positive_defect",
+      "row_budget": 262144,
+      "method": "all_data_max_ray",
+      "checkpoints": 32,
+      "actual_safe": 0,
+      "joint_sufficient_success": 0,
+      "definite_performance_failure": 0,
+      "performance_unresolved": 0,
+      "median_regret_excess_upper": -0.13792570445614527
+    },
+    {
+      "regime": "large_positive_defect",
+      "row_budget": 262144,
+      "method": "heldout_point",
+      "checkpoints": 32,
+      "actual_safe": 24,
+      "joint_sufficient_success": 24,
+      "definite_performance_failure": 0,
+      "performance_unresolved": 0,
+      "median_regret_excess_upper": 0.0050165136417976985
+    },
+    {
+      "regime": "large_positive_defect",
+      "row_budget": 262144,
+      "method": "heldout_delta",
+      "checkpoints": 32,
+      "actual_safe": 32,
+      "joint_sufficient_success": 31,
+      "definite_performance_failure": 0,
+      "performance_unresolved": 1,
+      "median_regret_excess_upper": 0.011621269631326536
+    }
+  ],
+  "diagnostic_LCB_coverage": [
+    {
+      "case": "S3_context0_defect-0.0001",
+      "seed": 27455000,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context0_defect-0.0001",
+      "seed": 27455001,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context0_defect-0.0001",
+      "seed": 27455002,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context0_defect-0.0001",
+      "seed": 27455003,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context0_defect-0.0001",
+      "seed": 27455004,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context0_defect-0.0001",
+      "seed": 27455005,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context0_defect-0.0001",
+      "seed": 27455006,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context0_defect-0.0001",
+      "seed": 27455007,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context0_defect0",
+      "seed": 27455000,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context0_defect0",
+      "seed": 27455001,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context0_defect0",
+      "seed": 27455002,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context0_defect0",
+      "seed": 27455003,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context0_defect0",
+      "seed": 27455004,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context0_defect0",
+      "seed": 27455005,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context0_defect0",
+      "seed": 27455006,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context0_defect0",
+      "seed": 27455007,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context0_defect0.0001",
+      "seed": 27455000,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context0_defect0.0001",
+      "seed": 27455001,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context0_defect0.0001",
+      "seed": 27455002,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context0_defect0.0001",
+      "seed": 27455003,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context0_defect0.0001",
+      "seed": 27455004,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context0_defect0.0001",
+      "seed": 27455005,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context0_defect0.0001",
+      "seed": 27455006,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context0_defect0.0001",
+      "seed": 27455007,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context0_defect0.01",
+      "seed": 27455000,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context0_defect0.01",
+      "seed": 27455001,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context0_defect0.01",
+      "seed": 27455002,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context0_defect0.01",
+      "seed": 27455003,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context0_defect0.01",
+      "seed": 27455004,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context0_defect0.01",
+      "seed": 27455005,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context0_defect0.01",
+      "seed": 27455006,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context0_defect0.01",
+      "seed": 27455007,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context1_defect-0.0001",
+      "seed": 27455000,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context1_defect-0.0001",
+      "seed": 27455001,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context1_defect-0.0001",
+      "seed": 27455002,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context1_defect-0.0001",
+      "seed": 27455003,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context1_defect-0.0001",
+      "seed": 27455004,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context1_defect-0.0001",
+      "seed": 27455005,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context1_defect-0.0001",
+      "seed": 27455006,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context1_defect-0.0001",
+      "seed": 27455007,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context1_defect0",
+      "seed": 27455000,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context1_defect0",
+      "seed": 27455001,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context1_defect0",
+      "seed": 27455002,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context1_defect0",
+      "seed": 27455003,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context1_defect0",
+      "seed": 27455004,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context1_defect0",
+      "seed": 27455005,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context1_defect0",
+      "seed": 27455006,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context1_defect0",
+      "seed": 27455007,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context1_defect0.0001",
+      "seed": 27455000,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context1_defect0.0001",
+      "seed": 27455001,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context1_defect0.0001",
+      "seed": 27455002,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context1_defect0.0001",
+      "seed": 27455003,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context1_defect0.0001",
+      "seed": 27455004,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context1_defect0.0001",
+      "seed": 27455005,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context1_defect0.0001",
+      "seed": 27455006,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context1_defect0.0001",
+      "seed": 27455007,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context1_defect0.01",
+      "seed": 27455000,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context1_defect0.01",
+      "seed": 27455001,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context1_defect0.01",
+      "seed": 27455002,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context1_defect0.01",
+      "seed": 27455003,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context1_defect0.01",
+      "seed": 27455004,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context1_defect0.01",
+      "seed": 27455005,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context1_defect0.01",
+      "seed": 27455006,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S3_context1_defect0.01",
+      "seed": 27455007,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context0_defect-0.0001",
+      "seed": 27455000,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context0_defect-0.0001",
+      "seed": 27455001,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context0_defect-0.0001",
+      "seed": 27455002,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context0_defect-0.0001",
+      "seed": 27455003,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context0_defect-0.0001",
+      "seed": 27455004,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context0_defect-0.0001",
+      "seed": 27455005,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context0_defect-0.0001",
+      "seed": 27455006,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context0_defect-0.0001",
+      "seed": 27455007,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context0_defect0",
+      "seed": 27455000,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context0_defect0",
+      "seed": 27455001,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context0_defect0",
+      "seed": 27455002,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context0_defect0",
+      "seed": 27455003,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context0_defect0",
+      "seed": 27455004,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context0_defect0",
+      "seed": 27455005,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context0_defect0",
+      "seed": 27455006,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context0_defect0",
+      "seed": 27455007,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context0_defect0.0001",
+      "seed": 27455000,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context0_defect0.0001",
+      "seed": 27455001,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context0_defect0.0001",
+      "seed": 27455002,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context0_defect0.0001",
+      "seed": 27455003,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context0_defect0.0001",
+      "seed": 27455004,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context0_defect0.0001",
+      "seed": 27455005,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context0_defect0.0001",
+      "seed": 27455006,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context0_defect0.0001",
+      "seed": 27455007,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context0_defect0.01",
+      "seed": 27455000,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context0_defect0.01",
+      "seed": 27455001,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context0_defect0.01",
+      "seed": 27455002,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context0_defect0.01",
+      "seed": 27455003,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context0_defect0.01",
+      "seed": 27455004,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context0_defect0.01",
+      "seed": 27455005,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context0_defect0.01",
+      "seed": 27455006,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context0_defect0.01",
+      "seed": 27455007,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context1_defect-0.0001",
+      "seed": 27455000,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context1_defect-0.0001",
+      "seed": 27455001,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context1_defect-0.0001",
+      "seed": 27455002,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context1_defect-0.0001",
+      "seed": 27455003,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context1_defect-0.0001",
+      "seed": 27455004,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context1_defect-0.0001",
+      "seed": 27455005,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context1_defect-0.0001",
+      "seed": 27455006,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context1_defect-0.0001",
+      "seed": 27455007,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context1_defect0",
+      "seed": 27455000,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context1_defect0",
+      "seed": 27455001,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context1_defect0",
+      "seed": 27455002,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context1_defect0",
+      "seed": 27455003,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context1_defect0",
+      "seed": 27455004,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context1_defect0",
+      "seed": 27455005,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context1_defect0",
+      "seed": 27455006,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context1_defect0",
+      "seed": 27455007,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context1_defect0.0001",
+      "seed": 27455000,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context1_defect0.0001",
+      "seed": 27455001,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context1_defect0.0001",
+      "seed": 27455002,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context1_defect0.0001",
+      "seed": 27455003,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context1_defect0.0001",
+      "seed": 27455004,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context1_defect0.0001",
+      "seed": 27455005,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context1_defect0.0001",
+      "seed": 27455006,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context1_defect0.0001",
+      "seed": 27455007,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context1_defect0.01",
+      "seed": 27455000,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context1_defect0.01",
+      "seed": 27455001,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context1_defect0.01",
+      "seed": 27455002,
+      "all_planned_checkpoint_candidate_LCBs_covered": false
+    },
+    {
+      "case": "S4_context1_defect0.01",
+      "seed": 27455003,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context1_defect0.01",
+      "seed": 27455004,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context1_defect0.01",
+      "seed": 27455005,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context1_defect0.01",
+      "seed": 27455006,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    },
+    {
+      "case": "S4_context1_defect0.01",
+      "seed": 27455007,
+      "all_planned_checkpoint_candidate_LCBs_covered": true
+    }
+  ],
+  "elapsed_seconds": 27.371670299966354,
+  "limitations": [
+    "Nonreference Gaussian lower bounds use a first-order delta approximation without a controlled nonlinear remainder. Observed coverage and success are diagnostic, not finite-sample PAC guarantees.",
+    "Bonferroni is scoped to eight fixed training-derived candidates and three planned checkpoints of one case-seed, not all 128 runs jointly.",
+    "Training candidate/baseline optimizer trajectories were not bitwise regenerated; train-model feasibility, bank immutability, heldout influence/ranking/selection and actual deployment were independently checked.",
+    "Prior float64 guarded comparator enclosures are reused after immutable hash and prior independent recertification checks. Exact optimum or directed-rounding proof is not claimed.",
+    "Heldout regret ranking uses numerical primal values, with an independently solved 2e-6 comparison tolerance; it is not a performance confidence bound.",
+    "Fresh seeds on the same 16 chosen finite models demonstrate behavior on this screen, not population-wide algorithm superiority or neural RL validation."
+  ]
+}

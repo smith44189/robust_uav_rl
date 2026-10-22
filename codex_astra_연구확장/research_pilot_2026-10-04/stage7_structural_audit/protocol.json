@@ -1,0 +1,47 @@
+{
+  "date": "2026-10-05",
+  "status_at_creation": "Frozen before Stage7 numerical outcomes",
+  "purpose": "Bounded closing audit of whether the existing H3 B1 query effect requires more than private mixtures of current-observation triggers; distinguish finite value equality from general sufficiency or novelty.",
+  "parent_evidence": "stage6_policy_mechanism/run_01/results.json",
+  "case_selection": {
+    "filter": "All and only the 13 already evaluated Stage6 cases with query_budget=1",
+    "existing_stage5_count": 4,
+    "existing_stage6_new_parameter_count": 9,
+    "horizon": 3,
+    "attack_budget": 1,
+    "query_budget": 1,
+    "new_parameter_cases": 0
+  },
+  "model": "Unchanged known binary stochastic game, initial post-state0, chance then attacker commits cheap y then query then control. Hidden costs; exact free query. Original full-history attacker never sees the latent trigger or future/current private coins.",
+  "trigger_family": {
+    "count": 16,
+    "encoding": "All binary maps on (t,y) in {(0,0),(0,1),(1,0),(1,1)}. The implementation must record its bit ordering.",
+    "query": "If b=0, q=0. Otherwise use the chosen map at t0 and t1; at final t2 query if b=1.",
+    "private_mixture": "Draw a trigger type once at the start independently of chance and attack. The defender knows its type; the attacker does not. Optimize its weights AND type-conditioned full-history control jointly.",
+    "not_a_memoryless_whole_policy": "Control retains all legal history and the private type; observing own past actions or non-query can induce history-dependent posterior type weights. Do not claim the aggregate is a memoryless behavioral policy.",
+    "final_query_justification": "With a free exact query, no future stage, and attacker commitment before current query, forcing a remaining query at the final step is without loss for the unrestricted optimum: the controller may ignore its result.",
+    "contains": ["Every deterministic fixed single-query schedule", "Every private mixture of fixed single-query schedules with schedule-conditioned control", "Stage6 alarm with full-history optimal control", "Stage6 late_alarm with full-history optimal control"]
+  },
+  "optimization": {
+    "formulation": "For type k: E x_k=e lambda_k, G_k x_k=0, x_k>=0, lambda_k>=0, sum(lambda)=1. Minimax payoff uses sum(x_k), one original shared attacker realization polytope.",
+    "independent_verification": "Reconstruct all trigger restrictions and weighted flow, primal/dual inequalities, aggregate original-game feasibility and recursive attacker best response; preserve source and result hashes.",
+    "numerical_tolerance": 1e-7,
+    "solver_seconds_per_primal_or_dual": 90,
+    "hard_seconds_per_case": 180,
+    "maximum_parallel_cases": 3,
+    "censoring": "Report all attempted cases and timeouts. Do not count censored partial solutions as values. No method change after seeing favorable/unfavorable outcomes.",
+    "existing_references": "Reuse verified Stage6 full optimum/private fixed-schedule mixture/alarm+optimal-control values. No re-solving original optima to choose favorable instances."
+  },
+  "structural_checks": [
+    "Prove or refute the claim that private mixtures of memoryless query triggers represent every full-history query policy.",
+    "Separate representational insufficiency from a positive optimal-value gap in this specific physical game.",
+    "Check finite case equality against primary literature before calling a state/history statistic sufficient.",
+    "Do not merge information sets or impose equality of raw child realizations to enforce forgetting."
+  ],
+  "decision": {
+    "if_all_completed_values_equal_full": "The tested query gains are explained by this classical restricted mixture with full-history control; no evidence of new query-learning need. Equality on a finite grid is not a theorem across horizons.",
+    "if_positive_gap_survives": "Only certify that the declared restricted class is insufficient in that case. Consider theory only if a precise general structural statement and proof route distinct from prior work emerges.",
+    "if_no_distinct_structural_result": "Close this candidate as a current primary RL-paper direction, preserve as a diagnostic benchmark. Do not add another toy variant merely to chase residual gaps.",
+    "scope": "No GPU, no H4 expansion, no extra grid, no reset of the existing two-week screen. This audit does not promise acceptance or establish novelty."
+  }
+}

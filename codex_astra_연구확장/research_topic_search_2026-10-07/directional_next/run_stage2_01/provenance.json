@@ -1,0 +1,66 @@
+{
+  "started_utc": "2026-10-12T08:29:27.941524+00:00",
+  "source_hashes": {
+    "model.py": "6abb1a7114afd4eee25c8f5c58de57cb5e7198407959ef8b12dd401b48aea337",
+    "sampler.py": "2909638cee0acaaedc0877cb8fb77f18100b66eb7f6ffde403f2698b208f848d",
+    "reference.py": "8717f2cda1a06b43e25bc9d3b646595ca911ea0c236b24fc010e1fa308c9069c",
+    "risk.py": "d61ca54f1fb3298a917547dbb68a9e843e92298f38c662e444b8ba1239a3c74b",
+    "confidence.py": "460c119dc323069e3378784c56082e89dfe8c313d1a23dff7b6222016926923d",
+    "methods.py": "d8044c7c649a4c8171b462f31e8f9ef54edbd8141520c0bc37e3c87b6c4a2e50",
+    "evaluation.py": "045a3bbb61efc5b9559404f29fcc316fd14534dd555ff6f3cbde105b2c650250",
+    "run_stage1.py": "b3d21ddb7ac7c205436fb507aceaaf2f09f7088883e3288795f4e8e0d69c95b9",
+    "alternatives.py": "3b240870ced57a38d149f93172b4f4a09a96fea581e6ed43c3a034e6a96bfc01",
+    "schedule_confidence.py": "c3b1ac5943814c47b5f721171888688e5b289222405cedb446854421ecaa968e",
+    "allocation_stage2.py": "7be362392e3f8e9b105678f16ae3c6090cba6a97b9d053e034799b6be4cf534c",
+    "stage2_evaluation.py": "a1d6c7d2727a91bdff660e0c4bbc2f0bde5928ba7ee6bad2f17156d752fc8117",
+    "run_stage2.py": "d0caea8092ec793c340668c4a58bd8d551937055615b2e88bc3599297f7d79c4",
+    "protocol_stage2_2026-10-12.json": "7fb6b0b7c96f84a748b594e494decf8b5cf056201e6ed2b3b586e43a826a0155"
+  },
+  "protocol": {
+    "date": "2026-10-12",
+    "stage": "Stage2 development only: numerical alternatives, joint-block allocation and fixed-pilot allocation with matched scheduled-uniform control",
+    "frozen_before_sampling": true,
+    "conditions": [
+      "positive_boundary",
+      "conflicting_boundary"
+    ],
+    "epsilons": [
+      0.03,
+      0.01,
+      0.003
+    ],
+    "tasks": 4,
+    "tail_count": 2,
+    "seeds": 8,
+    "seed_base": 26101201,
+    "methods": [
+      "uniform_functional",
+      "lookahead_functional",
+      "tail_identification_first",
+      "oracle_tail_known",
+      "uniform_subset_sum",
+      "portfolio_independent",
+      "block_functional",
+      "uniform_pilot_schedule",
+      "gaussian_pilot_schedule"
+    ],
+    "initial_samples_per_task": 256,
+    "maximum_batch": 1024,
+    "max_total_samples": 1000000,
+    "delta": 0.05,
+    "portfolio_quantum": 4096,
+    "block_budget": 4096,
+    "allocation_floor": 0.0625,
+    "allocation_iterations": 8,
+    "workers": 4,
+    "reuse_scope": "Reuses the8known development seeds for diagnosis, not independently held-out confirmation. All methods/source/settings frozen before this experiment; no hyperparameter sweep or selected-seed removal.",
+    "block": "Enumerate15nonempty task groups. Predict reduction in the existing coordinate-functional interval width after4096rollouts, evenly allocated in a group at fixed empirical centers. Force a least-count task to ceil(sqrt(total samples)) when below threshold. Retains old bounded coordinate stopping rule. Joint/forced changes are a combined candidate, not isolated causal claims.",
+    "fixed_pilot": "All methods pay256rollouts/task pilot. Allocation and the full count schedule, including the final partial round, are fixed before any fresh observations. Score inference discards pilot scores. Pooled mean all-count confidence uses delta/2; conditional fresh-score subset/round union uses delta/2. The matched uniform comparator uses the same pilot, batch cost,checkpoint indexing and confidence construction.",
+    "score_radius": "For subset S, V_S=sum(L_i^2/n_i_fresh)/k^2 and r_S=sqrt(.5*V_S*log(2*C(N,k)*pi^2*m^2/(3*delta))). Conditional pilot,all predetermined rounds m>=1 and all subsets. Not valid for fresh-data-adaptive schedules.",
+    "gaussian_allocation": "Numerically verified full covariance Gaussian subset projection. For bounded MDP allocation only: diagonal covariance surrogate diag(return_range^2/4,score_range^2/4), not true covariance. Pilot empirical return/score centers. Approximate floor-constrained Frank-Wolfe8iterations, best visited objective; any unverified or zero-distance projection falls back to uniform. No allocation optimality or Gaussian stopping claim.",
+    "endpoints": "Certificate rate, restricted charged cost including all pilots, censoring, false sign/observed CI coverage, allocation metadata/fallbacks, protected hashes, starvation diagnostic26101208, computation time. No policy training/finite-step improvement claim.",
+    "limitations": "Small constructed fixed-policy model,8known development seeds. Scheduled uniform differs from old uniform in inference/checkpoint design; allocation gains must be assessed against the matched new uniform. Does not establish novelty or satisfy the25%research gate by itself."
+  },
+  "numpy": "2.2.6",
+  "python": "3.10.21 | packaged by conda-forge | (main, Aug 21 2026, 22:38:44) [MSC v.1944 64 bit (AMD64)]"
+}

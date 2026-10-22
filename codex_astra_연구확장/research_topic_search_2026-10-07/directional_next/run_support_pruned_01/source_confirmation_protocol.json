@@ -1,0 +1,46 @@
+{
+  "date": "2026-10-12",
+  "stage": "Stage2 independent-seed confirmation of frozen development methods; no hyperparameter changes",
+  "frozen_before_sampling": true,
+  "conditions": [
+    "positive_boundary",
+    "conflicting_boundary"
+  ],
+  "epsilons": [
+    0.03,
+    0.01,
+    0.003
+  ],
+  "tasks": 4,
+  "tail_count": 2,
+  "seeds": 64,
+  "seed_base": 261012101,
+  "methods": [
+    "uniform_functional",
+    "lookahead_functional",
+    "tail_identification_first",
+    "oracle_tail_known",
+    "uniform_subset_sum",
+    "portfolio_independent",
+    "block_functional",
+    "uniform_pilot_schedule",
+    "gaussian_pilot_schedule"
+  ],
+  "initial_samples_per_task": 256,
+  "maximum_batch": 1024,
+  "max_total_samples": 1000000,
+  "delta": 0.05,
+  "portfolio_quantum": 4096,
+  "block_budget": 4096,
+  "allocation_floor": 0.0625,
+  "allocation_iterations": 8,
+  "workers": 4,
+  "confirmation_scope": "64newseed identifiers not used in32original or8development runs. Same6constructed conditions and frozen9methods. Environment-family generalization is not established.",
+  "comparison": "Primary allocation comparison gaussian_pilot_schedule vs uniform_pilot_schedule at identical pilot cost,fresh-score exclusion,checkpoint schedule type,confidence construction anddelta. Restricted mean includes allcensoredarms; rates and uppercost tails must accompany means. Separate old-vs-newuniform comparison is inference-design difference,not allocation gain.",
+  "block": "Same15group width prediction and sqrt(total cost)forced exploration candidate as development. Does not isolate which combined change fixes starvation.",
+  "fixed_pilot": "Pilot256/task. Full deterministic count schedule selected frompilot only,includingfinalpartial. Pooledmeanfamilydelta/2. Freshscore-subset/roundfamilydelta/2 with V=sum(L_i^2/n_i)/k^2 and sqrt(.5*V*log(2*C*pi^2*m^2/(3delta))). No fresh-data-adaptive weights.",
+  "gaussian_allocation": "Same diagonal range surrogate and verified closed Gaussian projection, floor.0625,approxFrank-Wolfe8iterations,bestvisited allocation,fallback. Gaussian mathematics is allocation-only forMDP; no GLR stopping or trueMDPKL claim.",
+  "expected_scope": "Validate localized gains and failures identified indevelopment. Clear-gap gain is not evidence of an allocation benefit from skippingtailID. No new algorithm novelty or real-policy-learning claim.",
+  "primary_endpoints": "Pairedrestrictedmean costratio and bootstrap95%interval,certificatecounts,censoring,P90cost,tailIDever,wrongsign/observedCIviolations,source/datahashpreservation.",
+  "limitations": "Fixedtheta0/direction,finiteN4/k2,constructedH4,all6true initialderivativespositive. 64seeds test randomsampling stability; no simultaneous95%familywise guarantee acrosscases/methods; no taskpopulation or finite-step guarantee."
+}

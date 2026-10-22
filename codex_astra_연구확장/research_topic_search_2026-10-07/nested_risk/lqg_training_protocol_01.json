@@ -1,0 +1,21 @@
+{
+  "created": "2026-10-07",
+  "status": "Frozen before any LQG policy training; follows fixed-gradient audit, not a blind confirmation of that audit.",
+  "task_protocol": "lqg_protocol_01.json",
+  "task_pool": "Same 32 fixed tasks as gradient audit; scope is finite-pool robust optimization, not held-out generalization.",
+  "initial_gains": [0.6, 1.2],
+  "seed_base": 976101,
+  "seeds_per_initial_gain": 12,
+  "updates": 240,
+  "replications": 8,
+  "methods": ["same_batch", "crossfit_twofold", "crossfit_loo", "erm", "lagged_task_mean", "population_tail_oracle"],
+  "baseline": "Exact pre-action value function, reward-to-go. Privileged variance-reduction diagnostic available equally to all arms; not model-free performance evidence.",
+  "learning_rate": 0.04,
+  "learning_rate_schedule": "0.04/sqrt(1+update/40)",
+  "projection": [0.2, 1.3],
+  "gradient_clipping": false,
+  "lagged_estimator": "First batch uniform; then rank per-task EMA of previous batch returns, decay 0.8. Current batch only updates EMA after gradient is computed. Baseline, not a new method.",
+  "evaluation": "Exact lower-quarter mean of expected returns on 32-task pool at each iterate; also exact all-task mean. Final endpoint and last40-iterate mean predeclared. Numerical optimum reference uses scipy bounded search plus dense grid sanity check.",
+  "budget": "61440 training trajectories and 737280 environment transitions per arm/seed. Fixed horizon permits exact transition-count equality. Independent Gaussian streams paired by seed across methods; action/state evolution depends on policy.",
+  "claim": "Compare actual finite-pool optimization, including simple memory baseline and privileged oracle. No winner selection, no hyperparameter search, no guarantee of general improvement."
+}

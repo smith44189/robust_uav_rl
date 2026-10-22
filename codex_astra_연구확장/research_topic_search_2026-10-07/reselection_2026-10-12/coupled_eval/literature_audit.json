@@ -1,0 +1,108 @@
+{
+  "audit_date": "2026-10-12",
+  "scope": "Direct finite robust-policy gain verification, paired simulator coupling, logged-data reuse, adaptive step/policy selection. Primary-source audit through the stated date; not an exhaustive proof of novelty or absence.",
+  "verdict": "Do not select generic coupled evaluation, direct-difference confidence sequences, or adaptive finite-policy selection as a standalone new topic.",
+  "sources": [
+    {
+      "title": "Policy Search using Paired Comparisons",
+      "authors_year": "Strens and Moore, JMLR 2002",
+      "url": "https://www.jmlr.org/papers/volume3/strens02a/strens02a.pdf",
+      "read": "Paired comparison construction; section 5.3, adaptive trial counts and asymmetric comparison tests",
+      "covered_claim": "Policy search using shared scenarios/random numbers, paired tests, and adaptively allocated policy-comparison trials is established.",
+      "assumption_limit": "The normal paired test and signed-rank versions have distributional assumptions; this is not a modern distribution-free anytime guarantee. Changing scenarios reduces fixed-scenario overfitting."
+    },
+    {
+      "title": "PEGASUS: A Policy Search Method for Large MDPs and POMDPs",
+      "authors_year": "Ng and Jordan, UAI 2000",
+      "url": "https://arxiv.org/pdf/1301.3878",
+      "read": "Fixed-scenario construction and uniform-convergence discussion, Theorems 1-3",
+      "covered_claim": "Reusing simulator random scenarios while searching policies is established; valid uniform control depends on policy and composed simulator complexity.",
+      "assumption_limit": "Simple policy classes alone do not ensure convergence for arbitrary deterministic simulative models, especially with infinite action spaces. An arbitrary retrospectively selected neural target is not licensed by a pointwise confidence interval."
+    },
+    {
+      "title": "High-Confidence Off-Policy Evaluation",
+      "authors_year": "Thomas, Theocharous and Ghavamzadeh, AAAI 2015",
+      "url": "https://people.cs.umass.edu/~pthomas/papers/Thomas2015.pdf",
+      "read": "Trajectory importance sampling and high-confidence lower-bound construction",
+      "covered_claim": "Finite-horizon bounded-return policies can be evaluated from labeled behavior trajectories using importance weights and conservative confidence bounds.",
+      "assumption_limit": "A fixed target, correct behavior likelihoods, support, stationary environment, and independence conditions matter. Clipping nonnegative weighted returns yields conservative lower bounds; self-normalized estimators are not generally unbiased."
+    },
+    {
+      "title": "High Confidence Policy Improvement",
+      "authors_year": "Thomas, Theocharous and Ghavamzadeh, ICML 2015",
+      "url": "https://proceedings.mlr.press/v37/thomas15.pdf",
+      "read": "Sections 2 and 4, Algorithm 4, section 5 DAEDALUS",
+      "covered_claim": "Candidate selection from training data followed by an independent safety test and incremental policy improvement is established.",
+      "assumption_limit": "The concentration-based method is distinct from approximate paired-t/bootstrap variants. Per-iteration safety is not automatically a familywise guarantee over all updates. Reusing test data to choose a candidate requires extra control."
+    },
+    {
+      "title": "Off-Policy Confidence Sequences",
+      "authors_year": "Karampatziakis, Mineiro and Ramdas, ICML 2021",
+      "url": "https://proceedings.mlr.press/v139/karampatziakis21a/karampatziakis21a.pdf",
+      "read": "Theorem 1, importance-weight control variates and doubly robust extension",
+      "covered_claim": "Anytime off-policy evaluation with martingale confidence sequences, control variates and gated deployment is established.",
+      "assumption_limit": "Contextual-bandit data, bounded rewards, valid logging probabilities and target support are required. Main constructions use a weight bound; variants relax it. Optional stopping for a fixed target does not imply arbitrary retrospective policy-selection validity."
+    },
+    {
+      "title": "Anytime-valid off-policy inference for contextual bandits",
+      "authors_year": "Waudby-Smith, Wu, Ramdas, Karampatziakis and Mineiro, arXiv version 3, 2024",
+      "url": "https://arxiv.org/pdf/2210.10768",
+      "read": "Algorithm 1, mean confidence sequences, section 3.1 pp.17-18 policy differences",
+      "covered_claim": "Section 3.1 directly constructs confidence sequences for the difference between two policies on shared logged data, with extensions to doubly robust and time-varying value differences.",
+      "assumption_limit": "Logging may adapt predictably; bounded rewards, support, correct propensities and the stated conditional-value assumptions remain. The main fixed-target results do not make a final policy selected from those same observations automatically valid. A varying conditional-value average is different from retrospective evaluation of one selected final target."
+    },
+    {
+      "title": "Delta-OPE: Off-Policy Estimation with Pairs of Policies",
+      "authors_year": "Jeunen and Ustimenko, RecSys 2024 short paper",
+      "url": "https://arxiv.org/pdf/2405.10024",
+      "read": "Equations 16-21, direct IPS contrast and optimal additive control variate",
+      "covered_claim": "The direct contrast ((pi_new-pi_old)/pi_log)*(R-beta) and its variance-optimal fixed additive baseline are established.",
+      "assumption_limit": "Correct logging probabilities and overlap are needed. Fixed beta gives an unbiased contrast; estimating beta on the same sample requires its own finite-sample argument. The paper's variance result alone is not an anytime adaptive-target safety theorem."
+    },
+    {
+      "title": "Empirical Bernstein Bounds and Sample Variance Penalization",
+      "authors_year": "Maurer and Pontil, COLT 2009",
+      "url": "https://www.cs.mcgill.ca/~colt2009/papers/012.pdf",
+      "read": "Theorem 4, finite-family and function-class extensions",
+      "covered_claim": "Applying an empirical-Bernstein interval to bounded paired policy differences is standard. Time or finite-policy union bounds are standard extensions.",
+      "assumption_limit": "The diagnostic implemented here uses iid bounded differences and a fixed sample size. Its two-sided radius is sqrt(2*s2*log(4/delta)/n)+7*span*log(4/delta)/(3*(n-1)); the table is not claimed simultaneous."
+    },
+    {
+      "title": "Anytime-valid Optimal Policy Identification",
+      "authors_year": "Molitor, June 2026 preprint",
+      "url": "https://arxiv.org/pdf/2606.17515",
+      "read": "Theorems 1 and 2, simultaneous policy confidence sequences and elimination",
+      "covered_claim": "A fixed finite candidate policy set can be evaluated jointly and eliminated sequentially, preserving optimal policies uniformly in time. This directly overlaps a predeclared step-grid plus anytime elimination.",
+      "assumption_limit": "Bounded rewards, support, predictable logging, stable policy values and a fixed policy class are required. The unique-best stopping-rate result additionally requires linear growth of the relevant variance process; strict overlap is sufficient. This is a preprint, not asserted accepted at a venue."
+    }
+  ],
+  "distinct_data_access": {
+    "independent_on_policy": "Two independent trajectories per old/new comparison. Both policies are fixed conditional on proposal/gating information before these evaluation trajectories.",
+    "common_random_numbers": "Simulator exposes replayable exogenous noise under both policies. Pair observations are independent across scenarios, but policy returns within a pair are correlated. Variance and confidence bounds must account for this correlation.",
+    "logged_importance_contrast": "One labeled behavior trajectory can contribute to both policy estimates if behavior probabilities and support are valid. Long-horizon ratios can be very poor despite the favorable one-step example.",
+    "adaptive_target_reuse": "A fixed-target anytime guarantee does not cover arbitrary policies selected using the same historical evaluation data. Fresh conditional holdouts, policy-uniform complexity bounds, a predeclared finite class, or another explicitly justified adaptive-inference mechanism are needed."
+  },
+  "minimum_strong_baselines_if_reopened": [
+    "Independent current/candidate direct finite-risk comparison, counting both trajectory costs.",
+    "Common-random-number paired differences with empirical-Bernstein or betting confidence sequences and the actual bounded pair range.",
+    "Trajectory/per-decision importance-weighted policy differences, including a valid fixed, independent or predictable control variate and doubly robust comparison when available.",
+    "Joint confidence sequences and elimination for any predeclared finite step grid; include proposal and original logging costs rather than treating reusable data as free."
+  ],
+  "local_probe": {
+    "protocol": "protocol.json",
+    "source": "coupling_kill_probe.py",
+    "results": "coupling_kill_results.json",
+    "actual_one_step_trajectories": 3000000,
+    "checks": 18,
+    "analytic_result": "For an explicitly specified bounded one-step family, independent comparison variance is O(1), same-noise CRN variance is O(epsilon), and existing Delta-IPS with a fixed baseline has O(epsilon^2) variance. This is construction-specific, not a dominance theorem.",
+    "negative_coupling_control": "Native shared-uniform CRN doubles variance analytically; observed ratio 1.999341731178436.",
+    "adaptive_target_counterexample": "Selecting the largest mean among 64 null policies evaluated with 256 Bernoulli observations each gives false acceptance 0.2030815087021114 when a pointwise delta=.05 Hoeffding interval is misapplied after selection.",
+    "tail_exchange_counterexample": "The same exact four taskwise increments (.03,.03,-.09,0) yield bottom-two gain -.025 or +.03 in two baseline-mean worlds. Paired increments alone do not determine a robust gain if the worst-task set changes. Full paired returns contain additional baseline information; this is not an impossibility result for that richer observation."
+  },
+  "remaining_question_and_gate": {
+    "specific_possible_question": "Instance-dependent cost of certifying a finite-pool robust policy difference under coupled feedback when current and candidate worst-task sets can change.",
+    "not_yet_established": "No new tractable allocation oracle, lower bound, or algorithmic rate separation beyond generic finite-family comparison has been established. The tail-exchange example is only an elementary obstruction.",
+    "three_month_judgment": "Do not commit to this branch now. Reopen only with a precise complexity separation that survives direct Delta-IPS/DR, strong paired confidence sequences and joint finite-policy baselines; a variance reduction or another confidence union is insufficient."
+  },
+  "integrity": "Only files in this new coupled_eval folder were created. The probe imports no earlier project source and performs no training or GPU work. Protocol and executed-source hashes are embedded in its results."
+}

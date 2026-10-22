@@ -1,0 +1,42 @@
+{
+  "created_utc": "2026-10-04T14:26:04Z",
+  "status_at_creation": "frozen_before_supplementary_outcomes",
+  "role": "Posthoc mechanism diagnostic after initial full-history versus deterministic fixed-schedule differences were observed; not a revision of the primary experiment or a preregistered primary hypothesis",
+  "motivation": "Separate adaptive query timing from private randomization over fixed query schedules and schedule-conditioned control",
+  "source_main_run": "run_02",
+  "source_immutable_snapshot": "h3_reference",
+  "run_precondition": "Source status is completed or completed_with_censoring, including an immutable completed H3 subset snapshot; all eight selected H3 cases must be completed and source result/status artifacts stable",
+  "pre_execution_amendments": [
+    "Before any supplementary outcomes: allow completed_with_censoring because the primary H4 scaling run hit its predeclared resource limit. This does not change the eight completed H3 cases, mixture policy class, or numerical checks.",
+    "Before any supplementary outcomes: use the immutable completed h3_reference snapshot of run_02 while guarded H4 continuations execute separately. Supplementary wall times are collected under concurrent workload and are not a controlled runtime benchmark."
+  ],
+  "cases": {
+    "horizon": 3,
+    "process_p": [0.1, 0.25],
+    "tasks": ["uniform", "delayed"],
+    "attack_budget": 1,
+    "query_budgets": [1, 2],
+    "count": 8
+  },
+  "policy_class": "At episode start, defender privately samples one fixed subset of B query times and knows that complete schedule. It then controls optimally conditional on that schedule and its observable history. Attacker knows the mixture strategy but not the realized schedule; only subsequent public actions can reveal information about it.",
+  "formulation": {
+    "variables": "One nonnegative weighted realization block x_s for each B-subset s and nonnegative lambda_s with sum_s lambda_s=1",
+    "constraints": "E x_s=e*lambda_s; fixed-schedule query equalities G_s x_s=0; no control restrictions beyond original information and legal actions",
+    "payoff": "sum_s x_s^T A y against one shared original attacker realization y with F y=f",
+    "aggregate": "x=sum_s x_s is feasible in the original defender realization polytope by perfect recall and represents the same distribution over original histories",
+    "solver": "Sparse expanded realization-polytope primal and mathematical dual using game.solve_game; the augmented rows are linear constraints, not an assertion that arbitrary row metadata is a new sequence-form tree"
+  },
+  "checks": [
+    "Every weighted block satisfies E x_s=e*lambda_s and its deterministic query schedule",
+    "Mixture weights are nonnegative and sum to one",
+    "Aggregate satisfies the original defender flow",
+    "Independent fixed-policy attacker best-response LP on the aggregate equals the expanded minimax value",
+    "Full-history optimum <= optimal private mixture <= best deterministic fixed schedule within 1e-7",
+    "Independent primal and dual residuals use the existing declared 1e-7 tolerance",
+    "H1 engineering analytic values before supplementary execution",
+    "Frozen source hashes before and after run; no original artifacts modified"
+  ],
+  "outputs": "Per-case JSON plus compressed NPZ containing all weighted blocks, mixture weights, aggregate defender realization, shared attacker realization and primal/dual potentials; protocol, source and artifact manifests",
+  "interpretation": "Closing a deterministic-schedule gap identifies a private-randomization/control-class confound in that comparison. A remaining gap concerns this finite policy class only; neither outcome proves novelty, RL necessity, general adaptive-query benefit, or scalability.",
+  "timing": "Log supplementary construction/LP/check times separately under concurrent guarded H4 workload; these are not controlled runtime comparisons. No training or GPU use; no mixed comparison with primary timings."
+}

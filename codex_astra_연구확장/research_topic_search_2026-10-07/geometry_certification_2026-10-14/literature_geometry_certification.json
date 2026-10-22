@@ -1,0 +1,88 @@
+{
+  "audit_date": "2026-10-14",
+  "audit_role": "Primary-source scope review; no experimental or theorem-validity claim",
+  "question": "Within a publicly specified fixed-critical transition class, can class-constrained model confidence give useful finite-sample safety and full-regret guarantees against the SAME eta-safe optimum, using a safety transfer error of order sqrt(eta)*model_error + model_error^2?",
+  "sources": [
+    {
+      "id": "hutchinson_turan_alizadeh_2023",
+      "title": "The Impact of the Geometric Properties of the Constraint Set in Safe Optimization with Bandit Feedback",
+      "status": "L4DC 2023, PMLR 211:497-508",
+      "urls": ["https://proceedings.mlr.press/v211/hutchinson23a.html", "https://proceedings.mlr.press/v211/hutchinson23a/hutchinson23a.pdf"],
+      "read_scope": "Original PDF problem setup, Assumptions 1-4, Definitions 2-4, Proposition 5, Theorem 12 and Corollary 13",
+      "model_and_result": "Unknown linear response map with noisy bandit observations, known response constraints and Lipschitz reward. The safe set is intersected over a confidence set of maps. Definition 4 measures how much the feasible set shrinks under erosion; Theorem 12 uses this sharpness in cumulative regret. The response safety set and the initial robust safe action set have nonempty interior assumptions.",
+      "direct_overlap": "Geometry-dependent performance cost of robust confidence-set tightening is established. A generic assertion that better constraint geometry improves safe optimization is not new.",
+      "noncoverage_not_novelty_proof": "The read result does not directly give a shrinking critical ray, a nonlinear transition-dependent occupancy/reward normalization, or final-policy PAC regret relative to the same eta-safe comparator. This is a scope distinction, not an exhaustive novelty proof."
+    },
+    {
+      "id": "usmanova_krause_kamgarpour_2019",
+      "title": "Safe Convex Learning under Uncertain Constraints",
+      "status": "AISTATS 2019, PMLR 89:2106-2114",
+      "urls": ["https://proceedings.mlr.press/v89/usmanova19a.html", "https://proceedings.mlr.press/v89/usmanova19a/usmanova19a.pdf"],
+      "read_scope": "Original PDF formulation, confidence-set construction, Theorems 1-2 and Section 6",
+      "model_and_result": "Convex smooth minimization over an unknown compact polytope with noisy zero-order linear-constraint observations and an initially safe point. Confidence sets for the linear constraints define robust inner feasible sets. Theorems establish high-probability feasibility and optimization convergence; constants depend on safety and geometric conditioning.",
+      "direct_overlap": "Estimating constraints, choosing a data-dependent safety margin, and optimizing inside a model confidence set are established tools. Finite-sample safety plus near-optimality is also not a new general aim.",
+      "noncoverage_not_novelty_proof": "Fixed linear constraints and objective differ from our jointly transition-dependent nonlinear utility and moving full-regret comparator. Their generic safe optimization machinery alone does not establish our proposed mixed transfer term."
+    },
+    {
+      "id": "liu_yang_vaswani_2025",
+      "title": "Sample Complexity Bounds for Linear Constrained MDPs with a Generative Model",
+      "status": "arXiv:2507.02089, first submitted 2025-07-02; audited v2 dated 2025-10-27; conference publication not verified here",
+      "urls": ["https://arxiv.org/abs/2507.02089", "https://arxiv.org/html/2507.02089v2"],
+      "read_scope": "Problem formulation, Assumptions 2-3, Theorem 4, strict/relaxed feasibility distinction",
+      "model_and_result": "Discounted linear/tabular CMDPs with a generative model and fixed reward/constraint functions. The generic theorem uses MDP-solver and policy-evaluation errors, including evaluation of data-dependent policies. With f the larger oracle error, tightening the threshold by 4f yields strict feasibility and reward error 16f/[zeta*(1-gamma)] when f<=zeta/6; zeta is the positive Slater constant.",
+      "direct_overlap": "Statistical constraint tightening and the resulting safety-margin/optimality tradeoff are standard in CMDP learning. Positive-Slater conditioning can amplify policy-performance loss.",
+      "noncoverage_not_novelty_proof": "This theorem does not directly treat zero-Slater critical geometry or a reward ambiguity set whose normalization and reference occupancy vary with the unknown transition model. The rate cannot be substituted without proving that mapping."
+    },
+    {
+      "id": "liu_sun_zheng_2026",
+      "title": "Robust Optimization for Mitigating Reward Hacking with Correlated Proxies",
+      "status": "ICLR 2026; arXiv:2604.12086 first submitted 2026-04-13",
+      "urls": ["https://arxiv.org/abs/2604.12086", "https://arxiv.org/html/2604.12086", "https://www.cs.tulane.edu/~zzheng3/publication/reward_hacking_iclr26.pdf"],
+      "read_scope": "Theorem 1 and Appendix E.9 exact robust utility; Appendices G and I",
+      "model_and_result": "For normalized correlated proxy rewards and absolute continuity of policy occupancy relative to reference occupancy, Theorem 1 provides the exact robust improvement functional. Appendix I defines correlation-interval robust-value regret: the comparator independently maximizes the robust utility at each correlation. Occupancy estimation is discussed; statistical inference of correlation there uses true-reward labels.",
+      "direct_overlap": "The correlated reward ambiguity model, exact utility formula and interval robust-value-regret objective are prior work and must be credited. They are not new definitions of our project.",
+      "noncoverage_not_novelty_proof": "The inspected sections do not provide the proposed fixed-critical transition-class learning theorem, deployed-policy mixed safety transfer, or finite model-confidence certificate relative to the same eta-safe optimum."
+    }
+  ],
+  "access_limited_lead": {
+    "title": "On the Asymptotics of Constrained M-Estimation",
+    "author_year": "Charles J. Geyer, 1994",
+    "doi": "10.1214/aos/1176325768",
+    "primary_metadata_url": "https://experts.umn.edu/en/publications/on-the-asymptotics-of-constrained-m-estimation/",
+    "publisher_url": "https://projecteuclid.org/journals/annals-of-statistics/volume-22/issue-4/On-the-Asymptotics-of-Constrained-M-Estimation/10.1214/aos/1176325768.full",
+    "limit": "Metadata verified; publisher full text was not readable through the available browser. No specific theorem from this paper is asserted or used as exact-coverage evidence."
+  },
+  "scope_verdict": {
+    "status": "A concrete theorem target remains worth checking; publication novelty and a useful finite-sample bound are not yet established.",
+    "already_standard": [
+      "Intersecting a valid model confidence region with a known structural model class.",
+      "Second-order Taylor control when first-order motion is constrained or vanishes.",
+      "Robust optimization over the resulting confidence region.",
+      "Comparing a tightened feasible set with the original feasible set through geometric sensitivity."
+    ],
+    "specific_remaining_target": "Prove, for the stated transition class and actual deployed stationary policies, the sqrt(eta)*e + e^2 safety transfer and a quantitative same-eta full-regret guarantee that includes model-dependent reference occupancy, reward normalization, comparator movement, and safety-budget tightening. The combined theorem should give a nonvacuous finite-sample certificate in the chosen regime, not merely an asymptotic rate or a Gaussian interval.",
+    "mathematical_rationale_is_inference": "At criticality, an eta-safe occupancy with a nondegenerate positive component along the safe ray can have an orthogonal component of order sqrt(eta). A structure-preserving model error can then plausibly interact with that component at order sqrt(eta)*e, with an additional quadratic term. This heuristic is not a proof for the policy deployment map or for near-optimal regret.",
+    "do_not_infer": [
+      "The safety transfer formula alone does not establish a joint minimax eta-epsilon sample rate.",
+      "A confidence interval for a one-dimensional orientation parameter is not a theorem for arbitrary unknown transition matrices.",
+      "A bound against a reduced-budget eta-prime optimum is not a bound against the requested eta-safe optimum.",
+      "A safe nominal occupancy does not guarantee that its induced policy has the same occupancy in the true model.",
+      "No exact earlier coverage found in these four sources is not proof of novelty."
+    ]
+  },
+  "proof_and_validation_gates": [
+    "State exactly which parts of the model class are public: critical value, proxy, reference policy, initial distribution, discount, parameter range and any state/reference-density floors.",
+    "Construct a finite-sample confidence set with valid simultaneous coverage for the actual sampling protocol; intersect with the public class without using true model quantities.",
+    "Prove transfer for actual deployed policies, including any change in q(P), normalized proxy and flow constraints.",
+    "State sufficient conditioning for the mixed term uniformly over the candidate policy set; treat the exact reference or vanishing-gain cases separately if needed.",
+    "Quantify the regret price of reserving safety slack. Include the moving endpoint comparators and compare with the SAME true eta-safe full-policy optimum.",
+    "Keep continuum-model certification separate from a finite evaluation grid. Optimization error, bank restriction and numerical enclosure errors must be explicit.",
+    "Compare at matched data cost with direct class-constrained robust confidence-set optimization, not only with an unnecessarily loose global-Hessian or fixed-half-budget baseline."
+  ],
+  "decision_rule": {
+    "continue_if": "A proved structured transfer plus same-eta performance bound yields a valid nonreference certificate in the frozen finite-data regime, or establishes a sharp and clearly scoped improvement over max-ray restriction.",
+    "do_not_promote_if": "The result only reimplements robust confidence-set tightening, only certifies safety, leaves an uncontrolled O(sqrt(eta)) comparator gap, or works only through a post-hoc finite grid without covering the model continuum.",
+    "publication_scope": "Even a successful finite-family certificate is a coherent result to extend and review, not automatic evidence of a complete top-conference contribution. Generalization and closest-prior coverage still require a later focused review."
+  },
+  "artifacts_modified": "Only this new JSON; no previous-stage files, proofs, source code or data changed."
+}

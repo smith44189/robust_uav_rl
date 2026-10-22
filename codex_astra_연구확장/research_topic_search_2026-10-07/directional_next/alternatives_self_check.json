@@ -1,0 +1,98 @@
+{
+  "status": "passed",
+  "checks": 908,
+  "max_analytic_or_invariance_error": 4.440892098500626e-15,
+  "max_kkt_residual": 4.4408920985006214e-15,
+  "random_correlated_full_covariance_cases": 24,
+  "examples": [
+    {
+      "kind": "analytic_uncorrelated",
+      "distance": 0.7500000000000004,
+      "expected": 0.75
+    },
+    {
+      "kind": "analytic_uncorrelated",
+      "distance": 1.9999999999999956,
+      "expected": 2.0
+    },
+    {
+      "kind": "analytic_uncorrelated",
+      "distance": 0.0,
+      "expected": 0.0
+    },
+    {
+      "kind": "analytic_uncorrelated",
+      "distance": 0.4999999999999999,
+      "expected": 0.5
+    },
+    {
+      "kind": "analytic_uncorrelated",
+      "distance": 0.06746031746031748,
+      "expected": 0.06746031746031746
+    },
+    {
+      "kind": "correlated_gradient_only",
+      "rho": -0.9,
+      "alternative": [
+        [
+          0.9,
+          0.0
+        ],
+        [
+          10.0,
+          -0.3
+        ]
+      ],
+      "distance": 0.25
+    },
+    {
+      "kind": "correlated_gradient_only",
+      "rho": -0.3,
+      "alternative": [
+        [
+          0.2999999999999999,
+          3.3306690738754696e-16
+        ],
+        [
+          10.0,
+          -0.3
+        ]
+      ],
+      "distance": 0.24999999999999983
+    },
+    {
+      "kind": "correlated_gradient_only",
+      "rho": 0.3,
+      "alternative": [
+        [
+          -0.2999999999999999,
+          3.3306690738754696e-16
+        ],
+        [
+          10.0,
+          -0.3
+        ]
+      ],
+      "distance": 0.24999999999999983
+    },
+    {
+      "kind": "correlated_gradient_only",
+      "rho": 0.9,
+      "alternative": [
+        [
+          -0.9,
+          0.0
+        ],
+        [
+          10.0,
+          -0.3
+        ]
+      ],
+      "distance": 0.25
+    }
+  ],
+  "elapsed_seconds": 0.18876560000353493,
+  "source_sha256": "3b240870ced57a38d149f93172b4f4a09a96fea581e6ed43c3a034e6a96bfc01",
+  "covariance_contract": "Strictly positive definite 2x2 per task, independent tasks. No pseudoinverse or added jitter.",
+  "scope": "Engineering projection/invariance checks only. No new allocation, stopping rule, MDP inference guarantee, or novelty claim."
+}

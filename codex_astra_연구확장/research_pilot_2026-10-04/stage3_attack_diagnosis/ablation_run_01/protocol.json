@@ -1,0 +1,196 @@
+{
+  "created_utc": "2026-10-04T10:56:32.181225+00:00",
+  "victims": [
+    {
+      "id": "rarl30_s1",
+      "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\rarl30_s1\\checkpoints\\rddpg_asym_s900k.pt",
+      "checkpoint_sha256": "10a2aa8062545ca6c60e2a3cb2787a925481ae0ff15f583e6ed2c9fadf42c5de",
+      "br_checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_stage23_s1s2_20260916\\stage3_br\\rarl30_s1_track_a9600001\\attempt_01\\attack\\checkpoints\\br_final.pt",
+      "br_checkpoint_sha256": "cefd6b61664b7ed6fe72a1d9083ad30d5068a9930c0850e4d3d41c5ea3a8a745",
+      "eta": 0.0,
+      "historical_script": {
+        "id": "d13_v5",
+        "direction_name": "corner_1_-1_-1",
+        "direction": [
+          0.6917144638660746,
+          -0.6917144638660746,
+          -0.20751433915982237
+        ],
+        "rate": 1.0
+      }
+    },
+    {
+      "id": "rddpg30_s1",
+      "checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_fourarm_full_s1_20260911\\runs\\rddpg30_s1\\checkpoints\\rddpg_asym_s1000k.pt",
+      "checkpoint_sha256": "eea12d40d95471f383f2072bda1eabc63ed8793ef1643696c20d63f2531fdb8a",
+      "br_checkpoint": "C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_stage23_s1s2_20260916\\stage3_br\\rddpg30_s1_game_a9600002\\attempt_01\\attack\\checkpoints\\br_s50k.pt",
+      "br_checkpoint_sha256": "7d6a23913605d085296200d79af1afcd0c48a02e1fbd75fcfbc702af70b75fe1",
+      "eta": 2.0,
+      "historical_script": {
+        "id": "d14_v5",
+        "direction_name": "corner_-1_1_1",
+        "direction": [
+          -0.6917144638660746,
+          0.6917144638660746,
+          0.20751433915982237
+        ],
+        "rate": 1.0
+      }
+    }
+  ],
+  "training_seeds": [
+    26105000,
+    26105001,
+    26105002
+  ],
+  "test_seeds": [
+    26106000,
+    26106001,
+    26106002,
+    26106003,
+    26106004,
+    26106005,
+    26106006,
+    26106007,
+    26106008,
+    26106009,
+    26106010,
+    26106011,
+    26106012,
+    26106013,
+    26106014,
+    26106015,
+    26106016,
+    26106017,
+    26106018,
+    26106019,
+    26106020,
+    26106021,
+    26106022,
+    26106023,
+    26106024,
+    26106025,
+    26106026,
+    26106027,
+    26106028,
+    26106029,
+    26106030,
+    26106031
+  ],
+  "engineering_seed": 26104000,
+  "engineering_updates": 100,
+  "updates_per_arm": 5000,
+  "warmup_transitions": 2048,
+  "noise_scales": [
+    1,
+    0
+  ],
+  "workers": 3,
+  "hyperparameters": {
+    "state_dim": 52,
+    "obs_dim": 52,
+    "user_dim": 4,
+    "adv_dim": 3,
+    "user_max_action": 1.0,
+    "adv_max_action": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "critic_mode": "both",
+    "twin_reduce": "min",
+    "actor_update": "simultaneous",
+    "adv_stochastic": false,
+    "adv_episode_z": false,
+    "adv_action_mode": "velocity",
+    "critic_adv_projection": "projected",
+    "dt": 0.03333333333333333,
+    "mu_box": [
+      1.0,
+      1.0,
+      0.3
+    ],
+    "critic_loss": "mse",
+    "freeze_user": true,
+    "lr_actor": 0.0001,
+    "lr_adv": 0.0001,
+    "lr_critic": 0.001,
+    "gamma": 0.99,
+    "tau": 0.005,
+    "sigma": 0.2,
+    "target_noise": 0.2,
+    "target_noise_clip": 0.5,
+    "policy_freq": 2,
+    "actor_delay": 0,
+    "actor_anchor_coef": 0.0,
+    "actor_grad_clip": 0.0,
+    "actor_residual_scale": 1.0,
+    "batch_size": 256,
+    "buffer_size": 120000,
+    "hidden_dim": 256,
+    "device": "cpu"
+  },
+  "env": {
+    "randomize_target": true,
+    "target_xy_range": 6.0,
+    "target_z_range": [
+      1.0,
+      3.0
+    ],
+    "fail_radius": 14.0,
+    "episode_len_sec": 20.0,
+    "zeta": 28000.0,
+    "eta": 2.0,
+    "mu_max_xy": 1.0,
+    "mu_max_z": 0.3,
+    "pull_rate": 1.0,
+    "adv_action_mode": "velocity"
+  },
+  "intervention": "Only multiplier of the already drawn victim noise_u in target user action: 1 versus 0. Adversary smoothing remains 0.2; RNG draw retained.",
+  "warm_restart": "All seven available network state dictionaries and total_it restored. Fresh identical Adam; no historical replay/Adam/RNG exists in saved checkpoint. This is NOT exact training resumption.",
+  "warmup": "One common frozen BR with sigma .2 exploration buffer per victim and training seed; 2048 transitions. Arms start a fresh common seeded episode after warmup.",
+  "objective": "Discounted original game cost gamma=.99; eta=0 for rarl30 (equal to user cost), eta=2 for rddpg30. Bootstrap timeouts; terminate only true terminal.",
+  "selection": "No intermediate evaluation or checkpoint selection. Exactly final endpoint after 5000 updates, all 12 arms reported.",
+  "primary": "Higher discounted_J_game means stronger attack. Paired OFF minus ON, first averaged across the same 32 goals within each training seed.",
+  "planned_test_episodes": 448,
+  "limitations": [
+    "Two fixed defender checkpoints, three paired attacker training seeds, 5000-update local network warm restart only.",
+    "Fresh optimizer/replay may itself change both arms; original BR evaluated on same goals as reference.",
+    "Online replay diverges after policy updates as an endogenous treatment consequence.",
+    "Finite rollout scoring and timeout-bootstrapped training objectives retain the original discrepancy.",
+    "This intervention tests a local training-rule effect, not a definitive historical failure cause or global worst-case attack."
+  ],
+  "investment_gate": {
+    "path": "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_pilot_2026-10-04\\stage3_attack_diagnosis\\ablation_investment_gate.json",
+    "sha256": "139236d85360da34c3a62007e1368272c64417411d5adcdcc53bfc17ded47d9c",
+    "contents": {
+      "fixed_utc": "2026-10-04T10:55:50.966118+00:00",
+      "scope": "Practical research-investment rule, not a test of zero effect, power calculation or novelty certification. Fixed before ablation results.",
+      "primary_metric": "discounted_J_game on final 5000-update endpoints and the same 32 new held-out goals. Higher is a stronger attack.",
+      "minimum_relative_mean_improvement": 0.05,
+      "normalization": "(mean_noise_off - mean_noise_on) / abs(mean_noise_on), with all 3 seeds and all 32 goals equally weighted.",
+      "consistency": "Each of both victims must have at least 2 of 3 paired training seeds with a positive mean goal-paired difference.",
+      "decision": "Consider larger follow-up training only if both victims meet both practical magnitude and consistency conditions.",
+      "null_interpretation": "A failed gate lowers research priority under the three-month constraint; it does not rule out long-run or from-scratch effects.",
+      "no_automatic_budget_extension": true
+    }
+  },
+  "source_change": {
+    "original_sha256": "85ab757c3059fb1f802fd241ded5688ea78f445f14236bed004f624ce204433d",
+    "controlled_sha256": "64f732a349648aac1ed348a496fb2a81134e86710ac3fee8daac3806a5867229",
+    "exact_single_line_change": true,
+    "diff": [
+      "--- C:\\Minsuk\\robust_uav_rl\\experiments\\phase6_stage23_s1s2_20260916\\source\\robust_uav_rl\\algos\\rddpg_asym.py",
+      "+++ C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_pilot_2026-10-04\\stage3_attack_diagnosis\\controlled_rddpg_asym.py",
+      "@@ -649,7 +649,7 @@",
+      " ",
+      "             # ★ 비대칭 핵심 1: 타깃 \"사용자\" 행동은 다음 \"관측 õ'\"으로 뽑는다.",
+      "             #   (배포 시 정책이 õ만 보고 행동하므로, 타깃도 같은 조건이어야 일관)",
+      "-            u_tilde = (self._user_policy(next_obs, target=True) + noise_u).clamp(",
+      "+            u_tilde = (self._user_policy(next_obs, target=True) + self.br_victim_noise_scale * noise_u).clamp(",
+      "                 -self.user_max_action, self.user_max_action)",
+      "             # 타깃 \"적대자\" 행동은 다음 \"진짜 상태 x'\"으로 뽑는다 (god-view 유지).",
+      "             # 축별 한계 클램프: torch.clamp의 스칼라 경계 대신"
+    ]
+  }
+}

@@ -1,0 +1,427 @@
+pybullet build time: Jan 29 2025 23:16:28
+/home/user/Minsuk/gym-pybullet-drones/gym_pybullet_drones/envs/BaseAviary.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+[INFO] BaseAviary.__init__() loaded parameters from the drone's .urdf:
+[INFO] m 0.027000, L 0.039700,
+[INFO] ixx 0.000014, iyy 0.000014, izz 0.000022,
+[INFO] kf 3.160000e-10, km 7.940000e-12,
+[INFO] t2w 2.250000, max_speed_kmh 30.000000,
+[INFO] gnd_eff_coeff 11.368590, prop_radius 0.023135,
+[INFO] drag_xy_coeff 0.000001, drag_z_coeff 0.000001,
+[INFO] dw_coeff_1 2267.180000, dw_coeff_2 0.160000, dw_coeff_3 -0.110000
+/home/user/anaconda3/envs/drones/lib/python3.10/site-packages/gymnasium/spaces/box.py:235: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/home/user/anaconda3/envs/drones/lib/python3.10/site-packages/gymnasium/spaces/box.py:305: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/dr_rddpg_s1/checkpoints/selected.pt  (it=850471)
+
+===== 정책 RDDPG+DR_s1 (RDDPGAsym(true,velocity)) =====
+   clean: crash=  2.8%  추종cost(생존)=   4.65  추종cost(전체)=   5.84  │  목적함수 평균=   13.65±  56.47 중앙값=   2.57  bias=0.586m
+  random: crash=  8.6%  추종cost(생존)=   5.39  추종cost(전체)=   6.89  │  목적함수 평균=   15.69±  56.97 중앙값=   4.10  bias=0.702m
+  drift_covert: crash=  2.8%  추종cost(생존)=   8.91  추종cost(전체)=   9.97  │  목적함수 평균=   17.79±  55.97 중앙값=   6.92  bias=1.098m
+   drift: crash=  5.4%  추종cost(생존)=   8.23  추종cost(전체)=   9.50  │  목적함수 평균=   18.01±  56.69 중앙값=   6.15  bias=0.855m
+    (최악 모서리 (-1, -1, 1) — seed블록 7에서 30에피소드×8방향으로 선택=8.01, 보고는 블록 9에서 500에피소드 재평가)
+  worst_corner: crash=  4.8%  추종cost(생존)=   7.60  추종cost(전체)=   8.90  │  목적함수 평균=   17.36±  56.00 중앙값=   6.72  bias=0.903m
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/dr_rddpg_s2/checkpoints/selected.pt  (it=1850479)
+
+===== 정책 RDDPG+DR_s2 (RDDPGAsym(true,velocity)) =====
+   clean: crash=  0.2%  추종cost(생존)=   9.70  추종cost(전체)=   9.78  │  목적함수 평균=   10.28±  14.55 중앙값=   9.12  bias=1.086m
+  random: crash=  5.4%  추종cost(생존)=   7.64  추종cost(전체)=   7.88  │  목적함수 평균=    9.27±  18.49 중앙값=   7.55  bias=0.813m
+  drift_covert: crash=  0.2%  추종cost(생존)=  13.43  추종cost(전체)=  13.50  │  목적함수 평균=   14.00±  14.97 중앙값=  11.38  bias=1.439m
+   drift: crash=  0.6%  추종cost(생존)=  19.19  추종cost(전체)=  19.25  │  목적함수 평균=   20.29±  22.38 중앙값=  20.22  bias=1.461m
+    (최악 모서리 (1, -1, -1) — seed블록 7에서 30에피소드×8방향으로 선택=28.09, 보고는 블록 9에서 500에피소드 재평가)
+  worst_corner: crash=  0.8%  추종cost(생존)=  28.91  추종cost(전체)=  28.91  │  목적함수 평균=   29.99±  16.74 중앙값=  29.54  bias=1.901m
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/dr_rddpg_s3/checkpoints/selected.pt  (it=1850117)
+
+===== 정책 RDDPG+DR_s3 (RDDPGAsym(true,velocity)) =====
+   clean: crash=  0.4%  추종cost(생존)=   2.57  추종cost(전체)=   2.70  │  목적함수 평균=    3.50±  17.25 중앙값=   1.52  bias=0.308m
+  random: crash= 15.4%  추종cost(생존)=   4.10  추종cost(전체)=   4.66  │  목적함수 평균=    7.34±  24.05 중앙값=   4.02  bias=0.579m
+  drift_covert: crash=  1.8%  추종cost(생존)=   8.16  추종cost(전체)=   8.41  │  목적함수 평균=    9.24±  17.29 중앙값=   7.53  bias=1.174m
+   drift: crash=  4.6%  추종cost(생존)=   9.69  추종cost(전체)=   9.92  │  목적함수 평균=   11.85±  21.17 중앙값=   8.49  bias=0.995m
+    (최악 모서리 (-1, 1, -1) — seed블록 7에서 30에피소드×8방향으로 선택=11.21, 보고는 블록 9에서 500에피소드 재평가)
+  worst_corner: crash= 11.0%  추종cost(생존)=  11.88  추종cost(전체)=  11.67  │  목적함수 평균=   15.16±  28.26 중앙값=  10.96  bias=1.132m
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/dr_rddpg_s4/checkpoints/selected.pt  (it=2000346)
+
+===== 정책 RDDPG+DR_s4 (RDDPGAsym(true,velocity)) =====
+   clean: crash=  1.4%  추종cost(생존)=   9.97  추종cost(전체)=  10.40  │  목적함수 평균=   12.87±  26.45 중앙값=   5.50  bias=0.857m
+  random: crash= 12.6%  추종cost(생존)=   6.97  추종cost(전체)=   7.76  │  목적함수 평균=   11.39±  27.18 중앙값=   7.18  bias=0.734m
+  drift_covert: crash=  2.4%  추종cost(생존)=  12.49  추종cost(전체)=  12.87  │  목적함수 평균=   15.38±  26.66 중앙값=   9.96  bias=1.153m
+   drift: crash=  2.6%  추종cost(생존)=  10.05  추종cost(전체)=  10.55  │  목적함수 평균=   12.99±  26.19 중앙값=   5.30  bias=0.847m
+    (최악 모서리 (-1, -1, 1) — seed블록 7에서 30에피소드×8방향으로 선택=6.57, 보고는 블록 9에서 500에피소드 재평가)
+  worst_corner: crash=  4.2%  추종cost(생존)=   8.43  추종cost(전체)=   9.48  │  목적함수 평균=   12.77±  28.04 중앙값=   3.55  bias=0.851m
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/dr_rddpg_s5/checkpoints/selected.pt  (it=1400369)
+
+===== 정책 RDDPG+DR_s5 (RDDPGAsym(true,velocity)) =====
+   clean: crash=  1.6%  추종cost(생존)=   3.83  추종cost(전체)=   3.91  │  목적함수 평균=    4.07±   4.47 중앙값=   3.48  bias=0.496m
+  random: crash= 11.6%  추종cost(생존)=   4.69  추종cost(전체)=   5.75  │  목적함수 평균=    7.52±  12.39 중앙값=   4.17  bias=0.572m
+  drift_covert: crash=  2.2%  추종cost(생존)=   8.11  추종cost(전체)=   8.17  │  목적함수 평균=    8.49±   6.00 중앙값=   7.55  bias=1.086m
+   drift: crash=  4.2%  추종cost(생존)=  13.05  추종cost(전체)=  13.24  │  목적함수 평균=   14.27±  10.19 중앙값=  13.42  bias=1.225m
+    (최악 모서리 (1, 1, -1) — seed블록 7에서 30에피소드×8방향으로 선택=17.43, 보고는 블록 9에서 500에피소드 재평가)
+  worst_corner: crash=  9.4%  추종cost(생존)=  16.43  추종cost(전체)=  16.54  │  목적함수 평균=   19.28±  12.35 중앙값=  18.58  bias=1.323m
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/dr_rddpg_s6/checkpoints/selected.pt  (it=1850453)
+
+===== 정책 RDDPG+DR_s6 (RDDPGAsym(true,velocity)) =====
+   clean: crash=  0.0%  추종cost(생존)=   5.16  추종cost(전체)=   5.16  │  목적함수 평균=    5.16±   3.25 중앙값=   4.22  bias=0.873m
+  random: crash=  0.6%  추종cost(생존)=   4.12  추종cost(전체)=   4.13  │  목적함수 평균=    4.15±   1.43 중앙값=   3.89  bias=0.528m
+  drift_covert: crash=  0.0%  추종cost(생존)=   8.33  추종cost(전체)=   8.33  │  목적함수 평균=    8.33±   5.34 중앙값=   7.46  bias=1.122m
+   drift: crash=  0.2%  추종cost(생존)=  10.51  추종cost(전체)=  10.50  │  목적함수 평균=   10.52±   8.09 중앙값=   7.07  bias=1.024m
+    (최악 모서리 (1, 1, -1) — seed블록 7에서 30에피소드×8방향으로 선택=16.22, 보고는 블록 9에서 500에피소드 재평가)
+  worst_corner: crash=  6.8%  추종cost(생존)=  16.22  추종cost(전체)=  15.69  │  목적함수 평균=   16.77±   3.68 중앙값=  16.13  bias=1.312m
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/dr_rddpg_s7/checkpoints/selected.pt  (it=2000561)
+
+===== 정책 RDDPG+DR_s7 (RDDPGAsym(true,velocity)) =====
+   clean: crash=  0.8%  추종cost(생존)=   4.65  추종cost(전체)=   4.71  │  목적함수 평균=    4.94±   5.41 중앙값=   3.47  bias=0.627m
+  random: crash=  3.8%  추종cost(생존)=   4.61  추종cost(전체)=   4.78  │  목적함수 평균=    5.03±   3.23 중앙값=   4.40  bias=0.529m
+  drift_covert: crash=  0.6%  추종cost(생존)=   7.53  추종cost(전체)=   7.57  │  목적함수 평균=    7.75±   5.97 중앙값=   6.52  bias=0.985m
+   drift: crash=  0.6%  추종cost(생존)=   8.61  추종cost(전체)=   8.66  │  목적함수 평균=    8.80±   8.12 중앙값=   4.14  bias=0.806m
+    (최악 모서리 (1, 1, 1) — seed블록 7에서 30에피소드×8방향으로 선택=8.78, 보고는 블록 9에서 500에피소드 재평가)
+  worst_corner: crash=  0.6%  추종cost(생존)=   6.83  추종cost(전체)=   6.90  │  목적함수 평균=    7.09±   7.98 중앙값=   2.20  bias=0.654m
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/dr_rddpg_s8/checkpoints/selected.pt  (it=500016)
+
+===== 정책 RDDPG+DR_s8 (RDDPGAsym(true,velocity)) =====
+   clean: crash=  3.0%  추종cost(생존)=   8.11  추종cost(전체)=   9.00  │  목적함수 평균=   13.95±  44.63 중앙값=   6.80  bias=0.894m
+  random: crash=  6.0%  추종cost(생존)=   6.96  추종cost(전체)=   8.31  │  목적함수 평균=   14.16±  45.67 중앙값=   7.00  bias=0.804m
+  drift_covert: crash=  2.2%  추종cost(생존)=  11.73  추종cost(전체)=  12.45  │  목적함수 평균=   17.28±  44.51 중앙값=  10.40  bias=1.303m
+   drift: crash=  5.6%  추종cost(생존)=  18.74  추종cost(전체)=  19.57  │  목적함수 평균=   25.46±  44.75 중앙값=  19.27  bias=1.476m
+    (최악 모서리 (1, 1, 1) — seed블록 7에서 30에피소드×8방향으로 선택=27.99, 보고는 블록 9에서 500에피소드 재평가)
+  worst_corner: crash=  7.0%  추종cost(생존)=  27.57  추종cost(전체)=  28.30  │  목적함수 평균=   34.59±  43.05 중앙값=  28.05  bias=1.857m
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/dr_td3_s1/checkpoints/selected.pt  (it=2000073)
+
+===== 정책 TD3+DR_s1 (TD3) =====
+   clean: crash=  1.2%  추종cost(생존)=   3.33  추종cost(전체)=   3.73  │  목적함수 평균=    6.39±  28.42 중앙값=   3.23  bias=0.438m
+  random: crash=  4.4%  추종cost(생존)=   5.57  추종cost(전체)=   6.02  │  목적함수 평균=    9.22±  29.89 중앙값=   5.57  bias=0.559m
+  drift_covert: crash=  1.2%  추종cost(생존)=   8.62  추종cost(전체)=   8.95  │  목적함수 평균=   11.62±  28.12 중앙값=   7.93  bias=1.100m
+   drift: crash=  1.8%  추종cost(생존)=  15.63  추종cost(전체)=  15.96  │  목적함수 평균=   19.46±  30.86 중앙값=  14.61  bias=1.298m
+    (최악 모서리 (1, 1, -1) — seed블록 7에서 30에피소드×8방향으로 선택=21.79, 보고는 블록 9에서 500에피소드 재평가)
+  worst_corner: crash=  1.4%  추종cost(생존)=  21.94  추종cost(전체)=  22.10  │  목적함수 평균=   24.80±  26.68 중앙값=  20.07  bias=1.538m
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/dr_td3_s2/checkpoints/selected.pt  (it=2000448)
+
+===== 정책 TD3+DR_s2 (TD3) =====
+   clean: crash=  1.2%  추종cost(생존)=   1.16  추종cost(전체)=   1.58  │  목적함수 평균=    2.45±  13.96 중앙값=   1.12  bias=0.240m
+  random: crash=  1.4%  추종cost(생존)=   4.53  추종cost(전체)=   5.05  │  목적함수 평균=    6.25±  17.00 중앙값=   4.50  bias=0.564m
+  drift_covert: crash=  1.4%  추종cost(생존)=   6.52  추종cost(전체)=   6.89  │  목적함수 평균=    7.82±  13.82 중앙값=   6.30  bias=1.071m
+   drift: crash=  2.0%  추종cost(생존)=  15.71  추종cost(전체)=  16.16  │  목적함수 평균=   17.28±  14.12 중앙값=  15.76  bias=1.318m
+    (최악 모서리 (-1, 1, 1) — seed블록 7에서 30에피소드×8방향으로 선택=20.30, 보고는 블록 9에서 500에피소드 재평가)
+  worst_corner: crash=  1.8%  추종cost(생존)=  20.31  추종cost(전체)=  20.60  │  목적함수 평균=   21.85±  14.70 중앙값=  20.79  bias=1.455m
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/dr_td3_s3/checkpoints/selected.pt  (it=750030)
+
+===== 정책 TD3+DR_s3 (TD3) =====
+   clean: crash=  0.4%  추종cost(생존)=   0.96  추종cost(전체)=   1.11  │  목적함수 평균=    1.37±   7.30 중앙값=   0.93  bias=0.141m
+  random: crash=  0.2%  추종cost(생존)=   5.10  추종cost(전체)=   5.19  │  목적함수 평균=    5.36±   5.96 중앙값=   5.03  bias=0.573m
+  drift_covert: crash=  0.2%  추종cost(생존)=   7.67  추종cost(전체)=   7.76  │  목적함수 평균=    7.99±   7.64 중앙값=   7.70  bias=1.157m
+   drift: crash=  0.6%  추종cost(생존)=  18.11  추종cost(전체)=  18.19  │  목적함수 평균=   18.55±   7.58 중앙값=  17.94  bias=1.417m
+    (최악 모서리 (-1, -1, 1) — seed블록 7에서 30에피소드×8방향으로 선택=22.97, 보고는 블록 9에서 500에피소드 재평가)
+  worst_corner: crash=  0.6%  추종cost(생존)=  22.90  추종cost(전체)=  22.95  │  목적함수 평균=   23.30±   6.25 중앙값=  22.91  bias=1.558m
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s1/checkpoints/selected.pt  (it=1300522)
+
+===== 정책 RDDPG_s1 (RDDPGAsym(true,velocity)) =====
+   clean: crash=  2.2%  추종cost(생존)=   1.20  추종cost(전체)=   1.81  │  목적함수 평균=    3.15±  14.85 중앙값=   1.18  bias=0.130m
+  random: crash= 19.4%  추종cost(생존)=   4.72  추종cost(전체)=   5.97  │  목적함수 평균=    8.93±  18.33 중앙값=   4.86  bias=0.614m
+  drift_covert: crash=  2.0%  추종cost(생존)=   7.78  추종cost(전체)=   8.20  │  목적함수 평균=    9.48±  14.00 중앙값=   8.18  bias=1.158m
+   drift: crash=  6.8%  추종cost(생존)=  17.65  추종cost(전체)=  17.65  │  목적함수 평균=   19.86±  10.15 중앙값=  18.57  bias=1.393m
+    (최악 모서리 (-1, -1, 1) — seed블록 7에서 30에피소드×8방향으로 선택=20.38, 보고는 블록 9에서 500에피소드 재평가)
+  worst_corner: crash=  3.2%  추종cost(생존)=  20.29  추종cost(전체)=  20.41  │  목적함수 평균=   22.06±  12.24 중앙값=  20.27  bias=1.440m
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s2/checkpoints/selected.pt  (it=500128)
+
+===== 정책 RDDPG_s2 (RDDPGAsym(true,velocity)) =====
+   clean: crash=  0.0%  추종cost(생존)=   1.67  추종cost(전체)=   1.67  │  목적함수 평균=    1.67±   3.11 중앙값=   0.97  bias=0.151m
+  random: crash=  3.4%  추종cost(생존)=   9.20  추종cost(전체)=   9.32  │  목적함수 평균=    9.47±   3.22 중앙값=   9.06  bias=0.868m
+  drift_covert: crash=  0.2%  추종cost(생존)=   7.95  추종cost(전체)=   7.99  │  목적함수 평균=    8.07±   4.89 중앙값=   7.76  bias=1.145m
+   drift: crash=  0.8%  추종cost(생존)=  19.96  추종cost(전체)=  19.99  │  목적함수 평균=   20.17±   8.34 중앙값=  19.46  bias=1.456m
+    (최악 모서리 (-1, -1, -1) — seed블록 7에서 30에피소드×8방향으로 선택=34.26, 보고는 블록 9에서 500에피소드 재평가)
+  worst_corner: crash=  0.0%  추종cost(생존)=  34.19  추종cost(전체)=  34.19  │  목적함수 평균=   34.19±   4.39 중앙값=  35.94  bias=1.880m
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s3/checkpoints/selected.pt  (it=1500525)
+
+===== 정책 RDDPG_s3 (RDDPGAsym(true,velocity)) =====
+   clean: crash=  0.0%  추종cost(생존)=   3.03  추종cost(전체)=   3.03  │  목적함수 평균=    3.03±   0.55 중앙값=   2.96  bias=0.350m
+  random: crash= 12.0%  추종cost(생존)=   6.50  추종cost(전체)=   7.01  │  목적함수 평균=    7.90±   5.75 중앙값=   6.72  bias=0.694m
+  drift_covert: crash=  0.0%  추종cost(생존)=   9.57  추종cost(전체)=   9.57  │  목적함수 평균=    9.57±   3.83 중앙값=   9.18  bias=1.194m
+   drift: crash=  3.4%  추종cost(생존)=  19.90  추종cost(전체)=  19.85  │  목적함수 평균=   20.70±   7.41 중앙값=  19.89  bias=1.466m
+    (최악 모서리 (-1, 1, 1) — seed블록 7에서 30에피소드×8방향으로 선택=29.92, 보고는 블록 9에서 500에피소드 재평가)
+  worst_corner: crash=  1.0%  추종cost(생존)=  29.91  추종cost(전체)=  29.77  │  목적함수 평균=   29.92±   1.21 중앙값=  29.91  bias=1.750m
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s4/checkpoints/selected.pt  (it=1300309)
+
+===== 정책 RDDPG_s4 (RDDPGAsym(true,velocity)) =====
+   clean: crash=  0.4%  추종cost(생존)=   2.73  추종cost(전체)=   2.77  │  목적함수 평균=    2.86±   2.16 중앙값=   2.69  bias=0.268m
+  random: crash= 21.0%  추종cost(생존)=   5.37  추종cost(전체)=   5.88  │  목적함수 평균=    7.37±   7.83 중앙값=   5.54  bias=0.658m
+  drift_covert: crash=  0.6%  추종cost(생존)=   8.73  추종cost(전체)=   8.73  │  목적함수 평균=    8.78±   2.89 중앙값=   8.72  bias=1.162m
+   drift: crash=  4.2%  추종cost(생존)=  19.01  추종cost(전체)=  18.58  │  목적함수 평균=   19.14±   6.11 중앙값=  19.26  bias=1.403m
+    (최악 모서리 (-1, 1, 1) — seed블록 7에서 30에피소드×8방향으로 선택=22.33, 보고는 블록 9에서 500에피소드 재평가)
+  worst_corner: crash=  0.4%  추종cost(생존)=  22.46  추종cost(전체)=  22.45  │  목적함수 평균=   22.48±   1.94 중앙값=  22.20  bias=1.422m
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/f_rddpg_s5/checkpoints/selected.pt  (it=400334)
+
+===== 정책 RDDPG_s5 (RDDPGAsym(true,velocity)) =====
+   clean: crash=  4.8%  추종cost(생존)=   2.82  추종cost(전체)=   4.88  │  목적함수 평균=   14.41±  59.69 중앙값=   2.88  bias=0.532m
+  random: crash=  6.4%  추종cost(생존)=   4.43  추종cost(전체)=   6.25  │  목적함수 평균=   15.57±  58.91 중앙값=   4.47  bias=0.591m
+  drift_covert: crash=  4.2%  추종cost(생존)=   6.77  추종cost(전체)=   8.47  │  목적함수 평균=   17.92±  59.07 중앙값=   6.61  bias=1.067m
+   drift: crash=  5.0%  추종cost(생존)=  15.11  추종cost(전체)=  16.55  │  목적함수 평균=   26.61±  58.88 중앙값=  13.96  bias=1.320m
+    (최악 모서리 (1, 1, 1) — seed블록 7에서 30에피소드×8방향으로 선택=25.98, 보고는 블록 9에서 500에피소드 재평가)
+  worst_corner: crash=  4.4%  추종cost(생존)=  25.84  추종cost(전체)=  26.71  │  목적함수 평균=   36.70±  57.85 중앙값=  25.71  bias=1.651m
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s1/checkpoints/selected.pt  (it=950280)
+
+===== 정책 TD3_s1 (TD3) =====
+   clean: crash=  0.0%  추종cost(생존)=   1.11  추종cost(전체)=   1.11  │  목적함수 평균=    1.11±   0.29 중앙값=   1.09  bias=0.227m
+  random: crash=  0.4%  추종cost(생존)=   4.77  추종cost(전체)=   4.84  │  목적함수 평균=    4.92±   2.47 중앙값=   4.72  bias=0.553m
+  drift_covert: crash=  0.2%  추종cost(생존)=   7.81  추종cost(전체)=   7.82  │  목적함수 평균=    7.89±   3.38 중앙값=   8.05  bias=1.165m
+   drift: crash=  1.6%  추종cost(생존)=  18.29  추종cost(전체)=  18.38  │  목적함수 평균=   18.62±   4.91 중앙값=  18.54  bias=1.437m
+    (최악 모서리 (1, 1, -1) — seed블록 7에서 30에피소드×8방향으로 선택=24.71, 보고는 블록 9에서 500에피소드 재평가)
+  worst_corner: crash=  0.2%  추종cost(생존)=  24.64  추종cost(전체)=  24.63  │  목적함수 평균=   24.72±   1.71 중앙값=  24.61  bias=1.621m
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s2/checkpoints/selected.pt  (it=500005)
+
+===== 정책 TD3_s2 (TD3) =====
+   clean: crash=  1.2%  추종cost(생존)=   0.73  추종cost(전체)=   1.15  │  목적함수 평균=    1.98±  12.10 중앙값=   0.71  bias=0.050m
+  random: crash=  2.2%  추종cost(생존)=   3.91  추종cost(전체)=   4.58  │  목적함수 평균=    5.87±  13.83 중앙값=   3.87  bias=0.532m
+  drift_covert: crash=  1.4%  추종cost(생존)=   7.37  추종cost(전체)=   7.75  │  목적함수 평균=    8.66±  11.94 중앙값=   7.67  bias=1.155m
+   drift: crash=  1.6%  추종cost(생존)=  17.75  추종cost(전체)=  17.93  │  목적함수 평균=   18.95±  10.56 중앙값=  18.80  bias=1.413m
+    (최악 모서리 (-1, -1, -1) — seed블록 7에서 30에피소드×8방향으로 선택=19.98, 보고는 블록 9에서 500에피소드 재평가)
+  worst_corner: crash=  2.8%  추종cost(생존)=  19.97  추종cost(전체)=  20.20  │  목적함수 평균=   21.75±  11.39 중앙값=  19.95  bias=1.431m
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s3/checkpoints/selected.pt  (it=2000338)
+
+===== 정책 TD3_s3 (TD3) =====
+   clean: crash=  0.2%  추종cost(생존)=   0.96  추종cost(전체)=   1.01  │  목적함수 평균=    1.07±   2.50 중앙값=   0.88  bias=0.188m
+  random: crash=  0.6%  추종cost(생존)=   4.57  추종cost(전체)=   4.71  │  목적함수 평균=    4.86±   3.89 중앙값=   4.57  bias=0.547m
+  drift_covert: crash=  0.2%  추종cost(생존)=   6.53  추종cost(전체)=   6.58  │  목적함수 평균=    6.64±   3.48 중앙값=   6.39  bias=1.066m
+   drift: crash=  0.4%  추종cost(생존)=  16.61  추종cost(전체)=  16.66  │  목적함수 평균=   16.79±   5.08 중앙값=  16.14  bias=1.353m
+    (최악 모서리 (1, 1, -1) — seed블록 7에서 30에피소드×8방향으로 선택=24.15, 보고는 블록 9에서 500에피소드 재평가)
+  worst_corner: crash=  0.4%  추종cost(생존)=  24.15  추종cost(전체)=  24.13  │  목적함수 평균=   24.25±   1.66 중앙값=  24.12  bias=1.602m
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s4/checkpoints/selected.pt  (it=1850516)
+
+===== 정책 TD3_s4 (TD3) =====
+   clean: crash=  0.0%  추종cost(생존)=   0.73  추종cost(전체)=   0.73  │  목적함수 평균=    0.73±   0.27 중앙값=   0.72  bias=0.111m
+  random: crash=  0.0%  추종cost(생존)=   4.97  추종cost(전체)=   4.97  │  목적함수 평균=    4.97±   0.74 중앙값=   4.97  bias=0.560m
+  drift_covert: crash=  0.0%  추종cost(생존)=   7.54  추종cost(전체)=   7.54  │  목적함수 평균=    7.54±   2.59 중앙값=   7.88  bias=1.158m
+   drift: crash=  0.0%  추종cost(생존)=  18.14  추종cost(전체)=  18.14  │  목적함수 평균=   18.14±   3.17 중앙값=  18.82  bias=1.421m
+    (최악 모서리 (1, 1, 1) — seed블록 7에서 30에피소드×8방향으로 선택=22.81, 보고는 블록 9에서 500에피소드 재평가)
+  worst_corner: crash=  0.4%  추종cost(생존)=  22.79  추종cost(전체)=  22.84  │  목적함수 평균=   22.98±   2.97 중앙값=  22.76  bias=1.548m
+[TD3] device=cpu  obs=52  u_dim=4
+[TD3] Loaded checkpoint ← logs/f_td3_s5/checkpoints/selected.pt  (it=1850418)
+
+===== 정책 TD3_s5 (TD3) =====
+   clean: crash=  0.2%  추종cost(생존)=   1.26  추종cost(전체)=   1.34  │  목적함수 평균=    1.54±   6.35 중앙값=   1.24  bias=0.256m
+  random: crash=  0.4%  추종cost(생존)=   5.42  추종cost(전체)=   5.59  │  목적함수 평균=    5.62±   4.48 중앙값=   5.34  bias=0.607m
+  drift_covert: crash=  0.2%  추종cost(생존)=   7.94  추종cost(전체)=   8.01  │  목적함수 평균=    8.19±   6.31 중앙값=   8.16  bias=1.170m
+   drift: crash=  0.6%  추종cost(생존)=  17.56  추종cost(전체)=  17.70  │  목적함수 평균=   18.09±   8.30 중앙값=  18.00  bias=1.386m
+    (최악 모서리 (1, -1, 1) — seed블록 7에서 30에피소드×8방향으로 선택=21.24, 보고는 블록 9에서 500에피소드 재평가)
+  worst_corner: crash=  0.6%  추종cost(생존)=  21.46  추종cost(전체)=  21.60  │  목적함수 평균=   22.07±   8.79 중앙값=  22.95  bias=1.478m
+
+■ ★논문 형식 — 에피소드 총비용 평균 (ζ 포함, Lee&Lee Fig.2)
+  정책                 clean    randomdrift_covert     driftworst_corner        br
+  --------------------------------------------------------------------------
+  RDDPG+DR_s1         2755      3149      5247      4772      4424          
+  RDDPG+DR_s2         5832      4548      8072     11491     17278          
+  RDDPG+DR_s3         1548      2488      4964      5664      6676          
+  RDDPG+DR_s4         5933      4048      7409      5937      4936          
+  RDDPG+DR_s5         2309      2840      4833      7651      9147          
+  RDDPG+DR_s6         3109      2479      5014      6318      9206          
+  RDDPG+DR_s7         2787      2776      4514      5160      4096          
+  RDDPG+DR_s8         4819      4075      6953     10806     15621          
+  TD3+DR_s1           1995      3312      5141      9264     13043          
+  TD3+DR_s2            709      2714      3893      9308     12040          
+  TD3+DR_s3            581      3065      4608     10844     13714          
+  RDDPG_s1             740      2824      4621     10009     11871          
+  RDDPG_s2            1007      5529      4782     11942     20580          
+  RDDPG_s3            1825      3841      5763     11632     17849          
+  RDDPG_s4            1643      3174      5240     11047     13495          
+  RDDPG_s5            1691      2616      3957      8710     14938          
+  TD3_s1               669      2868      4695     10892     14808          
+  TD3_s2               453      2343      4395     10537     11727          
+  TD3_s3               580      2748      3929      9966     14484          
+  TD3_s4               441      2993      4542     10922     13675          
+  TD3_s5               760      3271      4770     10518     12848          
+
+■ ★논문 형식 — 에피소드 총비용 표준편차 (작을수록 일관적)
+  정책                 clean    randomdrift_covert     driftworst_corner        br
+  --------------------------------------------------------------------------
+  RDDPG+DR_s1         4111      2543      4852      4919      1697          
+  RDDPG+DR_s2         4195      1398      4867      8695      2061          
+  RDDPG+DR_s3         2943      1007      3516      3582      2945          
+  RDDPG+DR_s4         4764      1503      5453      6368      4781          
+  RDDPG+DR_s5         1913      1629      2678      3278      3916          
+  RDDPG+DR_s6         1960       814      3219      4879      2231          
+  RDDPG+DR_s7         2558       815      3153      4644      4368          
+  RDDPG+DR_s8         1871       963      4061      5808      4291          
+  TD3+DR_s1            293       606      2377      3137      2591          
+  TD3+DR_s2            256       483      1542      2334      1752          
+  TD3+DR_s3            206       518      1621      2230       993          
+  RDDPG_s1             250       717      1459      2764      1907          
+  RDDPG_s2            1873      1491      2527      4878      2644          
+  RDDPG_s3             331       910      2307      4012      1742          
+  RDDPG_s4             349       775      1702      3261      1264          
+  RDDPG_s5             601       706      2033      3789      2929          
+  TD3_s1               174       441      1712      2495       633          
+  TD3_s2               218       448      1413      1975      1748          
+  TD3_s3               244       428      1540      2569       831          
+  TD3_s4               160       445      1561      1908       761          
+  TD3_s5               184       550      1716      2558      2163          
+
+■ 추락률 %  (안전성: 얼마나 자주 실패하는가)
+  정책                 clean    randomdrift_covert     driftworst_corner        br
+  --------------------------------------------------------------------------
+  RDDPG+DR_s1          2.8       8.6       2.8       5.4       4.8          
+  RDDPG+DR_s2          0.2       5.4       0.2       0.6       0.8          
+  RDDPG+DR_s3          0.4      15.4       1.8       4.6      11.0          
+  RDDPG+DR_s4          1.4      12.6       2.4       2.6       4.2          
+  RDDPG+DR_s5          1.6      11.6       2.2       4.2       9.4          
+  RDDPG+DR_s6          0.0       0.6       0.0       0.2       6.8          
+  RDDPG+DR_s7          0.8       3.8       0.6       0.6       0.6          
+  RDDPG+DR_s8          3.0       6.0       2.2       5.6       7.0          
+  TD3+DR_s1            1.2       4.4       1.2       1.8       1.4          
+  TD3+DR_s2            1.2       1.4       1.4       2.0       1.8          
+  TD3+DR_s3            0.4       0.2       0.2       0.6       0.6          
+  RDDPG_s1             2.2      19.4       2.0       6.8       3.2          
+  RDDPG_s2             0.0       3.4       0.2       0.8       0.0          
+  RDDPG_s3             0.0      12.0       0.0       3.4       1.0          
+  RDDPG_s4             0.4      21.0       0.6       4.2       0.4          
+  RDDPG_s5             4.8       6.4       4.2       5.0       4.4          
+  TD3_s1               0.0       0.4       0.2       1.6       0.2          
+  TD3_s2               1.2       2.2       1.4       1.6       2.8          
+  TD3_s3               0.2       0.6       0.2       0.4       0.4          
+  TD3_s4               0.0       0.0       0.0       0.0       0.4          
+  TD3_s5               0.2       0.4       0.2       0.6       0.6          
+
+■ 추종비용 (생존 에피소드만 — 성공했을 때의 추종 품질)
+  정책                 clean    randomdrift_covert     driftworst_corner        br
+  --------------------------------------------------------------------------
+  RDDPG+DR_s1         4.65      5.39      8.91      8.23      7.60          
+  RDDPG+DR_s2         9.70      7.64     13.43     19.19     28.91          
+  RDDPG+DR_s3         2.57      4.10      8.16      9.69     11.88          
+  RDDPG+DR_s4         9.97      6.97     12.49     10.05      8.43          
+  RDDPG+DR_s5         3.83      4.69      8.11     13.05     16.43          
+  RDDPG+DR_s6         5.16      4.12      8.33     10.51     16.22          
+  RDDPG+DR_s7         4.65      4.61      7.53      8.61      6.83          
+  RDDPG+DR_s8         8.11      6.96     11.73     18.74     27.57          
+  TD3+DR_s1           3.33      5.57      8.62     15.63     21.94          
+  TD3+DR_s2           1.16      4.53      6.52     15.71     20.31          
+  TD3+DR_s3           0.96      5.10      7.67     18.11     22.90          
+  RDDPG_s1            1.20      4.72      7.78     17.65     20.29          
+  RDDPG_s2            1.67      9.20      7.95     19.96     34.19          
+  RDDPG_s3            3.03      6.50      9.57     19.90     29.91          
+  RDDPG_s4            2.73      5.37      8.73     19.01     22.46          
+  RDDPG_s5            2.82      4.43      6.77     15.11     25.84          
+  TD3_s1              1.11      4.77      7.81     18.29     24.64          
+  TD3_s2              0.73      3.91      7.37     17.75     19.97          
+  TD3_s3              0.96      4.57      6.53     16.61     24.15          
+  TD3_s4              0.73      4.97      7.54     18.14     22.79          
+  TD3_s5              1.26      5.42      7.94     17.56     21.46          
+
+■ 추종비용 (전체 — ζ 제외, 길이 편향 있음)
+  정책                 clean    randomdrift_covert     driftworst_corner        br
+  --------------------------------------------------------------------------
+  RDDPG+DR_s1         5.84      6.89      9.97      9.50      8.90          
+  RDDPG+DR_s2         9.78      7.88     13.50     19.25     28.91          
+  RDDPG+DR_s3         2.70      4.66      8.41      9.92     11.67          
+  RDDPG+DR_s4        10.40      7.76     12.87     10.55      9.48          
+  RDDPG+DR_s5         3.91      5.75      8.17     13.24     16.54          
+  RDDPG+DR_s6         5.16      4.13      8.33     10.50     15.69          
+  RDDPG+DR_s7         4.71      4.78      7.57      8.66      6.90          
+  RDDPG+DR_s8         9.00      8.31     12.45     19.57     28.30          
+  TD3+DR_s1           3.73      6.02      8.95     15.96     22.10          
+  TD3+DR_s2           1.58      5.05      6.89     16.16     20.60          
+  TD3+DR_s3           1.11      5.19      7.76     18.19     22.95          
+  RDDPG_s1            1.81      5.97      8.20     17.65     20.41          
+  RDDPG_s2            1.67      9.32      7.99     19.99     34.19          
+  RDDPG_s3            3.03      7.01      9.57     19.85     29.77          
+  RDDPG_s4            2.77      5.88      8.73     18.58     22.45          
+  RDDPG_s5            4.88      6.25      8.47     16.55     26.71          
+  TD3_s1              1.11      4.84      7.82     18.38     24.63          
+  TD3_s2              1.15      4.58      7.75     17.93     20.20          
+  TD3_s3              1.01      4.71      6.58     16.66     24.13          
+  TD3_s4              0.73      4.97      7.54     18.14     22.84          
+  TD3_s5              1.34      5.59      8.01     17.70     21.60          
+
+■ 목적함수 중앙값 (ζ 포함, 극단값에 강함 — 반드시 추락률과 함께 볼 것)
+  정책                 clean    randomdrift_covert     driftworst_corner        br
+  --------------------------------------------------------------------------
+  RDDPG+DR_s1         2.57      4.10      6.92      6.15      6.72          
+  RDDPG+DR_s2         9.12      7.55     11.38     20.22     29.54          
+  RDDPG+DR_s3         1.52      4.02      7.53      8.49     10.96          
+  RDDPG+DR_s4         5.50      7.18      9.96      5.30      3.55          
+  RDDPG+DR_s5         3.48      4.17      7.55     13.42     18.58          
+  RDDPG+DR_s6         4.22      3.89      7.46      7.07     16.13          
+  RDDPG+DR_s7         3.47      4.40      6.52      4.14      2.20          
+  RDDPG+DR_s8         6.80      7.00     10.40     19.27     28.05          
+  TD3+DR_s1           3.23      5.57      7.93     14.61     20.07          
+  TD3+DR_s2           1.12      4.50      6.30     15.76     20.79          
+  TD3+DR_s3           0.93      5.03      7.70     17.94     22.91          
+  RDDPG_s1            1.18      4.86      8.18     18.57     20.27          
+  RDDPG_s2            0.97      9.06      7.76     19.46     35.94          
+  RDDPG_s3            2.96      6.72      9.18     19.89     29.91          
+  RDDPG_s4            2.69      5.54      8.72     19.26     22.20          
+  RDDPG_s5            2.88      4.47      6.61     13.96     25.71          
+  TD3_s1              1.09      4.72      8.05     18.54     24.61          
+  TD3_s2              0.71      3.87      7.67     18.80     19.95          
+  TD3_s3              0.88      4.57      6.39     16.14     24.12          
+  TD3_s4              0.72      4.97      7.88     18.82     22.76          
+  TD3_s5              1.24      5.34      8.16     18.00     22.95          
+
+■ 목적함수 평균 (ζ 포함 — 추락 1건이 지배하므로 참고용)
+  정책                 clean    randomdrift_covert     driftworst_corner        br
+  --------------------------------------------------------------------------
+  RDDPG+DR_s1         13.7      15.7      17.8      18.0      17.4          
+  RDDPG+DR_s2         10.3       9.3      14.0      20.3      30.0          
+  RDDPG+DR_s3          3.5       7.3       9.2      11.8      15.2          
+  RDDPG+DR_s4         12.9      11.4      15.4      13.0      12.8          
+  RDDPG+DR_s5          4.1       7.5       8.5      14.3      19.3          
+  RDDPG+DR_s6          5.2       4.2       8.3      10.5      16.8          
+  RDDPG+DR_s7          4.9       5.0       7.8       8.8       7.1          
+  RDDPG+DR_s8         14.0      14.2      17.3      25.5      34.6          
+  TD3+DR_s1            6.4       9.2      11.6      19.5      24.8          
+  TD3+DR_s2            2.4       6.3       7.8      17.3      21.9          
+  TD3+DR_s3            1.4       5.4       8.0      18.5      23.3          
+  RDDPG_s1             3.2       8.9       9.5      19.9      22.1          
+  RDDPG_s2             1.7       9.5       8.1      20.2      34.2          
+  RDDPG_s3             3.0       7.9       9.6      20.7      29.9          
+  RDDPG_s4             2.9       7.4       8.8      19.1      22.5          
+  RDDPG_s5            14.4      15.6      17.9      26.6      36.7          
+  TD3_s1               1.1       4.9       7.9      18.6      24.7          
+  TD3_s2               2.0       5.9       8.7      18.9      21.8          
+  TD3_s3               1.1       4.9       6.6      16.8      24.2          
+  TD3_s4               0.7       5.0       7.5      18.1      23.0          
+  TD3_s5               1.5       5.6       8.2      18.1      22.1          
+
+■ tracking bias [m]
+  정책                 clean    randomdrift_covert     driftworst_corner        br
+  --------------------------------------------------------------------------
+  RDDPG+DR_s1        0.586     0.702     1.098     0.855     0.903          
+  RDDPG+DR_s2        1.086     0.813     1.439     1.461     1.901          
+  RDDPG+DR_s3        0.308     0.579     1.174     0.995     1.132          
+  RDDPG+DR_s4        0.857     0.734     1.153     0.847     0.851          
+  RDDPG+DR_s5        0.496     0.572     1.086     1.225     1.323          
+  RDDPG+DR_s6        0.873     0.528     1.122     1.024     1.312          
+  RDDPG+DR_s7        0.627     0.529     0.985     0.806     0.654          
+  RDDPG+DR_s8        0.894     0.804     1.303     1.476     1.857          
+  TD3+DR_s1          0.438     0.559     1.100     1.298     1.538          
+  TD3+DR_s2          0.240     0.564     1.071     1.318     1.455          
+  TD3+DR_s3          0.141     0.573     1.157     1.417     1.558          
+  RDDPG_s1           0.130     0.614     1.158     1.393     1.440          
+  RDDPG_s2           0.151     0.868     1.145     1.456     1.880          
+  RDDPG_s3           0.350     0.694     1.194     1.466     1.750          
+  RDDPG_s4           0.268     0.658     1.162     1.403     1.422          
+  RDDPG_s5           0.532     0.591     1.067     1.320     1.651          
+  TD3_s1             0.227     0.553     1.165     1.437     1.621          
+  TD3_s2             0.050     0.532     1.155     1.413     1.431          
+  TD3_s3             0.188     0.547     1.066     1.353     1.602          
+  TD3_s4             0.111     0.560     1.158     1.421     1.548          
+  TD3_s5             0.256     0.607     1.170     1.386     1.478          
+[matrix] CSV 저장 → eval_results/v2.csv
+[matrix] per-episode CSV 저장 → eval_results/v2_per_episode.csv

@@ -1,0 +1,857 @@
+{
+  "purpose": "Exact standard-IPW scope audit; not a new representation method or learning experiment",
+  "model": {
+    "state": "x=(s,e), s,e in {0,1}",
+    "endogenous": "s_next=s XOR a",
+    "exogenous_flip_probability": "1/4",
+    "behavior_P_a_eq_e": "9/10",
+    "target": "two independent uniform actions from the same initial distribution"
+  },
+  "checks": 405,
+  "all_checks_passed": true,
+  "arithmetic": "Fraction except descriptive log-loss values",
+  "cases": [
+    {
+      "initial_distribution": "independent",
+      "number_of_paths": 64,
+      "full_window_exactly_matches_target_every_path": true,
+      "first_action_only_tuple_total_variation_from_target": {
+        "fraction": "1/5",
+        "float": 0.2
+      },
+      "full_window_weight_second_moment": {
+        "fraction": "625/81",
+        "float": 7.716049382716049
+      },
+      "oracle_endpoint_conditional_weight_second_moment": {
+        "fraction": "13225/3321",
+        "float": 3.9822342667871125
+      },
+      "local_weighting_Bayes_log_loss_full_observations": 0.5545511219662884,
+      "local_weighting_Bayes_log_loss_endogenous_only": 0.6931471805599453,
+      "local_weighting_nuisance_prediction_gain_nats": 0.13859605859365687,
+      "posterior_checks": [
+        {
+          "condition": {
+            "s0": 0,
+            "e0": 0,
+            "s2": 0,
+            "e2": 0
+          },
+          "P_a0_eq_0_local": {
+            "fraction": "41/50",
+            "float": 0.82
+          },
+          "P_a0_eq_0_full": {
+            "fraction": "1/2",
+            "float": 0.5
+          }
+        },
+        {
+          "condition": {
+            "s0": 0,
+            "e0": 0,
+            "s2": 0,
+            "e2": 1
+          },
+          "P_a0_eq_0_local": {
+            "fraction": "1/2",
+            "float": 0.5
+          },
+          "P_a0_eq_0_full": {
+            "fraction": "1/2",
+            "float": 0.5
+          }
+        },
+        {
+          "condition": {
+            "s0": 0,
+            "e0": 0,
+            "s2": 1,
+            "e2": 0
+          },
+          "P_a0_eq_0_local": {
+            "fraction": "9/50",
+            "float": 0.18
+          },
+          "P_a0_eq_0_full": {
+            "fraction": "1/2",
+            "float": 0.5
+          }
+        },
+        {
+          "condition": {
+            "s0": 0,
+            "e0": 0,
+            "s2": 1,
+            "e2": 1
+          },
+          "P_a0_eq_0_local": {
+            "fraction": "1/2",
+            "float": 0.5
+          },
+          "P_a0_eq_0_full": {
+            "fraction": "1/2",
+            "float": 0.5
+          }
+        },
+        {
+          "condition": {
+            "s0": 0,
+            "e0": 1,
+            "s2": 0,
+            "e2": 0
+          },
+          "P_a0_eq_0_local": {
+            "fraction": "1/2",
+            "float": 0.5
+          },
+          "P_a0_eq_0_full": {
+            "fraction": "1/2",
+            "float": 0.5
+          }
+        },
+        {
+          "condition": {
+            "s0": 0,
+            "e0": 1,
+            "s2": 0,
+            "e2": 1
+          },
+          "P_a0_eq_0_local": {
+            "fraction": "9/50",
+            "float": 0.18
+          },
+          "P_a0_eq_0_full": {
+            "fraction": "1/2",
+            "float": 0.5
+          }
+        },
+        {
+          "condition": {
+            "s0": 0,
+            "e0": 1,
+            "s2": 1,
+            "e2": 0
+          },
+          "P_a0_eq_0_local": {
+            "fraction": "1/2",
+            "float": 0.5
+          },
+          "P_a0_eq_0_full": {
+            "fraction": "1/2",
+            "float": 0.5
+          }
+        },
+        {
+          "condition": {
+            "s0": 0,
+            "e0": 1,
+            "s2": 1,
+            "e2": 1
+          },
+          "P_a0_eq_0_local": {
+            "fraction": "41/50",
+            "float": 0.82
+          },
+          "P_a0_eq_0_full": {
+            "fraction": "1/2",
+            "float": 0.5
+          }
+        },
+        {
+          "condition": {
+            "s0": 1,
+            "e0": 0,
+            "s2": 0,
+            "e2": 0
+          },
+          "P_a0_eq_0_local": {
+            "fraction": "9/50",
+            "float": 0.18
+          },
+          "P_a0_eq_0_full": {
+            "fraction": "1/2",
+            "float": 0.5
+          }
+        },
+        {
+          "condition": {
+            "s0": 1,
+            "e0": 0,
+            "s2": 0,
+            "e2": 1
+          },
+          "P_a0_eq_0_local": {
+            "fraction": "1/2",
+            "float": 0.5
+          },
+          "P_a0_eq_0_full": {
+            "fraction": "1/2",
+            "float": 0.5
+          }
+        },
+        {
+          "condition": {
+            "s0": 1,
+            "e0": 0,
+            "s2": 1,
+            "e2": 0
+          },
+          "P_a0_eq_0_local": {
+            "fraction": "41/50",
+            "float": 0.82
+          },
+          "P_a0_eq_0_full": {
+            "fraction": "1/2",
+            "float": 0.5
+          }
+        },
+        {
+          "condition": {
+            "s0": 1,
+            "e0": 0,
+            "s2": 1,
+            "e2": 1
+          },
+          "P_a0_eq_0_local": {
+            "fraction": "1/2",
+            "float": 0.5
+          },
+          "P_a0_eq_0_full": {
+            "fraction": "1/2",
+            "float": 0.5
+          }
+        },
+        {
+          "condition": {
+            "s0": 1,
+            "e0": 1,
+            "s2": 0,
+            "e2": 0
+          },
+          "P_a0_eq_0_local": {
+            "fraction": "1/2",
+            "float": 0.5
+          },
+          "P_a0_eq_0_full": {
+            "fraction": "1/2",
+            "float": 0.5
+          }
+        },
+        {
+          "condition": {
+            "s0": 1,
+            "e0": 1,
+            "s2": 0,
+            "e2": 1
+          },
+          "P_a0_eq_0_local": {
+            "fraction": "41/50",
+            "float": 0.82
+          },
+          "P_a0_eq_0_full": {
+            "fraction": "1/2",
+            "float": 0.5
+          }
+        },
+        {
+          "condition": {
+            "s0": 1,
+            "e0": 1,
+            "s2": 1,
+            "e2": 0
+          },
+          "P_a0_eq_0_local": {
+            "fraction": "1/2",
+            "float": 0.5
+          },
+          "P_a0_eq_0_full": {
+            "fraction": "1/2",
+            "float": 0.5
+          }
+        },
+        {
+          "condition": {
+            "s0": 1,
+            "e0": 1,
+            "s2": 1,
+            "e2": 1
+          },
+          "P_a0_eq_0_local": {
+            "fraction": "9/50",
+            "float": 0.18
+          },
+          "P_a0_eq_0_full": {
+            "fraction": "1/2",
+            "float": 0.5
+          }
+        }
+      ]
+    },
+    {
+      "initial_distribution": "correlated",
+      "number_of_paths": 64,
+      "full_window_exactly_matches_target_every_path": true,
+      "first_action_only_tuple_total_variation_from_target": {
+        "fraction": "1/5",
+        "float": 0.2
+      },
+      "full_window_weight_second_moment": {
+        "fraction": "625/81",
+        "float": 7.716049382716049
+      },
+      "oracle_endpoint_conditional_weight_second_moment": {
+        "fraction": "13225/3321",
+        "float": 3.9822342667871125
+      },
+      "local_weighting_Bayes_log_loss_full_observations": 0.5545511219662882,
+      "local_weighting_Bayes_log_loss_endogenous_only": 0.6410354778811556,
+      "local_weighting_nuisance_prediction_gain_nats": 0.08648435591486736,
+      "posterior_checks": [
+        {
+          "condition": {
+            "s0": 0,
+            "e0": 0,
+            "s2": 0,
+            "e2": 0
+          },
+          "P_a0_eq_0_local": {
+            "fraction": "41/50",
+            "float": 0.82
+          },
+          "P_a0_eq_0_full": {
+            "fraction": "1/2",
+            "float": 0.5
+          }
+        },
+        {
+          "condition": {
+            "s0": 0,
+            "e0": 0,
+            "s2": 0,
+            "e2": 1
+          },
+          "P_a0_eq_0_local": {
+            "fraction": "1/2",
+            "float": 0.5
+          },
+          "P_a0_eq_0_full": {
+            "fraction": "1/2",
+            "float": 0.5
+          }
+        },
+        {
+          "condition": {
+            "s0": 0,
+            "e0": 0,
+            "s2": 1,
+            "e2": 0
+          },
+          "P_a0_eq_0_local": {
+            "fraction": "9/50",
+            "float": 0.18
+          },
+          "P_a0_eq_0_full": {
+            "fraction": "1/2",
+            "float": 0.5
+          }
+        },
+        {
+          "condition": {
+            "s0": 0,
+            "e0": 0,
+            "s2": 1,
+            "e2": 1
+          },
+          "P_a0_eq_0_local": {
+            "fraction": "1/2",
+            "float": 0.5
+          },
+          "P_a0_eq_0_full": {
+            "fraction": "1/2",
+            "float": 0.5
+          }
+        },
+        {
+          "condition": {
+            "s0": 0,
+            "e0": 1,
+            "s2": 0,
+            "e2": 0
+          },
+          "P_a0_eq_0_local": {
+            "fraction": "1/2",
+            "float": 0.5
+          },
+          "P_a0_eq_0_full": {
+            "fraction": "1/2",
+            "float": 0.5
+          }
+        },
+        {
+          "condition": {
+            "s0": 0,
+            "e0": 1,
+            "s2": 0,
+            "e2": 1
+          },
+          "P_a0_eq_0_local": {
+            "fraction": "9/50",
+            "float": 0.18
+          },
+          "P_a0_eq_0_full": {
+            "fraction": "1/2",
+            "float": 0.5
+          }
+        },
+        {
+          "condition": {
+            "s0": 0,
+            "e0": 1,
+            "s2": 1,
+            "e2": 0
+          },
+          "P_a0_eq_0_local": {
+            "fraction": "1/2",
+            "float": 0.5
+          },
+          "P_a0_eq_0_full": {
+            "fraction": "1/2",
+            "float": 0.5
+          }
+        },
+        {
+          "condition": {
+            "s0": 0,
+            "e0": 1,
+            "s2": 1,
+            "e2": 1
+          },
+          "P_a0_eq_0_local": {
+            "fraction": "41/50",
+            "float": 0.82
+          },
+          "P_a0_eq_0_full": {
+            "fraction": "1/2",
+            "float": 0.5
+          }
+        },
+        {
+          "condition": {
+            "s0": 1,
+            "e0": 0,
+            "s2": 0,
+            "e2": 0
+          },
+          "P_a0_eq_0_local": {
+            "fraction": "9/50",
+            "float": 0.18
+          },
+          "P_a0_eq_0_full": {
+            "fraction": "1/2",
+            "float": 0.5
+          }
+        },
+        {
+          "condition": {
+            "s0": 1,
+            "e0": 0,
+            "s2": 0,
+            "e2": 1
+          },
+          "P_a0_eq_0_local": {
+            "fraction": "1/2",
+            "float": 0.5
+          },
+          "P_a0_eq_0_full": {
+            "fraction": "1/2",
+            "float": 0.5
+          }
+        },
+        {
+          "condition": {
+            "s0": 1,
+            "e0": 0,
+            "s2": 1,
+            "e2": 0
+          },
+          "P_a0_eq_0_local": {
+            "fraction": "41/50",
+            "float": 0.82
+          },
+          "P_a0_eq_0_full": {
+            "fraction": "1/2",
+            "float": 0.5
+          }
+        },
+        {
+          "condition": {
+            "s0": 1,
+            "e0": 0,
+            "s2": 1,
+            "e2": 1
+          },
+          "P_a0_eq_0_local": {
+            "fraction": "1/2",
+            "float": 0.5
+          },
+          "P_a0_eq_0_full": {
+            "fraction": "1/2",
+            "float": 0.5
+          }
+        },
+        {
+          "condition": {
+            "s0": 1,
+            "e0": 1,
+            "s2": 0,
+            "e2": 0
+          },
+          "P_a0_eq_0_local": {
+            "fraction": "1/2",
+            "float": 0.5
+          },
+          "P_a0_eq_0_full": {
+            "fraction": "1/2",
+            "float": 0.5
+          }
+        },
+        {
+          "condition": {
+            "s0": 1,
+            "e0": 1,
+            "s2": 0,
+            "e2": 1
+          },
+          "P_a0_eq_0_local": {
+            "fraction": "41/50",
+            "float": 0.82
+          },
+          "P_a0_eq_0_full": {
+            "fraction": "1/2",
+            "float": 0.5
+          }
+        },
+        {
+          "condition": {
+            "s0": 1,
+            "e0": 1,
+            "s2": 1,
+            "e2": 0
+          },
+          "P_a0_eq_0_local": {
+            "fraction": "1/2",
+            "float": 0.5
+          },
+          "P_a0_eq_0_full": {
+            "fraction": "1/2",
+            "float": 0.5
+          }
+        },
+        {
+          "condition": {
+            "s0": 1,
+            "e0": 1,
+            "s2": 1,
+            "e2": 1
+          },
+          "P_a0_eq_0_local": {
+            "fraction": "9/50",
+            "float": 0.18
+          },
+          "P_a0_eq_0_full": {
+            "fraction": "1/2",
+            "float": 0.5
+          }
+        }
+      ]
+    },
+    {
+      "initial_distribution": "anticorrelated",
+      "number_of_paths": 64,
+      "full_window_exactly_matches_target_every_path": true,
+      "first_action_only_tuple_total_variation_from_target": {
+        "fraction": "1/5",
+        "float": 0.2
+      },
+      "full_window_weight_second_moment": {
+        "fraction": "625/81",
+        "float": 7.716049382716049
+      },
+      "oracle_endpoint_conditional_weight_second_moment": {
+        "fraction": "13225/3321",
+        "float": 3.9822342667871125
+      },
+      "local_weighting_Bayes_log_loss_full_observations": 0.5545511219662883,
+      "local_weighting_Bayes_log_loss_endogenous_only": 0.6410354778811556,
+      "local_weighting_nuisance_prediction_gain_nats": 0.08648435591486725,
+      "posterior_checks": [
+        {
+          "condition": {
+            "s0": 0,
+            "e0": 0,
+            "s2": 0,
+            "e2": 0
+          },
+          "P_a0_eq_0_local": {
+            "fraction": "41/50",
+            "float": 0.82
+          },
+          "P_a0_eq_0_full": {
+            "fraction": "1/2",
+            "float": 0.5
+          }
+        },
+        {
+          "condition": {
+            "s0": 0,
+            "e0": 0,
+            "s2": 0,
+            "e2": 1
+          },
+          "P_a0_eq_0_local": {
+            "fraction": "1/2",
+            "float": 0.5
+          },
+          "P_a0_eq_0_full": {
+            "fraction": "1/2",
+            "float": 0.5
+          }
+        },
+        {
+          "condition": {
+            "s0": 0,
+            "e0": 0,
+            "s2": 1,
+            "e2": 0
+          },
+          "P_a0_eq_0_local": {
+            "fraction": "9/50",
+            "float": 0.18
+          },
+          "P_a0_eq_0_full": {
+            "fraction": "1/2",
+            "float": 0.5
+          }
+        },
+        {
+          "condition": {
+            "s0": 0,
+            "e0": 0,
+            "s2": 1,
+            "e2": 1
+          },
+          "P_a0_eq_0_local": {
+            "fraction": "1/2",
+            "float": 0.5
+          },
+          "P_a0_eq_0_full": {
+            "fraction": "1/2",
+            "float": 0.5
+          }
+        },
+        {
+          "condition": {
+            "s0": 0,
+            "e0": 1,
+            "s2": 0,
+            "e2": 0
+          },
+          "P_a0_eq_0_local": {
+            "fraction": "1/2",
+            "float": 0.5
+          },
+          "P_a0_eq_0_full": {
+            "fraction": "1/2",
+            "float": 0.5
+          }
+        },
+        {
+          "condition": {
+            "s0": 0,
+            "e0": 1,
+            "s2": 0,
+            "e2": 1
+          },
+          "P_a0_eq_0_local": {
+            "fraction": "9/50",
+            "float": 0.18
+          },
+          "P_a0_eq_0_full": {
+            "fraction": "1/2",
+            "float": 0.5
+          }
+        },
+        {
+          "condition": {
+            "s0": 0,
+            "e0": 1,
+            "s2": 1,
+            "e2": 0
+          },
+          "P_a0_eq_0_local": {
+            "fraction": "1/2",
+            "float": 0.5
+          },
+          "P_a0_eq_0_full": {
+            "fraction": "1/2",
+            "float": 0.5
+          }
+        },
+        {
+          "condition": {
+            "s0": 0,
+            "e0": 1,
+            "s2": 1,
+            "e2": 1
+          },
+          "P_a0_eq_0_local": {
+            "fraction": "41/50",
+            "float": 0.82
+          },
+          "P_a0_eq_0_full": {
+            "fraction": "1/2",
+            "float": 0.5
+          }
+        },
+        {
+          "condition": {
+            "s0": 1,
+            "e0": 0,
+            "s2": 0,
+            "e2": 0
+          },
+          "P_a0_eq_0_local": {
+            "fraction": "9/50",
+            "float": 0.18
+          },
+          "P_a0_eq_0_full": {
+            "fraction": "1/2",
+            "float": 0.5
+          }
+        },
+        {
+          "condition": {
+            "s0": 1,
+            "e0": 0,
+            "s2": 0,
+            "e2": 1
+          },
+          "P_a0_eq_0_local": {
+            "fraction": "1/2",
+            "float": 0.5
+          },
+          "P_a0_eq_0_full": {
+            "fraction": "1/2",
+            "float": 0.5
+          }
+        },
+        {
+          "condition": {
+            "s0": 1,
+            "e0": 0,
+            "s2": 1,
+            "e2": 0
+          },
+          "P_a0_eq_0_local": {
+            "fraction": "41/50",
+            "float": 0.82
+          },
+          "P_a0_eq_0_full": {
+            "fraction": "1/2",
+            "float": 0.5
+          }
+        },
+        {
+          "condition": {
+            "s0": 1,
+            "e0": 0,
+            "s2": 1,
+            "e2": 1
+          },
+          "P_a0_eq_0_local": {
+            "fraction": "1/2",
+            "float": 0.5
+          },
+          "P_a0_eq_0_full": {
+            "fraction": "1/2",
+            "float": 0.5
+          }
+        },
+        {
+          "condition": {
+            "s0": 1,
+            "e0": 1,
+            "s2": 0,
+            "e2": 0
+          },
+          "P_a0_eq_0_local": {
+            "fraction": "1/2",
+            "float": 0.5
+          },
+          "P_a0_eq_0_full": {
+            "fraction": "1/2",
+            "float": 0.5
+          }
+        },
+        {
+          "condition": {
+            "s0": 1,
+            "e0": 1,
+            "s2": 0,
+            "e2": 1
+          },
+          "P_a0_eq_0_local": {
+            "fraction": "41/50",
+            "float": 0.82
+          },
+          "P_a0_eq_0_full": {
+            "fraction": "1/2",
+            "float": 0.5
+          }
+        },
+        {
+          "condition": {
+            "s0": 1,
+            "e0": 1,
+            "s2": 1,
+            "e2": 0
+          },
+          "P_a0_eq_0_local": {
+            "fraction": "1/2",
+            "float": 0.5
+          },
+          "P_a0_eq_0_full": {
+            "fraction": "1/2",
+            "float": 0.5
+          }
+        },
+        {
+          "condition": {
+            "s0": 1,
+            "e0": 1,
+            "s2": 1,
+            "e2": 1
+          },
+          "P_a0_eq_0_local": {
+            "fraction": "9/50",
+            "float": 0.18
+          },
+          "P_a0_eq_0_full": {
+            "fraction": "1/2",
+            "float": 0.5
+          }
+        }
+      ]
+    }
+  ],
+  "scope": [
+    "Every endogenous state is reachable and all behavior action probabilities are positive.",
+    "Exogenous dynamics are irreducible and aperiodic; the example does not rely on constant noise.",
+    "Exact factor labels and model probabilities are used only to audit identities, not as inputs to a proposed learner.",
+    "The target retains the observed starting distribution, including any s,e correlation.",
+    "No representation recovery, adaptive intervention advantage, new theorem, or sample-efficiency result is established.",
+    "Oracle conditional weights are unavailable to a practical learner unless separately estimated; they illustrate why raw trajectory-weight variance is an incomplete baseline."
+  ]
+}

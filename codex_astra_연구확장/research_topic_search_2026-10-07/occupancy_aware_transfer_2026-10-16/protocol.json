@@ -1,0 +1,18 @@
+{
+  "date": "2026-10-16",
+  "frozen_before_certificate_runs": true,
+  "nominal_cases": ["balanced", "weak_action_dynamics", "rare_visits", "long_horizon"],
+  "source": "Existing four full 3-state 2-action MDP fixtures",
+  "relative_transition_radii": [0.00001, 0.0001, 0.0005],
+  "model_class": "All row-stochastic P with (1-rho)Q <= P <= (1+rho)Q coordinatewise; all six action transition rows may vary",
+  "envelope_is": "Public supplied uncertainty class, not a statistically learned interval in this experiment",
+  "correlation_interval": [0.1, 0.9],
+  "eta": 0.05,
+  "target_same_eta_excess": 0.05,
+  "cover_levels": [{"cube_resolution": 4, "correlation_segments": 4}, {"cube_resolution": 8, "correlation_segments": 8}],
+  "stopping": "First certified gap <= target at fixed cover levels, otherwise report final level without success",
+  "independent_model_audit": {"random_models_per_class": 12, "boundary_models_per_class": 12, "seed": 2026101616},
+  "new_environment_observations": 0,
+  "comparison": "Previous global additive transfer on exactly the same supplied class, retaining only its maximum row L1 error and guaranteed q/variance floors",
+  "excluded_claims": ["data-acquired narrow envelope", "new generic Markov perturbation principle", "efficient minimax learning rate", "class validation by finitely sampled models", "formal directed rounding"]
+}

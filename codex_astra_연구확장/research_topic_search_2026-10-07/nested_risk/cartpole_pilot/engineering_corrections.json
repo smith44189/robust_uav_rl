@@ -1,0 +1,15 @@
+{
+  "kind": "engineering_correction",
+  "failed_run": "run_01",
+  "error": "ProcessPool reused a worker; repeated torch.set_num_interop_threads(1) raises RuntimeError.",
+  "scientific_configuration_change": false,
+  "new_run": "run_02",
+  "archived_executed_source": "cartpole_train_run01_frozen.py",
+  "archived_sha256": "f6fad90dd8aa40e68502e6deadf2c7f63be18f1a80c8637385f1e03c8b36e822",
+  "visible_before_correction": "Console displayed seed26107101 ERM final lower task CVaR299.919921875; remaining first-seed result files exist but were not used to tune any setting.",
+  "changes": [
+    "Guard interop-thread setter if current value already1",
+    "Separate output run_02 to preserve run_01"
+  ],
+  "all_prior_raw_outputs_retained": true
+}

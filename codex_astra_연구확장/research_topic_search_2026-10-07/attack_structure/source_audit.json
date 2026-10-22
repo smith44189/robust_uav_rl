@@ -1,0 +1,174 @@
+{
+  "date": "2026-10-07",
+  "scope": "Read-only independent threat-model, observation-structure and certification literature screen. No original UAV or previous research-stage artifact modified.",
+  "track_verdict": "No attack-structure candidate yet cleared as a three-month top-ML-conference contribution. Several tempting general formulations have direct strong prior art. A narrower information-pattern-aware certificate remains a hypothesis requiring a separate feasibility and prior-art gate, not a recommended main topic.",
+  "local_feasibility": {
+    "python": "C:/Users/user/anaconda3/envs/uav/python.exe",
+    "torch": "2.11.0+cu128",
+    "gymnasium": "1.3.0",
+    "available": [
+      "torch",
+      "gymnasium",
+      "pybullet",
+      "scipy",
+      "pypdf"
+    ],
+    "absent_at_inspection": [
+      "gym",
+      "mujoco",
+      "control",
+      "stable_baselines3"
+    ],
+    "gpu": "One local NVIDIA RTX 3080, 10240 MiB VRAM; no assumption that remote GPUs are accessible.",
+    "ress_transition_environment": "SciPy present; Torch/Gymnasium/MuJoCo absent at inspection."
+  },
+  "foser_fulltext": {
+    "title": "FoSeRL: Formal Sequential Robustness Certification for Reinforcement Learning Policies",
+    "url": "https://arxiv.org/abs/2610.04754",
+    "version": "v1, 2026-10-03",
+    "local_pdf": "foser_v1.pdf",
+    "local_text": "foser_v1.txt",
+    "pages": 39,
+    "reading_level": "Full relevant definitions, main theorems, proof assumptions, coupling and recombination examples, calibration and experimental-comparison appendices inspected; not only abstract.",
+    "claim_assumption_map": [
+      {
+        "claim": "Ideal universal paired-return reliability",
+        "location": "Definitions 1/3/6 and Theorem 1, pp.2-4",
+        "conditions": "Fixed deployed policy; finite horizon, bounded rewards; an entire budget-feasible action-perturbation plan chosen before initial state/noise; common attack-independent barrier satisfies true drift conditions at every required reachable augmented state for every fixed plan."
+      },
+      {
+        "claim": "Finite-sample implemented certificate",
+        "location": "Theorem 2, pp.5-7; appendix calibration proofs",
+        "conditions": "Declared fixed operational attack law U independent of fresh execution randomness, hence Q=U tensor P_omega; candidate barrier and synthesis choices frozen before independent calibration; paired simulator restoration with fresh complete shared noise; bounded barrier and independent one-step successor samples."
+      },
+      {
+        "claim": "Scope distinction",
+        "location": "p.4 and Appendix E.5",
+        "conditions": "The data-driven procedure explicitly does not solve the universal guarantee over all admissible attacks. State-adaptive attacks are listed as requiring extension. It is incorrect to accuse the paper of silently treating average sampled attacks as worst-case certification."
+      },
+      {
+        "claim": "Counterfactual return-tail metric",
+        "location": "p.3 and Appendix B.2",
+        "conditions": "Same initial state and declared shared policy/dynamics random variables are part of the execution specification. Marginal MDP kernels do not identify the paired tail probability. The paper already supplies a same-marginal, different-execution-map example with reliability 1 versus 0.5."
+      },
+      {
+        "claim": "Common witness conservatism",
+        "location": "Appendix B.4",
+        "conditions": "The paper already supplies a two-step example where every precommitted attack satisfies the target but a common barrier cannot certify it because constraints recombine attacks at shared states."
+      },
+      {
+        "claim": "Direct statistical baseline",
+        "location": "Table 1; Appendix E.4",
+        "conditions": "Matched-law direct binomial confidence certification is explicitly compared and permits at least as large budgets in all 12 listed configurations. FoSeRL's extra deliverable is a state-time witness/diagnostic; these diagnostics are not certified conditional failure probabilities at arbitrary states."
+      },
+      {
+        "claim": "Policy-smoothing budget comparison",
+        "location": "Policy Smoothing comparison and budget discussion",
+        "conditions": "Different coverage: smoothing certifies a worst-case norm-budget class, while the implemented FoSeRL certificate is for its declared operational distribution. Large numerical budget ratios cannot be described as universally tighter same-scope certification."
+      }
+    ],
+    "our_inference_not_paper_claim": "With appropriate reachable-history/measurability conditions, uniform common drift constraints can protect an adaptive closure of fixed plans and be conservative for a smaller information-constrained attacker. Making this observation or adding a remaining-budget variable alone is not a demonstrated new result. Robust-MDP rectangularity and information-relaxation duality are essential comparators."
+  },
+  "strong_primary_predecessors": [
+    {
+      "title": "Illusory Attacks: Information-theoretic detectability matters in adversarial attacks",
+      "venue": "ICLR 2024 Spotlight",
+      "url": "https://www.robots.ox.ac.uk/~vgg/research/illusory-attacks/",
+      "closes_naive_idea": "Temporal/statistical consistency, detectable versus undetectable observation attacks, and joint-trajectory KL constraints are already directly studied.",
+      "important_scope": "Victim test-time rewards are not explicitly included as a trusted informative channel; this assumption matters, but adding a trusted channel alone is not a new general theorem."
+    },
+    {
+      "title": "Game-Theoretic Robust Reinforcement Learning Handles Temporally-Coupled Perturbations",
+      "label": "GRAD",
+      "venue": "ICLR 2024",
+      "url": "https://arxiv.org/abs/2307.12062",
+      "closes_naive_idea": "Temporally coupled attacks and population/game-based robustness are not unoccupied topics."
+    },
+    {
+      "title": "Policy Smoothing for Provably Robust Reinforcement Learning",
+      "venue": "ICLR 2022",
+      "url": "https://arxiv.org/abs/2106.11420",
+      "closes_naive_idea": "History-dependent adaptive attackers and total-return certification already coexist in strong prior work; it changes the deployed policy by randomized smoothing."
+    },
+    {
+      "title": "Robustness Verification of Deep Reinforcement Learning Based Control Systems Using Reward Martingales",
+      "venue": "AAAI 2024",
+      "url": "https://ojs.aaai.org/index.php/AAAI/article/download/29976/31711",
+      "closes_naive_idea": "Neural martingale witnesses for cumulative reward expectation and tails are already studied.",
+      "important_scope": "Known fixed perturbation distribution; deterministic dynamics and policy; compact/Lipschitz state formulation and termination assumptions. Verification uses spatial discretization, Lipschitz margins and expectation bounds, not merely trajectory calibration."
+    },
+    {
+      "title": "Detection of Man-in-the-Middle Attacks in Model-Free Reinforcement Learning",
+      "venue": "L4DC 2023",
+      "url": "https://proceedings.mlr.press/v211/rani23a.html",
+      "closes_naive_idea": "Bellman consistency for attack detection and informational-advantage conditions already have primary control/RL literature."
+    },
+    {
+      "title": "Learning-Based Attacks in Cyber-Physical Systems",
+      "venue": "L4DC 2021",
+      "url": "https://proceedings.mlr.press/v144/rangi21a.html",
+      "closes_naive_idea": "Learning a plant to imitate authentic sensors and defender excitation/information tradeoffs are already analyzed."
+    },
+    {
+      "title": "Joint MDPs and Reinforcement Learning in Coupled-Dynamics Environments",
+      "venue": "UAI 2026",
+      "url": "https://proceedings.mlr.press/v337/kaya26b.html",
+      "fulltext": "https://arxiv.org/html/2603.06946v2",
+      "closes_naive_idea": "Joint return gaps and superiority probabilities are not identified by marginal MDPs; shared-noise generative interfaces and joint Bellman moments already appear.",
+      "important_scope": "Fixed-policy evaluation with local one-step coupling: same-state branches share a table, distinct-state branches use independent fresh tables. It does not claim generic identifiability from ordinary trajectory logs."
+    },
+    {
+      "title": "Robust Counterfactual Inference in Markov Decision Processes",
+      "venue": "AAMAS 2026",
+      "url": "https://arxiv.org/abs/2502.13731",
+      "closes_naive_idea": "Compatible-causal-model ambiguity, tight one-step counterfactual bounds and robust interval counterfactual MDP policies already exist.",
+      "important_scope": "Known true transition probabilities and full state observability; learned-model uncertainty and partial observability are listed future directions. Simply appending Hoeffding intervals is not established novelty."
+    },
+    {
+      "title": "Information Relaxations and Dynamic Zero-Sum Games",
+      "year": 2014,
+      "url": "https://arxiv.org/abs/1405.4347",
+      "closes_naive_idea": "Relaxing player information and correcting through dual penalties is a longstanding game-theoretic performance-bounding method."
+    },
+    {
+      "title": "Adversarial Reinforcement Learning: A Duality-Based Approach To Solving Optimal Control Problems",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2506.00801",
+      "closes_naive_idea": "Neural approximations of information-relaxation penalties and adversarial training of a dual certificate are already proposed.",
+      "important_scope": "Strong duality requires the exact inner path optimization and correct conditional expectations; approximate learned inner maximization is not automatically an upper certificate."
+    },
+    {
+      "title": "On Minimizing Adversarial Counterfactual Error in Adversarial RL",
+      "venue": "ICLR 2025",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/9902a53031ebbbab73898028073d4790-Paper-Conference.pdf",
+      "closes_naive_idea": "Beliefs over true states and a cumulative counterfactual-error learning objective already address partial observability induced by observation attacks.",
+      "important_scope": "Theoretical belief construction assumes a fixed adversarial observation kernel; defender is assumed to have no verified uncorrupted information. A trusted-sensor extension would require a substantive new result beyond changing the observation model."
+    },
+    {
+      "title": "Adversarial observations in probabilistic State-Space Models for robust Reinforcement Learning",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2606.20880",
+      "closes_naive_idea": "Likelihood-constrained realistic perturbations and latent-estimation uncertainty in linear probabilistic models are already a current preprint topic."
+    },
+    {
+      "title": "ARMOR: Robust Reinforcement Learning-based Control for UAVs under Physical Attacks",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2506.22423",
+      "closes_naive_idea": "A privileged attack-aware encoder distilled to a sensor-history student for UAV attack resilience is already published as a preprint; application plus a history encoder is not enough."
+    }
+  ],
+  "conditional_remaining_question": {
+    "question": "Can a computable certificate preserve an attacker's actual causal information restrictions without the full-state or rectangular closure that makes existing witnesses unnecessarily conservative?",
+    "not_claimed_new": [
+      "adaptive attacks",
+      "partial observability",
+      "budget-augmented states",
+      "neural barriers",
+      "martingale information penalties",
+      "same-noise versus independent-noise counterfactual nonidentifiability"
+    ],
+    "necessary_first_week_gate": "Specify an information pattern justified by a real controller, construct an exact tiny finite reference, and compare common-witness and existing information-relaxation bounds before any neural training. Continue only if a nontrivial gap survives those existing bounds and a tractable new restriction/certificate can be stated. A toy gap alone or an exponential exact planner is insufficient.",
+    "three_month_risk": "High: the novelty may reduce to existing partially observable game duality, and finite-sample certification may again be vacuous. Not promoted over the parent's separate nested-risk learning direction."
+  },
+  "literature_limit": "This is a primary-source screen, not proof that no relevant paper exists. Venue and version are explicitly distinguished. No new empirical security or neural-policy claim was established here."
+}

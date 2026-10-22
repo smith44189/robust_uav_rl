@@ -1,0 +1,41 @@
+{
+  "decision": "Retain a modest positive local target-noise correction signal; do not promote candidate B to a main paper or automatically scale training on current evidence. Prioritize selecting a new research question with a gap beyond standard corrections.",
+  "publication_ready": false,
+  "wrapper_validation_episodes": 864,
+  "wrapper_holdout_episodes": 704,
+  "controlled_training_evaluation_episodes": 448,
+  "combined_main_evaluation_episodes": 2016,
+  "additional_engineering_evaluations_excluded": true,
+  "controlled_training_arms": 12,
+  "critic_updates_per_arm": 5000,
+  "attacker_actor_updates_per_arm": 2500,
+  "victim_updates": 0,
+  "critic_updates_total": 60000,
+  "gpu_server_used": false,
+  "wrapper_sources_unchanged": true,
+  "ablation_sources_unchanged": true,
+  "investment_gate_pass": false,
+  "effects": [
+    {
+      "victim": "rarl30_s1",
+      "noise_off_minus_on_mean": 385.1434350030813,
+      "relative_mean_change": 0.03831749862037051,
+      "positive_training_seeds": 2,
+      "training_seeds": 3
+    },
+    {
+      "victim": "rddpg30_s1",
+      "noise_off_minus_on_mean": 407.9992628822911,
+      "relative_mean_change": 0.04572468883010622,
+      "positive_training_seeds": 3,
+      "training_seeds": 3
+    }
+  ],
+  "limitations": [
+    "Network-only warm restart, with new identical Adam and replay, not exact resumption of historical training.",
+    "Only 5000 updates from each fixed BR initialization and three paired training seeds per fixed defender.",
+    "Five of six seed-level mean effects were positive; failure of the 5% investment gate is not evidence of no effect.",
+    "No claim that the historical attack gap is fully explained, or that a new algorithm/theory has been established.",
+    "New wrappers have matched candidate episode-query budgets, not equal historical training compute or actual attack energy."
+  ]
+}

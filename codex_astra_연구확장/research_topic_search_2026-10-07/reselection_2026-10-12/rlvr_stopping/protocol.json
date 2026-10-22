@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-12",
+  "purpose": "Exact target-distortion and standard randomized-correction screen, not a novel algorithm or LLM benchmark",
+  "group_size": 8,
+  "prefix": 4,
+  "probabilities": [0.01, 0.05, 0.1, 0.25, 0.5, 0.75, 0.9, 0.95, 0.99],
+  "ddofs": [0, 1],
+  "continuations": [0.25, 0.5, 0.75, 1.0],
+  "hard_methods": ["first_mixed_min2", "first_mixed_min4", "fixed8_abandon_homogeneous4"],
+  "coin_modes": ["homogeneous", "mixed"],
+  "mc_groups": 100000,
+  "mc_probabilities": [0.05, 0.5],
+  "mc_continuations": [0.25, 0.75],
+  "seed": 261012501,
+  "target": "Expected unclipped, no-KL, binary-action GRPO group update at unchanged policy with group size8. It is not the true mean-reward gradient.",
+  "model": "At theta0 each prompt Bernoulli policy p=sigmoid(b+a*theta), reward equals binary action, score=a*(r-p). Scalar group update reduces to a*sqrt((s/m)*(1-s/m))*sqrt((m-ddof)/m). All-same groups have zero update.",
+  "hard_scope": "First-mixed rules are generic variable-group diagnostics, not SARA default. fixed8_abandon_homogeneous4 matches a simplified SARA uniformBeta(1,1),k8,commit_min8,tau.45 within-prompt rule: homogeneousprefix4 may be dropped. No batched scheduler/fullpaper implementation reproduction claim.",
+  "roulette": "Observe4 first, choose survivalprob fromthisprefix, then tossindependentcoin before generating remaining4. Output h4+I/q*(h8-h4). Generic existing Russian-roulette/randomizedtelescoping comparator, not new method. No data-dependent prompt selection.",
+  "endpoints": "Exactmeans,bias,variance,expectedrolloutcost,variance-timescost ratios versusfixed8; exact two-prompt sign-reversal construction using grid probabilities/slopes (a constructedcounterexample, not heldoutresult). MC verifies formula with actualBernoulli samples and generationcost, notLMtraining.",
+  "failure_gate": "Do not select generic adaptive-stopping or roulette correction as a paper topic merely fromtargetdistortion/unbiasedness or rollout saving. Require structuraltheory beyond LazyABC/randomizedtelescopes and learning/token-cost benefit vsfixedK,RLOO,VIP.",
+  "limitations": "Binarysingleaction,scalarsharedparameter,knownp foranalysis,uniformpromptattempttarget;noKL,clipping,tokens or hardglobaltokenbudget. ddof0/1 explicit. Exactenumeration doesn'tcount as rollout simulation."
+}

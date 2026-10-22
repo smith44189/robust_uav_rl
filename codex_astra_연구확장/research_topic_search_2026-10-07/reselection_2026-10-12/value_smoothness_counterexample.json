@@ -1,0 +1,51 @@
+{
+  "status": "passed",
+  "date": "2026-10-12",
+  "cases": [
+    {
+      "gamma": "0",
+      "full_state_value": "1",
+      "reward_history_value": "1/2",
+      "actual_gap": "1/2",
+      "v_star_lipschitz": "0",
+      "reconstruction_epsilon": "1",
+      "claimed_rhs": "0",
+      "common_action_regret": "1/2"
+    },
+    {
+      "gamma": "1/2",
+      "full_state_value": "2",
+      "reward_history_value": "1",
+      "actual_gap": "1",
+      "v_star_lipschitz": "0",
+      "reconstruction_epsilon": "1",
+      "claimed_rhs": "0",
+      "common_action_regret": "1/2"
+    },
+    {
+      "gamma": "9/10",
+      "full_state_value": "10",
+      "reward_history_value": "5",
+      "actual_gap": "5",
+      "v_star_lipschitz": "0",
+      "reconstruction_epsilon": "1",
+      "claimed_rhs": "0",
+      "common_action_regret": "1/2"
+    },
+    {
+      "gamma": "99/100",
+      "full_state_value": "100",
+      "reward_history_value": "50",
+      "actual_gap": "50",
+      "v_star_lipschitz": "0",
+      "reconstruction_epsilon": "1",
+      "claimed_rhs": "0",
+      "common_action_regret": "1/2"
+    }
+  ],
+  "model": "S=A={0,1}; S_t iid Bernoulli(1/2); r(s,a)=1[s=a]; reward-only history contains only prior rewards/actions",
+  "scope": "Bayes initial value under uniform current state; two histories compatible with both states require one common action law. A pointwise bound valid for every compatible state would imply this expected bound, so its violation also disproves that general pointwise claim.",
+  "source_target": "https://arxiv.org/html/2610.00729v1#A1",
+  "interpretation": "V* Lipschitz plus approximate reconstruction alone is insufficient; action-value/advantage regularity or control-equivalence is needed. This elementary correction is not a publication-level novelty claim.",
+  "source_sha256": "e3d86cab3b5136f7eac8ca1972e9646e833a39c60187500bda0ccae60b604efb"
+}

@@ -1,0 +1,31 @@
+{
+  "date": "2026-10-14",
+  "learner": {
+    "eta": 0.003,
+    "performance_epsilon": 0.02,
+    "alpha_per_checkpoint": 0.0125,
+    "correlation_grid_points": 129,
+    "theta_cells": 6,
+    "phi_cells": 2,
+    "candidate_budget_fractions": [0.1, 0.25, 0.5, 0.75, 0.9, 1.0, 1.1]
+  },
+  "arms": [
+    {"name": "tight", "public_phi_prior_halfwidth": 0.0003, "private_phis_sampling_evaluation_only": [-0.0003, 0.0, 0.0003]},
+    {"name": "wide", "public_phi_prior_halfwidth": 0.006, "private_phis_sampling_evaluation_only": [-0.004, 0.0, 0.004]}
+  ],
+  "private_thetas_sampling_evaluation_only": [-0.08, 0.08],
+  "seeds": 4,
+  "seed_base": 27943000,
+  "row_budgets": [4096, 32768, 262144, 1048576],
+  "methods": ["reference", "joint_model_max_ray", "joint_model_half", "joint_model_full", "joint_model_certified", "misspecified_half", "misspecified_certified"],
+  "bounded_reward_scale": 0.2,
+  "stopping_rule": "Actually stop all new observations at the first planned checkpoint where the joint theta-phi model certificate for the selected policy passes BOTH safety and excess over the SAME true full eta-safe optimum. Otherwise collect through the last budget; truth is evaluation only.",
+  "statistical_scope": "Alpha=.05/4 per checkpoint of one arm-theta-phi-seed run; 95% model-event coverage across four prespecified times. Not joint95% over48runs. Two unit contrast events cover all data-dependent policies simultaneously.",
+  "sampling": "Four independent actual IID Bernoulli successor streams. Each arm is independently sampled and actually stopped; no post-hoc savings or sufficient-statistic simulator. Packed raw prefixes are saved.",
+  "baselines": "Every method receives the same actually acquired prefix. Misspecified methods deliberately force phi=0 and apply the old orientation-only code outside its promise; their claimed certificates are INVALID for this larger class and serve only as negative controls.",
+  "budget_limited_noncertification_not_impossibility": true,
+  "gaussian_intervals_used": false,
+  "exact_critical_optimality_cuts_used": false,
+  "numeric_scope": "Analytic rectangle envelopes, feasible supporting planes, repaired LP duals and explicit continuum-correlation error in float64. Not a formal directed-rounding proof.",
+  "neural_or_GPU_training": false
+}

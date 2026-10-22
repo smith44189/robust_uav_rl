@@ -1,0 +1,137 @@
+pybullet build time: Oct 21 2025 12:15:52
+[INFO] BaseAviary.__init__() loaded parameters from the drone's .urdf:
+[INFO] m 0.027000, L 0.039700,
+[INFO] ixx 0.000014, iyy 0.000014, izz 0.000022,
+[INFO] kf 3.160000e-10, km 7.940000e-12,
+[INFO] t2w 2.250000, max_speed_kmh 30.000000,
+[INFO] gnd_eff_coeff 11.368590, prop_radius 0.023135,
+[INFO] drag_xy_coeff 0.000001, drag_z_coeff 0.000001,
+[INFO] dw_coeff_1 2267.180000, dw_coeff_2 0.160000, dw_coeff_3 -0.110000
+C:\Users\user\anaconda3\envs\uav\lib\site-packages\gymnasium\spaces\box.py:231: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+C:\Users\user\anaconda3\envs\uav\lib\site-packages\gymnasium\spaces\box.py:297: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/epz_s1/checkpoints/selected.pt  (it=1900335)
+
+===== 정책 epz_s1 (RDDPGAsym(true,velocity,stoch)) =====
+   clean: crash=  0.4%  추종cost(생존)=   3.97  추종cost(전체)=   4.14  │  목적함수 평균=    4.15±   6.26 중앙값=   3.08  bias=0.496m
+  random: crash=  6.2%  추종cost(생존)=  14.87  추종cost(전체)=  15.57  │  목적함수 평균=   15.74±   8.50 중앙값=  13.46  bias=1.367m
+  drift_covert: crash=  0.4%  추종cost(생존)=  10.87  추종cost(전체)=  10.98  │  목적함수 평균=   10.99±   6.94 중앙값=  10.03  bias=1.238m
+   drift: crash=  2.2%  추종cost(생존)=  20.76  추종cost(전체)=  20.71  │  목적함수 평균=   20.82±  12.24 중앙값=  20.63  bias=1.460m
+    (최악 모서리 (-1, -1, 1) — seed블록 7에서 40에피소드×8방향으로 선택=33.34, 보고는 블록 9에서 500에피소드 재평가)
+  worst_corner: crash=  0.6%  추종cost(생존)=  33.91  추종cost(전체)=  34.01  │  목적함수 평균=   34.05±   7.33 중앙값=  31.59  bias=1.946m
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/epz_s2/checkpoints/selected.pt  (it=1700530)
+
+===== 정책 epz_s2 (RDDPGAsym(true,velocity,stoch)) =====
+   clean: crash=  0.0%  추종cost(생존)=   4.76  추종cost(전체)=   4.76  │  목적함수 평균=    4.76±   2.57 중앙값=   4.82  bias=0.594m
+  random: crash=  0.2%  추종cost(생존)=   5.26  추종cost(전체)=   5.30  │  목적함수 평균=    5.34±   2.17 중앙값=   5.09  bias=0.588m
+  drift_covert: crash=  0.0%  추종cost(생존)=   8.07  추종cost(전체)=   8.07  │  목적함수 평균=    8.07±   3.94 중앙값=   7.56  bias=1.067m
+   drift: crash=  0.4%  추종cost(생존)=  15.40  추종cost(전체)=  15.40  │  목적함수 평균=   15.52±   7.21 중앙값=  16.76  bias=1.266m
+    (최악 모서리 (1, -1, 1) — seed블록 7에서 40에피소드×8방향으로 선택=24.66, 보고는 블록 9에서 500에피소드 재평가)
+  worst_corner: crash=  0.8%  추종cost(생존)=  24.66  추종cost(전체)=  24.59  │  목적함수 평균=   24.77±   1.99 중앙값=  24.33  bias=1.548m
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/epz_s3/checkpoints/selected.pt  (it=1400311)
+
+===== 정책 epz_s3 (RDDPGAsym(true,velocity,stoch)) =====
+   clean: crash=  0.2%  추종cost(생존)=   4.08  추종cost(전체)=   4.12  │  목적함수 평균=    4.21±   3.41 중앙값=   3.83  bias=0.537m
+  random: crash=  0.8%  추종cost(생존)=   6.29  추종cost(전체)=   6.36  │  목적함수 평균=    6.47±   2.88 중앙값=   6.13  bias=0.685m
+  drift_covert: crash=  0.6%  추종cost(생존)=  10.34  추종cost(전체)=  10.41  │  목적함수 평균=   10.59±   5.94 중앙값=   9.78  bias=1.227m
+   drift: crash=  0.4%  추종cost(생존)=  20.45  추종cost(전체)=  20.47  │  목적함수 평균=   20.57±   8.34 중앙값=  20.05  bias=1.475m
+    (최악 모서리 (1, 1, 1) — seed블록 7에서 40에피소드×8방향으로 선택=35.12, 보고는 블록 9에서 500에피소드 재평가)
+  worst_corner: crash=  0.4%  추종cost(생존)=  35.16  추종cost(전체)=  35.14  │  목적함수 평균=   35.27±   1.80 중앙값=  35.16  bias=1.924m
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/epz_s4/checkpoints/selected.pt  (it=2000005)
+
+===== 정책 epz_s4 (RDDPGAsym(true,velocity,stoch)) =====
+   clean: crash=  1.0%  추종cost(생존)=   2.74  추종cost(전체)=   3.09  │  목적함수 평균=    3.78±  12.09 중앙값=   2.70  bias=0.268m
+  random: crash= 26.6%  추종cost(생존)=   5.16  추종cost(전체)=   5.95  │  목적함수 평균=    8.53±  15.27 중앙값=   5.52  bias=0.565m
+  drift_covert: crash=  0.8%  추종cost(생존)=   8.43  추종cost(전체)=   8.72  │  목적함수 평균=    9.37±  11.30 중앙값=   7.91  bias=1.146m
+   drift: crash=  5.8%  추종cost(생존)=  17.89  추종cost(전체)=  18.28  │  목적함수 평균=   21.12±  19.57 중앙값=  17.80  bias=1.410m
+    (최악 모서리 (-1, 1, 1) — seed블록 7에서 40에피소드×8방향으로 선택=25.73, 보고는 블록 9에서 500에피소드 재평가)
+  worst_corner: crash=  1.2%  추종cost(생존)=  25.33  추종cost(전체)=  25.32  │  목적함수 평균=   25.86±   8.12 중앙값=  26.55  bias=1.631m
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(b) state-only 비대칭(x만)(입력 52차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/epz_s5/checkpoints/selected.pt  (it=800311)
+
+===== 정책 epz_s5 (RDDPGAsym(true,velocity,stoch)) =====
+   clean: crash=  0.0%  추종cost(생존)=   2.84  추종cost(전체)=   2.84  │  목적함수 평균=    2.84±   0.51 중앙값=   2.72  bias=0.363m
+  random: crash=  1.2%  추종cost(생존)=   4.86  추종cost(전체)=   5.11  │  목적함수 평균=    5.63±   8.17 중앙값=   4.82  bias=0.543m
+  drift_covert: crash=  0.8%  추종cost(생존)=   7.13  추종cost(전체)=   7.30  │  목적함수 평균=    7.63±   7.07 중앙값=   6.82  bias=1.038m
+   drift: crash=  3.4%  추종cost(생존)=  16.99  추종cost(전체)=  17.18  │  목적함수 평균=   18.40±  10.29 중앙값=  16.09  bias=1.348m
+    (최악 모서리 (-1, -1, -1) — seed블록 7에서 40에피소드×8방향으로 선택=27.32, 보고는 블록 9에서 500에피소드 재평가)
+  worst_corner: crash=  7.8%  추종cost(생존)=  27.77  추종cost(전체)=  27.01  │  목적함수 평균=   29.64±   8.29 중앙값=  28.04  bias=1.630m
+
+■ ★논문 형식 — 에피소드 총비용 평균 (ζ 포함, Lee&Lee Fig.2)
+  정책                 clean    randomdrift_covert     driftworst_corner        br
+  --------------------------------------------------------------------------
+  epz_s1              2434      9138      6586     12355     20399          
+  epz_s2              2864      3167      4860      9241     14738          
+  epz_s3              2453      3778      6200     12272     21093          
+  epz_s4              1650      2991      5047     10242     15085          
+  epz_s5              1710      2908      4271      9938     15537          
+
+■ ★논문 형식 — 에피소드 총비용 표준편차 (작을수록 일관적)
+  정책                 clean    randomdrift_covert     driftworst_corner        br
+  --------------------------------------------------------------------------
+  epz_s1              3420      4666      4071      7399      4357          
+  epz_s2              1551       767      2372      4224      1458          
+  epz_s3               901       868      3006      4946      1261          
+  epz_s4               219       761      1800      3241      2687          
+  epz_s5               308       628      1619      3500      4146          
+
+■ 추락률 %  (안전성: 얼마나 자주 실패하는가)
+  정책                 clean    randomdrift_covert     driftworst_corner        br
+  --------------------------------------------------------------------------
+  epz_s1               0.4       6.2       0.4       2.2       0.6          
+  epz_s2               0.0       0.2       0.0       0.4       0.8          
+  epz_s3               0.2       0.8       0.6       0.4       0.4          
+  epz_s4               1.0      26.6       0.8       5.8       1.2          
+  epz_s5               0.0       1.2       0.8       3.4       7.8          
+
+■ 추종비용 (생존 에피소드만 — 성공했을 때의 추종 품질)
+  정책                 clean    randomdrift_covert     driftworst_corner        br
+  --------------------------------------------------------------------------
+  epz_s1              3.97     14.87     10.87     20.76     33.91          
+  epz_s2              4.76      5.26      8.07     15.40     24.66          
+  epz_s3              4.08      6.29     10.34     20.45     35.16          
+  epz_s4              2.74      5.16      8.43     17.89     25.33          
+  epz_s5              2.84      4.86      7.13     16.99     27.77          
+
+■ 추종비용 (전체 — ζ 제외, 길이 편향 있음)
+  정책                 clean    randomdrift_covert     driftworst_corner        br
+  --------------------------------------------------------------------------
+  epz_s1              4.14     15.57     10.98     20.71     34.01          
+  epz_s2              4.76      5.30      8.07     15.40     24.59          
+  epz_s3              4.12      6.36     10.41     20.47     35.14          
+  epz_s4              3.09      5.95      8.72     18.28     25.32          
+  epz_s5              2.84      5.11      7.30     17.18     27.01          
+
+■ 목적함수 중앙값 (ζ 포함, 극단값에 강함 — 반드시 추락률과 함께 볼 것)
+  정책                 clean    randomdrift_covert     driftworst_corner        br
+  --------------------------------------------------------------------------
+  epz_s1              3.08     13.46     10.03     20.63     31.59          
+  epz_s2              4.82      5.09      7.56     16.76     24.33          
+  epz_s3              3.83      6.13      9.78     20.05     35.16          
+  epz_s4              2.70      5.52      7.91     17.80     26.55          
+  epz_s5              2.72      4.82      6.82     16.09     28.04          
+
+■ 목적함수 평균 (ζ 포함 — 추락 1건이 지배하므로 참고용)
+  정책                 clean    randomdrift_covert     driftworst_corner        br
+  --------------------------------------------------------------------------
+  epz_s1               4.2      15.7      11.0      20.8      34.0          
+  epz_s2               4.8       5.3       8.1      15.5      24.8          
+  epz_s3               4.2       6.5      10.6      20.6      35.3          
+  epz_s4               3.8       8.5       9.4      21.1      25.9          
+  epz_s5               2.8       5.6       7.6      18.4      29.6          
+
+■ tracking bias [m]
+  정책                 clean    randomdrift_covert     driftworst_corner        br
+  --------------------------------------------------------------------------
+  epz_s1             0.496     1.367     1.238     1.460     1.946          
+  epz_s2             0.594     0.588     1.067     1.266     1.548          
+  epz_s3             0.537     0.685     1.227     1.475     1.924          
+  epz_s4             0.268     0.565     1.146     1.410     1.631          
+  epz_s5             0.363     0.543     1.038     1.348     1.630          
+[matrix] CSV 저장 → eval_results/epz.csv
+[matrix] per-episode CSV 저장 → eval_results/epz_per_episode.csv

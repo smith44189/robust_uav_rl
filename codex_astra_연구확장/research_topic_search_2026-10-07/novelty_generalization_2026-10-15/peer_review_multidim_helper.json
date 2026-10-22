@@ -1,0 +1,75 @@
+{
+  "status": "passed_read_only_mathematical_review",
+  "date": "2026-10-15",
+  "reviewer": "hinf_evidence",
+  "material_blockers": [],
+  "source_hashes": {
+    "multidim_interval.py": "5c860934d3c6783146ee8f30ed890f0400df0c153cc7b4075e80f10fa8e14668",
+    "multidim_interval_proof.md": "04d9a3cab6bed0f2900570d9db4121464ba9f759998320fd745f512688347633",
+    "multidim_interval_selftest.py": "d09c3170969ee79a731d3f309fd0ff8aa3868956b12d4886b6c282c56bd6b67a",
+    "multidim_interval_selftest.json": "c12a0ae75e9558096c14bd5d2a15b0dab008230ecd4fc5db01e630c48b136fbc"
+  },
+  "reviewed_in_full": [
+    "multidim_interval.py",
+    "multidim_interval_proof.md"
+  ],
+  "findings": [
+    {
+      "component": "continuous rational enclosure",
+      "verdict": "sound in exact arithmetic",
+      "reason": "Common-degree tensor Bernstein coefficients with strictly positive denominator coefficients express the rational function as a convex combination of coefficient ratios. Coordinate-wise affine-ratio monotonicity separately justifies corner ranges for state mass. No dense-grid inference is needed."
+    },
+    {
+      "component": "actual deployed occupancy and changing reference",
+      "verdict": "sound",
+      "reason": "Both fixed policy and reference state masses use the discounted two-state rational flow equation. The reference policy and raw proxy stay fixed, but q and sigma are recomputed over the box."
+    },
+    {
+      "component": "proxy normalization",
+      "verdict": "sound",
+      "reason": "State-conditional raw first and second moments yield an affine mean and concave-quadratic variance in reference state mass. Endpoint minima and endpoint/vertex maxima include their entire interval. Positive variance and reference floors are required rather than assumed from a center."
+    },
+    {
+      "component": "chi and x rational formulas",
+      "verdict": "sound",
+      "reason": "The chi denominator Dpi^2 Nr(Dr-Nr) and numerators C0(Dpi-Npi)^2 Dr Nr + C1 Npi^2 Dr(Dr-Nr) minus the denominator reproduce sum(mu^2/q)-1. Independent x/chi intervals and y^2=chi-x^2 can be loose but preserve inclusion."
+    },
+    {
+      "component": "full correlation safety",
+      "verdict": "sound with stated numeric guard",
+      "reason": "For x>=0 minimum is at the low endpoint; for x<0 the stationary r=-x/hypot(x,y), clipped to the interval, is the minimum. The minimum is monotone increasing in x and decreasing in y, so interval endpoints yield lower/upper bounds. The tiny-hypot branch has magnitude below1e-15 and is dominated by the declared at-least5e-12 guard."
+    },
+    {
+      "component": "all-simplex normalization remainder",
+      "verdict": "sound",
+      "reason": "For any nonnegative mu summing to1, x=w^Tmu and y=||Bmu|| with B=diag(1/sqrt(q))-v w^T-sqrt(q)1^T. Uniform w error is controlled by its largest coordinate; the norm error is controlled by the largest column norm of DeltaB. Thus the remainder is uniform over all simplex occupancies, not just a candidate or grid."
+    },
+    {
+      "component": "critical projection interval",
+      "verdict": "sound",
+      "reason": "E diag(sqrt(q)) rowspace is spanned by sqrt(q) and sqrt(q)h, where h=state1-gamma P1-(1-gamma)rho1 and q^Th=0. Since v is orthogonal to sqrt(q), its row projection has the stated signed-moment/normal-power formula. Interval absolute value and positive denominators give valid s bounds, then monotonic c bounds."
+    },
+    {
+      "component": "cone value upper bound",
+      "verdict": "sound",
+      "reason": "For feasible tangent z, x=c alpha and y>=s|alpha|. Negative alpha gives nonpositive utility, and positive alpha is bounded by ||z||<=sqrt(1/qmin-1), yielding max(0,r*c_upper-sqrt(1-r^2)*s_lower)*Z."
+    }
+  ],
+  "limits": [
+    "This review checks the analytic continuous-enclosure argument and its implementation structure; it does not turn dense population checks into a proof.",
+    "Float64 guards/nextafter are explicit numerical safeguards, not a formally directed-rounded machine proof.",
+    "No second full implementation of the interval algorithm or independent sampling coverage experiment was run for this review.",
+    "Input dimensions, full-support reference/initial distribution, stochastic affine family, positive proxy variance and correlation range are required; this is not a generic higher-state interval solver."
+  ],
+  "producer_selftest_read_only": {
+    "status": "passed",
+    "checks": 9492,
+    "actual_population_deployments_checked": 66300,
+    "all_simplex_correlation_comparisons": 3019200,
+    "generic_rational_comparisons": 43350,
+    "source_binding_verified": true
+  },
+  "environment_transition_queries_by_reviewer": 0,
+  "policy_training_runs_by_reviewer": 0,
+  "files_modified_by_review": []
+}

@@ -1,0 +1,24 @@
+{
+  "created_utc": "2026-10-04T15:00:34Z",
+  "role": "Posthoc analytic mechanism diagnostic requested after Stage5 and the simple-controller calculation; not a new preregistered primary experiment",
+  "status_at_creation": "Family and exact optimization procedure specified before code execution",
+  "scope": "Only H3, p=1/10, weights=(1/5,1/5,1), C=B=1, control_cost=1/20, initial known post-state0; unchanged Stage5 chance/attack/query/control order",
+  "query_family": {
+    "t0": "If cheap y0=1, query with probability theta; if y0=0, do not query",
+    "t1": "With a remaining query, query iff the first cheap observation y0=0 and current cheap observation y1=1",
+    "t2": "Query if a query remains",
+    "theta_domain": "[0,1], private current draw after the attacker commits y0",
+    "warning": "This family is declared explicitly; it does not copy the full LP policy or tune theta to a stored optimum"
+  },
+  "controller": "If querying, u equals the exact queried current state. Otherwise u=cheap y only if an earlier query found cheap y unequal to exact x, proving the sole attack was spent. In every other case u=0. The certificate flag is based only on past observed query results.",
+  "optimization": "Use exact Fraction backward induction after t0. For each t0 true state and admissible attack, form its affine expected loss in theta, accounting for the attacker acting before the private query draw. The expected worst loss is the fixed chance-weighted sum of upper envelopes. Enumerate every within-state affine intersection in [0,1] plus endpoints, derive all piecewise-affine segments, and report the entire exact minimizer set.",
+  "checks": [
+    "Do not use the saved full policy theta or any other policy probabilities in construction or minimization",
+    "Independently recompute the complete chance/attack/query tree at endpoints, all intersections, all segment midpoints, and a rational grid of 101 theta values",
+    "Exact rational equality of the envelope and direct tree values",
+    "Check nondecreasing segment slopes, consistent with convexity",
+    "Record own source and protocol hashes and hashes of any comparison-only Stage5 result file",
+    "Write only new theory_probe outputs; do not modify Stage5 or the Stage6 main protocol"
+  ],
+  "interpretation": "B=1 prevents any later query allocation after the first trusted result. The certificate may still affect future control. This small known-model exact DP and convex-envelope calculation are standard techniques, not a novel theorem or evidence that learning is needed. Comparison with the full LP value happens only after optimizing this independently declared family."
+}

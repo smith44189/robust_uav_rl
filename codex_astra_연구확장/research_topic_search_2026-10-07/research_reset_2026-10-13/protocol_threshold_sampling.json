@@ -1,0 +1,216 @@
+{
+  "date": "2026-10-13",
+  "title": "Frozen actual categorical-transition sampling diagnostic for the robust-improvement critical correlation",
+  "status_at_creation": "frozen_before_random_draws",
+  "scope": "Estimate a fixed model's robust-improvement existence threshold. This is not policy training, deployment safety certification, a baseline competition against a published RL algorithm, or evidence of sample-optimal learning.",
+  "core_source": "viability_core.py",
+  "core_sha256": "39993580f409b2d920d9cb4942ea430e18bc2e648dc4b4002af457beb0dffe48",
+  "gamma": 0.9,
+  "initial_state_probability": [
+    0.5,
+    0.5
+  ],
+  "cases": [
+    {
+      "id": "state_only",
+      "transition": [
+        [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ],
+        [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ]
+      ],
+      "raw_proxy": [
+        [
+          -1,
+          -1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "reference_action1_probability": 0.5
+    },
+    {
+      "id": "mixed_beta_half",
+      "transition": [
+        [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ],
+        [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ]
+      ],
+      "raw_proxy": [
+        [
+          -1.5,
+          -0.5
+        ],
+        [
+          0.5,
+          1.5
+        ]
+      ],
+      "reference_action1_probability": 0.5
+    },
+    {
+      "id": "action_only",
+      "transition": [
+        [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ],
+        [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ]
+      ],
+      "raw_proxy": [
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ]
+      ],
+      "reference_action1_probability": 0.5
+    },
+    {
+      "id": "controlled_rare",
+      "transition": [
+        [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.3,
+            0.7
+          ]
+        ],
+        [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.3,
+            0.7
+          ]
+        ]
+      ],
+      "raw_proxy": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "reference_action1_probability": 0.005
+    }
+  ],
+  "seeds": 64,
+  "seed_base": 27313000,
+  "per_row_checkpoints": [
+    8,
+    32,
+    128,
+    512,
+    2048
+  ],
+  "state_action_row_order": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "successor_order": [
+    0,
+    1
+  ],
+  "jeffreys_pseudocount_per_successor": 0.5,
+  "query_correlation_level": 0.8,
+  "familywise_alpha_per_case_seed": 0.05,
+  "alpha_per_planned_checkpoint": 0.01,
+  "confidence_scope": "A union bound over the five fixed checkpoints of one case-seed run. There is no joint 95% family guarantee across all 256 case-seed runs. Failure to decide is retained; observed coverage is descriptive, not a theorem proved by 64 replicates.",
+  "sampling": "For each case index, seed and row, use numpy.default_rng(SeedSequence([seed,case_index,row])). Draw IID uniforms only for the requested incremental prefix; successor 1 iff U<P_true[next=1]. Each row has independent randomness; the two estimators share every observed successor count.",
+  "observed_data_saved": "Every checkpoint records its four by two observed successor-count table, row counts, estimated P, reference occupancy and standardized proxy. The true transition and true threshold are evaluation/simulator data only.",
+  "model_estimator": "Normalize successor counts plus 0.5 each; pass estimated P and known public initial/raw/reference/gamma to geometry. No true reference occupancy is supplied.",
+  "naive_diagnostic": "naive_sampled_td_residual(P_hat,estimated_geometry), evaluated as its population expectation under the empirical smoothed model. Its wrong_critical is deliberately labeled a misuse diagnostic; this is not a faithful reproduction of any published source algorithm.",
+  "confidence_estimator": "confidence_diagnostic(P_hat,row_counts,known_raw,gamma,initial,known_reference,level,alpha=.05/5,pseudocount=.5). The confidence diagnostic is part of the model pipeline, not a third sampling arm.",
+  "point_decisions": "strict_improvement_exists iff level>point threshold; only_reference_is_safe iff 0<level<threshold; equality maps to boundary_or_unresolved.",
+  "primary_reporting": "All 20 case-checkpoint groups: model and naive point errors/decisions, CI width/coverage/abstentions; no winner selection or success gate.",
+  "predeclared_limit": "The conservative transition-to-state radius may make all confidence intervals vacuous at these budgets. This is a retained outcome and does not trigger tuning, a budget increase, removal of abstentions, or a practical-winner claim.",
+  "ledger": {
+    "actual_samples_per_case_seed": 8192,
+    "actual_total_unique_transitions": 2097152,
+    "logical_estimators": 2,
+    "logical_total_final_estimator_transition_charges": 4194304,
+    "checkpoint_budgets_cumulative": true,
+    "evaluation_population_samples": 0,
+    "new_policy_responses": 0,
+    "policy_updates": 0,
+    "GPU": false
+  },
+  "no_tuning": "All cases, seed identities, checkpoints, point rule and certificate parameters fixed before drawing data. Outputs are written only if absent. Any later correction or changed method requires a separately named run.",
+  "scientific_interpretation": "A smaller point error does not certify a deployable policy. Threshold confidence bounds and a uniform utility-estimation lower bound concern different statistical functionals; this diagnostic does not establish optimal-policy learning complexity."
+}

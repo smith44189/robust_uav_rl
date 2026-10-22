@@ -1,0 +1,99 @@
+{
+  "audit_date": "2026-10-14",
+  "scope": "Five primary sources, limited to correlated reward uncertainty and the transfer of safety/optimality guarantees under calibration or model errors. No old files modified and no new experiment.",
+  "notation": {
+    "r": "A proxy-to-true-reward Pearson correlation, defined under reference occupancy and part of the reward ambiguity model.",
+    "ell": "The supplied lower endpoint of the correlation interval used by the robust policy objective.",
+    "s_P": "The dynamics-conditioned critical correlation r_crit(P). This is determined by dynamics, reference policy and normalized proxy geometry, not by observing the hidden true reward.",
+    "kappa": "A declared bound |s_P-ell|<=kappa on a transition-model class. It is not, without an additional observation model and proof, a learned confidence bound on true reward correlation.",
+    "eta": "Allowed worst correlated-reward decrease from the reference.",
+    "epsilon": "Allowed excess full robust-value regret relative to the true eta-safe optimum. This comparator must not silently be replaced by the zero-safe optimum."
+  },
+  "decision": {
+    "direct_complete_nearcritical_theorem_identified": false,
+    "novelty_confirmed": false,
+    "additive_kappa_classification": "The bound C*model_error^2+G*kappa is an immediate corollary of the already-established local bound C*model_error^2+G*|ell-r_crit(P)|. More generally, adding a known uniform constraint defect to the safety error is standard robust perturbation accounting. This term alone is not a new method or theorem-level contribution.",
+    "remaining_precise_question": "Under the same eta-safe/full-regret target, how large may the nearcritical tube be relative to eta and epsilon before the orientation-class fast rate ceases to be supported? A quantitative admissible tube, its actual-policy regret transfer, and a valid hard-family inclusion can characterize the robustness of the existing structural result.",
+    "contribution_position": "Treat a nearcritical result as a robustness extension of the current geometry-and-learnability theorem package. It becomes substantive if it identifies a nontrivial useful range, necessity or a regime transition; merely substituting kappa into an old Lipschitz term does not supply that content.",
+    "non_rejection": "Existing perturbation tools do not imply that the coupled correlated-reward objective, changing reference occupancy, actual policy deployment, and same-benchmark statistical transition have already been solved. No inspected source was found to prove that complete statement."
+  },
+  "primary_sources": [
+    {
+      "id": "ORPO_ICLR2025",
+      "title": "Correlated Proxies: A New Definition and Improved Mitigation for Reward Hacking",
+      "authors": "Cassidy Laidlaw; Shivam Singhal; Anca Dragan",
+      "status": "ICLR 2025; arXiv 2403.03185v4 dated 2025-03-13",
+      "urls": ["https://arxiv.org/html/2403.03185v4"],
+      "inspected": "Definition 4.1, Theorem 5.1, Appendix A.1.2-A.1.3 and the regularization discussion.",
+      "verified_result": "Definition 4.1 uses exact reference-weighted Pearson correlation r. Theorem 5.1 bounds normalized true improvement by (x-sqrt(1-r^2)*sqrt(chi2))/r under candidate occupancy absolute continuity with respect to reference occupancy. The guarantee and regularization strength depend explicitly on the assumed correlation.",
+      "overlap": "Correlation-dependent safe improvement and its occupancy dependence are established. Changing the assumed r changes the guarantee; safety calibration sensitivity is not new as a general observation.",
+      "limit": "The inspected theorem does not characterize finite-data unknown-transition learning around a dynamics-conditioned critical correlation. It does not license estimating hidden true-reward correlation from transition samples alone."
+    },
+    {
+      "id": "LIU_SUN_ZHENG_ICLR2026",
+      "title": "Robust Optimization for Mitigating Reward Hacking with Correlated Proxies",
+      "authors": "Zixuan Liu; Xiaolin Sun; Zizhan Zheng",
+      "status": "ICLR 2026; arXiv 2604.12086 first submitted 2026-04-13",
+      "urls": [
+        "https://arxiv.org/html/2604.12086",
+        "https://www.cs.tulane.edu/~zzheng3/publication/reward_hacking_iclr26.pdf"
+      ],
+      "inspected": "Section 3.1, Theorem 1, Appendix I, and the earlier occupancy-estimation scope in Appendix G.",
+      "verified_result": "The reward ambiguity set fixes reference mean and variance and the correlation. Theorem 1 supplies the exact robust improvement functional used by this project. Appendix I explicitly discusses uncertainty intervals for r and the robust-value regret max_r[max_pi_star J_r(pi_star)-J_r(pi)], including statistical estimation of r when true reward labels are available.",
+      "overlap": "Neither the correlated uncertainty set, the robust improvement objective, correlation intervals nor the robust-value regret objective is newly introduced here.",
+      "limit": "Uncertainty in the true correlation r differs from |r_crit(P)-ell|. Appendix I does not establish a nearcritical unknown-transition sample-complexity theorem. Its statistical-correlation suggestion requires true reward information and must not be presented as a result of our transition-only experiment."
+    },
+    {
+      "id": "LINEAR_CMDP_GENERATIVE_2025",
+      "title": "Sample Complexity Bounds for Linear Constrained MDPs with a Generative Model",
+      "authors": "Xingtu Liu; Lin F. Yang; Sharan Vaswani",
+      "status": "arXiv 2507.02089, first submitted 2025-07-02; venue status not relied on",
+      "urls": ["https://arxiv.org/html/2507.02089"],
+      "inspected": "Assumptions 2-3, Theorem 4 and the distinction between relaxed and strict feasibility.",
+      "verified_result": "Let f be the maximum MDP-solver and policy-evaluation error. Theorem 4 gives reward loss 4f and constraint deficit 6f in its relaxed setting. Tightening the constraint, with f<=zeta/6, gives exact feasibility and reward loss 16f/[zeta*(1-gamma)]. The evaluation oracle permits a data-dependent policy.",
+      "overlap": "Accounting for approximation error in the safety threshold, and the distinction between additive violation and inverse-margin performance loss, are established techniques.",
+      "limit": "The theorem uses fixed per-step reward and constraint functions with declared solver/evaluation guarantees. Our functional depends nonlinearly on P through occupancy and normalization. Direct application needs a valid reduction; the generic error-transfer principle alone does not prove the desired quadratic deployed error."
+    },
+    {
+      "id": "BESIDE_NEURIPS2022",
+      "title": "Active Learning with Safety Constraints",
+      "authors": "Romain Camilleri; Andrew Wagenmaker; Jamie Morgenstern; Lalit Jain; Kevin Jamieson",
+      "status": "NeurIPS 2022",
+      "urls": ["https://arxiv.org/html/2206.11183"],
+      "inspected": "Section 1.1, Definition 1.1 and the stated approximate-safety target; previously inspected Theorem 1.",
+      "verified_result": "Finite known action and answer feature sets with unknown linear reward and constraint parameters. Its PAC target permits epsilon safety violation while requiring reward within epsilon of the originally safe optimal arm.",
+      "overlap": "Approximate safety and balancing safety/optimality information are established. Allowing a defect does not by itself create a new pure-exploration problem.",
+      "limit": "The comparator is the originally safe optimum. Our target uses the eta-safe optimum, which may exploit the entire eta allowance. A guarantee against the smaller zero-safe class cannot be substituted without a proven comparator-transfer cost."
+    },
+    {
+      "id": "VASWANI_NEURIPS2022",
+      "title": "Near-Optimal Sample Complexity Bounds for Constrained MDPs",
+      "authors": "Sharan Vaswani; Lin F. Yang; Csaba Szepesvari",
+      "status": "NeurIPS 2022",
+      "urls": ["https://arxiv.org/html/2206.06270"],
+      "inspected": "Theorems 5.1 and 7.1 and Appendix E.1; rechecked during the preceding geometry audit on 2026-10-14.",
+      "verified_result": "Strict-feasibility sample bounds have worst-case epsilon^-2*zeta^-2 dependence. Appendix E.1 shows how a small constraint-mean error changes the optimal mixture by an amount amplified by inverse Slater margin.",
+      "overlap": "A normal-uncertainty region can exhibit the familiar small-margin amplification. The exponent and this mechanism are not new.",
+      "limit": "The existential lower bound does not force the same rate on every nearcritical tube. To infer hardness for this project's tube one must explicitly embed the correlated-MDP hard pair, with its critical mismatch bounded by kappa, and preserve all structural and observation assumptions."
+    }
+  ],
+  "mathematical_implications_to_check": {
+    "safety_budget": "If the proof only guarantees violation at most C*e_P^2+G*kappa, unchanged max-ray output requires eta>G*kappa and e_P^2<=(eta-G*kappa)/C. A sufficient count can therefore scale as 1/(eta-G*kappa), not uniformly as 1/eta unless G*kappa is bounded by a fixed fraction of eta.",
+    "not_an_impossibility": "When eta<=G*kappa, this particular guarantee or construction becomes uninformative. That does not by itself prove no algorithm can learn; an exact-model optimizer may use a different or smaller policy update.",
+    "fixed_kappa_limit": "Do not claim the same orientation-class eta^-1 result as eta tends to zero at fixed positive kappa without a different argument. The declared model class then includes directions that the critical-only analysis excluded.",
+    "sign": "ell below r_crit(P) can make the nominal ray unsafe; the opposite sign creates positive safety slack. An absolute-kappa bound is a worst-case control, not a statement that both signs cause equal harm.",
+    "performance": "Preserving safety alone is insufficient. The true eta-safe optimum and the full correlation-interval regret must be compared after accounting for nearcritical geometry. The allowable transverse component may involve sqrt(eta+constant*kappa); this must be derived, not asserted as a cited prior theorem.",
+    "regime_transition": "A potentially informative result would give a sufficient fast regime such as kappa<=c*eta and then determine whether wider tubes contain hard normal-uncertainty instances. Constants, the epsilon dependence and any gap between sufficient and necessary ranges matter. No sharp crossover is established by this audit.",
+    "statistical_vs_structural": "A prior class bound on kappa, an estimated confidence bound on r_crit(P), and uncertainty in true reward correlation are three different inputs. They have different data requirements and must not be conflated."
+  },
+  "scope_and_assumption_checks": [
+    "Keep the same raw proxy and reference policy, and recompute q(P) and reward normalization in the true model when evaluating deployment.",
+    "Require correlation geometry away from its singular endpoints, reference occupancy support and proxy variance floors, and any ray-length lower bounds used by the constants.",
+    "Keep h separated from the relevant critical region if the proof uses a uniform positive high-correlation improvement coefficient.",
+    "If modifying the policy by shrinking or tightening, quantify its loss relative to the eta-safe optimum; a safety-only fallback is not an epsilon-optimal learner.",
+    "Do not state a fixed-data bound as an anytime stopping guarantee without an appropriate confidence event.",
+    "Use one declared reward scale when comparing eta, epsilon and the kappa-induced safety term. Correlation kappa is dimensionless while eta and epsilon scale with reward.",
+    "The new nearcritical formulas and any fresh experiments require independent checks. This literature audit does not certify formulas not yet supplied to the reviewer."
+  ],
+  "recommended_claim": "We assess how robust the previously derived critical-class learning guarantee is to a bounded mismatch between the given correlation endpoint and the dynamics-conditioned critical value. The additive safety defect is a standard perturbation consequence. The research claim, if proved, is the quantitative model-class range in which the same eta-safe/full-regret learning guarantee persists, and its relationship to the harder normal-uncertainty regime."
+}

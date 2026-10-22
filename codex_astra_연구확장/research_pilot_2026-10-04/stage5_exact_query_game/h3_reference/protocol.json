@@ -1,0 +1,64 @@
+{
+  "date": "2026-10-04",
+  "stage": "5_exact_query_game",
+  "status_at_creation": "frozen_before_main_grid_outcomes",
+  "purpose": "First phase of candidate C screening: exact stochastic-game reference and strong classical query/control baselines, no learning or novelty claim",
+  "model": {
+    "known_initial_post_control_state": 0,
+    "process": "At each t, x_t=z_previous XOR w_t, independent w_t~Bernoulli(p), including before the first decision",
+    "attacker": "Sees physical state and full realized past; changes cheap bit y=x XOR a. Sum realized a<=C on every path. Knows defender strategy and past public decisions, not current/future private query draws.",
+    "query": "After y is committed and observed, q in {0,1}; exact x revealed only if q=1. Sum q<=B pathwise. No query price, latency, or noise.",
+    "control": "After query result if any, select u in {0,1}; z=x XOR u. Both actions retained even when queried.",
+    "cost": "Sum_t weights[t]*z_t + 0.05*u_t; hidden evaluation-only signal, unavailable during episode",
+    "order": ["chance", "attacker flip", "cheap observation", "query decision", "optional exact observation", "control", "cost and next stage"],
+    "budget_accounting": "A flipped bit consumes one attack unit when committed even if subsequently queried. Both C and B known upper bounds, actual residual C hidden.",
+    "minimax": "Min causal randomized defender, max causal randomized attacker, expectation over fixed stochastic process and strategy randomization. Nature is not adversarial over chance outcomes.",
+    "information": "Defender sees full cheap-observation/query-result/own-action history; attacker sees full true past and public defender actions. Neither player sees unrealized future chance or opponent private coins.",
+    "game_class": "Finite two-player zero-sum extensive-form game with perfect recall; original full-history game, not support-only reduction"
+  },
+  "main_grid": {
+    "horizon": [3],
+    "process_p": [0.1, 0.25],
+    "tasks": {"uniform": "all weights=1", "delayed": "weights=0.2 except last weight=1"},
+    "attack_budgets": [0, 1, 2],
+    "query_budgets": [0, 1, 2],
+    "cases": 36
+  },
+  "scaling_grid": {
+    "horizon": [4],
+    "process_p": [0.25],
+    "tasks": ["uniform", "delayed"],
+    "attack_budgets": [1, 2],
+    "query_budgets": [1, 2],
+    "cases": 8,
+    "resource_limit": "If an individual case exceeds 180 seconds or 2 million terminal paths, record as computationally censored rather than change its model or infer a value"
+  },
+  "baselines": {
+    "full_history_optimal": "Sequence-form primal and dual LP; validate flow, inequalities, BR gap and independent tree expectations",
+    "best_fixed_schedule": "Enumerate all schedules of exactly B query times, solve optimal full-history control for each, and take minimum. Strong known-model reference, not a validation-selected deployable learning policy.",
+    "online_uniform_schedule": "At each query infoset q probability=b/(H-t); hard B via sequential draws. Future draws unknown to both players. Control reoptimized under these fixed query probabilities.",
+    "query_only_dp": "Optimal Bayesian dynamic program using only own controls and queried exact states, ignoring cheap messages. Hard B, same dynamics and costs. Evaluate against exact attacker although attacks cannot influence it.",
+    "support_lookahead_1": "All compatible current (physical state, remaining attack budget after current message) pairs; local horizon1 zero-sum game with worst-case root pair, fixed stochastic future. Recede each step, no learning.",
+    "support_lookahead_2": "Same with local horizon min(2,remaining). Current root support is conservatively maximized, not claimed to equal the stochastic posterior. LP-generated query/control randomization at the current root only; future controls replanned.",
+    "trigger": "The depth1 support controller is the uncertainty-triggered reference; it queries when its worst-case immediate loss justifies using an available query. No arbitrary sensor residual exists in this binary-label model.",
+    "calibration": "Not applicable: fresh process uncertainty and unrestricted budgeted bit replacements prevent constant-bias calibration. Prior exact-anchor tests remain separate."
+  },
+  "selection_rules": {
+    "no_outcome_tuning": "No training, covariance tuning, attack training, or outcome-based changes of weights/p/budgets. All fixed schedules are explicitly optimized reference classes.",
+    "lookahead_tie_rule": "Use solver returned behavior if reachable; deterministic action0 for zero-reach infosets unless its query budget makes only one action legal. Log behavior and exact BR performance.",
+    "comparison": "Report exact game loss, absolute/relative excess over full-history optimum, query use, tree/LP size, policy construction and evaluation time. Compare tasks separately before aggregate summaries.",
+    "schedules_use_exactly_B": "At-most-B class includes full B because extra free exact information can always be ignored; fixed queried control remains unrestricted."
+  },
+  "checks": [
+    "H1 analytic values and independently built normal-form matrix game",
+    "Each information set has a unique own parent sequence and only permissible observations",
+    "Hard query and attack budgets hold on all generated paths",
+    "Fixed-policy independent recursive attacker best-response equals sequence-form BR",
+    "Feasible primal/dual numerical residuals, nonnegativity, and payoff gap below declared 1e-7 tolerance",
+    "V(B+1,C)<=V(B,C), V(B,C+1)>=V(B,C) within numerical tolerance",
+    "A freely chosen query policy cannot be worse than a constrained schedule optimum",
+    "No model/time-cost result here is a learned-policy training result"
+  ],
+  "decision_rule": "Screen mechanisms rather than statistical significance. A planning gap on H3/H4 alone is not novelty or evidence of a need for RL. Promote only after identifying a distinct structural/computational benefit beyond existing exact/classical methods; if classical lookahead already matches at practical cost, do not start neural training.",
+  "interpretation": "All probabilities are evaluated exactly by finite sums/LP up to numerical tolerance, so no Monte Carlo confidence intervals. No GPU or server use."
+}

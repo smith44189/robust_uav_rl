@@ -1,0 +1,123 @@
+{
+  "gate": {
+    "fixed_utc": "2026-10-04T10:55:50.966118+00:00",
+    "scope": "Practical research-investment rule, not a test of zero effect, power calculation or novelty certification. Fixed before ablation results.",
+    "primary_metric": "discounted_J_game on final 5000-update endpoints and the same 32 new held-out goals. Higher is a stronger attack.",
+    "minimum_relative_mean_improvement": 0.05,
+    "normalization": "(mean_noise_off - mean_noise_on) / abs(mean_noise_on), with all 3 seeds and all 32 goals equally weighted.",
+    "consistency": "Each of both victims must have at least 2 of 3 paired training seeds with a positive mean goal-paired difference.",
+    "decision": "Consider larger follow-up training only if both victims meet both practical magnitude and consistency conditions.",
+    "null_interpretation": "A failed gate lowers research priority under the three-month constraint; it does not rule out long-run or from-scratch effects.",
+    "no_automatic_budget_extension": true
+  },
+  "gate_pass": false,
+  "victims": [
+    {
+      "victim": "rarl30_s1",
+      "seeds": [
+        {
+          "training_seed": 26105000,
+          "on": 10422.35089182782,
+          "off": 10108.382582156177,
+          "difference": -313.96830967164254,
+          "relative_change": -0.030124519211670996,
+          "conditional_goal_bootstrap_ci95": [
+            -1325.4272403001687,
+            511.12301134613887
+          ],
+          "on_failure": 0.0625,
+          "off_failure": 0.0
+        },
+        {
+          "training_seed": 26105001,
+          "on": 9668.992180554982,
+          "off": 10648.712052059207,
+          "difference": 979.7198715042239,
+          "relative_change": 0.10132595550904572,
+          "conditional_goal_bootstrap_ci95": [
+            224.5556961713935,
+            1854.9413046738252
+          ],
+          "on_failure": 0.0,
+          "off_failure": 0.0625
+        },
+        {
+          "training_seed": 26105002,
+          "on": 10062.773104579472,
+          "off": 10552.451847756138,
+          "difference": 489.6787431766664,
+          "relative_change": 0.04866240529201816,
+          "conditional_goal_bootstrap_ci95": [
+            -344.6894157812226,
+            1582.4803904165592
+          ],
+          "on_failure": 0.03125,
+          "off_failure": 0.0625
+        }
+      ],
+      "on_mean": 10051.372058987425,
+      "off_mean": 10436.515493990506,
+      "difference": 385.1434350030813,
+      "relative_mean_change": 0.03831749862037051,
+      "positive_paired_training_seeds": 2,
+      "magnitude_pass": false,
+      "consistency_pass": true,
+      "original_BR": 10060.367627880169
+    },
+    {
+      "victim": "rddpg30_s1",
+      "seeds": [
+        {
+          "training_seed": 26105000,
+          "on": 8776.897067554779,
+          "off": 9056.507591068179,
+          "difference": 279.61052351340135,
+          "relative_change": 0.03185755983706652,
+          "conditional_goal_bootstrap_ci95": [
+            -536.3834447683276,
+            1596.8764738560876
+          ],
+          "on_failure": 0.0,
+          "off_failure": 0.03125
+        },
+        {
+          "training_seed": 26105001,
+          "on": 9221.249425370446,
+          "off": 9252.614682460491,
+          "difference": 31.365257090045134,
+          "relative_change": 0.0034014107680190924,
+          "conditional_goal_bootstrap_ci95": [
+            -305.6466101238336,
+            403.7382202538857
+          ],
+          "on_failure": 0.0,
+          "off_failure": 0.03125
+        },
+        {
+          "training_seed": 26105002,
+          "on": 8770.71339357364,
+          "off": 9683.73540161707,
+          "difference": 913.0220080434303,
+          "relative_change": 0.10409894464370566,
+          "conditional_goal_bootstrap_ci95": [
+            310.7836891094321,
+            1665.666205487613
+          ],
+          "on_failure": 0.0,
+          "off_failure": 0.03125
+        }
+      ],
+      "on_mean": 8922.953295499623,
+      "off_mean": 9330.952558381914,
+      "difference": 407.9992628822911,
+      "relative_mean_change": 0.04572468883010622,
+      "positive_paired_training_seeds": 3,
+      "magnitude_pass": false,
+      "consistency_pass": true,
+      "original_BR": 8956.739811492827
+    }
+  ],
+  "interpretation": "Each per-seed interval resamples only held-out goals conditional on that paired trained network. Three training seeds are shown individually; no population-level training-seed CI or effect-absence claim.",
+  "bootstrap_replicates": 4000,
+  "bootstrap_seed": 26107000
+}

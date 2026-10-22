@@ -1,0 +1,93 @@
+{
+  "date": "2026-10-13",
+  "role": "Independent theory and experimental-design proposal before the learning protocol/results",
+  "scientific_status": "A bounded mechanism screen. Exact subgroup compression is already verified; its statistical identities and optimizer equivalence to explicit complete-subgroup averaging are not new claims. The proposed learning test cannot establish an LLM result or publication-level novelty.",
+  "primary_question": "At the same generated-response and optimizer-update budgets, does complete size-eight subgroup averaging improve actual expected reward relative to strong fixed-group and unbiased mean-reward-gradient alternatives?",
+  "fair_primary_batch": {
+    "responses": "Collect exactly 32 IID responses from each selected prompt under one frozen old policy. Use a predetermined balanced prompt schedule or the same fixed prompt distribution for every method.",
+    "fixed_groups": "For each K in {2,4,8,16}, partition the same-size 32-response batch into 32/K disjoint groups and average their losses. There is one optimizer step per common batch/epoch, not one step per small group.",
+    "subgroup_n16": "Split the 32 responses into two fixed 16-response blocks, compute the complete size-eight subgroup loss in each, and average the two block losses.",
+    "subgroup_n32": "Compute the complete size-eight subgroup loss from all 32 responses.",
+    "strong_rloo": "Include RLOO computed from all 32 responses, with no empirical reward-standard-deviation normalization. Restricting it to small disjoint pairs would be a weaker comparator.",
+    "dr_centering": "Define the chosen Dr.GRPO-style centering and denominator explicitly. With the same fixed 32-response group and unit response length, mean-centered rewards equal 31/32 times RLOO advantages. Their entire clipped losses are then positive constant multiples; learning-rate and optimizer epsilon effects must be distinguished from a different direction.",
+    "cost_control": "All families receive identical generated-response counts, prompt coverage, outer update count and inner epoch count within one comparison. Larger subgroup batches must not silently receive more samples per update or fewer Adam updates than the baseline.",
+    "zero_groups": "All-same groups remain in the declared averaging denominator and their generated responses are charged. No resampling until success or mixed rewards."
+  },
+  "concrete_model_proposal": {
+    "policy": "For prompt j, action is the pair (R,Y) in {0,1}^2, with pi_theta(R,Y|j)=Bernoulli(sigmoid(b_j+a_j^T theta)) times Bernoulli(sigmoid(c*v_j^T theta)). Reward equals R. This is a four-category log-linear policy with joint logit R*(b_j+a_j^T theta)+Y*c*v_j^T theta.",
+    "score": "The full joint score is a_j*(R-p_j)+c*v_j*(Y-q_j). Both factors belong in current/old policy ratios. Removing the nuisance score while still calling it the same sampled policy would invalidate the test.",
+    "valid_nuisance": "Y is reward-irrelevant but is part of the stochastic policy. Choose v_j in the span of reward-sensitive parameter directions so its gradient noise can affect reward learning. A completely separate nuisance-only parameter would make the noise reduction largely irrelevant to reward.",
+    "noise_conditions": "Predeclare c=0 and one nonzero value such as c=2. Results restricted to zero nuisance are insufficient evidence that scalar normalized-count variance gains survive realistic score variation.",
+    "conflicting_example": {
+      "dimension": 2,
+      "reward_features": [[1,0],[0,1],[-1,-1],[1,-1]],
+      "intercepts": [-1.5,-0.5,-1,-1.5],
+      "prompt_weights": [0.3,0.25,0.25,0.2],
+      "initial_theta": [0,0],
+      "nuisance_directions": [[1,1],[1,-1],[1,0],[0,1]],
+      "normalization": "Normalize each nuisance direction to unit Euclidean norm before multiplying by c.",
+      "purpose": "The first three reward features prevent improving every prompt by moving the shared parameter in one common direction. Heterogeneous initial difficulties permit group normalization to reweight conflicting prompts. These constants are a design proposal, not selected by a learning outcome."
+    },
+    "controls": [
+      "An aligned-feature model is only a sampler/learning sanity control because all methods can reach a common reward ceiling.",
+      "A symmetry negative control can use equal-weight opposite logits p_1=sigmoid(theta_1), p_2=sigmoid(-theta_1). Its exact mean reward is 1/2 for every theta, even with valid nuisance actions. A claimed increase in its mean reward reveals an evaluation or weighting error."
+    ],
+    "response_length": "One action/response and unit length in this stage. Report generated responses and numerical optimizer work; do not label these LLM tokens or wall-clock training savings.",
+    "scope": "This remains a small contextual-bandit learning model. It tests shared-parameter optimization, not sequential credit assignment or language-model training."
+  },
+  "training_target_and_reuse": {
+    "frozen_quantities": "At each outer update, collect from theta_old and freeze rewards, old log probabilities, group membership, normalized advantages and signed subgroup coefficients. Detach these quantities during all inner optimization epochs.",
+    "current_ratio": "Recompute pi_theta(action|prompt)/pi_theta_old(action|prompt) from the full joint categorical action at every inner epoch. Update theta and optimizer states normally; do not replace the actual sampled gradient by an exact population expectation.",
+    "fresh_epoch": "For the first gradient evaluation at theta=theta_old, every ratio is one and clipping is inactive. A one-epoch fresh on-policy test cannot demonstrate an active-clipping advantage.",
+    "multiple_epochs": "A small fixed reuse count such as four epochs makes active clipping testable. Log active-clipping fractions, ratio extrema, gradient norms and all optimizer operations. Identical epoch counts control backward work; extra epochs cannot be treated as free sample-efficiency gains.",
+    "optimizer_equivalence": "Compression and explicit complete-subgroup averaging follow the same deterministic optimizer path on the same fixed dataset and state. Ordinary disjoint-group GRPO has another realized loss, and equal expected on-policy gradients do not equate Adam paths.",
+    "binary_limit": "Binary rewards fix each response's normalized-advantage sign across subgroups. Thus signed compression and clipping the averaged advantage coincide in this stage. A separate three-level reward test would be needed to evaluate the mixed-sign clipping distinction.",
+    "token_denominator": "Future variable-length tests must clip token ratios before the response's token mean. Subgroup-dependent pooled-token denominators require a different sufficient state; the existing reward-count-only identity does not cover them. A fixed global denominator also needs its correct inclusion prefactor."
+  },
+  "population_references_for_evaluation_only": {
+    "true_reward": "J(theta)=sum_j w_j*p_j(theta), with exact gradient sum_j w_j*p_j*(1-p_j)*a_j. This is the primary utility; exact evaluation removes test-rollout noise in this known toy model.",
+    "fixed_K_update": "At an unchanged policy, no clipping/KL and binary rewards, the expected standardized group update is sum_j w_j*a_j*H_K(p_j). It generally differs from grad J because normalization changes prompt weighting. Complete fixed-K subgroups preserve this target for fixed IID response counts.",
+    "rloo": "RLOO's fresh on-policy expected gradient equals grad J. It must not be penalized for differing from the standardized K=8 target. With stale samples and clipping it is instead the gradient of the declared frozen clipped surrogate.",
+    "role_separation": "Analytical p, H_K, exact gradients, grid optima and true reward curves can audit or label runs. They must not choose training steps, prompt allocations, stopping times or the winning method on confirmation seeds.",
+    "deterministic_reference": "A true-gradient optimization curve may illustrate reachable reward or identify a ceiling. It is privileged and has no comparable sampled-response budget; it is not a learned algorithm baseline.",
+    "adaptive_sample_warning": "The complete U-statistic expectation argument assumes response count fixed independently of its outcomes. Outcome-based selection, mixed-group filtering or adaptive n needs its own correction and is outside this stage."
+  },
+  "optimization_and_validation": {
+    "optimizers": "Include SGD for the variance mechanism and Adam for robustness to a nonlinear optimizer. Compare methods within the same optimizer/epoch configuration. Gradient clipping, weight decay, KL terms, beta values and optimizer epsilon must be specified and fixed.",
+    "step_size_fairness": "Use the same number of development learning-rate candidates for every method family and optimizer. Freeze selected settings before confirmation seeds. One common rate can confound normalization scale with estimator quality; unequal tuning budgets can reverse that confound.",
+    "seed_pairing": "Use common initial states and paired prompt/randomness seeds. After policies diverge, each arm must still generate its own valid conditional policy samples. Shared uniforms are a variance-reduction device for comparing runs, not identical realized trajectories.",
+    "bounded_screen": "A practical small screen can use four development seeds and a small predeclared rate grid, followed by at least 32 new confirmation seeds. Choose a total response budget divisible by the common batch size and plot against cumulative responses. These are suggested design sizes, not an already frozen experiment.",
+    "cost_report": "Record every generated response, outer update, inner optimizer step, coefficient-construction operation/time and backward/forward time. Tiny-model timings diagnose overhead; they do not establish GPU/token scaling."
+  },
+  "endpoints_and_gates": {
+    "primary": "Area under exact J(theta) versus charged responses over the fixed budget, with final J as a co-primary or clearly ranked secondary endpoint. Predeclare which endpoint decides success.",
+    "prompt_tradeoffs": "Report each prompt's reward, the fixed initially difficult subset, and the current worst-prompt reward. An aggregate gain at another prompt's expense is a tradeoff, not a uniform robustness improvement.",
+    "thresholds": "If reporting responses-to-target, set the target before learning outcomes from initial/exact model information. Report censored runs and attainable targets consistently. Do not choose each method's own target or drop unsuccessful runs.",
+    "positive_screen": "A reproducible advantage over fixed-K8 partitioning should survive the strongest tuned fixed-K2/4/16 and full32 RLOO comparators, occur in conflicting shared-parameter conditions with nonzero nuisance, and remain visible with Adam/reuse. A proposed practical threshold is at least 10% response saving to a common target or a prespecified nontrivial J-area gain, with paired uncertainty and overhead reported.",
+    "stop_or_downgrade": [
+      "If gains appear only against K8 while cheaper fixed groups or RLOO match or win, retain compression as a reference/ablation rather than a new method topic.",
+      "If gains disappear with nonzero valid nuisance or occur only before all methods hit a trivial common ceiling, the scalar variance story is insufficient.",
+      "If standardized-target error improves while actual expected reward worsens, report objective reweighting rather than more accurate reward optimization.",
+      "If confirmation gains require new hyperparameter selection, new prompt geometry or changing epoch counts after seeing results, treat that as a new exploratory protocol.",
+      "If only an oracle population gradient or outcome-selected prompt schedule produces improvement, the sampled learning mechanism has not passed."
+    ],
+    "what_passing_licenses": "A positive small-model screen motivates one stronger sequential or language-model test and further novelty review. It does not by itself select a three-month publication topic."
+  },
+  "tempting_invalid_inferences": [
+    "Lower variance of one fixed-K estimator implies faster expected-reward learning for every optimizer.",
+    "Preserving finite-K GRPO's expected update is equivalent to preserving the true reward gradient.",
+    "A complete-subgroup estimator from 32 responses fairly beats one K8 group generated from eight responses if only update counts are matched.",
+    "A one-step fresh-policy test evaluates the contribution of clipping.",
+    "Binary reward learning tests demonstrate the benefit of separate positive/negative coefficients.",
+    "Equality to explicit all-subgroup Adam implies equality to ordinary random-partition Adam.",
+    "Exact toy-model reward evaluation may be used to choose training actions without making the method privileged.",
+    "A general observed token-length denominator can be replaced by a fixed response mean without changing the objective."
+  ],
+  "local_basis": [
+    "../stage2_structure/subgroup_theory_audit.json",
+    "../stage2_structure/theory_audit.json",
+    "../stage2_structure/learning_design_audit.json",
+    "../stage2_structure/literature_signed_subgroup_audit.json"
+  ],
+  "file_integrity": "This design creates only this new JSON; previous experiment sources and results are read-only. The authoritative run protocol must be separately frozen by the parent before learning outcomes."
+}

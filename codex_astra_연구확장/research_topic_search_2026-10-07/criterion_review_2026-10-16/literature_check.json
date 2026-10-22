@@ -1,0 +1,48 @@
+{
+  "date": "2026-10-16",
+  "status": "checked_primary_passages",
+  "priority_certification": false,
+  "sources": [
+    {
+      "title": "Regret-based Reward Elicitation for Markov Decision Processes",
+      "authors": "Kevin Regan and Craig Boutilier",
+      "url": "https://www.cs.toronto.edu/~cebly/Papers/Regan_Boutilier_uai09.pdf",
+      "location": "Sections 2.2, 2.3 and 3; equations 4-8",
+      "confirmed": "Common-realized-reward minimax regret, its distinction from maximin, and policy-reward constraint generation are established.",
+      "boundary": "The explicit uncertainty model is a reward polytope. This does not by itself establish every raw-Pearson support formula or same-tolerance safety specialization. Robust-value regret over correlation-dependent benchmarks is not identical to maximin over the union of rewards."
+    },
+    {
+      "title": "Robust Policy Computation in Reward-uncertain MDPs using Nondominated Policies",
+      "authors": "Kevin Regan and Craig Boutilier",
+      "url": "https://www.cs.toronto.edu/~cebly/Papers/Regan_Boutilier_aaai10.pdf",
+      "location": "Theorem 2, PDF page 6",
+      "confirmed": "Incomplete nondominated comparator sets have explicit value-error and resulting minimax-regret error bounds.",
+      "boundary": "This is a missing-comparator-value guarantee, not literally the same angular covering constant used by the current raw-Pearson implementation."
+    },
+    {
+      "title": "Robust Online Optimization of Reward-uncertain MDPs",
+      "authors": "Kevin Regan and Craig Boutilier",
+      "url": "https://www.cs.toronto.edu/~cebly/Papers/ReganBoutilier_onlineMDP_ijcai11.pdf",
+      "location": "Section 4, Theorem 1",
+      "confirmed": "An anytime nondominated-region algorithm controls omitted-policy value error for polyhedral reward uncertainty.",
+      "boundary": "It supplies established certified-approximation machinery; it is not a theorem about the identical sphere cover or baseline-safety repair."
+    },
+    {
+      "title": "Minmax regret combinatorial optimization problems with ellipsoidal uncertainty sets",
+      "authors": "André Chassein and Marc Goerigk",
+      "url": "https://eprints.lancs.ac.uk/id/eprint/82586/1/source.pdf",
+      "location": "Section 3.2 and Theorem 11, PDF pages 16-18",
+      "confirmed": "Comparator-fixed ellipsoidal support yields SOC cuts, with a comparison to linear scenario cuts.",
+      "boundary": "The paper studies combinatorial decision sets. Transferring its generic support idea does not establish the current full-policy raw-Pearson safety theorem verbatim."
+    },
+    {
+      "title": "Robust Optimization for Mitigating Reward Hacking with Correlated Proxies",
+      "authors": "Zixuan Liu, Xiaolin Sun and Zizhan Zheng",
+      "url": "https://arxiv.org/html/2604.12086v1#A9",
+      "location": "Appendix I, A min-max regret approach",
+      "confirmed": "The proposed correlation-uncertain criterion compares separately worst-case policy values, as in the draft's robust-value regret.",
+      "boundary": "This passage is a proposed future direction. The current endpoint and safety-price theorems belong to our later draft; do not attribute their failure under common-reward regret to an error in Liu et al."
+    }
+  ],
+  "judgment": "The external review's caution about generic novelty is supported. Venue competitiveness and exhaustive novelty are not determined by these passage checks."
+}

@@ -1,0 +1,65 @@
+﻿{
+    "reviewer":  "/root/literature",
+    "date":  "2026-10-15",
+    "status":  "passed",
+    "material_blockers":  [
+
+                          ],
+    "proof":  "fixed_neighborhood_corollary.md",
+    "proof_sha256":  "4d2a9739cc419fdcc9d2933260fcadedfdcee39871c931464d2438b514e8f13a",
+    "checker_source_sha256":  "640039d637431314349023972c3b16682d9ceac77f47b76d4e4396f64bd936e8",
+    "checker_json_sha256":  "371370c8c8f2df7275977b12176c2cefda5d87b0a92e67e946ae3b43900b7859",
+    "review_type":  "Independent read-only algebra, statistical argument and scope review. Author numerical checker not independently rerun.",
+    "findings":  [
+                     {
+                         "id":  "open_ball_wording",
+                         "severity":  "minor",
+                         "status":  "resolved",
+                         "original":  "The explanatory sentence incorrectly referred to a non-strict bound at r/2 as insufficient for open-ball membership.",
+                         "resolution":  "Final version correctly says at r; d\u003c=r/2\u003cr already proves strict inclusion."
+                     }
+                 ],
+    "verified":  [
+                     {
+                         "claim":  "Fixed-width open-neighborhood inclusion",
+                         "assessment":  "Flow-row squared norm 66/125 gives coordinate derivative bound sqrt(33/40)\u003c1. Therefore max-row L1 distance \u003c=2*phi. phi_r=min(.01,r/4) implies d\u003c=r/2\u003cr, and eta\u003c=.4*sin(phi_r) places both existing hard models inside."
+                     },
+                     {
+                         "claim":  "Worst-case inherited lower",
+                         "assessment":  "Original eta\u003c=1/300, epsilon\u003c=.02 assumptions are retained. Uniform joint safety/performance over the containing class implies the prior all-stationary hard-pair lower kl/(50000*eta^2*epsilon^2). This is a class inclusion corollary, not a new statistical principle."
+                     },
+                     {
+                         "claim":  "Performance at P0 forces large alpha0",
+                         "assessment":  "The zero-safe maximum ray is feasible for the same eta-safe comparator. Its full regret upper bound combined with the candidate h-deficit lower bound implies F_h\u003e=a_h0*tau0-epsilon. Since F_h\u003c=a_h0*alpha0, tau0\u003e.8 and a_h0\u003e.3 imply alpha0\u003e=11/15 for epsilon\u003c=.02. This does not replace the relaxed optimum by the zero-safe optimum."
+                     },
+                     {
+                         "claim":  "Alternative safety separates all stationary outputs",
+                         "assessment":  "At phi1=asin(eta/.4), safe outputs have alpha_phi1\u003c=.4. The same deployed policy transport bound |alpha0-alpha_phi1|\u003c=18*phi1 and phi1\u003c3*eta with eta\u003c=1/300 imply alpha0\u003c.58. Thus event alpha0\u003e2/3 separates P0 performance-success from alternative safety-success for every stationary stochastic output policy."
+                     },
+                     {
+                         "claim":  "Pointwise expected sample lower",
+                         "assessment":  "The event has probabilities \u003e=1-delta at P0 and \u003c=delta at the alternative. Per-row Bernoulli KL(P0||Pphi1)\u003c=phi1^2/.09\u003c=100*eta^2. Standard adaptive stopping change of measure gives E_P0 N\u003e=kl(1-delta,delta)/(100*eta^2); infinite expected stopping cost is trivially covered. Performance at the alternative is unnecessary."
+                     },
+                     {
+                         "claim":  "Information promise and novelty",
+                         "assessment":  "Knowing the exact-critical class excludes the alternative, whereas honesty over a fixed-width class does not. The pointwise obstruction is for this P0, not every critical model; it is not a new general adaptation law or exponent."
+                     },
+                     {
+                         "claim":  "Reward units",
+                         "assessment":  "With bounded reward scale .2, pointwise denominator is 2500*eta_real^2; inherited joint denominator is 31250000*eta_real^2*epsilon_real^2. Accuracy bounds scale by .2; transition radius does not."
+                     },
+                     {
+                         "claim":  "Experiment and deployment scope",
+                         "assessment":  "No inclusion of the normal curve in the new two-unknown-row experiment is established. The result therefore cannot be attached directly to that experiment. Stationary stochastic policy outputs and randomized policy selection are covered; history-dependent deployment and hidden deployment mixtures are not asserted."
+                     }
+                 ],
+    "observed_author_checker_status":  "passed",
+    "observed_author_checker_checks":  3416,
+    "observed_author_environment_queries":  0,
+    "verification_limitations":  [
+                                     "Independent mathematical review, not raw-data or sampling audit.",
+                                     "No new observations, simulations, training or literature searches.",
+                                     "No old artifacts modified.",
+                                     "No publication-novelty confirmation."
+                                 ]
+}

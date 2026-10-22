@@ -1,0 +1,65 @@
+{
+  "audit_date": "2026-10-13",
+  "audit_kind": "Narrow primary-source scope check; no novelty certification and no experiment",
+  "prior_files_immutable": true,
+  "question": "Can a regular unknown-transition family with fixed reference occupancy, fixed critical correlation, and only a rotating safe direction exhibit eta^-1 sample complexity for eta-safe policy learning at a fixed coarse performance tolerance?",
+  "verdict": {
+    "direct_duplicate_identified": false,
+    "absence_of_match_is_not_novelty_proof": true,
+    "statistical_principle": "Quadratic local decision loss combined with root-N parameter estimation gives inverse-eta sample scaling by a standard local argument. Neither this principle nor geometry-dependent constrained-learning difficulty is new.",
+    "potential_structural_result": "Within one correlated-reward framework, distinguish critical-value uncertainty, which can realize the known inverse-margin mechanism, from direction-only uncertainty, which may admit quadratic safety sensitivity even at the exact critical correlation. A faithful unknown-MDP construction and deployment-level characterization could add a specific result not supplied by the three sources inspected here.",
+    "publication_scope": "Treat this as a possible complementary theorem in the existing feasibility/price/learnability package, not as a standalone new generic safe-learning rate or an established three-month paper contribution."
+  },
+  "primary_sources": [
+    {
+      "title": "The Impact of the Geometric Properties of the Constraint Set in Safe Optimization with Bandit Feedback",
+      "authors": "Spencer Hutchinson; Berkay Turan; Mahnoosh Alizadeh",
+      "status": "L4DC 2023, PMLR 211",
+      "url": "https://proceedings.mlr.press/v211/hutchinson23a/hutchinson23a.pdf",
+      "read": "Problem formulation; Assumptions 1-4; Definition 4; Propositions 5, 7 and 10; Theorem 12 and Corollary 13.",
+      "assumptions_and_result": "Unknown linear response map with vector sub-Gaussian feedback; known possibly nonlinear response constraint and Lipschitz reward. Assumption 4 requires the initially guaranteed-safe action set to have nonempty interior. Sharpness is distance to an eroded feasible set. Theorem 12 controls online cumulative regret using this modulus; linear sharpness yields a T^(2/3) rate.",
+      "covered": "Geometry and constraint sensitivity can determine safe-learning difficulty; this broad thesis is established.",
+      "not_a_direct_solution": "A critical safe ray has no interior in the surrounding policy space. The paper's erosion-based online analysis is not a fixed-confidence theorem for rotating critical rays under generative transition samples. Applying it to an eta-expanded set would still require checking eta-dependent interior and sharpness constants."
+    },
+    {
+      "title": "Learning to Explore with Lagrangians for Bandits under Unknown Constraints",
+      "authors": "Udvas Das; Debabrota Basu",
+      "status": "arXiv 2410.18844v2, 2026-02-04; the v1 title included 'Linear'. Conference status is not needed for this audit.",
+      "url": "https://arxiv.org/html/2410.18844v2",
+      "read": "Section 2, Definition 1, Assumption 1 and Sections 3.1-3.2; introductory explanation of LATS/LAGEX and sensitivity constants.",
+      "assumptions_and_result": "Finite arms reveal noisy rewards and linear constraint columns. The target is an r-optimal feasible mixed policy. Assumption 1 includes a unique optimal policy and a nonzero slack vector. The method estimates constraints and uses a Lagrangian lower-bound construction with adaptive stopping; sensitivity to constraint estimates is explicitly central.",
+      "covered": "Unknown constraints, adaptive information allocation and constraint-sensitive stopping are existing ideas.",
+      "not_a_direct_solution": "The present correlated safety functional is nonlinear in occupancy and transition parameters. Its critical unrelaxed single constraint has maximum slack zero. The inspected result does not directly establish a direction-only quadratic-loss rate, although its information-versus-alternative viewpoint is an appropriate comparison.",
+      "access_note": "OpenReview returned a browser challenge. No bypass was attempted; the independent public arXiv version was read."
+    },
+    {
+      "title": "Safe Linear Bandits over Unknown Polytopes",
+      "authors": "Aditya Gangrade; Tianrui Chen; Venkatesh Saligrama",
+      "status": "COLT 2024, PMLR 247",
+      "url": "https://proceedings.mlr.press/v247/gangrade24a/gangrade24a.pdf",
+      "read": "Introduction and Section 2; discussion of the precision barrier and zero-margin baseline; inspected the curvature passage in the proof.",
+      "assumptions_and_result": "Unknown linear objective and polytope constraints with sub-Gaussian bandit feedback. The objective is online positive efficacy regret and accumulated positive safety violation. It establishes a precision barrier for unknown optima and studies circumstances in which finite safety precision improves rates.",
+      "covered": "A known baseline may have zero safety margin, and learning unknown constraint geometry can remain difficult despite large discrete gaps.",
+      "not_a_direct_solution": "These are online soft-violation results over polytopes, not final-policy fixed-confidence guarantees for the proposed curved functional. A proof passage using quadratic perturbations concerns a smooth confidence-set boundary; it must not be cited as an existing theorem for our proposed quadratic safety loss."
+    }
+  ],
+  "narrow_theorem_target_not_yet_proved": {
+    "model_class": "A fixed, explicitly stated regular scalar family of valid discounted MDPs with fixed full-support q, fixed raw proxy, fixed c and ell=rcrit, nonzero rotation of the useful safe policy direction, and informative transition probabilities uniformly away from zero and one.",
+    "target": "With probability at least 1-delta, output a policy satisfying F_{ell,P}(pi)>=-eta and regret within a fixed epsilon_0 of the eta-safe optimum. epsilon_0 is fixed below a uniform baseline-to-useful-policy performance gap.",
+    "upper_route": "Prove directly that deploying pi(theta_hat) in P(theta) loses at most C*(theta_hat-theta)^2 in safety, with constants uniform on the family, and has the required coarse performance. A regular confidence interval of radius O(sqrt(log(1/delta)/N)) then suffices at N=O(eta^-1 log(1/delta)).",
+    "lower_route": "Exhibit two parameters separated by Theta(sqrt(eta)) whose acceptable deployed-policy sets are incompatible, while every generative-row KL is O(eta). A standard change-of-measure bound then yields an Omega(eta^-1 log(1/delta)) lower bound for the stated family and answer criterion.",
+    "what_is_structural": "The nontrivial problem-specific work is establishing valid MDP realization, deployment-level quadratic sensitivity and incompatible useful policy sets under the same correlated-reward model. The concentration and testing steps are established tools."
+  },
+  "critical_checks": [
+    "A rotated flow matrix must still encode stochastic nonnegative transition rows, preserve the fixed initial distribution and the claimed reference occupancy, and keep the proxy fixed. An arbitrary orthogonal rotation need not satisfy these constraints.",
+    "Do not assess only the geometry of an estimated occupancy vector. Convert it to a policy and evaluate its actual occupancy under the true transition kernel. The original vector generally is not feasible for the true flow equations.",
+    "A nonzero fixed amplitude or a uniform coarse performance requirement must exclude returning the reference or shrinking the update to zero as eta decreases.",
+    "Verify the first derivative of deployed safety vanishes and the relevant second derivative is bounded above and below. A drawing of tangent rays is insufficient.",
+    "Verify statistical identifiability: a smooth angular parameterization alone does not guarantee nonzero Fisher information or KL proportional to squared angular separation.",
+    "Distinguish knowing the scalar critical value from knowing the safe direction. Giving the upper bound an exact direction or model-dependent occupancy oracle would invalidate the comparison.",
+    "An eta^-1 statement at fixed coarse epsilon_0 says nothing yet about simultaneous eta and performance-epsilon dependence.",
+    "An easier structured subclass does not improve or contradict the generic worst-case eta^-2 bound. Compare different uncertainty geometry within explicitly declared model classes.",
+    "The oracle comparator is the eta-safe optimum if that is the theorem target. Changing it to the zero-safe optimum changes the task and must be disclosed."
+  ],
+  "recommended_decision": "Continue only the bounded structural proof check already underway. If the MDP realization and deployment-level upper/lower separation succeed, retain it as evidence that critical correlation alone does not characterize learning difficulty. Do not abandon the existing theorem package merely because the final testing tools are standard, and do not promote a standalone generic rate claim."
+}

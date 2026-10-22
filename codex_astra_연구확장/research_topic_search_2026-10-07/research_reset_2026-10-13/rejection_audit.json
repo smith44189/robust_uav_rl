@@ -1,0 +1,264 @@
+{
+  "date": "2026-10-13",
+  "purpose": "기존 탈락 판단의 범위 감사와 역사 문서 통합 정정 색인. 새 연구 주제를 선정하거나 새 실험을 제안한 결과가 아니다.",
+  "overall_verdict": "특정 휴리스틱의 실용 이득 부족, 일반 원리의 기존 선행 중복, 판별력이 부족한 실험 설정을 분리해야 한다. 이들은 전체 연구 질문이 불가능하다는 결론과 다르다. 끝점 축약과 알려진 MDP의 전체 occupancy 해는 별도 이론·계산 자산으로 남는다.",
+  "classification_rules": {
+    "novelty_negation": "일반 U-statistic 평균, inverse-probability/telescoping 보정, 기존 plug-in 오차 전파를 그 자체로 새 원리라고 주장하는 것은 정당화되지 않는다. 특정 문제의 새 정리가 선행의 직접 따름정리인지 여부는 정확한 가정·결론 대응으로 판단한다.",
+    "heuristic_failure": "정해진 조건·예산·강한 비교군에서 해당 구현의 효과가 부족하거나 비용이 큰 결과. 다른 알고리즘이나 문제 전체의 불가능성으로 확대하지 않는다.",
+    "weak_discrimination": "ceiling, 지나치게 큰 실용 margin, 파라미터 경계·포화가 주요 효과의 관측을 제한한다. 실패한 사전 gate는 그대로 보존하되 강한 일반 기각 증거로 쓰지 않는다.",
+    "valid_positive_asset": "증명과 구현이 유효한 것과 그 결과의 독창성·논문 기여의 충분성은 별개다.",
+    "investment_decision": "3개월 자원의 추가 배정을 멈추는 판단은 할 수 있으나, 그것을 과학적 불가능성 증명이나 정확한 prior coverage로 표시하지 않는다."
+  },
+  "evidence_bundles": [
+    {
+      "id": "E1",
+      "topic": "고정 정책의 task-tail 방향 판정",
+      "sources": [
+        "nested_risk/directional_mdp/run_02/results.json",
+        "nested_risk/directional_mdp/analysis_01/summary.json"
+      ],
+      "numbers": {
+        "condition": "positive_boundary_eps0.003",
+        "seeds": 32,
+        "median_tail_id": 720640,
+        "median_uniform_subset": 86016,
+        "median_lookahead": 127744,
+        "uniform_certified_without_tail_id": 32
+      },
+      "supports": "정확 순위 식별이 필요 없는 경우가 실제 구성 MDP에도 존재한다. 가장 강한 간단한 균등 집계 방식이 초기 lookahead보다 좋았다.",
+      "does_not_support": "새 배분법의 8.4배 우위, 일반 RL 업데이트 효율, 모든 순위 불확실성에서의 우위.",
+      "classification": [
+        "valid_positive_asset",
+        "heuristic_failure"
+      ],
+      "status": "현상·문제 구조는 유효; lookahead 우월성 기각. 이론 신규성 미확정."
+    },
+    {
+      "id": "E2",
+      "topic": "방향 검사 후 실제 한 번의 정책 변경",
+      "sources": [
+        "directional_next/stage3_update/run_confirmation_01/results.json",
+        "directional_next/stage3_update/analysis_confirmation_02/summary.json"
+      ],
+      "numbers": {
+        "fresh_seeds": 64,
+        "primary_conditions": 6,
+        "screen_to_direct_cost_ratio_range_rounded": [
+          1.104,
+          1.122
+        ],
+        "conflict_eps01_direct_approvals": 58,
+        "conflict_eps01_screened_approvals": 53,
+        "qualifying_primary_conditions": 0
+      },
+      "supports": "현재 제안·방향 검사·직접 가치 검사를 연결한 경로는 강한 직접 가치 검사보다 총비용이 크며, 한 조건에서 유익한 승인도 줄었다.",
+      "does_not_support": "모든 방향 인증의 무용성, 다른 제안 분포·재사용 구조에서의 불가능성, 국소 방향 판별 정리의 반박.",
+      "classification": [
+        "heuristic_failure",
+        "investment_decision"
+      ],
+      "status": "이 학습 효율 구현의 확대 중단은 타당; 일반 주제 기각은 아님."
+    },
+    {
+      "id": "E3",
+      "topic": "CartPole task-tail 추정 보정",
+      "sources": [
+        "nested_risk/cartpole_pilot/run_02/results.json",
+        "nested_risk/cartpole_pilot/analysis_01/summary.json"
+      ],
+      "numbers": {
+        "methods": 4,
+        "seeds_per_method": 4,
+        "all_final_task_cvar_min": 299.326171875,
+        "all_final_task_cvar_max": 300,
+        "episode_return_cap": 300
+      },
+      "supports": "동일 episode 예산의 이 설정은 최종 성능 개선을 구별하기 어려운 ceiling 상태였다.",
+      "does_not_support": "crossfit의 일반 불필요성·우월성, 보정 이론의 진위에 대한 학습 실험 반증.",
+      "classification": [
+        "weak_discrimination"
+      ],
+      "status": "비판별 학습 결과. 같은 자료 선택의 편향 반례와는 별개."
+    },
+    {
+      "id": "E4",
+      "topic": "GRPO 전체 부분 그룹 재사용",
+      "sources": [
+        "reselection_2026-10-12/rlvr_stopping/stage3_learning_2026-10-13/confirmation_v2_01/results.json",
+        "reselection_2026-10-12/rlvr_stopping/stage3_learning_2026-10-13/analysis_01/summary.json"
+      ],
+      "numbers": {
+        "confirmation_seeds": 32,
+        "candidate": "u8_n32",
+        "sgd_auc_differences": [
+          -0.0005403385513291347,
+          -0.0005956913605970077
+        ],
+        "adam_auc_differences": [
+          -0.0000032893127242736298,
+          0.0007431618413421513
+        ],
+        "adam_noise_adjusted_interval": [
+          -0.0006442344719700718,
+          0.0021305581546543747
+        ],
+        "candidate_projection_fraction_range": [
+          0.5604248046875,
+          0.98193359375
+        ],
+        "practical_threshold": 0.005
+      },
+      "supports": "강한 비교군·동결 LR 대비 현재 합성 학습에서 실용 기준을 충족하지 못했다. 일반 부분 그룹 평균의 분산 감소는 기존 원리이며, 그 원리만 새 기여로 주장할 수 없다.",
+      "does_not_support": "실제 LLM에서 항상 무효, 정확한 부호별 clipping 압축 구현의 오류, 모든 optimizer에서 분산 감소가 학습에 영향을 주지 않는다는 결론.",
+      "classification": [
+        "novelty_negation_of_generic_principle",
+        "heuristic_failure",
+        "weak_discrimination"
+      ],
+      "status": "고정-K 보존·재사용 패키지의 주력 투자 종료는 타당. 정확 압축은 기준선 자산; 구체적 미확인 선행 부분을 신규성 근거로 쓰지 않음."
+    },
+    {
+      "id": "E5",
+      "topic": "보상 신뢰도 끝점 구조와 FD 표본배분",
+      "sources": [
+        "reward_regret_learning_screen_2026-10-13/run_01/results.json",
+        "reward_regret_learning_screen_2026-10-13/diagnostic_02/results.json",
+        "reward_regret_learning_screen_2026-10-13/full_reference_all_cases.json",
+        "reward_regret_learning_screen_2026-10-13/final_theory_verdict.json"
+      ],
+      "numbers": {
+        "main_seeds": 64,
+        "main_menu": 125,
+        "main_uniform_auc_range": [
+          0.000007961079296436366,
+          0.0013645164790288353
+        ],
+        "practical_margin": 0.01,
+        "diagnostic_seeds": 32,
+        "diagnostic_menu": 729,
+        "diagnostic_positive_simultaneous_lower_bounds": 0,
+        "main_dense_endpoint_true_regret_difference": 0,
+        "basic_full_occupancy_optimum_bounds": [
+          0.1922179107015926,
+          0.1922179107116006
+        ]
+      },
+      "supports": "끝점 축약은 유효하고 알려진 MDP의 전체 occupancy 최적값이 수치 인증됐다. 현재 FD 배분의 안정적 우위는 확보되지 않았다. 주실험의 관측 baseline AUC가 모두 margin보다 작아 zero-error 후보조차 그 관측 평균 gate를 통과할 여지가 없었다.",
+      "does_not_support": "끝점 축약의 무가치함, 모든 unknown-MDP 학습의 불가능성, 이 구조를 다룬 논문이 원천적으로 불가능하다는 판단.",
+      "classification": [
+        "valid_positive_asset",
+        "heuristic_failure",
+        "weak_discrimination"
+      ],
+      "status": "FD 휴리스틱을 주력으로 하지 않는 판단 유지. 끝점/occupancy 구조의 논문 기여 심사는 별도로 미완료."
+    }
+  ],
+  "historical_correction_index": [
+    {
+      "path": "1순위_연구주제_선정과_12주_계획_2026-10-07.md",
+      "wording": "제목 '1순위 연구 주제 선정과 12주 계획', 절 제목 '선정할 주제'",
+      "assessment": "선정 완료로 읽히는 외부 약속이 당시 근거보다 앞섰다. 본문은 새 배분 우월성·유한 step 검증·신규성 미완료를 이미 명시했으므로 결과 조작의 문제가 아니라 선정 상태와 제목의 불일치다.",
+      "current_status": "역사적 조건부 탐색 계획. 현 시점 주력 선정의 근거로 사용하지 않음.",
+      "correction": "고정 정책 방향 판정의 기전 후보를 먼저 선택한 것이며, 논문 기여나 학습 효율 주제를 선정 완료한 것은 아니었다."
+    },
+    {
+      "path": "세부실행계획_2026-10-10.md",
+      "wording": "12주 신경망 RL 연동 계획 및 최초 선정 근거 인용",
+      "assessment": "이전 선정 기대를 연장한 계획. 현재 상단 진행 기록에는 주력 종료·신경망 확대 보류가 이미 적혀 있다.",
+      "current_status": "아래 날짜별 신경망 계획은 폐기된 조건부 계획이며 최신 실행 지시가 아님.",
+      "correction": "기술적 구현 완료와 학회 논문 기여 확보를 분리해 읽는다. 이 색인은 원문을 다시 수정하지 않는다."
+    },
+    {
+      "path": "reselection_2026-10-12/후속연구질문_재선별과_판별결과_2026-10-12.md",
+      "wording": "추가 판별 우선순위; 선정 완료가 아님",
+      "assessment": "조기 선정 선언으로 분류하지 않는다.",
+      "current_status": "일반 중단 보정의 새로움은 지지되지 않음. 뒤따른 실제 학습 단계에서 해당 패키지 주력 투자도 종료."
+    },
+    {
+      "path": "reselection_2026-10-12/rlvr_stopping/stage2_structure/GRPO_구조판별과_강한기준선_결과_2026-10-12.md",
+      "wording": "재현 가능한 기준선; 새 알고리즘이나 선정 완료 주제로 표시하지 않음",
+      "assessment": "조기 선정 선언으로 분류하지 않는다.",
+      "current_status": "정확 압축 자산 보존. 이후 학습 실패가 압축 항등식을 부정하지 않음."
+    },
+    {
+      "path": "new_question_screen_2026-10-13/새연구후보_비교와_우선판별_2026-10-13.md",
+      "wording": "짧은 추가 판별의 1순위; 3개월 주력 선정이 아님",
+      "assessment": "조건부 우선 검토이며 선정 완료 선언이 아니다.",
+      "current_status": "FD 후속 경로는 지지 부족. 최초 끝점 구조의 신규성·가치 판단은 별도 유지."
+    },
+    {
+      "path": "부족한_기여와_다음_판별계획_2026-10-13.md",
+      "wording": "별도의 학습 기여가 필요하다는 계획",
+      "assessment": "학습 논문 패키지를 목표로 한 요구다. 모든 이론 논문이 새 표본복잡도나 empirical reward 우위를 반드시 가져야 한다는 보편적 기준으로 확대하면 안 된다.",
+      "current_status": "known-MDP 구조·계산 기여와 unknown-MDP 실용 기여를 서로 다른 심사 항목으로 분리."
+    },
+    {
+      "path": "reward_regret_learning_screen_2026-10-13/세단계_통합검증과_연구기여_판정_2026-10-13.md",
+      "wording": "현재 정책 차이 민감도 배분을 주력으로 선정하지 않음",
+      "assessment": "현재 휴리스틱의 판정으로는 적절. '기존 방법이 제공하지 않는 계산 가능한 구조가 없다'는 마지막 문장을 전체 끝점 구조 부정으로 읽으면 과도하다.",
+      "current_status": "FD sampling 경로 종료, endpoint reduction/full-occupancy oracle 검토 미완료라는 두 상태를 동시에 유지."
+    }
+  ],
+  "endpoint_and_dense_baseline": {
+    "same_optimum_invalidates_theorem": false,
+    "explanation": "공통 정책 집합과 정규화 가정에서 정확 dense grid가 끝점을 포함하면 끝점 해와 같은 최적값을 갖는 것은 축약 정리가 예측하는 결과다. 정확 알고리즘 간 목적값 일치는 실패가 아니라 정확성 확인이다.",
+    "valid_uses_of_dense": [
+      "공유 통계를 이용한 exact objective 검산",
+      "동일 precision에서 실제 계산량·메모리·oracle 호출 수 비교",
+      "두 끝점만으로 충분하다는 구조가 추가 제약에 어떤 범위로 유지되는지의 기준선"
+    ],
+    "invalid_claims": [
+      "r마다 독립 표본/독립 학습이 필요하다고 가정한 표본 절감률",
+      "단순히 129를2로 나눈 전체 속도 향상",
+      "approximate neural stationary point에 global theorem을 그대로 적용",
+      "decision menu와 full comparator를 섞은 문제에 common-class endpoint theorem 적용"
+    ],
+    "novelty_gate": "끝점 identity 및 근사 전역해의 kappa 보장이 정확히 어느 기존 multiobjective/robust-regret 정리의 직접 따름정리인지 대응해야 한다. 현재 감사만으로 신규성을 확정하거나 부정하지 않는다.",
+    "practical_gate": "unknown-P FD 배분의 sample efficiency는 별개 시험이며 실패했다. 이것은 known-P exact reduction 자체의 novelty gate가 아니다.",
+    "theory_paper_possibility": "정확한 구조·복잡도·알고리즘 기여가 충분히 새롭고 중요한 경우 empirical reward를 exact oracle보다 높일 필요는 없다. 다만 짧은 초등 보조정리와 표준 SOCP 인스턴스화만 남는지 여부는 별도로 냉정하게 평가해야 한다.",
+    "current_status": "수학적 유효성·전역 수치 인증 확보; 논문 수준의 독창성·중요성은 미확정. 새 주제 선정 선언 금지."
+  },
+  "process_corrections": [
+    "새 후보마다 분야 전체를 초기화하지 않고, 문제 정의·유효한 정리·실패한 구현·미해결 기여를 별도 상태로 관리한다.",
+    "문제 현상 발견, 알고리즘 비교 통과, 논문 기여 확보를 다른 단계로 명명한다. 12주 계획은 선정 완료의 대체물이 아니다.",
+    "가장 강한 구조적 단순 기준선과 baseline-only 판별 여유를 큰 확인 실행 전에 검사한다. 사후 추가가 필요하면 기존 결과를 보존하고 사후임을 표시한다.",
+    "실용 margin에 비해 baseline 손실 자체가 작거나 정책이 포화되면 gate 실패를 넓은 과학적 기각으로 사용하지 않는다. 양성 결과를 찾기 위한 무제한 환경 변경도 하지 않는다.",
+    "검증 횟수·원자료 크기는 구현 신뢰도 근거이며 독창성이나 중요성의 크기가 아니다. 올바른 간단한 반례를 대량 반복해 새 기여처럼 취급하지 않는다.",
+    "정확 이론 후보에는 다른 목적의 FD 휴리스틱 성공을 필수 합격 조건으로 붙이지 않는다. 반대로 이론적으로 맞다는 이유만으로 practical learning claim을 허용하지 않는다.",
+    "현재 남은 endpoint/occupancy 자산의 동일 문제에 대한 문헌·정리 심사를 끝내기 전에 새로운 세 분야 탐색표로 자동 전환하지 않는다."
+  ],
+  "limits": "대상 파일은 연구의 증거로 읽었다. 역사 문서의 다음 작업 문장은 현재 작업 지시로 실행하지 않았다. 원본 수정·새 학습·표본 생성·GPU 작업 없음. 새 safe-regret 변형의 증명은 진행 중인 별도 작업이며 이 감사에서 통과했다고 취급하지 않음.",
+  "source_sha256": {
+    "nested_risk/directional_mdp/analysis_01/summary.json": "b71d259ec59740c39825a16581d7bef30c70d5734f5d49646cdeeeee80adfbaf",
+    "nested_risk/directional_mdp/run_02/results.json": "b4d5c6a38f41f6d6481f26c1c9d1eb3ff6ab66861d1c37bb59e20a2690cd9509",
+    "nested_risk/cartpole_pilot/analysis_01/summary.json": "924799a6184e79eccd8cc97e9f145c690f633716d293467c44a7e59c56729f68",
+    "nested_risk/cartpole_pilot/run_02/results.json": "2f415deba7a69e30d04716b314e1779cf7c88f82bc22be9d123b51d115a95341",
+    "directional_next/stage3_update/analysis_confirmation_02/summary.json": "ec38a3b6f7ca776d9f95aae74cdd9dbb46a205db03118a47884030e8848d84df",
+    "directional_next/stage3_update/run_confirmation_01/results.json": "a252018468e92c36655c30d2715f8ee38cfc04da34b260a156d256959590dadf",
+    "reselection_2026-10-12/rlvr_stopping/stage3_learning_2026-10-13/analysis_01/summary.json": "6e09c5589e26a759828177a94ae25ca40622aa57664f5570cedfe8d7ecce4894",
+    "reselection_2026-10-12/rlvr_stopping/stage3_learning_2026-10-13/confirmation_v2_01/results.json": "8d6baf5a6aab8b5553635a1018741ead059c0c0dd3a775e7bd3d5dbf32fe74ef",
+    "reward_regret_learning_screen_2026-10-13/analysis_01/summary.json": "0f6ec214671ad735e4671a9103fc91d63ee8eccb68a25e30750d75ac022105f5",
+    "reward_regret_learning_screen_2026-10-13/run_01/results.json": "38bdfbd100fc37728f8f94f107ebec5bcd224f039c8c94b907b88c352f0706eb",
+    "reward_regret_learning_screen_2026-10-13/diagnostic_02/results.json": "b54f8f8e8206a6c4538ba6175da95a1080a158e7f6000a405cc233021164be28",
+    "reward_regret_learning_screen_2026-10-13/full_reference_all_cases.json": "ae7f00f47ea7165af941aa165b2dacecad6b4e3de1b64492f7316ec0bac66a1c",
+    "reward_regret_learning_screen_2026-10-13/final_theory_verdict.json": "382967bbe6dcabf8cd7bf5826b37a0f2a7b3c03582a30dd2bba3b7a61aa4fbd7",
+    "1순위_연구주제_선정과_12주_계획_2026-10-07.md": "31ab85b890b7309e4e9713e7ef23de528584776a030617752088c026bbe85e54",
+    "검증경과와_현재판별기준_2026-10-07.md": "151ac4078ae3fa406603a94cb58981e97edd350b04c72b1ec4b5b656c7c6fedb",
+    "부족한_기여와_다음_판별계획_2026-10-13.md": "653b5f045a3eac7cc7a55808619d16531a86855429c2493694779f78f377e6ec",
+    "세부실행계획_2026-10-10.md": "228e41267ede4ee26014ad10a4189b9eac29d5cdcc658183415f12d7f39b93db",
+    "new_question_screen_2026-10-13/끝점_축약_구조명제와_적용범위_2026-10-13.md": "c676be4eb2523cf6ef5557a3e1ce40589031ea0e8092bb4b9be14ff381d4d5ce",
+    "new_question_screen_2026-10-13/새연구후보_비교와_우선판별_2026-10-13.md": "d93c003bf4a4bd5191062401654366a3d38c1de2648d86e3f657e28d5e065d6f",
+    "reward_regret_learning_screen_2026-10-13/theory_note.md": "24edf17edc67989703d164532998bb3cc12572968261d7bdf3702f8e8a787cc7",
+    "reward_regret_learning_screen_2026-10-13/세단계_통합검증과_연구기여_판정_2026-10-13.md": "64660b27526d3c174774fcdf33f4025badf8873a9848f48ab679ef5af51f50ca",
+    "directional_next/고정배분_신뢰구간과_대안계산_검증_2026-10-12.md": "8b62ffdc32a97ef7b41f167b4099aab76ea98c9c5f96e4fd01d2563ab94b6a01",
+    "directional_next/구현과_병행기준선_결과_2026-10-12.md": "1a61638ff50a12bf43e7292271014c035505b0d6e92774e300785822dc4d376e",
+    "directional_next/표본배분_2차판별결과_2026-10-12.md": "53a39408d6710deff2e8a630c403adb274af8b7689c92e359d047f8a64aa98dd",
+    "directional_next/stage3_update/실제정책변경_검증규칙_2026-10-12.md": "b7f941890b763768c16222ab9e240763db3b9b73ec324bedef6f0543a76f1655",
+    "directional_next/stage3_update/실제정책변경_총비용_판별결과_2026-10-12.md": "6e01f09f49562ccbd939b681c4719349940dbb2027e5b416e3d23d5c708cf62b",
+    "reselection_2026-10-12/후속연구질문_재선별과_판별결과_2026-10-12.md": "f95681296bda2d03430cb5878b5fe2c9e998576fa02fc9f36607fa49771170f4",
+    "reselection_2026-10-12/rlvr_stopping/stage2_structure/GRPO_구조판별과_강한기준선_결과_2026-10-12.md": "106db2ab8760e2f8b9e049730abd71069f9f36dca723e6e4990ac28f6323af31",
+    "reselection_2026-10-12/rlvr_stopping/stage3_learning_2026-10-13/공유정책_학습비교와_연구후보_판정_2026-10-13.md": "913dafa96aded2332fbd4bec7c3b319658e34cf9b4452ba7bf7ad4a895b8a604"
+  },
+  "historical_files_modified": false,
+  "new_experiments": 0
+}

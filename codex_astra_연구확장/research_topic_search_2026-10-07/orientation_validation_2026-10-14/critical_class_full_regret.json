@@ -1,0 +1,130 @@
+{
+  "status": "passed",
+  "checks": 139,
+  "maximum_numeric_error": 8.881784197001252e-16,
+  "population_true_models": 12,
+  "actual_max_ray_deployment_pairs": 36,
+  "estimated_models_with_noncritical_c": 36,
+  "eta_safe_boundary_probes": 72,
+  "facet_tie_fixture": [
+    {
+      "angle": -0.05,
+      "maximum_ray_length": 0.9350762711307462,
+      "active_coordinates": [
+        3
+      ]
+    },
+    {
+      "angle": -0.01,
+      "maximum_ray_length": 0.9861039218096515,
+      "active_coordinates": [
+        3
+      ]
+    },
+    {
+      "angle": -0.001,
+      "maximum_ray_length": 0.9985882824372195,
+      "active_coordinates": [
+        3
+      ]
+    },
+    {
+      "angle": 0,
+      "maximum_ray_length": 1.0,
+      "active_coordinates": [
+        2,
+        3
+      ]
+    },
+    {
+      "angle": 0.001,
+      "maximum_ray_length": 0.9985882824372195,
+      "active_coordinates": [
+        2
+      ]
+    },
+    {
+      "angle": 0.01,
+      "maximum_ray_length": 0.9861039218096515,
+      "active_coordinates": [
+        2
+      ]
+    },
+    {
+      "angle": 0.05,
+      "maximum_ray_length": 0.9350762711307462,
+      "active_coordinates": [
+        2
+      ]
+    }
+  ],
+  "constant_examples": [
+    {
+      "states": 3,
+      "actions": 2,
+      "public_q0": 0.06666666666666667,
+      "proxy_Rmax": 1.7527507883799924,
+      "constants": {
+        "qbar": 0.03333333333333333,
+        "sigmabar": 0.7071067811865475,
+        "cbar": 0.25,
+        "Z": 5.385164807134504,
+        "tmin": 0.18257418583505536,
+        "g0": 0.03390317518104052,
+        "Cv": 92.61915403274934,
+        "Cu": 5464.2039633433915,
+        "T": 683.0254954179239,
+        "Cstar": 29563.236767287388,
+        "Ctau": 1736105.6387450595,
+        "Cmodel": 1765668.8755123469,
+        "Csafe": 9574025639.619009,
+        "Ce": 3.573559795815512,
+        "Ceta": 34.59128590717707,
+        "floor_error": 0.00036601854788309487,
+        "local_error": 3.0878585330865934e-06,
+        "ah": 0.32817540291944414
+      }
+    },
+    {
+      "states": 5,
+      "actions": 2,
+      "public_q0": 0.04,
+      "proxy_Rmax": 2.195201824068034,
+      "constants": {
+        "qbar": 0.02,
+        "sigmabar": 0.7071067811865475,
+        "cbar": 0.25,
+        "Z": 7.0,
+        "tmin": 0.1414213562373095,
+        "g0": 0.020203050891044214,
+        "Cv": 172.22685218897007,
+        "Cu": 12864.665657663463,
+        "T": 1608.083207207933,
+        "Cstar": 90336.37280707984,
+        "Ctau": 8915283.477746902,
+        "Cmodel": 9005619.850553982,
+        "Csafe": 115409164062.12181,
+        "Ce": 3.9999999999999996,
+        "Ceta": 64.9754147904306,
+        "floor_error": 0.00015546459217994545,
+        "local_error": 7.827486971351258e-07,
+        "ah": 0.32817540291944414
+      }
+    }
+  ],
+  "environment_transition_samples": 0,
+  "producer_code_imported": false,
+  "scope": [
+    "Checks validate finite deterministic upper lemmas, not a new empirical learned-policy experiment.",
+    "Each population fixture has its own fixed known proxy; these fixtures are not one common dataset or a claim of uniform calibration across unrelated proxies.",
+    "Estimated models need not have the true critical scalar.",
+    "Actual occupancy is recomputed after policy conversion at an estimated facet endpoint.",
+    "Eta-safe full optimum is not numerically solved here; the full-regret bound follows the analytic comparator argument.",
+    "Public floor and local-entry constants can be extremely conservative.",
+    "Generic bounded reward scaling requires s<=sqrt(q0)/2 for the whole reward ambiguity class."
+  ],
+  "sources": {
+    "critical_class_full_regret.md": "292d998f9962bfd5805f01fff36b9ee4a9309ba1839e99126c978aee70d651eb",
+    "critical_class_full_regret_checks.py": "6917ea8aa1a3e91583d86a5837457d4b8d795f28787d72a36e9997f590e9584e"
+  }
+}

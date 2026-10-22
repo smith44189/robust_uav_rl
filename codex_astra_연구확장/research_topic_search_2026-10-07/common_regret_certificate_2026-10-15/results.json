@@ -1,0 +1,1185 @@
+{
+  "status": "passed",
+  "protocol": {
+    "date": "2026-10-15",
+    "question": "Known-model, full-comparator common-reward regret with same-eta baseline safety and a computable optimization gap",
+    "method": "Attainable reward sphere cover, full MDP LP supports, sampled-safety master relaxation, exact full-interval safety evaluation and occupancy radial repair",
+    "effective_direction_cover": "Normalized integer cube boundary; analytic angular cover bound. Rank one uses both signs exactly.",
+    "refinements": [
+      {
+        "cube_resolution": 1,
+        "correlation_segments": 1
+      },
+      {
+        "cube_resolution": 2,
+        "correlation_segments": 2
+      },
+      {
+        "cube_resolution": 4,
+        "correlation_segments": 4
+      },
+      {
+        "cube_resolution": 8,
+        "correlation_segments": 8
+      }
+    ],
+    "eta": 0.05,
+    "target_optimization_gap": 0.05,
+    "max_refinement_levels": 4,
+    "cases": [
+      "existing_bandit",
+      "balanced",
+      "weak_action_dynamics",
+      "rare_visits",
+      "long_horizon"
+    ],
+    "bandit_correlation_interval": [
+      0.38461538461538464,
+      0.8
+    ],
+    "other_correlation_interval": [
+      0.1,
+      0.9
+    ],
+    "audit_comparator": "Enumerate all deterministic occupancies only AFTER candidate computation, for an independent exact-form regret check; never passed to the certificate optimizer",
+    "numeric_scope": "Float64 with LP dual residual corrections and explicit guards; not directed-rounding or formal machine verification",
+    "sample_or_runtime_advantage_claim": false,
+    "known_model": true,
+    "environment_observations": 0,
+    "neural_training": false
+  },
+  "source_hashes": {
+    "common_regret_certificate_2026-10-15\\protocol.json": "6616cb51a95a75b0510cdf689556035588bfa9759556153119437ac503d94b33",
+    "common_regret_certificate_2026-10-15\\certificate_core.py": "729cc9e4bd1fb879f14132837eed8778835d04b60250d43697612c248c1bd31f",
+    "common_regret_certificate_2026-10-15\\run_certificate.py": "fbea9e7489db9b281e1f7c0b0a43f43d358a5a9bc9ff7e0c5eb181e02940ca11",
+    "reward_regret_learning_screen_2026-10-13\\protocol_learning.json": "9fb7242d9fe0814df5ce0e77c02449e91835d4d5eda1b8a53d6516d30128c866",
+    "decision_criterion_validation_2026-10-15\\artifact_manifest.json": "48c6ef43eef4eb6e9e28afcca1e2d7da9fe0d99e941543bd31ff81b1a64bcc0d"
+  },
+  "cases": [
+    {
+      "name": "existing_bandit",
+      "interval": [
+        0.38461538461538464,
+        0.8
+      ],
+      "eta": 0.05,
+      "q": [
+        0.25,
+        0.25,
+        0.5
+      ],
+      "effective_residual_rank": 1,
+      "subspace_residual": 5.242469217483564e-16,
+      "levels": [
+        {
+          "occupancy": [
+            0.2848196519646044,
+            0.2151803480353956,
+            0.5
+          ],
+          "policy": [
+            0.5696393039292088,
+            0.4303606960707912,
+            1.0
+          ],
+          "lower": 0.5898951028655253,
+          "upper": 0.6114399105700294,
+          "certified_gap": 0.021544807704504176,
+          "cover": {
+            "residual_rank": 1,
+            "directions": 2,
+            "angle_nodes": 2,
+            "scenarios": 4,
+            "cover_cos": 1.0,
+            "residual_loss": 0.0,
+            "angular_factor": 1.0365231137264892,
+            "maximum_angle_gap": 0.5325040983018507
+          },
+          "repair": {
+            "before": {
+              "loss": 0.05000000000000005,
+              "raw_loss": 0.05000000000000005,
+              "worst_correlation": 0.38461538461538464,
+              "proxy_gain": 0.059090909090909124,
+              "residual_norm": 0.07878787878787885
+            },
+            "after": {
+              "loss": 0.0499999998,
+              "raw_loss": 0.0499999998,
+              "worst_correlation": 0.38461538461538464,
+              "proxy_gain": 0.059090908854545425,
+              "residual_norm": 0.07878787847272725
+            },
+            "retained_occupancy_fraction": 0.999999995999999,
+            "mixture_deployment_error": 0.0
+          },
+          "master": {
+            "objective": 0.5898951039058661,
+            "dual_lower": 0.5898951028655253,
+            "dual_residual_correction": 2.220446049250313e-16,
+            "dual_sum_lambda": 0.999999999998,
+            "numerical_guard": 1.0391608391591614e-09,
+            "primal_flow_residual": 0.0
+          },
+          "sampled_regret_upper": 0.5898951044823223,
+          "residual_radius_upper": 1.8101587283712033,
+          "omitted_direction_addend": 0.0,
+          "maximum_support_primal_dual_gap": 2.3651747227404485e-10,
+          "support_lp_calls_cumulative": 4,
+          "elapsed_seconds": 0.007154899998567998,
+          "independent_full_vertex_audit": {
+            "regret": 0.6086219330956385,
+            "worst_correlation": 0.6
+          }
+        }
+      ],
+      "met_target": true,
+      "audit_vertex_count": 2,
+      "algorithm_used_comparator_vertices": false
+    },
+    {
+      "name": "balanced",
+      "interval": [
+        0.1,
+        0.9
+      ],
+      "eta": 0.05,
+      "q": [
+        0.2168141592920354,
+        0.2168141592920354,
+        0.16371681415929204,
+        0.16371681415929204,
+        0.11946902654867257,
+        0.11946902654867257
+      ],
+      "effective_residual_rank": 3,
+      "subspace_residual": 5.123698679208346e-16,
+      "levels": [
+        {
+          "occupancy": [
+            0.19148629976408157,
+            0.22847638033429227,
+            0.1706355818000063,
+            0.16497368153908512,
+            0.125668778347791,
+            0.11875927821474395
+          ],
+          "policy": [
+            0.45596027656368665,
+            0.5440397234363135,
+            0.5084352562330804,
+            0.4915647437669196,
+            0.5141340160172637,
+            0.4858659839827362
+          ],
+          "lower": 1.1957627289456136,
+          "upper": 2.13302127348563,
+          "certified_gap": 0.9372585445400163,
+          "cover": {
+            "residual_rank": 3,
+            "directions": 26,
+            "angle_nodes": 2,
+            "scenarios": 52,
+            "cover_cos": 0.7071067811865476,
+            "residual_loss": 0.2928932188134524,
+            "angular_factor": 1.145683229480096,
+            "maximum_angle_gap": 1.0196020938370745
+          },
+          "repair": {
+            "before": {
+              "loss": 0.05601750776139265,
+              "raw_loss": 0.05601750776139265,
+              "worst_correlation": 0.1,
+              "proxy_gain": 0.0405493911733941,
+              "residual_norm": 0.06037508076827594
+            },
+            "after": {
+              "loss": 0.04999999981074219,
+              "raw_loss": 0.04999999981074219,
+              "worst_correlation": 0.1,
+              "proxy_gain": 0.03619349792624555,
+              "residual_norm": 0.05388947398098762
+            },
+            "retained_occupancy_fraction": 0.8925780851179221,
+            "mixture_deployment_error": 8.326672684688674e-17
+          },
+          "master": {
+            "objective": 1.1957627293865771,
+            "dual_lower": 1.1957627289456136,
+            "dual_residual_correction": 7.771561172376096e-16,
+            "dual_sum_lambda": 0.999999999998,
+            "numerical_guard": 4.385694019162516e-10,
+            "primal_flow_residual": 1.5959455978986625e-15
+          },
+          "sampled_regret_upper": 1.199269894035864,
+          "residual_radius_upper": 2.604572969676105,
+          "omitted_direction_addend": 0.7590378681683685,
+          "maximum_support_primal_dual_gap": 4.881943738155314e-10,
+          "support_lp_calls_cumulative": 52,
+          "elapsed_seconds": 0.052129399962723255,
+          "independent_full_vertex_audit": {
+            "regret": 1.2825245113837995,
+            "worst_correlation": 0.1
+          }
+        },
+        {
+          "occupancy": [
+            0.2033613885575123,
+            0.22125139942364422,
+            0.1538486506189998,
+            0.1711953713997637,
+            0.1315509801940133,
+            0.11879220980606724
+          ],
+          "policy": [
+            0.4789337351906064,
+            0.5210662648093937,
+            0.47331635162365404,
+            0.5266836483763461,
+            0.5254825593377275,
+            0.47451744066227264
+          ],
+          "lower": 1.2583735750843885,
+          "upper": 1.4701437847995795,
+          "certified_gap": 0.211770209715191,
+          "cover": {
+            "residual_rank": 3,
+            "directions": 98,
+            "angle_nodes": 3,
+            "scenarios": 294,
+            "cover_cos": 0.9354143466934853,
+            "residual_loss": 0.06458565330651467,
+            "angular_factor": 1.0333905182213934,
+            "maximum_angle_gap": 0.5098010469185372
+          },
+          "repair": {
+            "before": {
+              "loss": 0.052570213354937126,
+              "raw_loss": 0.052570213354937126,
+              "worst_correlation": 0.1,
+              "proxy_gain": 0.020102606843473897,
+              "residual_norm": 0.054855440384254654
+            },
+            "after": {
+              "loss": 0.04999999980488922,
+              "raw_loss": 0.04999999980488922,
+              "worst_correlation": 0.1,
+              "proxy_gain": 0.019119769049920726,
+              "residual_norm": 0.052173499658286195
+            },
+            "retained_occupancy_fraction": 0.951108938198619,
+            "mixture_deployment_error": 8.326672684688674e-17
+          },
+          "master": {
+            "objective": 1.258373575611533,
+            "dual_lower": 1.2583735750843885,
+            "dual_residual_correction": 1.609823385706477e-15,
+            "dual_sum_lambda": 0.999999999998,
+            "numerical_guard": 5.246260651577669e-10,
+            "primal_flow_residual": 1.27675647831893e-15
+          },
+          "sampled_regret_upper": 1.2610146967739184,
+          "residual_radius_upper": 2.599100216751768,
+          "omitted_direction_addend": 0.1670231537155867,
+          "maximum_support_primal_dual_gap": 5.136038261355225e-10,
+          "support_lp_calls_cumulative": 294,
+          "elapsed_seconds": 0.23294969997368753,
+          "independent_full_vertex_audit": {
+            "regret": 1.263930922735055,
+            "worst_correlation": 0.1736325942065629
+          }
+        },
+        {
+          "occupancy": [
+            0.19810142062109257,
+            0.22425200811600135,
+            0.15532485576780183,
+            0.1716889643410715,
+            0.13068354547870104,
+            0.11994920567533156
+          ],
+          "policy": [
+            0.4690418193441648,
+            0.5309581806558352,
+            0.47497948470828916,
+            0.5250205152917108,
+            0.5214144794603727,
+            0.4785855205396273
+          ],
+          "lower": 1.2587583567232878,
+          "upper": 1.310326441210739,
+          "certified_gap": 0.051568084487451094,
+          "cover": {
+            "residual_rank": 3,
+            "directions": 386,
+            "angle_nodes": 5,
+            "scenarios": 1930,
+            "cover_cos": 0.9842509842514764,
+            "residual_loss": 0.01574901574852361,
+            "angular_factor": 1.008177119615358,
+            "maximum_angle_gap": 0.2549005234592687
+          },
+          "repair": {
+            "before": {
+              "loss": 0.05051502304055979,
+              "raw_loss": 0.05051502304055979,
+              "worst_correlation": 0.1,
+              "proxy_gain": 0.030392297152037815,
+              "residual_norm": 0.05382404918749226
+            },
+            "after": {
+              "loss": 0.04999999980101967,
+              "raw_loss": 0.04999999980101967,
+              "worst_correlation": 0.1,
+              "proxy_gain": 0.030082434097560923,
+              "residual_norm": 0.05327528894728703
+            },
+            "retained_occupancy_fraction": 0.9898045530113543,
+            "mixture_deployment_error": 5.551115123125783e-17
+          },
+          "master": {
+            "objective": 1.258758357249234,
+            "dual_lower": 1.2587583567232878,
+            "dual_residual_correction": 8.604228440844963e-16,
+            "dual_sum_lambda": 0.999999999998,
+            "numerical_guard": 5.23425242980109e-10,
+            "primal_flow_residual": 2.3141211169530607e-15
+          },
+          "sampled_regret_upper": 1.2593051981039607,
+          "residual_radius_upper": 2.5988235183287642,
+          "omitted_direction_addend": 0.04072375376964015,
+          "maximum_support_primal_dual_gap": 5.136038261355225e-10,
+          "support_lp_calls_cumulative": 1930,
+          "elapsed_seconds": 1.5269957999698818,
+          "independent_full_vertex_audit": {
+            "regret": 1.2620408994993646,
+            "worst_correlation": 0.1
+          }
+        },
+        {
+          "occupancy": [
+            0.19630355344865785,
+            0.2255487576517742,
+            0.1542066221493849,
+            0.17288574496312517,
+            0.1296518524432906,
+            0.1214034693437672
+          ],
+          "policy": [
+            0.46533715303487594,
+            0.534662846965124,
+            0.4714467155277347,
+            0.5285532844722652,
+            0.5164274213364806,
+            0.48357257866351944
+          ],
+          "lower": 1.2609721201750541,
+          "upper": 1.2737854833481599,
+          "certified_gap": 0.012813363173105774,
+          "cover": {
+            "residual_rank": 3,
+            "directions": 1538,
+            "angle_nodes": 9,
+            "scenarios": 13842,
+            "cover_cos": 0.9960860906568267,
+            "residual_loss": 0.003913909343173261,
+            "angular_factor": 1.0020338874278454,
+            "maximum_angle_gap": 0.12745026172963447
+          },
+          "repair": {
+            "before": {
+              "loss": 0.05012941191784514,
+              "raw_loss": 0.05012941191784514,
+              "worst_correlation": 0.1,
+              "proxy_gain": 0.036805944909068515,
+              "residual_norm": 0.0540810912801363
+            },
+            "after": {
+              "loss": 0.04999999980025811,
+              "raw_loss": 0.04999999980025811,
+              "worst_correlation": 0.1,
+              "proxy_gain": 0.03671092812973192,
+              "residual_norm": 0.05394147766257682
+            },
+            "retained_occupancy_fraction": 0.9974184393425746,
+            "mixture_deployment_error": 1.1102230246251565e-16
+          },
+          "master": {
+            "objective": 1.2609721207003908,
+            "dual_lower": 1.2609721201750541,
+            "dual_residual_correction": 5.828670879282072e-15,
+            "dual_sum_lambda": 0.9999999999979996,
+            "numerical_guard": 5.22808586312473e-10,
+            "primal_flow_residual": 3.400058012914542e-15
+          },
+          "sampled_regret_upper": 1.2611100750198672,
+          "residual_radius_upper": 2.5962243888420353,
+          "omitted_direction_addend": 0.010110452301580692,
+          "maximum_support_primal_dual_gap": 5.144260573075599e-10,
+          "support_lp_calls_cumulative": 13842,
+          "elapsed_seconds": 20.825400999980047,
+          "independent_full_vertex_audit": {
+            "regret": 1.2622166085373119,
+            "worst_correlation": 0.1
+          }
+        }
+      ],
+      "met_target": true,
+      "audit_vertex_count": 8,
+      "algorithm_used_comparator_vertices": false
+    },
+    {
+      "name": "weak_action_dynamics",
+      "interval": [
+        0.1,
+        0.9
+      ],
+      "eta": 0.05,
+      "q": [
+        0.2168141592920354,
+        0.2168141592920354,
+        0.16371681415929204,
+        0.16371681415929204,
+        0.11946902654867257,
+        0.11946902654867257
+      ],
+      "effective_residual_rank": 3,
+      "subspace_residual": 5.450056221302498e-16,
+      "levels": [
+        {
+          "occupancy": [
+            0.1948478976441587,
+            0.23622693291276983,
+            0.1466482842982525,
+            0.18058958508510764,
+            0.11198863361661941,
+            0.12969866644309208
+          ],
+          "policy": [
+            0.4520048117688159,
+            0.5479951882311841,
+            0.44813971125833724,
+            0.5518602887416627,
+            0.46336168093628166,
+            0.5366383190637183
+          ],
+          "lower": 0.9661511050738445,
+          "upper": 1.8607759678962421,
+          "certified_gap": 0.8946248628223976,
+          "cover": {
+            "residual_rank": 3,
+            "directions": 26,
+            "angle_nodes": 2,
+            "scenarios": 52,
+            "cover_cos": 0.7071067811865476,
+            "residual_loss": 0.2928932188134524,
+            "angular_factor": 1.145683229480096,
+            "maximum_angle_gap": 1.0196020938370745
+          },
+          "repair": {
+            "before": {
+              "loss": 0.05518474780181917,
+              "raw_loss": 0.05518474780181917,
+              "worst_correlation": 0.1,
+              "proxy_gain": 0.08182761836859982,
+              "residual_norm": 0.06368674344567515
+            },
+            "after": {
+              "loss": 0.049999999809395186,
+              "raw_loss": 0.049999999809395186,
+              "worst_correlation": 0.1,
+              "proxy_gain": 0.07413970464314397,
+              "residual_norm": 0.057703211249246426
+            },
+            "retained_occupancy_fraction": 0.9060474460979053,
+            "mixture_deployment_error": 5.551115123125783e-17
+          },
+          "master": {
+            "objective": 0.9661511054291344,
+            "dual_lower": 0.9661511050738445,
+            "dual_residual_correction": 4.163336342344337e-16,
+            "dual_sum_lambda": 0.9999999999980002,
+            "numerical_guard": 3.533573583558658e-10,
+            "primal_flow_residual": 1.4328815911568427e-15
+          },
+          "sampled_regret_upper": 0.967580198510495,
+          "residual_radius_upper": 2.581231440035256,
+          "omitted_direction_addend": 0.7522355611857456,
+          "maximum_support_primal_dual_gap": 3.7615655035239115e-10,
+          "support_lp_calls_cumulative": 52,
+          "elapsed_seconds": 0.09539229999063537,
+          "independent_full_vertex_audit": {
+            "regret": 1.003786256833239,
+            "worst_correlation": 0.1
+          }
+        },
+        {
+          "occupancy": [
+            0.19255988430307,
+            0.2386774136002159,
+            0.15133336632103445,
+            0.17687662163750414,
+            0.10674877540543143,
+            0.13380393873274413
+          ],
+          "policy": [
+            0.4465288258675984,
+            0.5534711741324017,
+            0.46108702316564404,
+            0.5389129768343559,
+            0.44376458518823453,
+            0.5562354148117655
+          ],
+          "lower": 0.9661511050738445,
+          "upper": 1.1645769395393957,
+          "certified_gap": 0.19842583446555118,
+          "cover": {
+            "residual_rank": 3,
+            "directions": 98,
+            "angle_nodes": 3,
+            "scenarios": 294,
+            "cover_cos": 0.9354143466934853,
+            "residual_loss": 0.06458565330651467,
+            "angular_factor": 1.0333905182213934,
+            "maximum_angle_gap": 0.5098010469185372
+          },
+          "repair": {
+            "before": {
+              "loss": 0.050453282428997256,
+              "raw_loss": 0.050453282428997256,
+              "worst_correlation": 0.1,
+              "proxy_gain": 0.08182761836859684,
+              "residual_norm": 0.05893144182439931
+            },
+            "after": {
+              "loss": 0.0499999998008985,
+              "raw_loss": 0.0499999998008985,
+              "worst_correlation": 0.1,
+              "proxy_gain": 0.08109246227726843,
+              "residual_norm": 0.05840198967496966
+            },
+            "retained_occupancy_fraction": 0.9910157950825749,
+            "mixture_deployment_error": 8.326672684688674e-17
+          },
+          "master": {
+            "objective": 0.9661511054291346,
+            "dual_lower": 0.9661511050738445,
+            "dual_residual_correction": 3.677613769070831e-16,
+            "dual_sum_lambda": 0.9999999999980002,
+            "numerical_guard": 3.5335735835586597e-10,
+            "primal_flow_residual": 6.300515664747763e-15
+          },
+          "sampled_regret_upper": 0.9662877626112357,
+          "residual_radius_upper": 2.5835571683867085,
+          "omitted_direction_addend": 0.16602432768357994,
+          "maximum_support_primal_dual_gap": 3.768803047421443e-10,
+          "support_lp_calls_cumulative": 294,
+          "elapsed_seconds": 0.44127289997413754,
+          "independent_full_vertex_audit": {
+            "regret": 0.9984792056677426,
+            "worst_correlation": 0.1
+          }
+        },
+        {
+          "occupancy": [
+            0.19036300158796213,
+            0.2404970951905926,
+            0.15388068414116116,
+            0.17483006040369442,
+            0.10725242210974466,
+            0.1331767365668449
+          ],
+          "policy": [
+            0.44182091358950165,
+            0.5581790864104984,
+            0.4681340257198764,
+            0.5318659742801235,
+            0.44608741593615936,
+            0.5539125840638407
+          ],
+          "lower": 0.9830000889977326,
+          "upper": 1.0316091953491993,
+          "certified_gap": 0.04860910635146665,
+          "cover": {
+            "residual_rank": 3,
+            "directions": 386,
+            "angle_nodes": 5,
+            "scenarios": 1930,
+            "cover_cos": 0.9842509842514764,
+            "residual_loss": 0.01574901574852361,
+            "angular_factor": 1.008177119615358,
+            "maximum_angle_gap": 0.2549005234592687
+          },
+          "repair": {
+            "before": {
+              "loss": 0.05047282616527195,
+              "raw_loss": 0.05047282616527195,
+              "worst_correlation": 0.1,
+              "proxy_gain": 0.08182761836859527,
+              "residual_norm": 0.05895108401840667
+            },
+            "after": {
+              "loss": 0.04999999980093682,
+              "raw_loss": 0.04999999980093682,
+              "worst_correlation": 0.1,
+              "proxy_gain": 0.08106106221878233,
+              "residual_norm": 0.058398833850390186
+            },
+            "retained_occupancy_fraction": 0.9906320608482098,
+            "mixture_deployment_error": 5.551115123125783e-17
+          },
+          "master": {
+            "objective": 0.9830000893347248,
+            "dual_lower": 0.9830000889977326,
+            "dual_residual_correction": 2.2898349882893854e-16,
+            "dual_sum_lambda": 0.999999999998,
+            "numerical_guard": 3.350257770930708e-10,
+            "primal_flow_residual": 4.579669976578771e-15
+          },
+          "sampled_regret_upper": 0.9831110611419865,
+          "residual_radius_upper": 2.5819355046185164,
+          "omitted_direction_addend": 0.040459117365073245,
+          "maximum_support_primal_dual_gap": 3.8272707225672775e-10,
+          "support_lp_calls_cumulative": 1930,
+          "elapsed_seconds": 2.9272893000161275,
+          "independent_full_vertex_audit": {
+            "regret": 0.9941790408001787,
+            "worst_correlation": 0.1
+          }
+        }
+      ],
+      "met_target": true,
+      "audit_vertex_count": 8,
+      "algorithm_used_comparator_vertices": false
+    },
+    {
+      "name": "rare_visits",
+      "interval": [
+        0.1,
+        0.9
+      ],
+      "eta": 0.05,
+      "q": [
+        0.29997956368466766,
+        0.29997956368466766,
+        0.19943289224952745,
+        0.19943289224952745,
+        0.0005875440658049355,
+        0.0005875440658049355
+      ],
+      "effective_residual_rank": 3,
+      "subspace_residual": 3.602518281051856e-16,
+      "levels": [
+        {
+          "occupancy": [
+            0.049508065487205724,
+            0.3969194551987007,
+            0.197529594663863,
+            0.3550545051364493,
+            9.696717246067718e-05,
+            0.0008914123413207417
+          ],
+          "policy": [
+            0.11089832770869469,
+            0.8891016722913053,
+            0.35746521612772497,
+            0.642534783872275,
+            0.09810722612986247,
+            0.9018927738701376
+          ],
+          "lower": 0.8752337177556907,
+          "upper": 13.045222596426514,
+          "certified_gap": 12.169988878670823,
+          "cover": {
+            "residual_rank": 3,
+            "directions": 26,
+            "angle_nodes": 2,
+            "scenarios": 52,
+            "cover_cos": 0.7071067811865476,
+            "residual_loss": 0.2928932188134524,
+            "angular_factor": 1.145683229480096,
+            "maximum_angle_gap": 1.0196020938370745
+          },
+          "repair": {
+            "before": {
+              "loss": 0.059882973660195335,
+              "raw_loss": 0.059882973660195335,
+              "worst_correlation": 0.1,
+              "proxy_gain": 0.7089859770480549,
+              "residual_norm": 0.13144042476084716
+            },
+            "after": {
+              "loss": 0.04999999981650381,
+              "raw_loss": 0.04999999981650381,
+              "worst_correlation": 0.1,
+              "proxy_gain": 0.5919762589523833,
+              "residual_norm": 0.10974774317682248
+            },
+            "retained_occupancy_fraction": 0.8349618724719275,
+            "mixture_deployment_error": 1.6653345369377348e-16
+          },
+          "master": {
+            "objective": 0.8752337187306729,
+            "dual_lower": 0.8752337177556907,
+            "dual_residual_correction": 2.220446049250313e-16,
+            "dual_sum_lambda": 0.9999999999979984,
+            "numerical_guard": 9.732317621857465e-10,
+            "primal_flow_residual": 1.1379786002407855e-15
+          },
+          "sampled_regret_upper": 0.8952616422172381,
+          "residual_radius_upper": 41.24400216364229,
+          "omitted_direction_addend": 12.019536346841415,
+          "maximum_support_primal_dual_gap": 4.117493263011696e-09,
+          "support_lp_calls_cumulative": 52,
+          "elapsed_seconds": 0.09588979999534786,
+          "independent_full_vertex_audit": {
+            "regret": 0.9212284962591264,
+            "worst_correlation": 0.5566893227201276
+          }
+        },
+        {
+          "occupancy": [
+            0.0422090657871344,
+            0.3989240297044775,
+            0.196105593217458,
+            0.3618053011470095,
+            1.1916653150835553e-05,
+            0.0009440934907695587
+          ],
+          "policy": [
+            0.09568328973389621,
+            0.9043167102661038,
+            0.35149984558169917,
+            0.6485001544183008,
+            0.012464986095197582,
+            0.9875350139048025
+          ],
+          "lower": 0.895015410974059,
+          "upper": 3.5823458114423206,
+          "certified_gap": 2.6873304004682614,
+          "cover": {
+            "residual_rank": 3,
+            "directions": 98,
+            "angle_nodes": 3,
+            "scenarios": 294,
+            "cover_cos": 0.9354143466934853,
+            "residual_loss": 0.06458565330651467,
+            "angular_factor": 1.0333905182213934,
+            "maximum_angle_gap": 0.5098010469185372
+          },
+          "repair": {
+            "before": {
+              "loss": 0.05103510105343553,
+              "raw_loss": 0.05103510105343553,
+              "worst_correlation": 0.1,
+              "proxy_gain": 0.62478136097466,
+              "residual_norm": 0.1140850958691429
+            },
+            "after": {
+              "loss": 0.0499999998020282,
+              "raw_loss": 0.0499999998020282,
+              "worst_correlation": 0.1,
+              "proxy_gain": 0.6121094556535808,
+              "residual_norm": 0.1117712055649495
+            },
+            "retained_occupancy_fraction": 0.9797178563372779,
+            "mixture_deployment_error": 0.0
+          },
+          "master": {
+            "objective": 0.8950154125552424,
+            "dual_lower": 0.895015410974059,
+            "dual_residual_correction": 2.0539125955565396e-15,
+            "dual_sum_lambda": 0.9999999999980002,
+            "numerical_guard": 1.5793900551858067e-09,
+            "primal_flow_residual": 8.361909255294453e-17
+          },
+          "sampled_regret_upper": 0.9016212206887098,
+          "residual_radius_upper": 41.24712197321981,
+          "omitted_direction_addend": 2.6506189908554094,
+          "maximum_support_primal_dual_gap": 4.117493263011696e-09,
+          "support_lp_calls_cumulative": 294,
+          "elapsed_seconds": 0.43690390000119805,
+          "independent_full_vertex_audit": {
+            "regret": 0.906792897001726,
+            "worst_correlation": 0.5433488424764747
+          }
+        },
+        {
+          "occupancy": [
+            0.043381761775519646,
+            0.3985823815029508,
+            0.19642605661422005,
+            0.36048834335578106,
+            0.0004466276146409054,
+            0.0006748291368875075
+          ],
+          "policy": [
+            0.09815674514614617,
+            0.9018432548538539,
+            0.3527042156295488,
+            0.6472957843704512,
+            0.39825665504461477,
+            0.6017433449553852
+          ],
+          "lower": 0.8951277741879927,
+          "upper": 1.5573996998494253,
+          "certified_gap": 0.6622719256614326,
+          "cover": {
+            "residual_rank": 3,
+            "directions": 386,
+            "angle_nodes": 5,
+            "scenarios": 1930,
+            "cover_cos": 0.9842509842514764,
+            "residual_loss": 0.01574901574852361,
+            "angular_factor": 1.008177119615358,
+            "maximum_angle_gap": 0.2549005234592687
+          },
+          "repair": {
+            "before": {
+              "loss": 0.05135494868174807,
+              "raw_loss": 0.05135494868174807,
+              "worst_correlation": 0.1,
+              "proxy_gain": 0.6244685985079702,
+              "residual_norm": 0.11437512102009628
+            },
+            "after": {
+              "loss": 0.049999999802638716,
+              "raw_loss": 0.049999999802638716,
+              "worst_correlation": 0.1,
+              "proxy_gain": 0.6079926200617429,
+              "residual_norm": 0.11135744802066289
+            },
+            "retained_occupancy_fraction": 0.973616001692331,
+            "mixture_deployment_error": 3.885780586188048e-16
+          },
+          "master": {
+            "objective": 0.8951277763565727,
+            "dual_lower": 0.8951277741879927,
+            "dual_residual_correction": 5.995204332975845e-14,
+            "dual_sum_lambda": 0.9999999999979999,
+            "numerical_guard": 2.16672764544134e-09,
+            "primal_flow_residual": 1.3664606555649494e-15
+          },
+          "sampled_regret_upper": 0.9037179679108456,
+          "residual_radius_upper": 41.24370891453661,
+          "omitted_direction_addend": 0.6462919219164246,
+          "maximum_support_primal_dual_gap": 4.117493263011696e-09,
+          "support_lp_calls_cumulative": 1930,
+          "elapsed_seconds": 2.9412310000043362,
+          "independent_full_vertex_audit": {
+            "regret": 0.9082064266409062,
+            "worst_correlation": 0.5470361054162107
+          }
+        },
+        {
+          "occupancy": [
+            0.03890576493712214,
+            0.40006659396347266,
+            0.19595002631040595,
+            0.36400397128144757,
+            0.000320998316092859,
+            0.0007526451914591335
+          ],
+          "policy": [
+            0.08862919076399602,
+            0.911370809236004,
+            0.3499395078044117,
+            0.6500604921955884,
+            0.2989803541258915,
+            0.7010196458741086
+          ],
+          "lower": 0.8988013360623519,
+          "upper": 1.0626313718357485,
+          "certified_gap": 0.1638300357733966,
+          "cover": {
+            "residual_rank": 3,
+            "directions": 1538,
+            "angle_nodes": 9,
+            "scenarios": 13842,
+            "cover_cos": 0.9960860906568267,
+            "residual_loss": 0.003913909343173261,
+            "angular_factor": 1.0020338874278454,
+            "maximum_angle_gap": 0.12745026172963447
+          },
+          "repair": {
+            "before": {
+              "loss": 0.05020821732389618,
+              "raw_loss": 0.05020821732389618,
+              "worst_correlation": 0.1,
+              "proxy_gain": 0.6222384474069806,
+              "residual_norm": 0.11299847402248794
+            },
+            "after": {
+              "loss": 0.04999999980041457,
+              "raw_loss": 0.04999999980041457,
+              "worst_correlation": 0.1,
+              "proxy_gain": 0.6196579744198957,
+              "residual_norm": 0.11252986024426177
+            },
+            "retained_occupancy_fraction": 0.9958529194108158,
+            "mixture_deployment_error": 3.3306690738754696e-16
+          },
+          "master": {
+            "objective": 0.8988013378627054,
+            "dual_lower": 0.8988013360623519,
+            "dual_residual_correction": 3.3306690738754696e-14,
+            "dual_sum_lambda": 0.9999999999979976,
+            "numerical_guard": 1.7985230622709595e-09,
+            "primal_flow_residual": 1.2730972959867914e-15
+          },
+          "sampled_regret_upper": 0.9001970828343502,
+          "residual_radius_upper": 41.24073028396478,
+          "omitted_direction_addend": 0.16060338937203855,
+          "maximum_support_primal_dual_gap": 4.133815956208764e-09,
+          "support_lp_calls_cumulative": 13842,
+          "elapsed_seconds": 21.609298299998045,
+          "independent_full_vertex_audit": {
+            "regret": 0.9013206411306375,
+            "worst_correlation": 0.538272763371835
+          }
+        }
+      ],
+      "met_target": false,
+      "audit_vertex_count": 8,
+      "algorithm_used_comparator_vertices": false
+    },
+    {
+      "name": "long_horizon",
+      "interval": [
+        0.1,
+        0.9
+      ],
+      "eta": 0.05,
+      "q": [
+        0.15557327647537278,
+        0.15557327647537278,
+        0.18361220775525022,
+        0.18361220775525022,
+        0.16081451576937694,
+        0.16081451576937694
+      ],
+      "effective_residual_rank": 3,
+      "subspace_residual": 4.834457215329856e-16,
+      "levels": [
+        {
+          "occupancy": [
+            0.13390964695402877,
+            0.16441457016566616,
+            0.19256855075242962,
+            0.18395512992727547,
+            0.16374868896989292,
+            0.16140341323070723
+          ],
+          "policy": [
+            0.4488728680725942,
+            0.5511271319274058,
+            0.5114380864566143,
+            0.4885619135433858,
+            0.5036064286887784,
+            0.49639357131122164
+          ],
+          "lower": 1.28223183735004,
+          "upper": 2.1443609444836627,
+          "certified_gap": 0.8621291071336226,
+          "cover": {
+            "residual_rank": 3,
+            "directions": 26,
+            "angle_nodes": 2,
+            "scenarios": 52,
+            "cover_cos": 0.7071067811865476,
+            "residual_loss": 0.2928932188134524,
+            "angular_factor": 1.145683229480096,
+            "maximum_angle_gap": 1.0196020938370745
+          },
+          "repair": {
+            "before": {
+              "loss": 0.05448948795304075,
+              "raw_loss": 0.05448948795304075,
+              "worst_correlation": 0.1,
+              "proxy_gain": 0.03671914594745166,
+              "residual_norm": 0.058454408949038326
+            },
+            "after": {
+              "loss": 0.0499999998082392,
+              "raw_loss": 0.0499999998082392,
+              "worst_correlation": 0.1,
+              "proxy_gain": 0.03369378864256394,
+              "residual_norm": 0.05363824374274656
+            },
+            "retained_occupancy_fraction": 0.9176081788716638,
+            "mixture_deployment_error": 5.551115123125783e-17
+          },
+          "master": {
+            "objective": 1.2822318378174808,
+            "dual_lower": 1.28223183735004,
+            "dual_residual_correction": 1.942890293094024e-16,
+            "dual_sum_lambda": 0.999999999998,
+            "numerical_guard": 4.6487231563388943e-10,
+            "primal_flow_residual": 3.3202607330196088e-15
+          },
+          "sampled_regret_upper": 1.28582430091405,
+          "residual_radius_upper": 2.3032115924421412,
+          "omitted_direction_addend": 0.6712136067684673,
+          "maximum_support_primal_dual_gap": 1.274369054726776e-09,
+          "support_lp_calls_cumulative": 52,
+          "elapsed_seconds": 0.09478350001154467,
+          "independent_full_vertex_audit": {
+            "regret": 1.3559386909756292,
+            "worst_correlation": 0.1
+          }
+        },
+        {
+          "occupancy": [
+            0.12973866880004253,
+            0.1667185718418893,
+            0.18509313982093056,
+            0.18872847952289298,
+            0.1645436214201386,
+            0.16517751859410687
+          ],
+          "policy": [
+            0.4376302920418261,
+            0.562369707958174,
+            0.4951376010457293,
+            0.5048623989542708,
+            0.49903873744046123,
+            0.5009612625595388
+          ],
+          "lower": 1.3241216536661509,
+          "upper": 1.5167849319467102,
+          "certified_gap": 0.1926632782805593,
+          "cover": {
+            "residual_rank": 3,
+            "directions": 98,
+            "angle_nodes": 3,
+            "scenarios": 294,
+            "cover_cos": 0.9354143466934853,
+            "residual_loss": 0.06458565330651467,
+            "angular_factor": 1.0333905182213934,
+            "maximum_angle_gap": 0.5098010469185372
+          },
+          "repair": {
+            "before": {
+              "loss": 0.05100717089299233,
+              "raw_loss": 0.05100717089299233,
+              "worst_correlation": 0.1,
+              "proxy_gain": 0.05001003993778051,
+              "residual_norm": 0.05629033372485557
+            },
+            "after": {
+              "loss": 0.04999999980197464,
+              "raw_loss": 0.04999999980197464,
+              "worst_correlation": 0.1,
+              "proxy_gain": 0.04902255787194231,
+              "residual_norm": 0.05517884301014114
+            },
+            "retained_occupancy_fraction": 0.9802543235904869,
+            "mixture_deployment_error": 3.3306690738754696e-16
+          },
+          "master": {
+            "objective": 1.3241216540953171,
+            "dual_lower": 1.3241216536661509,
+            "dual_residual_correction": 1.6653345369377348e-16,
+            "dual_sum_lambda": 0.999999999998,
+            "numerical_guard": 4.265165230483291e-10,
+            "primal_flow_residual": 1.1379786002407855e-15
+          },
+          "sampled_regret_upper": 1.3248848979421488,
+          "residual_radius_upper": 2.2978064638102778,
+          "omitted_direction_addend": 0.14766144057857505,
+          "maximum_support_primal_dual_gap": 1.3051641989392238e-09,
+          "support_lp_calls_cumulative": 294,
+          "elapsed_seconds": 0.4377438999945298,
+          "independent_full_vertex_audit": {
+            "regret": 1.3432613405662936,
+            "worst_correlation": 0.1
+          }
+        },
+        {
+          "occupancy": [
+            0.1403218368824256,
+            0.15900209960182393,
+            0.18748644723477104,
+            0.18355381848735,
+            0.17309398683385688,
+            0.1565418109597733
+          ],
+          "policy": [
+            0.468795908976058,
+            0.5312040910239421,
+            0.5052994635767729,
+            0.49470053642322714,
+            0.5251067632594415,
+            0.47489323674055856
+          ],
+          "lower": 1.3326949355919249,
+          "upper": 1.3802581967583594,
+          "certified_gap": 0.0475632611664345,
+          "cover": {
+            "residual_rank": 3,
+            "directions": 386,
+            "angle_nodes": 5,
+            "scenarios": 1930,
+            "cover_cos": 0.9842509842514764,
+            "residual_loss": 0.01574901574852361,
+            "angular_factor": 1.008177119615358,
+            "maximum_angle_gap": 0.2549005234592687
+          },
+          "repair": {
+            "before": {
+              "loss": 0.05049362422991393,
+              "raw_loss": 0.05049362422991393,
+              "worst_correlation": 0.1,
+              "proxy_gain": 0.009289912391115152,
+              "residual_norm": 0.051681673105903894
+            },
+            "after": {
+              "loss": 0.049999999800977454,
+              "raw_loss": 0.049999999800977454,
+              "worst_correlation": 0.1,
+              "proxy_gain": 0.009199094435999564,
+              "residual_norm": 0.051176434340367435
+            },
+            "retained_occupancy_fraction": 0.9902240245879619,
+            "mixture_deployment_error": 1.3877787807814457e-16
+          },
+          "master": {
+            "objective": 1.332694936021483,
+            "dual_lower": 1.3326949355919249,
+            "dual_residual_correction": 2.6229018956769323e-15,
+            "dual_sum_lambda": 0.9999999999979955,
+            "numerical_guard": 4.2689043289938645e-10,
+            "primal_flow_residual": 8.326672684688674e-16
+          },
+          "sampled_regret_upper": 1.3330558484001487,
+          "residual_radius_upper": 2.316631936355214,
+          "omitted_direction_addend": 0.03630179113189004,
+          "maximum_support_primal_dual_gap": 1.320793252546082e-09,
+          "support_lp_calls_cumulative": 1930,
+          "elapsed_seconds": 2.9347464999882504,
+          "independent_full_vertex_audit": {
+            "regret": 1.338904956037007,
+            "worst_correlation": 0.1
+          }
+        }
+      ],
+      "met_target": true,
+      "audit_vertex_count": 8,
+      "algorithm_used_comparator_vertices": false
+    }
+  ],
+  "safety_regression": {
+    "endpoint_loss": 0.6853496494577308,
+    "full_interval_loss": 0.7071067811865476,
+    "worst_correlation": 0.5999999999999999,
+    "eta": 0.7,
+    "endpoint_only_false_pass": true,
+    "repaired_loss": 0.6999999998010049
+  },
+  "bandit_exact_same_eta_optimum": 0.608621932701699,
+  "target_met": 4,
+  "total_cases": 5,
+  "environment_observations": 0,
+  "neural_training": false,
+  "scope": "Known-model float64 numerical certificates; exact-arithmetic guarantee proved separately. No formal directed rounding, learned-model guarantee, or efficiency superiority claim."
+}

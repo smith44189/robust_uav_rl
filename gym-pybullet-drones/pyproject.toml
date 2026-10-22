@@ -1,0 +1,19 @@
+# 로컬 편집 설치용 최소 메타데이터.
+# Ubuntu에서 쓰던 gym-pybullet-drones 소스를 그대로 옮겨온 것이라
+# 상류 저장소의 pyproject.toml 대신 이 파일로 editable 설치만 한다.
+# 의존성(pybullet, gymnasium, numpy, matplotlib, pillow, scipy)은
+# conda 환경(uav)에서 이미 관리하므로 여기서 다시 선언하지 않는다.
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gym-pybullet-drones"
+version = "0.0.0+local"
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+include = ["gym_pybullet_drones*"]
+
+[tool.setuptools.package-data]
+gym_pybullet_drones = ["assets/*"]

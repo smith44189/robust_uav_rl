@@ -1,0 +1,54 @@
+{
+  "status": "passed",
+  "independent_of_original_inference_implementation": true,
+  "original_inference_imports": false,
+  "checks": 56327,
+  "maximum_float_error": 9.992007221626409e-16,
+  "rows_recomputed": 1280,
+  "run_count": 256,
+  "rng_prefixes_reproduced": 1024,
+  "source_hashes_match": {
+    "viability_core.py": true,
+    "two_state_interval.py": true,
+    "run_threshold_sampling.py": true,
+    "protocol_threshold_sampling.json": true,
+    "threshold_sampling_results.json": true,
+    "protocol_interval_confirmation.json": true,
+    "run_interval_confirmation.py": true
+  },
+  "actual_generated_transitions_in_frozen_confirmation": 2097152,
+  "additional_environment_queries_by_audit": 0,
+  "audit_rng_replay_not_new_research_samples": true,
+  "logical_two_estimator_charge": 4194304,
+  "final_results": {
+    "state_only": {
+      "certified": 64,
+      "abstain": 0
+    },
+    "mixed_beta_half": {
+      "certified": 0,
+      "abstain": 64
+    },
+    "action_only": {
+      "certified": 64,
+      "abstain": 0
+    },
+    "controlled_rare": {
+      "certified": 35,
+      "abstain": 29
+    }
+  },
+  "false_certificate_count": 0,
+  "runwise_observed_coverage_count": 256,
+  "confidence_scope": "95% for the five planned checkpoints of each case-seed; no joint 95% guarantee over 256 runs",
+  "limitations": [
+    "No policy trained or deployed; classification is only existence or nonexistence of robust improvement.",
+    "First certificate checkpoint is not observed early-stopping cost: every run used all 8192 transitions.",
+    "Protocol freezing chronology is supported by runner ordering and stored hashes but not by an independently signed timestamp.",
+    "Float64 interval padding is not a directed-rounding implementation; the mathematical interval formula is conservative.",
+    "Cases are constructed two-state examples; controlled_rare differs in dynamics and proxy, so its rate is not a causal rare-action effect.",
+    "Naive TD comparator is deliberately misused, not a faithful published algorithm."
+  ],
+  "input_sha256": "a409d049efbbd826003f8ad63648062ee9eaae4aafe0fc7c892e71e97154050c",
+  "audit_source_sha256": "c9ddf7d3a04f565aaca042c6c9337f1b4770e58ea196c2acb00d7f7fb2b2e158"
+}

@@ -1,0 +1,29 @@
+{
+  "date":"2026-10-07",
+  "status_at_creation":"frozen_before_numerical_outcomes",
+  "candidate":"Finite-replication selection bias in task-tail policy gradients",
+  "target":"Lower-tail CVaR across tasks of expected return, not CVaR across trajectories.",
+  "closest_prior":"RoML NeurIPS2023 Eq7 population theorem and Eq8 repeated-rollout plug-in; CakmakWuZhou2021 nested risk gradients; cross-fitting and leave-one-out are established tools, not claimed new.",
+  "question":"When each task is ranked using the same returns that supply its policy gradient, can finite-M covariance reverse an all-task improving direction? Does cross-fitted task selection remove this covariance without claiming to remove tail misclassification?",
+  "family":"z~Uniform[-1,1], A~Bernoulli(p), p=sigmoid(theta); R=z+delta*A+sigma_A*epsilon, epsilon~Normal(0,1), independently per trajectory. Then mu(z)=z+delta*p and exact target gradient=delta*p*(1-p).",
+  "theta":0,
+  "deltas":[0,0.2],
+  "noise_pairs":[[0.1,0.1],[0.1,2.0]],
+  "baselines":["zero","oracle_task_mean"],
+  "trajectories_per_batch":256,
+  "replications_per_task":[2,4,8,16],
+  "task_count":"256/M",
+  "tail_fraction":0.25,
+  "independent_batches":5000,
+  "seed_base":2026100720,
+  "methods":[
+    "same_batch: rank task sample means and average all gradients in selected tasks",
+    "crossfit_twofold: rank on first half and use second-half gradients, swap and average",
+    "crossfit_leave_one_replica_out: for each replica position rank all tasks on remaining M-1 replicas and use held-out gradients, then average",
+    "population_tail_oracle: rank true task means, uses privileged means for diagnosis only"
+  ],
+  "metrics":["mean gradient","Monte Carlo standard error","bias vs exact target","gradient variance","negative mean for positive target direction"],
+  "hypotheses":"With homoscedastic noise, same-batch selection may still bias via policy return variation. Heteroscedastic policy-dependent noise is the strongest diagnostic. Under this constant per-task gradient family, cross-fitting has exactly correct expected gradient even though task ranks may be wrong.",
+  "scope":"Exact mechanism audit plus Monte Carlo, not meta-RL reproduction or evidence of a novel publishable method. No post-hoc signal tuning. No data cost ignored. Population-tail and oracle baseline are diagnostic controls.",
+  "next_gate":"Only proceed to actual policy-learning benchmarks if the mechanism survives, closest cross-fitting/nested-risk work does not already settle the claimed contribution, and strong same-budget baselines are available."
+}

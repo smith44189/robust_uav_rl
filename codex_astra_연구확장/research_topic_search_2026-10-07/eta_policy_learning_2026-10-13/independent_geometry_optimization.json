@@ -1,0 +1,38 @@
+{
+  "status": "passed",
+  "checks": 31846,
+  "maximum_numeric_error": 3.3306690738754696e-16,
+  "population_models": 201,
+  "intervals": 406,
+  "robust_safety_and_regret_comparisons": 11774,
+  "closed_form_optimum_checks": 2842,
+  "maximum_closed_form_optimum_gap": 6.923477311162316e-18,
+  "environment_samples": 0,
+  "learner_source_imports": false,
+  "rational_certificate": {
+    "normalized_L": "26/25",
+    "bounded_L": "26/125",
+    "x_prime_upper_squared": "722500/704969",
+    "y_prime_abs_upper_squared": "252405125/4893894798",
+    "derivative_vector_norm_bound": 1.0375178413623942,
+    "monotone_derivative_lower": 0.1702351547193042,
+    "all_L_inequalities_checked_with_exact_fractions": true
+  },
+  "algorithm": {
+    "interval_safety": "d=max(0,-F_low(p_lower,1)), d*u<=eta",
+    "interval_regret": "max(d*u,F_high(p_upper,1)*(1-u))",
+    "optimal_policy": "u=1 if d=0 else min(B/(B+d),eta/d)"
+  },
+  "scientific_scope": [
+    "Known fixed 3-state family only, one unknown Bernoulli root probability.",
+    "q is computed for candidate p; true q is not a learner oracle.",
+    "Arithmetic p and u grids are not environmental samples.",
+    "CI-safe point objective is a required strong baseline.",
+    "Active safety cap can make CI-safe point and interval minimax policies identical.",
+    "[0,1] reward geometry scales functions and Lipschitz constants by .2; eta must use the same units."
+  ],
+  "sources": {
+    "independent_geometry_optimization.md": "64fb69d8ef076a574a7fbad6451c3b95851534d59d8df2fa6a7d694ee77e0dd7",
+    "independent_geometry_optimization.py": "9843fc3e518e76c39fc38c490957fd5decd5eab23e3546dfce77befb91604bbd"
+  }
+}

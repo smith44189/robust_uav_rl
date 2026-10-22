@@ -1,0 +1,146 @@
+{
+  "audit_date": "2026-10-12",
+  "owner": "/root/literature",
+  "scope": "Primary-source structural audit: finite-group GRPO, optimizer transformations, adaptive continuation covariance, and all-K-subset reuse. No old files edited, training run, or empirical superiority claim.",
+  "decision": {
+    "selected_topic": false,
+    "status": "Do not promote generic RR correction, count-state oracle continuation, an Adam expectation counterexample, or U-statistic language into a new research contribution.",
+    "reason": "Finite-group binary gradient identities, reward-shaping interpretations, optimizer interactions, and covariance-aware unbiased adaptive allocation have direct predecessors. The normalized fixed-K all-subset estimator is narrower than PAIR/LOO theory, but is classical U-statistic symmetrization and has a close subgroup-normalization predecessor in MS-GRPO.",
+    "permitted_next_step": "Finish the already bounded small-model comparison as a falsification test and strong-baseline audit. No LLM expansion or three-month commitment follows from a local variance improvement alone.",
+    "remaining_claim_not_established": "A computational/statistical result specific to normalized fixed-K reuse, materially beyond standard symmetrization and already published subgroup averaging, coupled to a justified learning objective and equal-cost benefit over RLOO and fixed group sizes."
+  },
+  "new_closest_primary_papers": [
+    {
+      "title": "GRPO, Dr. GRPO, and DAPO Are Three Operations on One Number: The Group-Standard-Deviation Identity",
+      "authors": ["Yong Yi Bay", "Kathleen A. Yearick"],
+      "status": "arXiv 2607.00152v1, submitted 2026-06-30; final venue not verified.",
+      "url": "https://arxiv.org/html/2607.00152v1",
+      "metadata_url": "https://arxiv.org/abs/2607.00152",
+      "code_url": "https://github.com/bay-yearick-lab/grpo-standard-deviation-identity",
+      "read": "Sections 2-6 and limitations; repository README, not an execution or complete code audit.",
+      "exact_overlap": "For centered binary advantages and a first on-policy score update, g=sigma*(mean_correct_score-mean_wrong_score), sigma=sqrt(s(G-s))/G. The scalar Bernoulli-logit case, exact binomial expectation, finite-G attenuation and group-size/difficulty relations are already explicit.",
+      "scope_limit": "The analysis sets aside clipping, KL, off-policy staleness and nonbinary rewards. Its group-size approximation is not a nonasymptotic uniform guarantee near p=0 or 1.",
+      "consequence": "The current scalar g_m formula and a Bernoulli training demonstration are existing structure. A shared-parameter counterexample can illustrate cross-prompt weighting, but does not establish a new general mechanism."
+    },
+    {
+      "title": "On the Hidden Objective Biases of Group-based Reinforcement Learning",
+      "authors": ["Aleksandar Fontana", "Marco Simoni", "Giulio Rossolini", "Paolo Mori", "Andrea Saracino"],
+      "status": "ACL 2026 Short Papers, July 2-7, pages 109-121; preprint first submitted 2026-01-08.",
+      "url": "https://aclanthology.org/2026.acl-short.11/",
+      "full_text_url": "https://aclanthology.org/2026.acl-short.11.pdf",
+      "read": "Unified objective, Propositions 1-3, Appendices C-D and limitations.",
+      "exact_overlap": "Analyzes nonuniform shared-prefix weighting, AdamW cancellation of global positive reward rescaling, and continued momentum updates after the instantaneous clipped advantage gradient vanishes.",
+      "assumptions": "Scale result isolates beta_KL=0 and negligible Adam epsilon relative to the scaled second moment. Overshoot analysis isolates zero subsequent advantage gradients and existing momentum; it does not establish that every clipped policy update overshoots.",
+      "scope_limit": "This is not a theorem that two same-mean gradient distributions induce equal Adam trajectories. Conversely, the basic failure of that implication is ordinary nonlinearity, not a new GRPO theorem.",
+      "caution": "Do not repeat a blanket claim that PPO clipping enforces a hard trust region. Clipping the surrogate is distinct from projecting parameters or controlling all policy ratios."
+    },
+    {
+      "title": "Advantage Shaping as Surrogate Reward Maximization: Unifying Pass@K Policy Gradients",
+      "authors": ["Christos Thrampoulidis", "Sadegh Mahdavi", "Wenlong Deng"],
+      "status": "TMLR March 2026; inspected arXiv v3 dated 2026-03-21, first submitted 2025-10-27. Publication confirmed by indexed official PDF and author institution.",
+      "url": "https://arxiv.org/html/2510.23049v3",
+      "publication_url": "https://openreview.net/pdf?id=R1RhBFUk8t",
+      "institution_url": "https://www.grad.ubc.ca/node/114658",
+      "read": "Sections 2, 5 and 7; definitions of population surrogate versus empirical advantage shaping.",
+      "exact_overlap": "Explains GRPO as asymptotically optimizing an arcsine-transformed success probability, develops forward/reverse mappings between surrogate rewards and advantage weights, and contrasts biased plug-in scalings with unbiased Pass@K estimators.",
+      "scope_limit": "Population surrogate equivalence is not exact equality between finite-group expected GRPO and the population arcsine gradient. Fully online/unclipped analysis does not automatically transfer through clipping and repeated updates.",
+      "consequence": "Keeping fixed-K difficulty weighting is a modeling choice requiring a learning rationale, not an automatic correctness requirement. Rebranding that weighting as robust/hard-prompt training would overlap existing surrogate-reward interpretations."
+    },
+    {
+      "title": "PAIR: Pairwise-Aware Inclusion Reweighting for Adaptive Rollout Allocation in RLVR",
+      "authors": ["Pixel Nomand", "Elena Voss", "Marcus Hale", "Sofia Reyes"],
+      "status": "arXiv 2608.11368v1, submitted 2026-08-11; final venue not verified.",
+      "url": "https://arxiv.org/html/2608.11368v1",
+      "read": "Sections 3-5, Theorems 1-2, Propositions 1-2 and Appendix B exclusions.",
+      "target": "Unclipped, unstandardized on-policy LOO score gradient; symmetric pair kernel h_ij=(r_i-r_j)(s_i-s_j)/2.",
+      "exact_overlap": "Prefix-only predictors determine positive suffix-continuation probabilities. Pair terms receive logged joint-inclusion inverse weights. The paper derives design-unbiasedness, exact shared-endpoint covariance and a convex allocation surrogate accounting for edge second moments and reused-vertex covariance.",
+      "assumptions": "Conditionally iid rollouts, fixed potential suffixes under fresh design randomness, positive known pair inclusion probabilities and parameter-independent rewards.",
+      "explicit_exclusions": "Random group reward standardization, active PPO clipping, self-normalization, deterministic outcome pruning and estimated/clipped propensities are outside the exact guarantee.",
+      "consequence": "Unbiased adaptive RLVR allocation with covariance-aware budgeting is already directly studied. Normalized fixed-K preservation is a genuine scope distinction, not established novelty or a reason to omit PAIR/LOO as a comparator."
+    },
+    {
+      "title": "Demystifying Group Relative Policy Optimization: Its Policy Gradient is Secretly a U-Statistic",
+      "authors": ["Hongyi Zhou", "Kai Ye", "Erhan Xu", "Jin Zhu", "Shijin Gong", "Chengchun Shi"],
+      "status": "Inspected arXiv 2603.01162v1 dated 2026-03-01; current abstract title omits 'Secretly'. Final venue not verified.",
+      "url": "https://arxiv.org/html/2603.01162v1",
+      "read": "Section 3 simplifications and Section 4.1 Lemma 1/Theorem 2; learning assumptions in Section 4.2.",
+      "exact_overlap": "LOO/group-mean gradients admit a second-order pair U-statistic; Hoeffding decomposition yields oracle-comparison MSE and group-size theory.",
+      "assumptions": "The main algorithm explicitly omits random reward normalization, multi-update importance-sampling reuse and KL. Learning results impose smoothness and PL-type conditions; bounded rewards alone do not imply arbitrary neural-policy convergence.",
+      "scope_limit": "Its pair kernel is not the full standardized K-group kernel. One must not claim it directly solves normalized all-K-subset GRPO, but U-statistic symmetrization and its variance reduction are established tools.",
+      "consequence": "A new contribution cannot be simply 'GRPO is a U-statistic' or a standard application of Hoeffding variance decomposition."
+    },
+    {
+      "title": "Multi-Scale Group Relative Policy Optimization for Large Language Models",
+      "status": "Primary indexed PDF says under review at ICLR 2026. Acceptance, exact posting date and final version not verified; do not cite it as an accepted ICLR paper in this audit.",
+      "url": "https://openreview.net/pdf?id=ktHj6YazEE",
+      "read": "Primary indexed PDF introduction lines 54-107 only. Direct PDF/attachment opening returned OpenReview challenge; exact equations 4-6 and binary implementation were not inspected.",
+      "verified_overlap": "Normalizes rewards within response subgroups, averages advantages within each subgroup-size scale, then combines scales with tunable weights. The introduction explicitly describes all subgroups and practical approximation by dilated scales and diverse subgroup selection.",
+      "unverified": "Whether a single-scale specialization exactly equals the proposed fixed-K complete U-statistic under all conventions; whether binary hypergeometric compression, one-backward clipping commutation, or fixed-target unbiasedness is stated.",
+      "consequence": "This is a direct component-level novelty threat to all-subgroup normalized advantages. Do not claim that the proposed computational reduction is new until the equations/appendix and implementation are compared; lack of access is not evidence of a gap."
+    }
+  ],
+  "established_baselines_and_general_tools": [
+    {
+      "title": "Understanding R1-Zero-Like Training: A Critical Perspective",
+      "status": "arXiv first submitted 2025-03-26; inspected v2 dated 2025-10-06, final venue not checked here.",
+      "url": "https://arxiv.org/html/2503.20783v2",
+      "read": "Sections 3.1-3.2, Appendix C.",
+      "relevance": "Dr. GRPO removes per-response length and within-question reward-standard-deviation normalization. The paper already treats difficulty weighting and token-efficiency effects as substantive choices. Group-mean centering equals scaled LOO; its finite-group constant should not be confused with random-normalizer bias. Empirical improvements in that paper do not prove universal RLOO superiority."
+    },
+    {
+      "title": "Back to Basics: Revisiting REINFORCE Style Optimization for Learning from Human Feedback in LLMs",
+      "status": "ACL 2024; inspected arXiv 2402.14740v2.",
+      "url": "https://arxiv.org/html/2402.14740v2",
+      "read": "Section 2.3 RLOO definition and sequence-level objective.",
+      "relevance": "For iid samples, RLOO uses every other reward as an action-independent baseline and estimates the sequence-level expected reward gradient without group-standard-deviation normalization. A group size chosen before its current samples preserves that expectation. Outcome-dependent stopping cannot automatically inherit this claim."
+    },
+    {
+      "title": "Efficient optimization of loops and limits with randomized telescoping sums",
+      "status": "ICML 2019.",
+      "url": "https://proceedings.mlr.press/v97/beatson19a/beatson19a.pdf",
+      "read": "Previously audited; re-read Section 5.1 SGD improvement-per-compute derivation.",
+      "relevance": "Already combines unbiased telescoping gradients with expected second moments and computational cost. Smooth-SGD improvement analysis uses E||Ghat||^2, not variance alone. Covariance assumptions of optimal RT-RR distributions must not be assumed for nested GRPO prefixes. These are not Adam path-equivalence results."
+    },
+    {
+      "title": "Lazy ABC",
+      "status": "Statistics and Computing 2016; previously inspected arXiv v3.",
+      "url": "https://arxiv.org/pdf/1405.7867",
+      "read": "Previously audited Section 3 and Appendices B-C.",
+      "relevance": "Prefix-conditioned continuation, inverse-probability target preservation, conditional second-moment/remaining-cost square-root allocation and multiple stopping are established. Changing the scalar criterion to a vector trace is not by itself a new stopping principle."
+    }
+  ],
+  "own_mathematical_scope_checks_not_novelty_claims": {
+    "two_stage_covariance": {
+      "setting": "G_K is the full candidate vector, G_m the observed prefix vector, Delta=G_K-G_m; positive q is prefix-measurable and the continuation coin is conditionally independent of the potential suffix.",
+      "identity": "Cov(G_m + I*Delta/q) = Cov(G_K) + E[(1/q-1) Delta Delta^T].",
+      "allocation": "For a fixed positive-semidefinite metric W, prefix difficulty is A=E[Delta^T W Delta | prefix]. A fixed expected suffix-cost constraint leads to clipped square-root continuation in A/conditional_cost. Optimizing cost times variance adds a scalar tradeoff condition; it does not create a new covariance principle.",
+      "boundary": "An oracle that knows p, conditional score distributions or future costs is an unattainable benchmark unless its fitting cost is charged. Scalar/count optimality is limited to the specified continuation class."
+    },
+    "optimizer_scope": {
+      "first_adam": "With zero initial moments and bias correction, the first Adam coordinate update is proportional to G/(abs(G)+epsilon). Equal E[G] does not imply equal expectation of this nonlinear transform.",
+      "clipping": "Global gradient clipping also fails to commute with expectation. PPO surrogate clipping is different: preserving an explicitly defined clipped numerical gradient at a fixed evaluation parameter is possible, but does not preserve arbitrary subsequent iterates.",
+      "multi_epoch": "Pointwise unbiasedness at a deterministic theta does not by itself imply conditional unbiasedness at a theta adapted to the same retained sample and continuation decisions.",
+      "not_a_new_escape": "Applying a generic telescope to the transformed optimizer step is again generic randomization. It does not automatically preserve valid second-moment states, transition distributions or a complete optimization trajectory."
+    },
+    "all_k_subsets": {
+      "fixed_sample_target": "For fixed n>=K iid rollouts chosen independently of their realized outcomes, average the symmetric K-rollout kernel over all K-subsets. Its expectation equals E[g_K]. Adaptive outcome-dependent n needs separate analysis.",
+      "efficient_binary_form": "A response's average subset advantage can be computed by averaging over the hypergeometric number of other successes in a size-(K-1) subset. The complete kernel average is (1/n) sum_i a_i_average score_i. For general policies, label counts alone are insufficient: within-label score sums remain necessary.",
+      "clipped_loss_condition": "For binary centered rewards, each response's advantage has fixed sign across all subsets containing it, allowing the positive-homogeneous clipped surrogate to commute with averaging subset advantage magnitudes. This requires identical subset-independent ratios/token weights and a common epsilon convention; additional group-dependent operations can break it.",
+      "variance_claim": "Complete-subset averaging is standard symmetrization/Rao-Blackwellization, not a new generic estimator theorem. It can be a strong same-target baseline, but n*variance or total measured cost must be compared; variance reduction at larger n alone is insufficient.",
+      "closest_component": "MS-GRPO's within-scale subgroup normalization is a close implementation-level predecessor. Efficient binary compression and exact fixed-target interpretation remain unverified there, not established open problems."
+    }
+  },
+  "practical_decision": {
+    "same_target_comparison": "Report fixed-K groups, complete K-subset reuse, generic RR and the oracle continuation benchmark against the same E[g_K], with all generation and gradient-processing cost.",
+    "learning_comparison": "Separately compare tuned fixed-size GRPO, RLOO/Dr.GRPO and any corrected estimator under raw expected reward and the declared task metric. RLOO is not an unbiased estimator of E[g_K]; it is a strong alternative learning objective.",
+    "required_to_reopen_main_topic": "A precise result beyond the known identities, subgroup averaging and allocation principles, plus a reproducible gain that survives strong fixed-size/RLOO comparisons and realistic nonzero processing cost. A theorem's missing practical feature is not sufficient evidence of a publishable gap.",
+    "stop_condition": "If the current result consists only of known finite-group identities, standard conditional allocation, generic Adam nonlinearity and a classical complete U-statistic, close D as a main-paper direction without another toy variant or LLM run.",
+    "positive_result_limit": "Even a small-model positive result would justify only a sharply scoped next test; it would not establish novelty, accepted-paper reproducibility, LLM efficiency or a three-month topic selection."
+  },
+  "access_and_evidence_limits": [
+    "MS-GRPO exact equations and acceptance status were not verified due to the primary page's challenge. Only indexed primary introduction text was used.",
+    "An additional OpenReview manuscript hm8b9CQQQY advertised GRPO/AdamW convergence in indexed text, but full access and theorem conditions were not verified; it is not used as a validated theorem or novelty rejection.",
+    "On the Impossibility of Unbiased and Length-Invariant Policy Optimization with Outcome Rewards (arXiv:2607.23364v1, 2026-07-25) was inspected, but its length-only weighting and policy-class conditions are narrower than arbitrary adaptive sampling. It is not used to claim impossibility of the current method.",
+    "All claims are as of 2026-10-12. No later publication status is inferred from third-party summaries."
+  ]
+}

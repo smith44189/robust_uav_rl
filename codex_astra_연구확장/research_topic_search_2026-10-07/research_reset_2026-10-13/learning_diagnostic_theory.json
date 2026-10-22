@@ -1,0 +1,851 @@
+{
+  "date": "2026-10-13",
+  "owner": "/root/hinf_evidence",
+  "status": "proved_with_explicit_scope_and_numeric_sanity_passed",
+  "checks": 814,
+  "maximum_numeric_identity_error": 7.771561172376096e-16,
+  "environment_transition_samples_generated": 0,
+  "training_updates": 0,
+  "note_sha256": "e832f270ac95d01ff79adf1f1229bde5630e72c8b573a71529ce05c64fc56b46",
+  "read_only_source_hashes": {
+    "theory_safe_regret.py": "7bd2c36e098df3138753f69ddc0c3b94254bca6e97c156875e31fffb6970a9c3",
+    "theory_safe_regret.md": "5ed50ec8e3546f89008d7a727a4b17534248cf91696ebd05290d7e4a46fd3d74",
+    "theory_safe_regret.json": "9688b69a3104a189095f10e45755c64a08d73b8b2779d68dfcda2c0b83e9c39d",
+    "viability_core.py": "39993580f409b2d920d9cb4942ea430e18bc2e648dc4b4002af457beb0dffe48"
+  },
+  "engineering_check_correction": {
+    "initial_failed_assertion": "At epsilon=1e-12, expected the two-world limit error <1e-9. Actual error 1.58048849e-7.",
+    "reason": "Finite-epsilon error has a real O(sqrt(epsilon)) term from the proxy gain; not floating point or a failed theorem.",
+    "independent_analytic_resolution": "For p0=.5, the first-order coefficient is 4*l*gamma*t*(gamma*kappa)/(1-gamma*kappa)=.1580487804878. The revised checks verify this coefficient and the O(epsilon) remaining term. No producer source or experimental data changed."
+  },
+  "core_read_only_audit": {
+    "file": "viability_core.py",
+    "material_errors_found": false,
+    "valid_clips": [
+      "row L1 <=2",
+      "state L1 <=2",
+      "critical difference <=1"
+    ],
+    "pseudocount_bias": "2*S*alpha/(n+S*alpha) is conservative",
+    "required_count_scope": "raw deterministic row counts at predeclared checkpoints; alpha split across five planned inspections",
+    "truth_floor_used": false,
+    "policy_deployment_certificate": false
+  },
+  "learning_bound": {
+    "state_error": "ed=gamma*epsP/(1-gamma)",
+    "v_error": "[W/(2sqrt(ad))+Cw]*ed; W=2R/s0, Cw=R/s0+3R^3/s0^3",
+    "A_error": "gamma*epsP+(1+gamma)*ed/(2sqrt(ad))",
+    "projector_error": "min(1,epsilonA/sigma_min(Ahat)), equal full row ranks",
+    "critical_interval": "rhat +/- [epsilonv+projectorerror], intersect [0,1]",
+    "termination_sufficient_condition": "2*radius < true gap to query level",
+    "empirical_floors": "min(dhat)-ed and varhat-3R^2*ed; abstain if nonpositive",
+    "no_minimum_action_factor": true,
+    "access": "generative row transitions; known reference policy, unknown reference occupancy"
+  },
+  "perturbation_checks": {
+    "cases": 72,
+    "smallest_reference_action_probability": 1e-10,
+    "minimum_observed_singular_value": 0.022360679774997866,
+    "largest_error_to_bound_ratio": 0.0033795308228905118,
+    "records": [
+      {
+        "states": 2,
+        "minimum_action_probability": 0.5,
+        "gamma": 0.2,
+        "mixture": 1e-06,
+        "critical_error": 9.097404829461198e-09,
+        "error_bound": 4.642789269892675e-06
+      },
+      {
+        "states": 2,
+        "minimum_action_probability": 0.5,
+        "gamma": 0.2,
+        "mixture": 0.0001,
+        "critical_error": 9.097297752891365e-07,
+        "error_bound": 0.0004643672508277086
+      },
+      {
+        "states": 2,
+        "minimum_action_probability": 0.5,
+        "gamma": 0.7,
+        "mixture": 1e-06,
+        "critical_error": 1.4661869496279678e-09,
+        "error_bound": 6.082975499949143e-05
+      },
+      {
+        "states": 2,
+        "minimum_action_probability": 0.5,
+        "gamma": 0.7,
+        "mixture": 0.0001,
+        "critical_error": 1.4635733058820932e-07,
+        "error_bound": 0.006092595187297939
+      },
+      {
+        "states": 2,
+        "minimum_action_probability": 0.5,
+        "gamma": 0.95,
+        "mixture": 1e-06,
+        "critical_error": 2.7080419129354993e-08,
+        "error_bound": 0.0014419149973726776
+      },
+      {
+        "states": 2,
+        "minimum_action_probability": 0.5,
+        "gamma": 0.95,
+        "mixture": 0.0001,
+        "critical_error": 2.70564080262492e-06,
+        "error_bound": 0.14519850878626298
+      },
+      {
+        "states": 2,
+        "minimum_action_probability": 0.01,
+        "gamma": 0.2,
+        "mixture": 1e-06,
+        "critical_error": 3.088221900426902e-10,
+        "error_bound": 4.343627569908786e-06
+      },
+      {
+        "states": 2,
+        "minimum_action_probability": 0.01,
+        "gamma": 0.2,
+        "mixture": 0.0001,
+        "critical_error": 3.088208344603771e-08,
+        "error_bound": 0.00043444839421535365
+      },
+      {
+        "states": 2,
+        "minimum_action_probability": 0.01,
+        "gamma": 0.7,
+        "mixture": 1e-06,
+        "critical_error": 2.1675101713469758e-09,
+        "error_bound": 0.000132918999308901
+      },
+      {
+        "states": 2,
+        "minimum_action_probability": 0.01,
+        "gamma": 0.7,
+        "mixture": 0.0001,
+        "critical_error": 2.1675652983610405e-07,
+        "error_bound": 0.013350168896541434
+      },
+      {
+        "states": 2,
+        "minimum_action_probability": 0.01,
+        "gamma": 0.95,
+        "mixture": 1e-06,
+        "critical_error": 3.5283330479529695e-08,
+        "error_bound": 0.0008731981880746879
+      },
+      {
+        "states": 2,
+        "minimum_action_probability": 0.01,
+        "gamma": 0.95,
+        "mixture": 0.0001,
+        "critical_error": 3.527625146770852e-06,
+        "error_bound": 0.08798763104688243
+      },
+      {
+        "states": 2,
+        "minimum_action_probability": 1e-06,
+        "gamma": 0.2,
+        "mixture": 1e-06,
+        "critical_error": 1.2811973704174306e-13,
+        "error_bound": 7.1947497441782885e-06
+      },
+      {
+        "states": 2,
+        "minimum_action_probability": 1e-06,
+        "gamma": 0.2,
+        "mixture": 0.0001,
+        "critical_error": 1.2834289186969272e-11,
+        "error_bound": 0.0007197066952129889
+      },
+      {
+        "states": 2,
+        "minimum_action_probability": 1e-06,
+        "gamma": 0.7,
+        "mixture": 1e-06,
+        "critical_error": 4.2088554863539684e-13,
+        "error_bound": 0.000167903226312882
+      },
+      {
+        "states": 2,
+        "minimum_action_probability": 1e-06,
+        "gamma": 0.7,
+        "mixture": 0.0001,
+        "critical_error": 4.205424897207877e-11,
+        "error_bound": 0.01688220103166364
+      },
+      {
+        "states": 2,
+        "minimum_action_probability": 1e-06,
+        "gamma": 0.95,
+        "mixture": 1e-06,
+        "critical_error": 4.461986335968504e-13,
+        "error_bound": 0.0016529132822223195
+      },
+      {
+        "states": 2,
+        "minimum_action_probability": 1e-06,
+        "gamma": 0.95,
+        "mixture": 0.0001,
+        "critical_error": 4.449318691257531e-11,
+        "error_bound": 0.16778745069201606
+      },
+      {
+        "states": 2,
+        "minimum_action_probability": 1e-10,
+        "gamma": 0.2,
+        "mixture": 1e-06,
+        "critical_error": 5.551115123125783e-16,
+        "error_bound": 8.34951620417074e-06
+      },
+      {
+        "states": 2,
+        "minimum_action_probability": 1e-10,
+        "gamma": 0.2,
+        "mixture": 0.0001,
+        "critical_error": 1.4432899320127035e-15,
+        "error_bound": 0.0008352669782206068
+      },
+      {
+        "states": 2,
+        "minimum_action_probability": 1e-10,
+        "gamma": 0.7,
+        "mixture": 1e-06,
+        "critical_error": 6.661338147750939e-16,
+        "error_bound": 0.00015385651129946963
+      },
+      {
+        "states": 2,
+        "minimum_action_probability": 1e-10,
+        "gamma": 0.7,
+        "mixture": 0.0001,
+        "critical_error": 1.587618925213974e-14,
+        "error_bound": 0.015464392779323339
+      },
+      {
+        "states": 2,
+        "minimum_action_probability": 1e-10,
+        "gamma": 0.95,
+        "mixture": 1e-06,
+        "critical_error": 1.1102230246251565e-16,
+        "error_bound": 0.0017219514995666747
+      },
+      {
+        "states": 2,
+        "minimum_action_probability": 1e-10,
+        "gamma": 0.95,
+        "mixture": 0.0001,
+        "critical_error": 1.687538997430238e-14,
+        "error_bound": 0.17487996601894276
+      },
+      {
+        "states": 3,
+        "minimum_action_probability": 0.5,
+        "gamma": 0.2,
+        "mixture": 1e-06,
+        "critical_error": 1.8718016137064808e-08,
+        "error_bound": 5.538643414725626e-06
+      },
+      {
+        "states": 3,
+        "minimum_action_probability": 0.5,
+        "gamma": 0.2,
+        "mixture": 0.0001,
+        "critical_error": 1.8718052717803246e-06,
+        "error_bound": 0.0005539667836551804
+      },
+      {
+        "states": 3,
+        "minimum_action_probability": 0.5,
+        "gamma": 0.7,
+        "mixture": 1e-06,
+        "critical_error": 3.4734641274347666e-08,
+        "error_bound": 0.00011774319966930175
+      },
+      {
+        "states": 3,
+        "minimum_action_probability": 0.5,
+        "gamma": 0.7,
+        "mixture": 0.0001,
+        "critical_error": 3.4739169657571622e-06,
+        "error_bound": 0.011803335840650466
+      },
+      {
+        "states": 3,
+        "minimum_action_probability": 0.5,
+        "gamma": 0.95,
+        "mixture": 1e-06,
+        "critical_error": 3.3417913813948985e-07,
+        "error_bound": 0.0020806603426517423
+      },
+      {
+        "states": 3,
+        "minimum_action_probability": 0.5,
+        "gamma": 0.95,
+        "mixture": 0.0001,
+        "critical_error": 3.341446658422509e-05,
+        "error_bound": 0.20962960465246544
+      },
+      {
+        "states": 3,
+        "minimum_action_probability": 0.01,
+        "gamma": 0.2,
+        "mixture": 1e-06,
+        "critical_error": 9.262733913217858e-10,
+        "error_bound": 4.733511816954922e-06
+      },
+      {
+        "states": 3,
+        "minimum_action_probability": 0.01,
+        "gamma": 0.2,
+        "mixture": 0.0001,
+        "critical_error": 9.262456668324148e-08,
+        "error_bound": 0.0004734209705328572
+      },
+      {
+        "states": 3,
+        "minimum_action_probability": 0.01,
+        "gamma": 0.7,
+        "mixture": 1e-06,
+        "critical_error": 2.2570081359418737e-09,
+        "error_bound": 6.951924368924985e-05
+      },
+      {
+        "states": 3,
+        "minimum_action_probability": 0.01,
+        "gamma": 0.7,
+        "mixture": 0.0001,
+        "critical_error": 2.2572227720285554e-07,
+        "error_bound": 0.006960038528890704
+      },
+      {
+        "states": 3,
+        "minimum_action_probability": 0.01,
+        "gamma": 0.95,
+        "mixture": 1e-06,
+        "critical_error": 5.2685899309956596e-08,
+        "error_bound": 0.0033798646073328557
+      },
+      {
+        "states": 3,
+        "minimum_action_probability": 0.01,
+        "gamma": 0.95,
+        "mixture": 0.0001,
+        "critical_error": 5.267216989013335e-06,
+        "error_bound": 0.34340253358186734
+      },
+      {
+        "states": 3,
+        "minimum_action_probability": 1e-06,
+        "gamma": 0.2,
+        "mixture": 1e-06,
+        "critical_error": 2.2537527399890678e-14,
+        "error_bound": 4.468828517082217e-06
+      },
+      {
+        "states": 3,
+        "minimum_action_probability": 1e-06,
+        "gamma": 0.2,
+        "mixture": 0.0001,
+        "critical_error": 2.350231120828994e-12,
+        "error_bound": 0.000446941797464027
+      },
+      {
+        "states": 3,
+        "minimum_action_probability": 1e-06,
+        "gamma": 0.7,
+        "mixture": 1e-06,
+        "critical_error": 5.776490397124689e-13,
+        "error_bound": 8.253171515696796e-05
+      },
+      {
+        "states": 3,
+        "minimum_action_probability": 1e-06,
+        "gamma": 0.7,
+        "mixture": 0.0001,
+        "critical_error": 5.776124023526563e-11,
+        "error_bound": 0.008264583158570081
+      },
+      {
+        "states": 3,
+        "minimum_action_probability": 1e-06,
+        "gamma": 0.95,
+        "mixture": 1e-06,
+        "critical_error": 6.672440377997191e-13,
+        "error_bound": 0.002309219293108745
+      },
+      {
+        "states": 3,
+        "minimum_action_probability": 1e-06,
+        "gamma": 0.95,
+        "mixture": 0.0001,
+        "critical_error": 6.665534790784022e-11,
+        "error_bound": 0.232797619170868
+      },
+      {
+        "states": 3,
+        "minimum_action_probability": 1e-10,
+        "gamma": 0.2,
+        "mixture": 1e-06,
+        "critical_error": 8.881784197001252e-16,
+        "error_bound": 5.643515311222798e-06
+      },
+      {
+        "states": 3,
+        "minimum_action_probability": 1e-10,
+        "gamma": 0.2,
+        "mixture": 0.0001,
+        "critical_error": 4.440892098500626e-16,
+        "error_bound": 0.0005644389991282466
+      },
+      {
+        "states": 3,
+        "minimum_action_probability": 1e-10,
+        "gamma": 0.7,
+        "mixture": 1e-06,
+        "critical_error": 7.771561172376096e-16,
+        "error_bound": 6.989139536497428e-05
+      },
+      {
+        "states": 3,
+        "minimum_action_probability": 1e-10,
+        "gamma": 0.7,
+        "mixture": 0.0001,
+        "critical_error": 1.2212453270876722e-15,
+        "error_bound": 0.006997889491882129
+      },
+      {
+        "states": 3,
+        "minimum_action_probability": 1e-10,
+        "gamma": 0.95,
+        "mixture": 1e-06,
+        "critical_error": 1.1102230246251565e-16,
+        "error_bound": 0.004314423830598653
+      },
+      {
+        "states": 3,
+        "minimum_action_probability": 1e-10,
+        "gamma": 0.95,
+        "mixture": 0.0001,
+        "critical_error": 0.0,
+        "error_bound": 0.44019966352566803
+      },
+      {
+        "states": 5,
+        "minimum_action_probability": 0.5,
+        "gamma": 0.2,
+        "mixture": 1e-06,
+        "critical_error": 4.553383892158536e-09,
+        "error_bound": 5.844559754329819e-06
+      },
+      {
+        "states": 5,
+        "minimum_action_probability": 0.5,
+        "gamma": 0.2,
+        "mixture": 0.0001,
+        "critical_error": 4.5535521042694427e-07,
+        "error_bound": 0.0005845531380493679
+      },
+      {
+        "states": 5,
+        "minimum_action_probability": 0.5,
+        "gamma": 0.7,
+        "mixture": 1e-06,
+        "critical_error": 8.817975094554953e-08,
+        "error_bound": 0.00010885331097164847
+      },
+      {
+        "states": 5,
+        "minimum_action_probability": 0.5,
+        "gamma": 0.7,
+        "mixture": 0.0001,
+        "critical_error": 8.817729738042068e-06,
+        "error_bound": 0.010904381831272417
+      },
+      {
+        "states": 5,
+        "minimum_action_probability": 0.5,
+        "gamma": 0.95,
+        "mixture": 1e-06,
+        "critical_error": 1.8271248514167837e-08,
+        "error_bound": 0.005126227553858069
+      },
+      {
+        "states": 5,
+        "minimum_action_probability": 0.5,
+        "gamma": 0.95,
+        "mixture": 0.0001,
+        "critical_error": 1.826861092957266e-06,
+        "error_bound": 0.5273367087018567
+      },
+      {
+        "states": 5,
+        "minimum_action_probability": 0.01,
+        "gamma": 0.2,
+        "mixture": 1e-06,
+        "critical_error": 1.0643255166087329e-09,
+        "error_bound": 4.957253529586922e-06
+      },
+      {
+        "states": 5,
+        "minimum_action_probability": 0.01,
+        "gamma": 0.2,
+        "mixture": 0.0001,
+        "critical_error": 1.064295358510492e-07,
+        "error_bound": 0.0004957941930915014
+      },
+      {
+        "states": 5,
+        "minimum_action_probability": 0.01,
+        "gamma": 0.7,
+        "mixture": 1e-06,
+        "critical_error": 3.6742884290674738e-09,
+        "error_bound": 0.00012229653033322198
+      },
+      {
+        "states": 5,
+        "minimum_action_probability": 0.01,
+        "gamma": 0.7,
+        "mixture": 0.0001,
+        "critical_error": 3.673916394442145e-07,
+        "error_bound": 0.012253182907922672
+      },
+      {
+        "states": 5,
+        "minimum_action_probability": 0.01,
+        "gamma": 0.95,
+        "mixture": 1e-06,
+        "critical_error": 8.231044734685611e-10,
+        "error_bound": 0.004422642331937581
+      },
+      {
+        "states": 5,
+        "minimum_action_probability": 0.01,
+        "gamma": 0.95,
+        "mixture": 0.0001,
+        "critical_error": 8.23101045099861e-08,
+        "error_bound": 0.45123980970607536
+      },
+      {
+        "states": 5,
+        "minimum_action_probability": 1e-06,
+        "gamma": 0.2,
+        "mixture": 1e-06,
+        "critical_error": 5.206945985491984e-14,
+        "error_bound": 5.815323785359431e-06
+      },
+      {
+        "states": 5,
+        "minimum_action_probability": 1e-06,
+        "gamma": 0.2,
+        "mixture": 0.0001,
+        "critical_error": 5.167977157327641e-12,
+        "error_bound": 0.0005816268574066688
+      },
+      {
+        "states": 5,
+        "minimum_action_probability": 1e-06,
+        "gamma": 0.7,
+        "mixture": 1e-06,
+        "critical_error": 3.4006131244268545e-13,
+        "error_bound": 9.726739941792216e-05
+      },
+      {
+        "states": 5,
+        "minimum_action_probability": 1e-06,
+        "gamma": 0.7,
+        "mixture": 0.0001,
+        "critical_error": 3.411404492226211e-11,
+        "error_bound": 0.009740952900004903
+      },
+      {
+        "states": 5,
+        "minimum_action_probability": 1e-06,
+        "gamma": 0.95,
+        "mixture": 1e-06,
+        "critical_error": 6.181721801112872e-13,
+        "error_bound": 0.005787095446653482
+      },
+      {
+        "states": 5,
+        "minimum_action_probability": 1e-06,
+        "gamma": 0.95,
+        "mixture": 0.0001,
+        "critical_error": 6.185985057527432e-11,
+        "error_bound": 0.5958220476535401
+      },
+      {
+        "states": 5,
+        "minimum_action_probability": 1e-10,
+        "gamma": 0.2,
+        "mixture": 1e-06,
+        "critical_error": 6.661338147750939e-16,
+        "error_bound": 7.0080539769169096e-06
+      },
+      {
+        "states": 5,
+        "minimum_action_probability": 1e-10,
+        "gamma": 0.2,
+        "mixture": 0.0001,
+        "critical_error": 3.3306690738754696e-16,
+        "error_bound": 0.0007009406463307238
+      },
+      {
+        "states": 5,
+        "minimum_action_probability": 1e-10,
+        "gamma": 0.7,
+        "mixture": 1e-06,
+        "critical_error": 1.2212453270876722e-15,
+        "error_bound": 8.048728834948303e-05
+      },
+      {
+        "states": 5,
+        "minimum_action_probability": 1e-10,
+        "gamma": 0.7,
+        "mixture": 0.0001,
+        "critical_error": 8.881784197001252e-16,
+        "error_bound": 0.008058477519278321
+      },
+      {
+        "states": 5,
+        "minimum_action_probability": 1e-10,
+        "gamma": 0.95,
+        "mixture": 1e-06,
+        "critical_error": 2.220446049250313e-16,
+        "error_bound": 0.003749042698952625
+      },
+      {
+        "states": 5,
+        "minimum_action_probability": 1e-10,
+        "gamma": 0.95,
+        "mixture": 0.0001,
+        "critical_error": 3.3306690738754696e-16,
+        "error_bound": 0.3802518526237661
+      }
+    ]
+  },
+  "two_world_separation": {
+    "gamma": 0.9,
+    "kappa": 0.2,
+    "correlation_level": 0.8,
+    "center_p": 0.5,
+    "perturbation_t": 0.25,
+    "absolute_value_accuracy": 0.05,
+    "confidence_delta": 0.05,
+    "candidate_policy": "action equals state",
+    "limiting_utility_difference": -0.23282784258581443,
+    "first_order_sqrt_epsilon_coefficient": 0.15804878048780488,
+    "unknown_q_is_essential": true,
+    "sample_lower_bound": "E_-N >= kl(1-delta,delta)/(25*t^2*epsilon), for sufficiently small epsilon; exact-row-KL diagnostic provided",
+    "records": [
+      {
+        "epsilon": 0.01,
+        "p_minus": 0.475,
+        "p_plus": 0.525,
+        "utility_minus": -4.856550694511126,
+        "utility_plus": -5.072781614932082,
+        "utility_difference": -0.21623092042095607,
+        "limit": -0.23282784258581443,
+        "limit_error": 0.016596922164858356,
+        "first_order_scaled_error": 0.16596922164858355,
+        "critical_minus": 0.9993579973533259,
+        "critical_plus": 0.9993575807524171,
+        "max_row_kl": 0.006057776827581169,
+        "kl_over_epsilon": 0.6057776827581169,
+        "adaptive_expected_samples_lower_exact_kl": 437.4534019121207,
+        "adaptive_expected_samples_lower_uniform_kl": 169.59968519998696
+      },
+      {
+        "epsilon": 0.001,
+        "p_minus": 0.49209430584957903,
+        "p_plus": 0.507905694150421,
+        "utility_minus": -16.06071773083659,
+        "utility_plus": -16.28847638542078,
+        "utility_difference": -0.22775865458418687,
+        "limit": -0.23282784258581443,
+        "limit_error": 0.005069188001627571,
+        "first_order_scaled_error": 0.16030179972740458,
+        "critical_minus": 0.9999352586313085,
+        "critical_plus": 0.9999352573045033,
+        "max_row_kl": 0.0005983314439734473,
+        "kl_over_epsilon": 0.5983314439734473,
+        "adaptive_expected_samples_lower_exact_kl": 4428.975123973925,
+        "adaptive_expected_samples_lower_uniform_kl": 1695.9968519998697
+      },
+      {
+        "epsilon": 0.0001,
+        "p_minus": 0.4975,
+        "p_plus": 0.5025,
+        "utility_minus": -51.444668490397206,
+        "utility_plus": -51.67590890782387,
+        "utility_difference": -0.23124041742666263,
+        "limit": -0.23282784258581443,
+        "limit_error": 0.0015874251591518097,
+        "first_order_scaled_error": 0.158742515915181,
+        "critical_minus": 0.9999935205818563,
+        "critical_plus": 0.9999935205776576,
+        "max_row_kl": 5.9619336891394955e-05,
+        "kl_over_epsilon": 0.5961933689139496,
+        "adaptive_expected_samples_lower_exact_kl": 44448.58362106806,
+        "adaptive_expected_samples_lower_uniform_kl": 16959.968519998696
+      },
+      {
+        "epsilon": 1e-05,
+        "p_minus": 0.4992094305849579,
+        "p_plus": 0.5007905694150421,
+        "utility_minus": -163.32180533544314,
+        "utility_plus": -163.55413269544823,
+        "utility_difference": -0.23232736000508536,
+        "limit": -0.23282784258581443,
+        "limit_error": 0.0005004825807290786,
+        "first_order_scaled_error": 0.15826648843429825,
+        "critical_minus": 0.9999993520058043,
+        "critical_plus": 0.999999352005791,
+        "max_row_kl": 5.9553791621357025e-06,
+        "kl_over_epsilon": 0.5955379162135702,
+        "adaptive_expected_samples_lower_exact_kl": 444975.040061003,
+        "adaptive_expected_samples_lower_uniform_kl": 169599.68519998697
+      },
+      {
+        "epsilon": 1e-06,
+        "p_minus": 0.49975,
+        "p_plus": 0.50025,
+        "utility_minus": -517.1028964726215,
+        "utility_plus": -517.3355661977422,
+        "utility_difference": -0.23266972512064035,
+        "limit": -0.23282784258581443,
+        "limit_error": 0.00015811746517406533,
+        "first_order_scaled_error": 0.1581174651740653,
+        "critical_minus": 0.999999935200058,
+        "critical_plus": 0.9999999352000579,
+        "max_row_kl": 5.953326815650138e-07,
+        "kl_over_epsilon": 0.5953326815650137,
+        "adaptive_expected_samples_lower_exact_kl": 4451284.405021198,
+        "adaptive_expected_samples_lower_uniform_kl": 1695996.8519998698
+      },
+      {
+        "epsilon": 1e-07,
+        "p_minus": 0.49992094305849577,
+        "p_plus": 0.5000790569415042,
+        "utility_minus": -1635.8551865528611,
+        "utility_plus": -1636.0879644091706,
+        "utility_difference": -0.23277785630958497,
+        "limit": -0.23282784258581443,
+        "limit_error": 4.9986276229445166e-05,
+        "first_order_scaled_error": 0.15807048463538015,
+        "critical_minus": 0.9999999935200006,
+        "critical_plus": 0.9999999935200006,
+        "max_row_kl": 5.952679835507053e-08,
+        "kl_over_epsilon": 0.5952679835507053,
+        "adaptive_expected_samples_lower_exact_kl": 44517682.02688946,
+        "adaptive_expected_samples_lower_uniform_kl": 16959968.519998696
+      },
+      {
+        "epsilon": 1e-08,
+        "p_minus": 0.499975,
+        "p_plus": 0.500025,
+        "utility_minus": -5173.660005198106,
+        "utility_plus": -5173.892817235128,
+        "utility_difference": -0.23281203702157816,
+        "limit": -0.23282784258581443,
+        "limit_error": 1.5805564236262254e-05,
+        "first_order_scaled_error": 0.15805564236262254,
+        "critical_minus": 0.999999999352,
+        "critical_plus": 0.999999999352,
+        "max_row_kl": 5.9524754450230514e-09,
+        "kl_over_epsilon": 0.5952475445023052,
+        "adaptive_expected_samples_lower_exact_kl": 445192106.3303998,
+        "adaptive_expected_samples_lower_uniform_kl": 169599685.19998696
+      },
+      {
+        "epsilon": 1e-09,
+        "p_minus": 0.49999209430584957,
+        "p_plus": 0.5000079056941504,
+        "utility_minus": -16361.180973377956,
+        "utility_plus": -16361.413796222532,
+        "utility_difference": -0.23282284457592314,
+        "limit": -0.23282784258581443,
+        "limit_error": 4.998009891294908e-06,
+        "first_order_scaled_error": 0.1580509502454248,
+        "critical_minus": 0.9999999999352,
+        "critical_plus": 0.9999999999352,
+        "max_row_kl": 5.952410831328239e-10,
+        "kl_over_epsilon": 0.5952410831328239,
+        "adaptive_expected_samples_lower_exact_kl": 4451969389.112997,
+        "adaptive_expected_samples_lower_uniform_kl": 1695996851.9998698
+      },
+      {
+        "epsilon": 1e-10,
+        "p_minus": 0.4999975,
+        "p_plus": 0.5000025,
+        "utility_minus": -51739.22854808906,
+        "utility_plus": -51739.46137435115,
+        "utility_difference": -0.23282626209114834,
+        "limit": -0.23282784258581443,
+        "limit_error": 1.5804946660964384e-06,
+        "first_order_scaled_error": 0.15804946660964383,
+        "critical_minus": 0.99999999999352,
+        "critical_plus": 0.99999999999352,
+        "max_row_kl": 5.952390400708729e-11,
+        "kl_over_epsilon": 0.595239040070873,
+        "adaptive_expected_samples_lower_exact_kl": 44519846697.795074,
+        "adaptive_expected_samples_lower_uniform_kl": 16959968519.998697
+      },
+      {
+        "epsilon": 1e-11,
+        "p_minus": 0.49999920943058496,
+        "p_plus": 0.500000790569415,
+        "utility_minus": -163614.43803637873,
+        "utility_plus": -163614.67086372152,
+        "utility_difference": -0.23282734279100056,
+        "limit": -0.23282784258581443,
+        "limit_error": 4.997948138702953e-07,
+        "first_order_scaled_error": 0.15804899745700482,
+        "critical_minus": 0.999999999999352,
+        "critical_plus": 0.999999999999352,
+        "max_row_kl": 5.952383940182041e-12,
+        "kl_over_epsilon": 0.5952383940182041,
+        "adaptive_expected_samples_lower_exact_kl": 445198950182.09326,
+        "adaptive_expected_samples_lower_uniform_kl": 169599685199.98697
+      },
+      {
+        "epsilon": 1e-12,
+        "p_minus": 0.49999975,
+        "p_plus": 0.50000025,
+        "utility_minus": -517394.913722291,
+        "utility_plus": -517395.14654997556,
+        "utility_difference": -0.23282768453696534,
+        "limit": -0.23282784258581443,
+        "limit_error": 1.5804884909933264e-07,
+        "first_order_scaled_error": 0.15804884909933264,
+        "critical_minus": 0.9999999999999352,
+        "critical_plus": 0.9999999999999352,
+        "max_row_kl": 5.952381897204367e-13,
+        "kl_over_epsilon": 0.5952381897204366,
+        "adaptive_expected_samples_lower_exact_kl": 4451991029833.637,
+        "adaptive_expected_samples_lower_uniform_kl": 1695996851999.8696
+      }
+    ]
+  },
+  "prior_tools": [
+    {
+      "name": "adaptive change of measure, Kaufmann Cappe Garivier 2016 Lemma 1",
+      "url": "https://www.jmlr.org/papers/volume17/kaufman16a/kaufman16a.pdf"
+    },
+    {
+      "name": "weighted canonicalization and row-space projection",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/20bd42d82998bc61732c00452228e814-Paper-Conference.pdf"
+    }
+  ],
+  "novelty_status": "Problem-specific theorem and exact separation proved; no novelty claim without closest-prior audit.",
+  "critical_limitations": [
+    "Negative feasibility versus all-policy fixed absolute-value estimation, not positive policy-learning optimality.",
+    "Hard fixed policy has utility -Theta(epsilon^-1/2) outside the safe set.",
+    "No epsilon-independent pointwise true-reward bound in this uncertainty class.",
+    "Generative access removes reference visitation cost; not an offline sample bound.",
+    "Conservative confidence constants may be practically vacuous.",
+    "Exact q identifies p in this family and would invalidate its lower bound."
+  ]
+}

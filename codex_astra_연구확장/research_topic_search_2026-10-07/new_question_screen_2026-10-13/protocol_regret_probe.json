@@ -1,0 +1,16 @@
+{
+  "date": "2026-10-13",
+  "purpose": "Exact known-model finite-policy check of a candidate correlation-uncertainty regret reduction; not a novel theorem or RL training claim",
+  "discounts": [0.5, 0.8, 0.95],
+  "correlation_intervals": [[0.0, 1.0], [0.1, 0.9], [0.3, 0.8], [0.7, 0.99]],
+  "policy_action1_probabilities": [0.0, 0.25, 0.5, 0.75, 1.0],
+  "correlation_grid_points": 4097,
+  "initial_state_probability": [1.0, 0.0, 0.0],
+  "transitions": [[[0.75, 0.2, 0.05], [0.05, 0.75, 0.2]], [[0.2, 0.75, 0.05], [0.05, 0.2, 0.75]], [[0.05, 0.2, 0.75], [0.6, 0.2, 0.2]]],
+  "raw_proxy_reward": [[-1.2, 0.3], [0.2, 1.4], [-0.7, 0.8]],
+  "reference_action1_probability": 0.5,
+  "scope": "Same finite menu of125 stationary policies for decisions and all correlation benchmarks. Discounted occupancies are exact linear-system solutions. Reward normalized under a full-support reference occupancy. Does not solve the full occupancy SOCP, estimate occupancies, train a neural policy or count generated actions.",
+  "regret": "max_nu F_r(nu)-F_r(mu), F_r=r*x(mu)-sqrt(1-r*r)*y(mu); distinct from same-hidden-reward minimax regret",
+  "comparison": "Endpoints versus shared-statistic dense correlation grid, not separate training per grid point",
+  "frozen_before_computation": true
+}

@@ -1,0 +1,136 @@
+{
+  "protocol": {
+    "date": "2026-10-13",
+    "purpose": "Bounded matched-generation learning falsification of an existing exact fixed-K subgroup reference, not a new algorithm or LLM claim",
+    "prompts": 16,
+    "parameter_dimension": 3,
+    "responses_per_prompt_per_batch": 32,
+    "batches": 64,
+    "inner_updates": 4,
+    "methods": [
+      "grpo2",
+      "grpo4",
+      "grpo8",
+      "grpo16",
+      "grpo32",
+      "u8_n16",
+      "u8_n32",
+      "repeat4_grpo8",
+      "repeat16_grpo8",
+      "rloo32"
+    ],
+    "optimizers": [
+      "sgd",
+      "adam"
+    ],
+    "learning_rate_grids": {
+      "sgd": [
+        0.03,
+        0.1,
+        0.3,
+        1.0,
+        3.0
+      ],
+      "adam": [
+        0.001,
+        0.003,
+        0.01,
+        0.03,
+        0.1
+      ]
+    },
+    "development_seeds": [
+      261013001,
+      261013002,
+      261013003,
+      261013004,
+      261013005,
+      261013006,
+      261013007,
+      261013008
+    ],
+    "confirmation_seeds": [
+      261013101,
+      261013102,
+      261013103,
+      261013104,
+      261013105,
+      261013106,
+      261013107,
+      261013108,
+      261013109,
+      261013110,
+      261013111,
+      261013112,
+      261013113,
+      261013114,
+      261013115,
+      261013116,
+      261013117,
+      261013118,
+      261013119,
+      261013120,
+      261013121,
+      261013122,
+      261013123,
+      261013124,
+      261013125,
+      261013126,
+      261013127,
+      261013128,
+      261013129,
+      261013130,
+      261013131,
+      261013132
+    ],
+    "cases": [
+      {
+        "name": "shared_conflict_c0",
+        "noise_scale": 0.0
+      },
+      {
+        "name": "shared_conflict_c1p5",
+        "noise_scale": 1.5
+      }
+    ],
+    "context": "Eight prompt pairs have opposite X vectors [1,.6*cos(2*pi*j/8),.6*sin(2*pi*j/8)]. Initial p of first eight is .05,.1,.15,.2,.25,.3,.35,.4; opposite partners start at .5,.55,.6,.65,.7,.75,.8,.85. Shared theta is three-dimensional. Z_i is normalized [cos(2*pi*i/16+.3),sin(2*pi*i/16+.3),.5*(-1)^i].",
+    "policy": "Composite response R~Bernoulli(sigmoid(offset_i+X_i theta)), Y~Normal(c*Z_i theta,1) independently. Reward=R. All methods sample actual R and Y arrays. Gaussian nuisance is a valid policy derivative; not arbitrary gradient corruption or a real LLM benchmark.",
+    "objective": "Fixed response-length-one PPO-style clipped surrogate, detached reward advantages and old-policy probabilities; four inner updates on each fresh batch. RLOO is unnormalized full32. Binary reward signs are fixed, so this does not test a distinct ternary signed-clipping learning contribution.",
+    "normalization_ddof": 0,
+    "normalization_epsilon": 1e-06,
+    "clip_epsilon": 0.2,
+    "parameter_radius": 2.0,
+    "adam_beta1": 0.9,
+    "adam_beta2": 0.999,
+    "adam_epsilon": 1e-08,
+    "kl_penalty": 0.0,
+    "primary_metric": "Normalized trapezoidal AUC of exact mean success probability versus cumulative generated responses, including initial and all64 post-batch policies. Maximize method-specific development mean AUC; exact ties choose smaller LR.",
+    "secondary_metrics": [
+      "final mean reward",
+      "current bottom-four mean",
+      "initial-hardest-four mean",
+      "active clipping fraction",
+      "projection frequency",
+      "gradient norms",
+      "ratio extrema",
+      "local wall-clock processing seconds"
+    ],
+    "primary_candidate": "u8_n32",
+    "primary_comparator": "For each case/optimizer, development-best non-U method after equal method-specific LR tuning. Freeze before confirmation. u8_n16 is diagnostic only.",
+    "confirmation_uncertainty": "Paired seed differences, Student t intervals with Bonferroni alpha=.05/4 for the four predeclared case/optimizer primary comparisons. Approximate Monte Carlo uncertainty, not a deterministic/statistical guarantee for arbitrary training.",
+    "internal_gate": "Reconsider practical follow-up only if both Adam cases have candidate AUC gain>=.005 and adjusted lower CI>0 over their frozen strongest comparator. Novelty and actual GPU/token throughput remain independent gates even on success. SGD is diagnostic.",
+    "cost_scope": "Every arm is charged16*32 responses per batch and256 optimizer updates per run. Shared random uniforms/noise are coupling only: each arm pays its own samples. Exact evaluation uses no sampled responses. Processing and lookup preprocessing recorded separately; no conversion to LLM token/GPU speedup. Development, confirmation and verification generation costs are separate.",
+    "baseline_scope": "grpoK averages32/K disjoint normalized groups, full32 included. U8n16 averages two complete-subgroup references, U8n32 one. Repeat4/16 randomly repartition the same32 responses and average advantages before one surrogate backward; legitimate only because binary signs are fixed. Dr-like full32 centering is31/32 timesRLOO32 and is not counted as an independent algorithm.",
+    "frozen_before_development": true,
+    "workers": 4
+  },
+  "source_hashes": {
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\reselection_2026-10-12\\rlvr_stopping\\stage3_learning_2026-10-13\\learning_screen.py": "cecbea7475cb31e518734b8aef63b2ff543ae85ae91187e4a3c8bd90b34eec66",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\reselection_2026-10-12\\rlvr_stopping\\stage3_learning_2026-10-13\\protocol.json": "06b6f4fbb251b1c371ff59e18527f970f7853fd1af893681145087e344411322",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\reselection_2026-10-12\\rlvr_stopping\\stage3_learning_2026-10-13\\freeze_selection.py": "51f113c16f02e1341788f052509a9eb176e9bceed2b2a8bcf75c6a4abe5bf54d",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\reselection_2026-10-12\\rlvr_stopping\\stage2_structure\\subgroup_loss.py": "df804e4b099d77dc7cde7629bc93e1446006bcf839e871cae80d56372c05ce8e"
+  },
+  "phase": "development",
+  "selection_sha256": null,
+  "sampling": "actual Bernoulli and Gaussian response arrays; no sufficient-statistic shortcut"
+}

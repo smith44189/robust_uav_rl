@@ -1,0 +1,77 @@
+{
+  "date": "2026-10-15",
+  "status": "frozen_before_first_fresh_draw",
+  "learner": {
+    "parameter_lower": -0.03,
+    "parameter_upper": 0.03,
+    "eta": 0.003,
+    "performance_epsilon": 0.02,
+    "alpha_per_checkpoint": 0.0125,
+    "correlation_grid_points": 129,
+    "cells_per_axis": 8,
+    "candidate_budget_fractions": [
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      0.9,
+      0.95,
+      1.0,
+      1.1
+    ],
+    "scenario_points_per_axis": 3,
+    "scenario_correlation_points": 33,
+    "scenario_safety_fraction": 0.95
+  },
+  "private_parameters_sampling_evaluation_only": [
+    [
+      -0.025,
+      -0.025
+    ],
+    [
+      -0.025,
+      0.025
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.025,
+      -0.025
+    ],
+    [
+      0.025,
+      0.025
+    ]
+  ],
+  "seeds": 4,
+  "seed_base": 28218000,
+  "per_unknown_row_budgets": [
+    4096,
+    32768,
+    262144,
+    1048576
+  ],
+  "methods": [
+    "reference",
+    "nominal_max_ray",
+    "nominal_half",
+    "nominal_full",
+    "scenario_robust",
+    "certified_selection"
+  ],
+  "bounded_reward_scale": 0.2,
+  "known_structure": "P(next1|s0,a0)=.2+t0 and P(next1|s1,a1)=.8+t1 independently unknown. Other two rows known. Both t coordinates range over [-.03,.03]. Learner is not given true q, normalization or critical scalar.",
+  "confidence": "Two row-wise Clopper-Pearson intervals, each receiving alpha_checkpoint/2; four checkpoints share .05 per case-seed run. A joint model event covers all data-dependent policy selection. Not simultaneous 95 percent over all runs.",
+  "sampling": "Two independent actual Bernoulli row streams with packed prefixes; each logical method is charged twice its per-row first stop budget. Known rows are not charged.",
+  "stopping": "Record first joint certificate separately for scenario robust and selection using common random row streams; physically collect until both stop or maximum budget. Freeze each method output at its own first stop. This comparison includes scenario robust in the selection bank, so selected stopping can only be earlier by construction under the common certificate; no new identification principle follows.",
+  "comparators": "Same true full eta-safe optimum and full correlation continuum; finite scenario objective is only a candidate generator. Every candidate receives continuous full-box certification.",
+  "scope": "Two-parameter known affine model class, not arbitrary unknown transitions, not a large environment or neural RL.",
+  "population_preflight_not_environment_samples": true,
+  "no_neural_GPU_UAV_training": true,
+  "numeric_scope": "Analytic continuous boxes plus float64 guards/repaired LP duals; no formal directed-rounding machine proof.",
+  "population_preflight_selected_max_budget_passes": 5,
+  "population_preflight_scenario_max_budget_passes": 4,
+  "maximum_budget_chosen_before_fresh_random_outcomes": true
+}

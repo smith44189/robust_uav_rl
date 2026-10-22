@@ -1,0 +1,75 @@
+{
+  "purpose": "paired DR30 versus DR100 comparison",
+  "training_difference": "uniform slow-drift attack on 30% versus 100% of training episodes",
+  "training_source_hashes": {
+    "robust_uav_rl\\algos\\networks.py": {
+      "DR30": "a9b9715983341f78606dffdb9a0c70f8daa8cefb217b8f970a7e1cca731aa33e",
+      "DR100": "a9b9715983341f78606dffdb9a0c70f8daa8cefb217b8f970a7e1cca731aa33e",
+      "match": true
+    },
+    "robust_uav_rl\\algos\\td3_baseline.py": {
+      "DR30": "7ddf41cac1ed07e49a26ecac4b15f854b61dd56fdca21d9e83ba8aad4c99e26d",
+      "DR100": "7ddf41cac1ed07e49a26ecac4b15f854b61dd56fdca21d9e83ba8aad4c99e26d",
+      "match": true
+    },
+    "robust_uav_rl\\envs\\jamming_drone_env.py": {
+      "DR30": "df633c701517436ccc0f47919d5ae0193d347601b69ba3fe633f313799590af7",
+      "DR100": "df633c701517436ccc0f47919d5ae0193d347601b69ba3fe633f313799590af7",
+      "match": true
+    },
+    "robust_uav_rl\\train_phase2_td3.py": {
+      "DR30": "2efe91b590755324b72cce6d475bc2785ccd89c1598f16d2e66b0a808a44055b",
+      "DR100": "2efe91b590755324b72cce6d475bc2785ccd89c1598f16d2e66b0a808a44055b",
+      "match": true
+    },
+    "robust_uav_rl\\training_dr.py": {
+      "DR30": "21f32105b61add8e1b78ee7c66883c00891d1b36c0335b48128ea77a274ce78d",
+      "DR100": "21f32105b61add8e1b78ee7c66883c00891d1b36c0335b48128ea77a274ce78d",
+      "match": true
+    }
+  },
+  "training_source_match": true,
+  "scenarios": [
+    "clean",
+    "uniform",
+    "delayed",
+    "reverse"
+  ],
+  "selection_rule": "highest mission success, lowest operational failure, lowest J_user, earliest update",
+  "validation_seed_start": 1420000,
+  "validation_seed_end": 1420009,
+  "validation_episodes_per_scenario": 10,
+  "test_seed_start": 1520000,
+  "test_seed_end": 1520049,
+  "test_episodes_per_scenario": 50,
+  "source_sha256": {
+    "mission_phase6.py": "e366ecec970f0e717e9db05eaea505ec53d56d29c816824c53a433ddc25af551",
+    "this_evaluator": "da0b0bfd2d965af5b1912ce0762953390531df0c287f5b74449fe88c038bed5d"
+  },
+  "runs": [
+    {
+      "name": "dr30_sq_s1",
+      "arm": "DR30",
+      "seed": 1,
+      "directory": "experiments/phase6_fourarm_full_s1_20260911/runs/dr30_sq_s1/checkpoints"
+    },
+    {
+      "name": "dr100_sq_s1",
+      "arm": "DR100",
+      "seed": 1,
+      "directory": "experiments/phase6_dr100_s1s2_20260915/runs/dr100_sq_s1/checkpoints"
+    },
+    {
+      "name": "dr30_sq_s2",
+      "arm": "DR30",
+      "seed": 2,
+      "directory": "experiments/phase6_fourarm_full_s2_20260911/runs/dr30_sq_s2/checkpoints"
+    },
+    {
+      "name": "dr100_sq_s2",
+      "arm": "DR100",
+      "seed": 2,
+      "directory": "experiments/phase6_dr100_s1s2_20260915/runs/dr100_sq_s2/checkpoints"
+    }
+  ]
+}

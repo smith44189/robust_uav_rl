@@ -1,0 +1,44 @@
+pybullet build time: Jan 29 2025 23:16:28
+/home/user/Minsuk/gym-pybullet-drones/gym_pybullet_drones/envs/BaseAviary.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+/home/user/anaconda3/envs/drones/lib/python3.10/site-packages/gymnasium/spaces/box.py:235: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/home/user/anaconda3/envs/drones/lib/python3.10/site-packages/gymnasium/spaces/box.py:305: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+[INFO] BaseAviary.__init__() loaded parameters from the drone's .urdf:
+[INFO] m 0.027000, L 0.039700,
+[INFO] ixx 0.000014, iyy 0.000014, izz 0.000022,
+[INFO] kf 3.160000e-10, km 7.940000e-12,
+[INFO] t2w 2.250000, max_speed_kmh 30.000000,
+[INFO] gnd_eff_coeff 11.368590, prop_radius 0.023135,
+[INFO] drag_xy_coeff 0.000001, drag_z_coeff 0.000001,
+[INFO] dw_coeff_1 2267.180000, dw_coeff_2 0.160000, dw_coeff_3 -0.110000
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(c) unbiased 비대칭(x+õ)(입력 104차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/z10k_Ap_single_mse/checkpoints/selected.pt  (it=411293)
+
+===== 정책 Ap (RDDPGAsym(both)) =====
+   clean: 스텝당cost=  56.01±156.12  bias=1.436m  crash=  5.5%
+  random: 스텝당cost=  45.99±110.87  bias=1.446m  crash=  6.0%
+   drift: 스텝당cost=  45.93± 86.85  bias=1.460m  crash=  9.5%
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(c) unbiased 비대칭(x+õ)(입력 104차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/br_z10k_Ap_single_mse/checkpoints/br_selected.pt  (it=340087)
+      br: 스텝당cost=  74.64±273.39  bias=1.428m  crash=  9.0%
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(c) unbiased 비대칭(x+õ)(입력 104차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/z10k_A_twin_min/checkpoints/selected.pt  (it=184576)
+
+===== 정책 A (RDDPGAsym(both)) =====
+   clean: 스텝당cost=  91.21±215.37  bias=1.517m  crash= 14.0%
+  random: 스텝당cost= 106.50±242.27  bias=1.555m  crash= 17.5%
+   drift: 스텝당cost=  80.88±188.46  bias=1.560m  crash= 12.0%
+[RDDPGAsym] device=cpu  x_dim=52  o_dim=52  u_dim=4  mu_dim=3  critic=(c) unbiased 비대칭(x+õ)(입력 104차원)  twin=min  loss=mse
+[RDDPGAsym] Loaded checkpoint ← logs/br_z10k_A_twin_min/checkpoints/br_selected.pt  (it=322783)
+      br: 스텝당cost= 101.28±257.97  bias=1.523m  crash= 11.0%
+
+====================================================================================================
+정책      │            clean           │           random           │            drift           │             br             
+        │ 스텝당cost / bias / crash%  │ 스텝당cost / bias / crash%  │ 스텝당cost / bias / crash%  │ 스텝당cost / bias / crash%  
+----------------------------------------------------------------------------------------------------
+Ap      │   56.01 / 1.436 /   5.5 │   45.99 / 1.446 /   6.0 │   45.93 / 1.460 /   9.5 │   74.64 / 1.428 /   9.0 
+A       │   91.21 / 1.517 /  14.0 │  106.50 / 1.555 /  17.5 │   80.88 / 1.560 /  12.0 │  101.28 / 1.523 /  11.0 
+====================================================================================================
+[matrix] CSV 저장 → eval_results/phase3_matrix_z10k.csv

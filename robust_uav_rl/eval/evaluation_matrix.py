@@ -44,6 +44,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspa
 from robust_uav_rl.envs import (JammingDroneEnv, RandomSpoofer,
                                 SlowDriftSpoofer, CornerSpoofer)
 from robust_uav_rl.algos import RDDPGAsym, TD3
+from robust_uav_rl.train_phase2 import (add_env_sensor_args,  # noqa: E402
+                                        env_sensor_kwargs)
 
 
 # ------------------------------------------------------------------ #
@@ -83,7 +85,8 @@ def load_policy(ckpt_path: str, env):
         return (lambda o: agent.select_user_action(o, add_noise=False),
                 f"RDDPGAsym({mode},{amode}{',stoch' if stoch else ''})")
     elif "actor" in ckpt:
-        agent = TD3(state_dim=dim, action_dim=4, max_action=1.0, device="cpu")
+        agent = TD3(state_dim=dim, action_dim=4, max_action=1.0, device="cpu",
+                    critic_mode=ckpt.get("critic_mode", "obs"))
         agent.load(ckpt_path)
         return (lambda o: agent.select_action(o, add_noise=False), "TD3")
     raise KeyError(f"'{ckpt_path}'에서 정책 키를 찾지 못함 (user_actor/actor)")
@@ -299,6 +302,9 @@ def main(args):
 
     target = np.array([0.0, 0.0, 1.0], dtype=np.float32)
     env = JammingDroneEnv(target_pos=target, gui=False,
+          # ★환경 센서·상자 인자는 학습과 같은 단일 출처에서 온다.
+          #   없으면 52차원 기본 환경이 만들어져 68차원 정책과 맞지 않는다.
+          **env_sensor_kwargs(args),
                           episode_len_sec=args.episode_len, zeta=args.zeta,
                           randomize_target=not args.fixed_target,
                           # ★학습 때와 같은 기만 상자를 써야 한다 (물리 제약의 정의).
@@ -478,4 +484,5 @@ if __name__ == "__main__":
                         "승자의 저주로 값이 부풀려진다")
     p.add_argument("--out", default="eval_results/phase2_matrix.csv",
                    help="결과 CSV 경로")
+    add_env_sensor_args(p)
     main(p.parse_args())

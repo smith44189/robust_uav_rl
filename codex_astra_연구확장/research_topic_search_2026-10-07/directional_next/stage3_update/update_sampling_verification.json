@@ -1,0 +1,2341 @@
+{
+  "status": "passed",
+  "checks": 6079,
+  "maximum_numeric_error": 2.220446049250313e-16,
+  "runtime_seconds": 0.41672449999896344,
+  "exact_64_path_cases": 144,
+  "scalar_reference_rollouts": 60336,
+  "namespace_direction_checks": 36,
+  "thetas": [
+    -1.0,
+    0.0,
+    1.0
+  ],
+  "directions": [
+    -1.0,
+    1.0
+  ],
+  "namespaces": [
+    10,
+    20,
+    30
+  ],
+  "independent_reference": "64 finite-path probabilities and direct LR scores vs complex-step transition-matrix derivative; separate scalar RNG trajectory loops vs sampler integer sufficient statistics. No source production formula imported into independent references.",
+  "prefix_batch_invariance": "Bitwise identical for complete and split generation, including earlier-prefix queries",
+  "actual_generation": "Every incremental request generated exactly the missing trajectories; no read-ahead. All proposal rollouts charged.",
+  "scope": "Sampler and proposal engineering validation only; no claim of a derivative certificate or finite-step policy improvement.",
+  "source_hashes_unchanged": {
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\directional_next\\stage3_update\\update_sampling.py": "797e22b473f10e5251d4039505aa81179ccddbd16c2192b186fc728303e73aad",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\directional_next\\model.py": "6abb1a7114afd4eee25c8f5c58de57cb5e7198407959ef8b12dd401b48aea337",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\directional_next\\reference.py": "8717f2cda1a06b43e25bc9d3b646595ca911ea0c236b24fc010e1fa308c9069c",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\nested_risk\\directional_mdp\\run_mdp.py": "0930a88e53a85ca23448b968292ad3717c53692b3e7b83608cd52b180d681d83",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\nested_risk\\directional_mdp\\protocol.json": "045818a2936b13d76632af952e620e02bc926822d250791e3e4a8e5b4219b235"
+  },
+  "references": [
+    {
+      "case": "positive_boundary_eps0.03",
+      "task": 0,
+      "theta": -1.0,
+      "direction": -1.0,
+      "mean": 0.25368249609691573,
+      "directional_gradient": 0.003133502686036116,
+      "gradient_support": [
+        -0.16448818019175107,
+        0.3289763603835022
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.03",
+      "task": 1,
+      "theta": -1.0,
+      "direction": -1.0,
+      "mean": 0.48158751951542156,
+      "directional_gradient": -0.015667513430180594,
+      "gradient_support": [
+        -0.16448818019175107,
+        0.3289763603835022
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.03",
+      "task": 2,
+      "theta": -1.0,
+      "direction": -1.0,
+      "mean": 0.5090119435010325,
+      "directional_gradient": -0.018008084438921292,
+      "gradient_support": [
+        -0.16448818019175118,
+        0.3289763603835022
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.03",
+      "task": 3,
+      "theta": -1.0,
+      "direction": -1.0,
+      "mean": 0.7660732162692812,
+      "directional_gradient": 0.01430328982826218,
+      "gradient_support": [
+        -0.16448818019175107,
+        0.3289763603835022
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.03",
+      "task": 0,
+      "theta": -1.0,
+      "direction": 1.0,
+      "mean": 0.25368249609691573,
+      "directional_gradient": -0.003133502686036116,
+      "gradient_support": [
+        -0.3289763603835022,
+        0.16448818019175107
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.03",
+      "task": 1,
+      "theta": -1.0,
+      "direction": 1.0,
+      "mean": 0.48158751951542156,
+      "directional_gradient": 0.015667513430180594,
+      "gradient_support": [
+        -0.3289763603835022,
+        0.16448818019175107
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.03",
+      "task": 2,
+      "theta": -1.0,
+      "direction": 1.0,
+      "mean": 0.5090119435010325,
+      "directional_gradient": 0.018008084438921292,
+      "gradient_support": [
+        -0.3289763603835022,
+        0.16448818019175118
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.03",
+      "task": 3,
+      "theta": -1.0,
+      "direction": 1.0,
+      "mean": 0.7660732162692812,
+      "directional_gradient": -0.01430328982826218,
+      "gradient_support": [
+        -0.3289763603835022,
+        0.16448818019175107
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.03",
+      "task": 0,
+      "theta": 0.0,
+      "direction": -1.0,
+      "mean": 0.25,
+      "directional_gradient": 0.003984375000000009,
+      "gradient_support": [
+        -0.22499999999999998,
+        0.22499999999999998
+      ],
+      "declared_gradient_bounds": [
+        -0.22500000000000003,
+        0.22500000000000003
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.03",
+      "task": 1,
+      "theta": 0.0,
+      "direction": -1.0,
+      "mean": 0.5,
+      "directional_gradient": -0.019921874999999995,
+      "gradient_support": [
+        -0.22499999999999998,
+        0.22499999999999998
+      ],
+      "declared_gradient_bounds": [
+        -0.22500000000000003,
+        0.22500000000000003
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.03",
+      "task": 2,
+      "theta": 0.0,
+      "direction": -1.0,
+      "mean": 0.5300000000000001,
+      "directional_gradient": -0.022519921875000008,
+      "gradient_support": [
+        -0.22499999999999998,
+        0.22499999999999998
+      ],
+      "declared_gradient_bounds": [
+        -0.22500000000000003,
+        0.22500000000000003
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.03",
+      "task": 3,
+      "theta": 0.0,
+      "direction": -1.0,
+      "mean": 0.7499999999999998,
+      "directional_gradient": 0.016612499999999992,
+      "gradient_support": [
+        -0.22499999999999998,
+        0.22499999999999998
+      ],
+      "declared_gradient_bounds": [
+        -0.22500000000000003,
+        0.22500000000000003
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.03",
+      "task": 0,
+      "theta": 0.0,
+      "direction": 1.0,
+      "mean": 0.25,
+      "directional_gradient": -0.003984375000000009,
+      "gradient_support": [
+        -0.22499999999999998,
+        0.22499999999999998
+      ],
+      "declared_gradient_bounds": [
+        -0.22500000000000003,
+        0.22500000000000003
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.03",
+      "task": 1,
+      "theta": 0.0,
+      "direction": 1.0,
+      "mean": 0.5,
+      "directional_gradient": 0.019921874999999995,
+      "gradient_support": [
+        -0.22499999999999998,
+        0.22499999999999998
+      ],
+      "declared_gradient_bounds": [
+        -0.22500000000000003,
+        0.22500000000000003
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.03",
+      "task": 2,
+      "theta": 0.0,
+      "direction": 1.0,
+      "mean": 0.5300000000000001,
+      "directional_gradient": 0.022519921875000008,
+      "gradient_support": [
+        -0.22499999999999998,
+        0.22499999999999998
+      ],
+      "declared_gradient_bounds": [
+        -0.22500000000000003,
+        0.22500000000000003
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.03",
+      "task": 3,
+      "theta": 0.0,
+      "direction": 1.0,
+      "mean": 0.7499999999999998,
+      "directional_gradient": -0.016612499999999992,
+      "gradient_support": [
+        -0.22499999999999998,
+        0.22499999999999998
+      ],
+      "declared_gradient_bounds": [
+        -0.22500000000000003,
+        0.22500000000000003
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.03",
+      "task": 0,
+      "theta": 1.0,
+      "direction": -1.0,
+      "mean": 0.24631750390308427,
+      "directional_gradient": 0.003133502686036109,
+      "gradient_support": [
+        -0.3289763603835022,
+        0.16448818019175107
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.03",
+      "task": 1,
+      "theta": 1.0,
+      "direction": -1.0,
+      "mean": 0.5184124804845786,
+      "directional_gradient": -0.015667513430180583,
+      "gradient_support": [
+        -0.3289763603835022,
+        0.16448818019175107
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.03",
+      "task": 2,
+      "theta": 1.0,
+      "direction": -1.0,
+      "mean": 0.5506407003896199,
+      "directional_gradient": -0.017416941218124177,
+      "gradient_support": [
+        -0.3289763603835022,
+        0.16448818019175118
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.03",
+      "task": 3,
+      "theta": 1.0,
+      "direction": -1.0,
+      "mean": 0.7353322245881366,
+      "directional_gradient": 0.011911459620771813,
+      "gradient_support": [
+        -0.3289763603835022,
+        0.16448818019175107
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.03",
+      "task": 0,
+      "theta": 1.0,
+      "direction": 1.0,
+      "mean": 0.24631750390308427,
+      "directional_gradient": -0.003133502686036109,
+      "gradient_support": [
+        -0.16448818019175107,
+        0.3289763603835022
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.03",
+      "task": 1,
+      "theta": 1.0,
+      "direction": 1.0,
+      "mean": 0.5184124804845786,
+      "directional_gradient": 0.015667513430180583,
+      "gradient_support": [
+        -0.16448818019175107,
+        0.3289763603835022
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.03",
+      "task": 2,
+      "theta": 1.0,
+      "direction": 1.0,
+      "mean": 0.5506407003896199,
+      "directional_gradient": 0.017416941218124177,
+      "gradient_support": [
+        -0.16448818019175118,
+        0.3289763603835022
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.03",
+      "task": 3,
+      "theta": 1.0,
+      "direction": 1.0,
+      "mean": 0.7353322245881366,
+      "directional_gradient": -0.011911459620771813,
+      "gradient_support": [
+        -0.16448818019175107,
+        0.3289763603835022
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.01",
+      "task": 0,
+      "theta": -1.0,
+      "direction": -1.0,
+      "mean": 0.25368249609691573,
+      "directional_gradient": 0.003133502686036116,
+      "gradient_support": [
+        -0.16448818019175107,
+        0.3289763603835022
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.01",
+      "task": 1,
+      "theta": -1.0,
+      "direction": -1.0,
+      "mean": 0.48158751951542156,
+      "directional_gradient": -0.015667513430180594,
+      "gradient_support": [
+        -0.16448818019175107,
+        0.3289763603835022
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.01",
+      "task": 2,
+      "theta": -1.0,
+      "direction": -1.0,
+      "mean": 0.4890119435010324,
+      "directional_gradient": -0.018008084438921292,
+      "gradient_support": [
+        -0.16448818019175118,
+        0.3289763603835022
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.01",
+      "task": 3,
+      "theta": -1.0,
+      "direction": -1.0,
+      "mean": 0.7660732162692812,
+      "directional_gradient": 0.01430328982826218,
+      "gradient_support": [
+        -0.16448818019175107,
+        0.3289763603835022
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.01",
+      "task": 0,
+      "theta": -1.0,
+      "direction": 1.0,
+      "mean": 0.25368249609691573,
+      "directional_gradient": -0.003133502686036116,
+      "gradient_support": [
+        -0.3289763603835022,
+        0.16448818019175107
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.01",
+      "task": 1,
+      "theta": -1.0,
+      "direction": 1.0,
+      "mean": 0.48158751951542156,
+      "directional_gradient": 0.015667513430180594,
+      "gradient_support": [
+        -0.3289763603835022,
+        0.16448818019175107
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.01",
+      "task": 2,
+      "theta": -1.0,
+      "direction": 1.0,
+      "mean": 0.4890119435010324,
+      "directional_gradient": 0.018008084438921292,
+      "gradient_support": [
+        -0.3289763603835022,
+        0.16448818019175118
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.01",
+      "task": 3,
+      "theta": -1.0,
+      "direction": 1.0,
+      "mean": 0.7660732162692812,
+      "directional_gradient": -0.01430328982826218,
+      "gradient_support": [
+        -0.3289763603835022,
+        0.16448818019175107
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.01",
+      "task": 0,
+      "theta": 0.0,
+      "direction": -1.0,
+      "mean": 0.25,
+      "directional_gradient": 0.003984375000000009,
+      "gradient_support": [
+        -0.22499999999999998,
+        0.22499999999999998
+      ],
+      "declared_gradient_bounds": [
+        -0.22500000000000003,
+        0.22500000000000003
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.01",
+      "task": 1,
+      "theta": 0.0,
+      "direction": -1.0,
+      "mean": 0.5,
+      "directional_gradient": -0.019921874999999995,
+      "gradient_support": [
+        -0.22499999999999998,
+        0.22499999999999998
+      ],
+      "declared_gradient_bounds": [
+        -0.22500000000000003,
+        0.22500000000000003
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.01",
+      "task": 2,
+      "theta": 0.0,
+      "direction": -1.0,
+      "mean": 0.51,
+      "directional_gradient": -0.022519921875000008,
+      "gradient_support": [
+        -0.22499999999999998,
+        0.22499999999999998
+      ],
+      "declared_gradient_bounds": [
+        -0.22500000000000003,
+        0.22500000000000003
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.01",
+      "task": 3,
+      "theta": 0.0,
+      "direction": -1.0,
+      "mean": 0.7499999999999998,
+      "directional_gradient": 0.016612499999999992,
+      "gradient_support": [
+        -0.22499999999999998,
+        0.22499999999999998
+      ],
+      "declared_gradient_bounds": [
+        -0.22500000000000003,
+        0.22500000000000003
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.01",
+      "task": 0,
+      "theta": 0.0,
+      "direction": 1.0,
+      "mean": 0.25,
+      "directional_gradient": -0.003984375000000009,
+      "gradient_support": [
+        -0.22499999999999998,
+        0.22499999999999998
+      ],
+      "declared_gradient_bounds": [
+        -0.22500000000000003,
+        0.22500000000000003
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.01",
+      "task": 1,
+      "theta": 0.0,
+      "direction": 1.0,
+      "mean": 0.5,
+      "directional_gradient": 0.019921874999999995,
+      "gradient_support": [
+        -0.22499999999999998,
+        0.22499999999999998
+      ],
+      "declared_gradient_bounds": [
+        -0.22500000000000003,
+        0.22500000000000003
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.01",
+      "task": 2,
+      "theta": 0.0,
+      "direction": 1.0,
+      "mean": 0.51,
+      "directional_gradient": 0.022519921875000008,
+      "gradient_support": [
+        -0.22499999999999998,
+        0.22499999999999998
+      ],
+      "declared_gradient_bounds": [
+        -0.22500000000000003,
+        0.22500000000000003
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.01",
+      "task": 3,
+      "theta": 0.0,
+      "direction": 1.0,
+      "mean": 0.7499999999999998,
+      "directional_gradient": -0.016612499999999992,
+      "gradient_support": [
+        -0.22499999999999998,
+        0.22499999999999998
+      ],
+      "declared_gradient_bounds": [
+        -0.22500000000000003,
+        0.22500000000000003
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.01",
+      "task": 0,
+      "theta": 1.0,
+      "direction": -1.0,
+      "mean": 0.24631750390308427,
+      "directional_gradient": 0.003133502686036109,
+      "gradient_support": [
+        -0.3289763603835022,
+        0.16448818019175107
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.01",
+      "task": 1,
+      "theta": 1.0,
+      "direction": -1.0,
+      "mean": 0.5184124804845786,
+      "directional_gradient": -0.015667513430180583,
+      "gradient_support": [
+        -0.3289763603835022,
+        0.16448818019175107
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.01",
+      "task": 2,
+      "theta": 1.0,
+      "direction": -1.0,
+      "mean": 0.5306407003896199,
+      "directional_gradient": -0.017416941218124177,
+      "gradient_support": [
+        -0.3289763603835022,
+        0.16448818019175118
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.01",
+      "task": 3,
+      "theta": 1.0,
+      "direction": -1.0,
+      "mean": 0.7353322245881366,
+      "directional_gradient": 0.011911459620771813,
+      "gradient_support": [
+        -0.3289763603835022,
+        0.16448818019175107
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.01",
+      "task": 0,
+      "theta": 1.0,
+      "direction": 1.0,
+      "mean": 0.24631750390308427,
+      "directional_gradient": -0.003133502686036109,
+      "gradient_support": [
+        -0.16448818019175107,
+        0.3289763603835022
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.01",
+      "task": 1,
+      "theta": 1.0,
+      "direction": 1.0,
+      "mean": 0.5184124804845786,
+      "directional_gradient": 0.015667513430180583,
+      "gradient_support": [
+        -0.16448818019175107,
+        0.3289763603835022
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.01",
+      "task": 2,
+      "theta": 1.0,
+      "direction": 1.0,
+      "mean": 0.5306407003896199,
+      "directional_gradient": 0.017416941218124177,
+      "gradient_support": [
+        -0.16448818019175118,
+        0.3289763603835022
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.01",
+      "task": 3,
+      "theta": 1.0,
+      "direction": 1.0,
+      "mean": 0.7353322245881366,
+      "directional_gradient": -0.011911459620771813,
+      "gradient_support": [
+        -0.16448818019175107,
+        0.3289763603835022
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.003",
+      "task": 0,
+      "theta": -1.0,
+      "direction": -1.0,
+      "mean": 0.25368249609691573,
+      "directional_gradient": 0.003133502686036116,
+      "gradient_support": [
+        -0.16448818019175107,
+        0.3289763603835022
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.003",
+      "task": 1,
+      "theta": -1.0,
+      "direction": -1.0,
+      "mean": 0.48158751951542156,
+      "directional_gradient": -0.015667513430180594,
+      "gradient_support": [
+        -0.16448818019175107,
+        0.3289763603835022
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.003",
+      "task": 2,
+      "theta": -1.0,
+      "direction": -1.0,
+      "mean": 0.4820119435010325,
+      "directional_gradient": -0.01800808443892129,
+      "gradient_support": [
+        -0.16448818019175096,
+        0.3289763603835022
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.003",
+      "task": 3,
+      "theta": -1.0,
+      "direction": -1.0,
+      "mean": 0.7660732162692812,
+      "directional_gradient": 0.01430328982826218,
+      "gradient_support": [
+        -0.16448818019175107,
+        0.3289763603835022
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.003",
+      "task": 0,
+      "theta": -1.0,
+      "direction": 1.0,
+      "mean": 0.25368249609691573,
+      "directional_gradient": -0.003133502686036116,
+      "gradient_support": [
+        -0.3289763603835022,
+        0.16448818019175107
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.003",
+      "task": 1,
+      "theta": -1.0,
+      "direction": 1.0,
+      "mean": 0.48158751951542156,
+      "directional_gradient": 0.015667513430180594,
+      "gradient_support": [
+        -0.3289763603835022,
+        0.16448818019175107
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.003",
+      "task": 2,
+      "theta": -1.0,
+      "direction": 1.0,
+      "mean": 0.4820119435010325,
+      "directional_gradient": 0.01800808443892129,
+      "gradient_support": [
+        -0.3289763603835022,
+        0.16448818019175096
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.003",
+      "task": 3,
+      "theta": -1.0,
+      "direction": 1.0,
+      "mean": 0.7660732162692812,
+      "directional_gradient": -0.01430328982826218,
+      "gradient_support": [
+        -0.3289763603835022,
+        0.16448818019175107
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.003",
+      "task": 0,
+      "theta": 0.0,
+      "direction": -1.0,
+      "mean": 0.25,
+      "directional_gradient": 0.003984375000000009,
+      "gradient_support": [
+        -0.22499999999999998,
+        0.22499999999999998
+      ],
+      "declared_gradient_bounds": [
+        -0.22500000000000003,
+        0.22500000000000003
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.003",
+      "task": 1,
+      "theta": 0.0,
+      "direction": -1.0,
+      "mean": 0.5,
+      "directional_gradient": -0.019921874999999995,
+      "gradient_support": [
+        -0.22499999999999998,
+        0.22499999999999998
+      ],
+      "declared_gradient_bounds": [
+        -0.22500000000000003,
+        0.22500000000000003
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.003",
+      "task": 2,
+      "theta": 0.0,
+      "direction": -1.0,
+      "mean": 0.503,
+      "directional_gradient": -0.022519921874999998,
+      "gradient_support": [
+        -0.22499999999999998,
+        0.22499999999999998
+      ],
+      "declared_gradient_bounds": [
+        -0.22500000000000003,
+        0.22500000000000003
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.003",
+      "task": 3,
+      "theta": 0.0,
+      "direction": -1.0,
+      "mean": 0.7499999999999998,
+      "directional_gradient": 0.016612499999999992,
+      "gradient_support": [
+        -0.22499999999999998,
+        0.22499999999999998
+      ],
+      "declared_gradient_bounds": [
+        -0.22500000000000003,
+        0.22500000000000003
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.003",
+      "task": 0,
+      "theta": 0.0,
+      "direction": 1.0,
+      "mean": 0.25,
+      "directional_gradient": -0.003984375000000009,
+      "gradient_support": [
+        -0.22499999999999998,
+        0.22499999999999998
+      ],
+      "declared_gradient_bounds": [
+        -0.22500000000000003,
+        0.22500000000000003
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.003",
+      "task": 1,
+      "theta": 0.0,
+      "direction": 1.0,
+      "mean": 0.5,
+      "directional_gradient": 0.019921874999999995,
+      "gradient_support": [
+        -0.22499999999999998,
+        0.22499999999999998
+      ],
+      "declared_gradient_bounds": [
+        -0.22500000000000003,
+        0.22500000000000003
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.003",
+      "task": 2,
+      "theta": 0.0,
+      "direction": 1.0,
+      "mean": 0.503,
+      "directional_gradient": 0.022519921874999998,
+      "gradient_support": [
+        -0.22499999999999998,
+        0.22499999999999998
+      ],
+      "declared_gradient_bounds": [
+        -0.22500000000000003,
+        0.22500000000000003
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.003",
+      "task": 3,
+      "theta": 0.0,
+      "direction": 1.0,
+      "mean": 0.7499999999999998,
+      "directional_gradient": -0.016612499999999992,
+      "gradient_support": [
+        -0.22499999999999998,
+        0.22499999999999998
+      ],
+      "declared_gradient_bounds": [
+        -0.22500000000000003,
+        0.22500000000000003
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.003",
+      "task": 0,
+      "theta": 1.0,
+      "direction": -1.0,
+      "mean": 0.24631750390308427,
+      "directional_gradient": 0.003133502686036109,
+      "gradient_support": [
+        -0.3289763603835022,
+        0.16448818019175107
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.003",
+      "task": 1,
+      "theta": 1.0,
+      "direction": -1.0,
+      "mean": 0.5184124804845786,
+      "directional_gradient": -0.015667513430180583,
+      "gradient_support": [
+        -0.3289763603835022,
+        0.16448818019175107
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.003",
+      "task": 2,
+      "theta": 1.0,
+      "direction": -1.0,
+      "mean": 0.52364070038962,
+      "directional_gradient": -0.01741694121812417,
+      "gradient_support": [
+        -0.3289763603835022,
+        0.16448818019175096
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.003",
+      "task": 3,
+      "theta": 1.0,
+      "direction": -1.0,
+      "mean": 0.7353322245881366,
+      "directional_gradient": 0.011911459620771813,
+      "gradient_support": [
+        -0.3289763603835022,
+        0.16448818019175107
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.003",
+      "task": 0,
+      "theta": 1.0,
+      "direction": 1.0,
+      "mean": 0.24631750390308427,
+      "directional_gradient": -0.003133502686036109,
+      "gradient_support": [
+        -0.16448818019175107,
+        0.3289763603835022
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.003",
+      "task": 1,
+      "theta": 1.0,
+      "direction": 1.0,
+      "mean": 0.5184124804845786,
+      "directional_gradient": 0.015667513430180583,
+      "gradient_support": [
+        -0.16448818019175107,
+        0.3289763603835022
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.003",
+      "task": 2,
+      "theta": 1.0,
+      "direction": 1.0,
+      "mean": 0.52364070038962,
+      "directional_gradient": 0.01741694121812417,
+      "gradient_support": [
+        -0.16448818019175096,
+        0.3289763603835022
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "positive_boundary_eps0.003",
+      "task": 3,
+      "theta": 1.0,
+      "direction": 1.0,
+      "mean": 0.7353322245881366,
+      "directional_gradient": -0.011911459620771813,
+      "gradient_support": [
+        -0.16448818019175107,
+        0.3289763603835022
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.03",
+      "task": 0,
+      "theta": -1.0,
+      "direction": -1.0,
+      "mean": 0.25368249609691573,
+      "directional_gradient": 0.003133502686036116,
+      "gradient_support": [
+        -0.16448818019175107,
+        0.3289763603835022
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.03",
+      "task": 1,
+      "theta": -1.0,
+      "direction": -1.0,
+      "mean": 0.48158751951542156,
+      "directional_gradient": -0.015667513430180594,
+      "gradient_support": [
+        -0.16448818019175107,
+        0.3289763603835022
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.03",
+      "task": 2,
+      "theta": -1.0,
+      "direction": -1.0,
+      "mean": 0.5460732162692813,
+      "directional_gradient": 0.014303289828262183,
+      "gradient_support": [
+        -0.16448818019175118,
+        0.3289763603835022
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.03",
+      "task": 3,
+      "theta": -1.0,
+      "direction": -1.0,
+      "mean": 0.7660732162692812,
+      "directional_gradient": 0.01430328982826218,
+      "gradient_support": [
+        -0.16448818019175107,
+        0.3289763603835022
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.03",
+      "task": 0,
+      "theta": -1.0,
+      "direction": 1.0,
+      "mean": 0.25368249609691573,
+      "directional_gradient": -0.003133502686036116,
+      "gradient_support": [
+        -0.3289763603835022,
+        0.16448818019175107
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.03",
+      "task": 1,
+      "theta": -1.0,
+      "direction": 1.0,
+      "mean": 0.48158751951542156,
+      "directional_gradient": 0.015667513430180594,
+      "gradient_support": [
+        -0.3289763603835022,
+        0.16448818019175107
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.03",
+      "task": 2,
+      "theta": -1.0,
+      "direction": 1.0,
+      "mean": 0.5460732162692813,
+      "directional_gradient": -0.014303289828262183,
+      "gradient_support": [
+        -0.3289763603835022,
+        0.16448818019175118
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.03",
+      "task": 3,
+      "theta": -1.0,
+      "direction": 1.0,
+      "mean": 0.7660732162692812,
+      "directional_gradient": -0.01430328982826218,
+      "gradient_support": [
+        -0.3289763603835022,
+        0.16448818019175107
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.03",
+      "task": 0,
+      "theta": 0.0,
+      "direction": -1.0,
+      "mean": 0.25,
+      "directional_gradient": 0.003984375000000009,
+      "gradient_support": [
+        -0.22499999999999998,
+        0.22499999999999998
+      ],
+      "declared_gradient_bounds": [
+        -0.22500000000000003,
+        0.22500000000000003
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.03",
+      "task": 1,
+      "theta": 0.0,
+      "direction": -1.0,
+      "mean": 0.5,
+      "directional_gradient": -0.019921874999999995,
+      "gradient_support": [
+        -0.22499999999999998,
+        0.22499999999999998
+      ],
+      "declared_gradient_bounds": [
+        -0.22500000000000003,
+        0.22500000000000003
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.03",
+      "task": 2,
+      "theta": 0.0,
+      "direction": -1.0,
+      "mean": 0.53,
+      "directional_gradient": 0.0166125,
+      "gradient_support": [
+        -0.22499999999999998,
+        0.22499999999999998
+      ],
+      "declared_gradient_bounds": [
+        -0.22500000000000003,
+        0.22500000000000003
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.03",
+      "task": 3,
+      "theta": 0.0,
+      "direction": -1.0,
+      "mean": 0.7499999999999998,
+      "directional_gradient": 0.016612499999999992,
+      "gradient_support": [
+        -0.22499999999999998,
+        0.22499999999999998
+      ],
+      "declared_gradient_bounds": [
+        -0.22500000000000003,
+        0.22500000000000003
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.03",
+      "task": 0,
+      "theta": 0.0,
+      "direction": 1.0,
+      "mean": 0.25,
+      "directional_gradient": -0.003984375000000009,
+      "gradient_support": [
+        -0.22499999999999998,
+        0.22499999999999998
+      ],
+      "declared_gradient_bounds": [
+        -0.22500000000000003,
+        0.22500000000000003
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.03",
+      "task": 1,
+      "theta": 0.0,
+      "direction": 1.0,
+      "mean": 0.5,
+      "directional_gradient": 0.019921874999999995,
+      "gradient_support": [
+        -0.22499999999999998,
+        0.22499999999999998
+      ],
+      "declared_gradient_bounds": [
+        -0.22500000000000003,
+        0.22500000000000003
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.03",
+      "task": 2,
+      "theta": 0.0,
+      "direction": 1.0,
+      "mean": 0.53,
+      "directional_gradient": -0.0166125,
+      "gradient_support": [
+        -0.22499999999999998,
+        0.22499999999999998
+      ],
+      "declared_gradient_bounds": [
+        -0.22500000000000003,
+        0.22500000000000003
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.03",
+      "task": 3,
+      "theta": 0.0,
+      "direction": 1.0,
+      "mean": 0.7499999999999998,
+      "directional_gradient": -0.016612499999999992,
+      "gradient_support": [
+        -0.22499999999999998,
+        0.22499999999999998
+      ],
+      "declared_gradient_bounds": [
+        -0.22500000000000003,
+        0.22500000000000003
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.03",
+      "task": 0,
+      "theta": 1.0,
+      "direction": -1.0,
+      "mean": 0.24631750390308427,
+      "directional_gradient": 0.003133502686036109,
+      "gradient_support": [
+        -0.3289763603835022,
+        0.16448818019175107
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.03",
+      "task": 1,
+      "theta": 1.0,
+      "direction": -1.0,
+      "mean": 0.5184124804845786,
+      "directional_gradient": -0.015667513430180583,
+      "gradient_support": [
+        -0.3289763603835022,
+        0.16448818019175107
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.03",
+      "task": 2,
+      "theta": 1.0,
+      "direction": -1.0,
+      "mean": 0.5153322245881368,
+      "directional_gradient": 0.011911459620771815,
+      "gradient_support": [
+        -0.3289763603835022,
+        0.16448818019175118
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.03",
+      "task": 3,
+      "theta": 1.0,
+      "direction": -1.0,
+      "mean": 0.7353322245881366,
+      "directional_gradient": 0.011911459620771813,
+      "gradient_support": [
+        -0.3289763603835022,
+        0.16448818019175107
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.03",
+      "task": 0,
+      "theta": 1.0,
+      "direction": 1.0,
+      "mean": 0.24631750390308427,
+      "directional_gradient": -0.003133502686036109,
+      "gradient_support": [
+        -0.16448818019175107,
+        0.3289763603835022
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.03",
+      "task": 1,
+      "theta": 1.0,
+      "direction": 1.0,
+      "mean": 0.5184124804845786,
+      "directional_gradient": 0.015667513430180583,
+      "gradient_support": [
+        -0.16448818019175107,
+        0.3289763603835022
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.03",
+      "task": 2,
+      "theta": 1.0,
+      "direction": 1.0,
+      "mean": 0.5153322245881368,
+      "directional_gradient": -0.011911459620771815,
+      "gradient_support": [
+        -0.16448818019175118,
+        0.3289763603835022
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.03",
+      "task": 3,
+      "theta": 1.0,
+      "direction": 1.0,
+      "mean": 0.7353322245881366,
+      "directional_gradient": -0.011911459620771813,
+      "gradient_support": [
+        -0.16448818019175107,
+        0.3289763603835022
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.01",
+      "task": 0,
+      "theta": -1.0,
+      "direction": -1.0,
+      "mean": 0.25368249609691573,
+      "directional_gradient": 0.003133502686036116,
+      "gradient_support": [
+        -0.16448818019175107,
+        0.3289763603835022
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.01",
+      "task": 1,
+      "theta": -1.0,
+      "direction": -1.0,
+      "mean": 0.48158751951542156,
+      "directional_gradient": -0.015667513430180594,
+      "gradient_support": [
+        -0.16448818019175107,
+        0.3289763603835022
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.01",
+      "task": 2,
+      "theta": -1.0,
+      "direction": -1.0,
+      "mean": 0.5260732162692812,
+      "directional_gradient": 0.014303289828262183,
+      "gradient_support": [
+        -0.16448818019175118,
+        0.3289763603835022
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.01",
+      "task": 3,
+      "theta": -1.0,
+      "direction": -1.0,
+      "mean": 0.7660732162692812,
+      "directional_gradient": 0.01430328982826218,
+      "gradient_support": [
+        -0.16448818019175107,
+        0.3289763603835022
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.01",
+      "task": 0,
+      "theta": -1.0,
+      "direction": 1.0,
+      "mean": 0.25368249609691573,
+      "directional_gradient": -0.003133502686036116,
+      "gradient_support": [
+        -0.3289763603835022,
+        0.16448818019175107
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.01",
+      "task": 1,
+      "theta": -1.0,
+      "direction": 1.0,
+      "mean": 0.48158751951542156,
+      "directional_gradient": 0.015667513430180594,
+      "gradient_support": [
+        -0.3289763603835022,
+        0.16448818019175107
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.01",
+      "task": 2,
+      "theta": -1.0,
+      "direction": 1.0,
+      "mean": 0.5260732162692812,
+      "directional_gradient": -0.014303289828262183,
+      "gradient_support": [
+        -0.3289763603835022,
+        0.16448818019175118
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.01",
+      "task": 3,
+      "theta": -1.0,
+      "direction": 1.0,
+      "mean": 0.7660732162692812,
+      "directional_gradient": -0.01430328982826218,
+      "gradient_support": [
+        -0.3289763603835022,
+        0.16448818019175107
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.01",
+      "task": 0,
+      "theta": 0.0,
+      "direction": -1.0,
+      "mean": 0.25,
+      "directional_gradient": 0.003984375000000009,
+      "gradient_support": [
+        -0.22499999999999998,
+        0.22499999999999998
+      ],
+      "declared_gradient_bounds": [
+        -0.22500000000000003,
+        0.22500000000000003
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.01",
+      "task": 1,
+      "theta": 0.0,
+      "direction": -1.0,
+      "mean": 0.5,
+      "directional_gradient": -0.019921874999999995,
+      "gradient_support": [
+        -0.22499999999999998,
+        0.22499999999999998
+      ],
+      "declared_gradient_bounds": [
+        -0.22500000000000003,
+        0.22500000000000003
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.01",
+      "task": 2,
+      "theta": 0.0,
+      "direction": -1.0,
+      "mean": 0.51,
+      "directional_gradient": 0.0166125,
+      "gradient_support": [
+        -0.22499999999999998,
+        0.22499999999999998
+      ],
+      "declared_gradient_bounds": [
+        -0.22500000000000003,
+        0.22500000000000003
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.01",
+      "task": 3,
+      "theta": 0.0,
+      "direction": -1.0,
+      "mean": 0.7499999999999998,
+      "directional_gradient": 0.016612499999999992,
+      "gradient_support": [
+        -0.22499999999999998,
+        0.22499999999999998
+      ],
+      "declared_gradient_bounds": [
+        -0.22500000000000003,
+        0.22500000000000003
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.01",
+      "task": 0,
+      "theta": 0.0,
+      "direction": 1.0,
+      "mean": 0.25,
+      "directional_gradient": -0.003984375000000009,
+      "gradient_support": [
+        -0.22499999999999998,
+        0.22499999999999998
+      ],
+      "declared_gradient_bounds": [
+        -0.22500000000000003,
+        0.22500000000000003
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.01",
+      "task": 1,
+      "theta": 0.0,
+      "direction": 1.0,
+      "mean": 0.5,
+      "directional_gradient": 0.019921874999999995,
+      "gradient_support": [
+        -0.22499999999999998,
+        0.22499999999999998
+      ],
+      "declared_gradient_bounds": [
+        -0.22500000000000003,
+        0.22500000000000003
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.01",
+      "task": 2,
+      "theta": 0.0,
+      "direction": 1.0,
+      "mean": 0.51,
+      "directional_gradient": -0.0166125,
+      "gradient_support": [
+        -0.22499999999999998,
+        0.22499999999999998
+      ],
+      "declared_gradient_bounds": [
+        -0.22500000000000003,
+        0.22500000000000003
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.01",
+      "task": 3,
+      "theta": 0.0,
+      "direction": 1.0,
+      "mean": 0.7499999999999998,
+      "directional_gradient": -0.016612499999999992,
+      "gradient_support": [
+        -0.22499999999999998,
+        0.22499999999999998
+      ],
+      "declared_gradient_bounds": [
+        -0.22500000000000003,
+        0.22500000000000003
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.01",
+      "task": 0,
+      "theta": 1.0,
+      "direction": -1.0,
+      "mean": 0.24631750390308427,
+      "directional_gradient": 0.003133502686036109,
+      "gradient_support": [
+        -0.3289763603835022,
+        0.16448818019175107
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.01",
+      "task": 1,
+      "theta": 1.0,
+      "direction": -1.0,
+      "mean": 0.5184124804845786,
+      "directional_gradient": -0.015667513430180583,
+      "gradient_support": [
+        -0.3289763603835022,
+        0.16448818019175107
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.01",
+      "task": 2,
+      "theta": 1.0,
+      "direction": -1.0,
+      "mean": 0.49533222458813675,
+      "directional_gradient": 0.011911459620771815,
+      "gradient_support": [
+        -0.3289763603835022,
+        0.16448818019175118
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.01",
+      "task": 3,
+      "theta": 1.0,
+      "direction": -1.0,
+      "mean": 0.7353322245881366,
+      "directional_gradient": 0.011911459620771813,
+      "gradient_support": [
+        -0.3289763603835022,
+        0.16448818019175107
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.01",
+      "task": 0,
+      "theta": 1.0,
+      "direction": 1.0,
+      "mean": 0.24631750390308427,
+      "directional_gradient": -0.003133502686036109,
+      "gradient_support": [
+        -0.16448818019175107,
+        0.3289763603835022
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.01",
+      "task": 1,
+      "theta": 1.0,
+      "direction": 1.0,
+      "mean": 0.5184124804845786,
+      "directional_gradient": 0.015667513430180583,
+      "gradient_support": [
+        -0.16448818019175107,
+        0.3289763603835022
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.01",
+      "task": 2,
+      "theta": 1.0,
+      "direction": 1.0,
+      "mean": 0.49533222458813675,
+      "directional_gradient": -0.011911459620771815,
+      "gradient_support": [
+        -0.16448818019175118,
+        0.3289763603835022
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.01",
+      "task": 3,
+      "theta": 1.0,
+      "direction": 1.0,
+      "mean": 0.7353322245881366,
+      "directional_gradient": -0.011911459620771813,
+      "gradient_support": [
+        -0.16448818019175107,
+        0.3289763603835022
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.003",
+      "task": 0,
+      "theta": -1.0,
+      "direction": -1.0,
+      "mean": 0.25368249609691573,
+      "directional_gradient": 0.003133502686036116,
+      "gradient_support": [
+        -0.16448818019175107,
+        0.3289763603835022
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.003",
+      "task": 1,
+      "theta": -1.0,
+      "direction": -1.0,
+      "mean": 0.48158751951542156,
+      "directional_gradient": -0.015667513430180594,
+      "gradient_support": [
+        -0.16448818019175107,
+        0.3289763603835022
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.003",
+      "task": 2,
+      "theta": -1.0,
+      "direction": -1.0,
+      "mean": 0.5190732162692813,
+      "directional_gradient": 0.014303289828262178,
+      "gradient_support": [
+        -0.16448818019175096,
+        0.3289763603835022
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.003",
+      "task": 3,
+      "theta": -1.0,
+      "direction": -1.0,
+      "mean": 0.7660732162692812,
+      "directional_gradient": 0.01430328982826218,
+      "gradient_support": [
+        -0.16448818019175107,
+        0.3289763603835022
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.003",
+      "task": 0,
+      "theta": -1.0,
+      "direction": 1.0,
+      "mean": 0.25368249609691573,
+      "directional_gradient": -0.003133502686036116,
+      "gradient_support": [
+        -0.3289763603835022,
+        0.16448818019175107
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.003",
+      "task": 1,
+      "theta": -1.0,
+      "direction": 1.0,
+      "mean": 0.48158751951542156,
+      "directional_gradient": 0.015667513430180594,
+      "gradient_support": [
+        -0.3289763603835022,
+        0.16448818019175107
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.003",
+      "task": 2,
+      "theta": -1.0,
+      "direction": 1.0,
+      "mean": 0.5190732162692813,
+      "directional_gradient": -0.014303289828262178,
+      "gradient_support": [
+        -0.3289763603835022,
+        0.16448818019175096
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.003",
+      "task": 3,
+      "theta": -1.0,
+      "direction": 1.0,
+      "mean": 0.7660732162692812,
+      "directional_gradient": -0.01430328982826218,
+      "gradient_support": [
+        -0.3289763603835022,
+        0.16448818019175107
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.003",
+      "task": 0,
+      "theta": 0.0,
+      "direction": -1.0,
+      "mean": 0.25,
+      "directional_gradient": 0.003984375000000009,
+      "gradient_support": [
+        -0.22499999999999998,
+        0.22499999999999998
+      ],
+      "declared_gradient_bounds": [
+        -0.22500000000000003,
+        0.22500000000000003
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.003",
+      "task": 1,
+      "theta": 0.0,
+      "direction": -1.0,
+      "mean": 0.5,
+      "directional_gradient": -0.019921874999999995,
+      "gradient_support": [
+        -0.22499999999999998,
+        0.22499999999999998
+      ],
+      "declared_gradient_bounds": [
+        -0.22500000000000003,
+        0.22500000000000003
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.003",
+      "task": 2,
+      "theta": 0.0,
+      "direction": -1.0,
+      "mean": 0.5029999999999999,
+      "directional_gradient": 0.016612499999999995,
+      "gradient_support": [
+        -0.22499999999999998,
+        0.22499999999999998
+      ],
+      "declared_gradient_bounds": [
+        -0.22500000000000003,
+        0.22500000000000003
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.003",
+      "task": 3,
+      "theta": 0.0,
+      "direction": -1.0,
+      "mean": 0.7499999999999998,
+      "directional_gradient": 0.016612499999999992,
+      "gradient_support": [
+        -0.22499999999999998,
+        0.22499999999999998
+      ],
+      "declared_gradient_bounds": [
+        -0.22500000000000003,
+        0.22500000000000003
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.003",
+      "task": 0,
+      "theta": 0.0,
+      "direction": 1.0,
+      "mean": 0.25,
+      "directional_gradient": -0.003984375000000009,
+      "gradient_support": [
+        -0.22499999999999998,
+        0.22499999999999998
+      ],
+      "declared_gradient_bounds": [
+        -0.22500000000000003,
+        0.22500000000000003
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.003",
+      "task": 1,
+      "theta": 0.0,
+      "direction": 1.0,
+      "mean": 0.5,
+      "directional_gradient": 0.019921874999999995,
+      "gradient_support": [
+        -0.22499999999999998,
+        0.22499999999999998
+      ],
+      "declared_gradient_bounds": [
+        -0.22500000000000003,
+        0.22500000000000003
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.003",
+      "task": 2,
+      "theta": 0.0,
+      "direction": 1.0,
+      "mean": 0.5029999999999999,
+      "directional_gradient": -0.016612499999999995,
+      "gradient_support": [
+        -0.22499999999999998,
+        0.22499999999999998
+      ],
+      "declared_gradient_bounds": [
+        -0.22500000000000003,
+        0.22500000000000003
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.003",
+      "task": 3,
+      "theta": 0.0,
+      "direction": 1.0,
+      "mean": 0.7499999999999998,
+      "directional_gradient": -0.016612499999999992,
+      "gradient_support": [
+        -0.22499999999999998,
+        0.22499999999999998
+      ],
+      "declared_gradient_bounds": [
+        -0.22500000000000003,
+        0.22500000000000003
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.003",
+      "task": 0,
+      "theta": 1.0,
+      "direction": -1.0,
+      "mean": 0.24631750390308427,
+      "directional_gradient": 0.003133502686036109,
+      "gradient_support": [
+        -0.3289763603835022,
+        0.16448818019175107
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.003",
+      "task": 1,
+      "theta": 1.0,
+      "direction": -1.0,
+      "mean": 0.5184124804845786,
+      "directional_gradient": -0.015667513430180583,
+      "gradient_support": [
+        -0.3289763603835022,
+        0.16448818019175107
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.003",
+      "task": 2,
+      "theta": 1.0,
+      "direction": -1.0,
+      "mean": 0.4883322245881367,
+      "directional_gradient": 0.011911459620771813,
+      "gradient_support": [
+        -0.3289763603835022,
+        0.16448818019175096
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.003",
+      "task": 3,
+      "theta": 1.0,
+      "direction": -1.0,
+      "mean": 0.7353322245881366,
+      "directional_gradient": 0.011911459620771813,
+      "gradient_support": [
+        -0.3289763603835022,
+        0.16448818019175107
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.003",
+      "task": 0,
+      "theta": 1.0,
+      "direction": 1.0,
+      "mean": 0.24631750390308427,
+      "directional_gradient": -0.003133502686036109,
+      "gradient_support": [
+        -0.16448818019175107,
+        0.3289763603835022
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.003",
+      "task": 1,
+      "theta": 1.0,
+      "direction": 1.0,
+      "mean": 0.5184124804845786,
+      "directional_gradient": 0.015667513430180583,
+      "gradient_support": [
+        -0.16448818019175107,
+        0.3289763603835022
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.003",
+      "task": 2,
+      "theta": 1.0,
+      "direction": 1.0,
+      "mean": 0.4883322245881367,
+      "directional_gradient": -0.011911459620771813,
+      "gradient_support": [
+        -0.16448818019175096,
+        0.3289763603835022
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    },
+    {
+      "case": "conflicting_boundary_eps0.003",
+      "task": 3,
+      "theta": 1.0,
+      "direction": 1.0,
+      "mean": 0.7353322245881366,
+      "directional_gradient": -0.011911459620771813,
+      "gradient_support": [
+        -0.16448818019175107,
+        0.3289763603835022
+      ],
+      "declared_gradient_bounds": [
+        -0.32897636038350225,
+        0.32897636038350225
+      ]
+    }
+  ],
+  "verifier_source_sha256": "2315dc02626da9038e99cea90ecb3b5cd023241422bd5b0b4919b4b6d6543281"
+}

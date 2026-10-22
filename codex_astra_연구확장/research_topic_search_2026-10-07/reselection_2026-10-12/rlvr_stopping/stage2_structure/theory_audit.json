@@ -1,0 +1,1928 @@
+{
+  "status": "passed",
+  "checks": 266,
+  "maximum_absolute_error": 8.881784197001252e-16,
+  "numerical_absolute_tolerance": 2e-09,
+  "source_sha256": "1ec1aa87481c26f2eaca24748b26d0a42981e3c4d7b33aa419096226e2bb1667",
+  "input_sha256": {
+    "protocol.json": "9b41cb3006d23bb08ff32b1d88fef774485c5ff9d91b381c3ff78e71ea98323b",
+    "stopping_probe.py": "757878d8c07c47995a4214f7a058af2e22595fd9201bfc6e6bc3caff23f8f4fe",
+    "run_01\\results.json": "ed56f12549343383b052f036f45ea965704b2dc3ebc6f3e126659888df450e2d"
+  },
+  "inputs_unchanged": true,
+  "root_source_imported": false,
+  "engineering_note": "Initial audit required every numerical start to report success. One L-BFGS-B line search returned ABNORMAL at an objective within 8.9e-16 of the analytic minimum. The final audit preserves every status, requires a successful optimum match, checks all candidates against the analytic minimum, and independently compares a dense grid. No numerical tolerance or scientific input changed.",
+  "configuration_before_outputs": {
+    "q_min": 0.05,
+    "base_cost": 4,
+    "suffix_cost": 4,
+    "two_classes": [
+      "homogeneous",
+      "mixed"
+    ],
+    "uses_existing_p_grid": true
+  },
+  "identity": {
+    "assumptions": "Square-integrable vector G, prefix-measurable H and q in (0,1], independent continuation coin conditional on the full potential path, unchanged policy during the group.",
+    "estimator": "Z=H+I/q*(G-H)",
+    "mean": "E[Z|full potential path]=G; E Z=E G",
+    "extra_trace_covariance": "tr Cov(Z)-tr Cov(G)=E[(1/q-1)*||G-H||^2]",
+    "proof": "Conditional coin mean is G and conditional covariance trace is (1/q-1)||G-H||^2. Apply total covariance.",
+    "scope": "Standard conditional inverse-probability/Russian-roulette identity; not novel. Fixed-K GRPO target need not equal the true reward gradient."
+  },
+  "global_continuation_optimization": {
+    "objective": "V(q)C(q), V=V0+sum a_c(1/q_c-1)=A+sum a_c/q_c, C=m+sum d_c q_c, a=pi*b, d=pi*remaining_cost.",
+    "stationary_form": "q_c=clip(t*sqrt(a_c/d_c),q_min,1), t=sqrt(C/V). On a face, A_F=A+sum_fixed a/q and m_F=m+sum_fixed d*q. Free stationary coordinates require A_F>0 and t=sqrt(m_F/A_F).",
+    "global_proof": "A compact positive box has a minimum. On each open face, every free partial derivative vanishes; substituting the stationary form cancels free cross terms and yields A_F*t^2=m_F. There is at most one such interior candidate if A_F>0, none otherwise. Enumerating all faces, including corners, therefore includes a global minimum.",
+    "negative_A_warning": "A=V0-E||G-H||^2 can be negative. This eliminates the all-interior stationary point, not all partially saturated solutions.",
+    "all_continue_criterion": "For positive V0, costs, pi and q_min<1, q_c=1 for all c is globally optimal iff b_c/remaining_cost_c >= V0/C_fixed for every class.",
+    "criterion_necessity": "At q=1, derivative in q_c is d_c*V0-a_c*C_fixed. If positive, decreasing this q improves the objective.",
+    "criterion_sufficiency": "If a_c >= (V0/C_fixed)*d_c, then V(q) >= (V0/C_fixed)*(m+sum d_c/q_c). Multiplying by C(q), weighted Cauchy-Schwarz with a base-cost coordinate q0=1 gives V(q)C(q) >= V0*C_fixed.",
+    "degenerate_cases": "V0=0 already has zero variance-cost at full continuation. Zero-probability classes can be removed. If b_c=0, G=H almost surely in that class and no continuation is needed in principle; the implemented positive-a reference excludes that special case.",
+    "scope": "Generic finite-class cost-variance optimization, not a GRPO-specific new theorem. Oracle residual moments must not be presented as observable for free."
+  },
+  "synthetic_face_checks": [
+    {
+      "name": "positive_A_interior",
+      "fixed_variance": 1.0,
+      "class_probability": [
+        0.5,
+        0.5
+      ],
+      "conditional_residual_second_moment": [
+        0.1,
+        0.4
+      ],
+      "solution": {
+        "q": [
+          0.3651483716701107,
+          0.7302967433402214
+        ],
+        "A": 0.75,
+        "variance": 1.1607919181288746,
+        "cost": 6.190890230020664,
+        "cost_variance": 7.186335345030996,
+        "ratio_to_fixed": 0.8982919181288745,
+        "face": [
+          "free",
+          "free"
+        ],
+        "candidate_count": 9,
+        "all_one_global_condition": false,
+        "kkt_residual": 4.440892098500626e-16
+      },
+      "numerical_check": {
+        "multistart_count": 25,
+        "best_successful_numeric": 7.1863353450309955,
+        "numerical_statuses": [
+          {
+            "start": [
+              0.05,
+              0.05
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 7.186335345030996
+          },
+          {
+            "start": [
+              0.05,
+              0.25
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+            "objective": 7.186335345030997
+          },
+          {
+            "start": [
+              0.05,
+              0.5
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+            "objective": 7.186335345030997
+          },
+          {
+            "start": [
+              0.05,
+              0.75
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+            "objective": 7.186335345030996
+          },
+          {
+            "start": [
+              0.05,
+              1.0
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+            "objective": 7.186335345030996
+          },
+          {
+            "start": [
+              0.25,
+              0.05
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 7.186335345030996
+          },
+          {
+            "start": [
+              0.25,
+              0.25
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+            "objective": 7.186335345030997
+          },
+          {
+            "start": [
+              0.25,
+              0.5
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+            "objective": 7.186335345030996
+          },
+          {
+            "start": [
+              0.25,
+              0.75
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+            "objective": 7.186335345030996
+          },
+          {
+            "start": [
+              0.25,
+              1.0
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+            "objective": 7.186335345030996
+          },
+          {
+            "start": [
+              0.5,
+              0.05
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+            "objective": 7.1863353450309955
+          },
+          {
+            "start": [
+              0.5,
+              0.25
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+            "objective": 7.186335345030996
+          },
+          {
+            "start": [
+              0.5,
+              0.5
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+            "objective": 7.186335345030998
+          },
+          {
+            "start": [
+              0.5,
+              0.75
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+            "objective": 7.186335345030996
+          },
+          {
+            "start": [
+              0.5,
+              1.0
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 7.1863353450309955
+          },
+          {
+            "start": [
+              0.75,
+              0.05
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+            "objective": 7.186335345030998
+          },
+          {
+            "start": [
+              0.75,
+              0.25
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+            "objective": 7.186335345030998
+          },
+          {
+            "start": [
+              0.75,
+              0.5
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+            "objective": 7.186335345030997
+          },
+          {
+            "start": [
+              0.75,
+              0.75
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+            "objective": 7.186335345030997
+          },
+          {
+            "start": [
+              0.75,
+              1.0
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+            "objective": 7.186335345030997
+          },
+          {
+            "start": [
+              1.0,
+              0.05
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+            "objective": 7.186335345030998
+          },
+          {
+            "start": [
+              1.0,
+              0.25
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+            "objective": 7.186335345030998
+          },
+          {
+            "start": [
+              1.0,
+              0.5
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+            "objective": 7.1863353450309955
+          },
+          {
+            "start": [
+              1.0,
+              0.75
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+            "objective": 7.186335345030996
+          },
+          {
+            "start": [
+              1.0,
+              1.0
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+            "objective": 7.186335345030996
+          }
+        ],
+        "dense_grid_side": 801,
+        "dense_grid_minimum": 7.186336683146026
+      }
+    },
+    {
+      "name": "negative_A_partial_continuation",
+      "fixed_variance": 0.02,
+      "class_probability": [
+        0.5,
+        0.5
+      ],
+      "conditional_residual_second_moment": [
+        0.2,
+        0.001
+      ],
+      "solution": {
+        "q": [
+          1.0,
+          0.2773500981126145
+        ],
+        "A": -0.0805,
+        "variance": 0.021302775637731995,
+        "cost": 6.5547001962252285,
+        "cost_variance": 0.13963330765278392,
+        "ratio_to_fixed": 0.8727081728298995,
+        "face": [
+          "upper",
+          "free"
+        ],
+        "candidate_count": 5,
+        "all_one_global_condition": false,
+        "kkt_residual": 6.938893903907228e-18
+      },
+      "numerical_check": {
+        "multistart_count": 25,
+        "best_successful_numeric": 0.13963330765278392,
+        "numerical_statuses": [
+          {
+            "start": [
+              0.05,
+              0.05
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 0.13963330765278395
+          },
+          {
+            "start": [
+              0.05,
+              0.25
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 0.13963330765278395
+          },
+          {
+            "start": [
+              0.05,
+              0.5
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 0.13963330765278395
+          },
+          {
+            "start": [
+              0.05,
+              0.75
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 0.13963330765278392
+          },
+          {
+            "start": [
+              0.05,
+              1.0
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 0.13963330765278392
+          },
+          {
+            "start": [
+              0.25,
+              0.05
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 0.13963330765278395
+          },
+          {
+            "start": [
+              0.25,
+              0.25
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 0.13963330765278395
+          },
+          {
+            "start": [
+              0.25,
+              0.5
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 0.13963330765278392
+          },
+          {
+            "start": [
+              0.25,
+              0.75
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 0.13963330765278392
+          },
+          {
+            "start": [
+              0.25,
+              1.0
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 0.13963330765278392
+          },
+          {
+            "start": [
+              0.5,
+              0.05
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 0.13963330765278392
+          },
+          {
+            "start": [
+              0.5,
+              0.25
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 0.13963330765278395
+          },
+          {
+            "start": [
+              0.5,
+              0.5
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 0.13963330765278395
+          },
+          {
+            "start": [
+              0.5,
+              0.75
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 0.13963330765278392
+          },
+          {
+            "start": [
+              0.5,
+              1.0
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 0.13963330765278392
+          },
+          {
+            "start": [
+              0.75,
+              0.05
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 0.13963330765278395
+          },
+          {
+            "start": [
+              0.75,
+              0.25
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 0.13963330765278392
+          },
+          {
+            "start": [
+              0.75,
+              0.5
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 0.13963330765278395
+          },
+          {
+            "start": [
+              0.75,
+              0.75
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 0.13963330765278392
+          },
+          {
+            "start": [
+              0.75,
+              1.0
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 0.13963330765278395
+          },
+          {
+            "start": [
+              1.0,
+              0.05
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 0.13963330765278395
+          },
+          {
+            "start": [
+              1.0,
+              0.25
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 0.13963330765278395
+          },
+          {
+            "start": [
+              1.0,
+              0.5
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 0.13963330765278395
+          },
+          {
+            "start": [
+              1.0,
+              0.75
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 0.13963330765278392
+          },
+          {
+            "start": [
+              1.0,
+              1.0
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 0.13963330765278392
+          }
+        ],
+        "dense_grid_side": 801,
+        "dense_grid_minimum": 0.13963334837152858
+      }
+    },
+    {
+      "name": "negative_A_all_one",
+      "fixed_variance": 0.01,
+      "class_probability": [
+        0.5,
+        0.5
+      ],
+      "conditional_residual_second_moment": [
+        0.1,
+        0.02
+      ],
+      "solution": {
+        "q": [
+          1.0,
+          1.0
+        ],
+        "A": -0.05,
+        "variance": 0.01,
+        "cost": 8.0,
+        "cost_variance": 0.08,
+        "ratio_to_fixed": 1.0,
+        "face": [
+          "upper",
+          "upper"
+        ],
+        "candidate_count": 6,
+        "all_one_global_condition": true,
+        "kkt_residual": 0.0
+      },
+      "numerical_check": {
+        "multistart_count": 25,
+        "best_successful_numeric": 0.08,
+        "numerical_statuses": [
+          {
+            "start": [
+              0.05,
+              0.05
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 0.08
+          },
+          {
+            "start": [
+              0.05,
+              0.25
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 0.08
+          },
+          {
+            "start": [
+              0.05,
+              0.5
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 0.08
+          },
+          {
+            "start": [
+              0.05,
+              0.75
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 0.08
+          },
+          {
+            "start": [
+              0.05,
+              1.0
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 0.08
+          },
+          {
+            "start": [
+              0.25,
+              0.05
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 0.08
+          },
+          {
+            "start": [
+              0.25,
+              0.25
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 0.08
+          },
+          {
+            "start": [
+              0.25,
+              0.5
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 0.08
+          },
+          {
+            "start": [
+              0.25,
+              0.75
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 0.08
+          },
+          {
+            "start": [
+              0.25,
+              1.0
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 0.08
+          },
+          {
+            "start": [
+              0.5,
+              0.05
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 0.08
+          },
+          {
+            "start": [
+              0.5,
+              0.25
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 0.08
+          },
+          {
+            "start": [
+              0.5,
+              0.5
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 0.08
+          },
+          {
+            "start": [
+              0.5,
+              0.75
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 0.08
+          },
+          {
+            "start": [
+              0.5,
+              1.0
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 0.08
+          },
+          {
+            "start": [
+              0.75,
+              0.05
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 0.08
+          },
+          {
+            "start": [
+              0.75,
+              0.25
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 0.08
+          },
+          {
+            "start": [
+              0.75,
+              0.5
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 0.08
+          },
+          {
+            "start": [
+              0.75,
+              0.75
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 0.08
+          },
+          {
+            "start": [
+              0.75,
+              1.0
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 0.08
+          },
+          {
+            "start": [
+              1.0,
+              0.05
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 0.08
+          },
+          {
+            "start": [
+              1.0,
+              0.25
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 0.08
+          },
+          {
+            "start": [
+              1.0,
+              0.5
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 0.08
+          },
+          {
+            "start": [
+              1.0,
+              0.75
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 0.08
+          },
+          {
+            "start": [
+              1.0,
+              1.0
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 0.08
+          }
+        ],
+        "dense_grid_side": 801,
+        "dense_grid_minimum": 0.08
+      }
+    },
+    {
+      "name": "positive_A_lower_bound_active",
+      "fixed_variance": 1.0,
+      "class_probability": [
+        0.5,
+        0.5
+      ],
+      "conditional_residual_second_moment": [
+        0.0001,
+        0.4
+      ],
+      "solution": {
+        "q": [
+          0.05,
+          0.7154663710461058
+        ],
+        "A": 0.7999499999999999,
+        "variance": 1.0804879462875017,
+        "cost": 5.530932742092212,
+        "cost_variance": 5.976106159557514,
+        "ratio_to_fixed": 0.7470132699446892,
+        "face": [
+          "lower",
+          "free"
+        ],
+        "candidate_count": 6,
+        "all_one_global_condition": false,
+        "kkt_residual": 4.440892098500626e-16
+      },
+      "numerical_check": {
+        "multistart_count": 25,
+        "best_successful_numeric": 5.976106159557513,
+        "numerical_statuses": [
+          {
+            "start": [
+              0.05,
+              0.05
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 5.976106159557514
+          },
+          {
+            "start": [
+              0.05,
+              0.25
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 5.976106159557514
+          },
+          {
+            "start": [
+              0.05,
+              0.5
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 5.976106159557514
+          },
+          {
+            "start": [
+              0.05,
+              0.75
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+            "objective": 5.976106159557513
+          },
+          {
+            "start": [
+              0.05,
+              1.0
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 5.976106159557514
+          },
+          {
+            "start": [
+              0.25,
+              0.05
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 5.976106159557513
+          },
+          {
+            "start": [
+              0.25,
+              0.25
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 5.9761061595575145
+          },
+          {
+            "start": [
+              0.25,
+              0.5
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 5.976106159557514
+          },
+          {
+            "start": [
+              0.25,
+              0.75
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+            "objective": 5.976106159557513
+          },
+          {
+            "start": [
+              0.25,
+              1.0
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 5.976106159557514
+          },
+          {
+            "start": [
+              0.5,
+              0.05
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 5.976106159557514
+          },
+          {
+            "start": [
+              0.5,
+              0.25
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 5.9761061595575145
+          },
+          {
+            "start": [
+              0.5,
+              0.5
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 5.976106159557514
+          },
+          {
+            "start": [
+              0.5,
+              0.75
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 5.976106159557514
+          },
+          {
+            "start": [
+              0.5,
+              1.0
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+            "objective": 5.976106159557514
+          },
+          {
+            "start": [
+              0.75,
+              0.05
+            ],
+            "success": false,
+            "status": 2,
+            "message": "ABNORMAL: ",
+            "objective": 5.976106159557513
+          },
+          {
+            "start": [
+              0.75,
+              0.25
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 5.976106159557514
+          },
+          {
+            "start": [
+              0.75,
+              0.5
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 5.976106159557513
+          },
+          {
+            "start": [
+              0.75,
+              0.75
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 5.976106159557514
+          },
+          {
+            "start": [
+              0.75,
+              1.0
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 5.9761061595575145
+          },
+          {
+            "start": [
+              1.0,
+              0.05
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 5.976106159557513
+          },
+          {
+            "start": [
+              1.0,
+              0.25
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 5.976106159557514
+          },
+          {
+            "start": [
+              1.0,
+              0.5
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 5.976106159557514
+          },
+          {
+            "start": [
+              1.0,
+              0.75
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 5.976106159557514
+          },
+          {
+            "start": [
+              1.0,
+              1.0
+            ],
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "objective": 5.976106159557514
+          }
+        ],
+        "dense_grid_side": 801,
+        "dense_grid_minimum": 5.976106646853146
+      }
+    }
+  ],
+  "two_prefix_class_results": [
+    {
+      "p": 0.01,
+      "ddof": 0,
+      "class_order": [
+        "homogeneous",
+        "mixed"
+      ],
+      "class_probability": [
+        0.9605960199999999,
+        0.03940398
+      ],
+      "conditional_residual_second_moment": [
+        0.0043562525504998425,
+        0.009966950114525728
+      ],
+      "fixed_mean": 0.025827736210842753,
+      "fixed_variance": 0.007995428042223116,
+      "solution": {
+        "q": [
+          1.0,
+          1.0
+        ],
+        "A": 0.0034180916771243495,
+        "variance": 0.007995428042223116,
+        "cost": 8.0,
+        "cost_variance": 0.06396342433778493,
+        "ratio_to_fixed": 1.0,
+        "face": [
+          "upper",
+          "upper"
+        ],
+        "candidate_count": 6,
+        "all_one_global_condition": true,
+        "kkt_residual": 0.0
+      }
+    },
+    {
+      "p": 0.01,
+      "ddof": 1,
+      "class_order": [
+        "homogeneous",
+        "mixed"
+      ],
+      "class_probability": [
+        0.9605960199999999,
+        0.03940398
+      ],
+      "conditional_residual_second_moment": [
+        0.003811720981687363,
+        0.00412687389410421
+      ],
+      "fixed_mean": 0.02415963499423715,
+      "fixed_variance": 0.0069959995369452315,
+      "solution": {
+        "q": [
+          1.0,
+          1.0
+        ],
+        "A": 0.0031718602762000536,
+        "variance": 0.0069959995369452315,
+        "cost": 8.0,
+        "cost_variance": 0.05596799629556185,
+        "ratio_to_fixed": 1.0,
+        "face": [
+          "upper",
+          "upper"
+        ],
+        "candidate_count": 6,
+        "all_one_global_condition": true,
+        "kkt_residual": 0.0
+      }
+    },
+    {
+      "p": 0.05,
+      "ddof": 0,
+      "class_order": [
+        "homogeneous",
+        "mixed"
+      ],
+      "class_probability": [
+        0.8145124999999998,
+        0.1854875
+      ],
+      "conditional_residual_second_moment": [
+        0.021407976492840798,
+        0.008191247281365825
+      ],
+      "fixed_mean": 0.11747047522186337,
+      "fixed_variance": 0.02776318745114956,
+      "solution": {
+        "q": [
+          1.0,
+          0.752560690377388
+        ],
+        "A": 0.008806749017922232,
+        "variance": 0.028262752274960053,
+        "cost": 7.8164124042255025,
+        "cost_variance": 0.2209133274595503,
+        "ratio_to_fixed": 0.9946324059883982,
+        "face": [
+          "upper",
+          "free"
+        ],
+        "candidate_count": 7,
+        "all_one_global_condition": false,
+        "kkt_residual": 1.3877787807814457e-17
+      }
+    },
+    {
+      "p": 0.05,
+      "ddof": 1,
+      "class_order": [
+        "homogeneous",
+        "mixed"
+      ],
+      "class_probability": [
+        0.8145124999999998,
+        0.1854875
+      ],
+      "conditional_residual_second_moment": [
+        0.018731979431235706,
+        0.003536382654388866
+      ],
+      "fixed_mean": 0.10988356783543261,
+      "fixed_variance": 0.02429278901975586,
+      "solution": {
+        "q": [
+          1.0,
+          0.5210326673204497
+        ],
+        "A": 0.008379402845665535,
+        "variance": 0.024895785587714048,
+        "cost": 7.644630187518407,
+        "cost_variance": 0.19031907404582452,
+        "ratio_to_fixed": 0.9792981874737063,
+        "face": [
+          "upper",
+          "free"
+        ],
+        "candidate_count": 7,
+        "all_one_global_condition": false,
+        "kkt_residual": 3.469446951953614e-18
+      }
+    },
+    {
+      "p": 0.1,
+      "ddof": 0,
+      "class_order": [
+        "homogeneous",
+        "mixed"
+      ],
+      "class_probability": [
+        0.6562000000000002,
+        0.3438000000000001
+      ],
+      "conditional_residual_second_moment": [
+        0.041905478512648586,
+        0.006404403694905343
+      ],
+      "fixed_mean": 0.20949201468964576,
+      "fixed_variance": 0.03486309578127326,
+      "solution": {
+        "q": [
+          1.0,
+          0.569874547706878
+        ],
+        "A": 0.005162886790964789,
+        "variance": 0.036524978812839934,
+        "cost": 7.4084914780065,
+        "cost_variance": 0.2705949942692926,
+        "ratio_to_fixed": 0.9702057010619912,
+        "face": [
+          "upper",
+          "free"
+        ],
+        "candidate_count": 7,
+        "all_one_global_condition": false,
+        "kkt_residual": 0.0
+      }
+    },
+    {
+      "p": 0.1,
+      "ddof": 1,
+      "class_order": [
+        "homogeneous",
+        "mixed"
+      ],
+      "class_probability": [
+        0.6562000000000002,
+        0.3438000000000001
+      ],
+      "conditional_residual_second_moment": [
+        0.03666729369856751,
+        0.0030658816945031537
+      ],
+      "fixed_mean": 0.19596183605841713,
+      "fixed_variance": 0.0305052088086141,
+      "solution": {
+        "q": [
+          1.0,
+          0.4152244260936671
+        ],
+        "A": 0.005390080557043906,
+        "variance": 0.03198966571662865,
+        "cost": 7.195816630764012,
+        "cost_variance": 0.23019176857629783,
+        "ratio_to_fixed": 0.9432477991729724,
+        "face": [
+          "upper",
+          "free"
+        ],
+        "candidate_count": 6,
+        "all_one_global_condition": false,
+        "kkt_residual": 1.3877787807814457e-17
+      }
+    },
+    {
+      "p": 0.25,
+      "ddof": 0,
+      "class_order": [
+        "homogeneous",
+        "mixed"
+      ],
+      "class_probability": [
+        0.3203125,
+        0.6796875
+      ],
+      "conditional_residual_second_moment": [
+        0.09918064024390244,
+        0.003245055926597038
+      ],
+      "fixed_mean": 0.3798966730875289,
+      "fixed_variance": 0.01974101777702722,
+      "solution": {
+        "q": [
+          1.0,
+          0.4943012382803295
+        ],
+        "A": -0.014233405001206706,
+        "variance": 0.021997498671693264,
+        "cost": 6.6251314915746455,
+        "cost_variance": 0.14573632118570648,
+        "ratio_to_fixed": 0.9228014661641522,
+        "face": [
+          "upper",
+          "free"
+        ],
+        "candidate_count": 6,
+        "all_one_global_condition": false,
+        "kkt_residual": 6.938893903907228e-18
+      }
+    },
+    {
+      "p": 0.25,
+      "ddof": 1,
+      "class_order": [
+        "homogeneous",
+        "mixed"
+      ],
+      "class_probability": [
+        0.3203125,
+        0.6796875
+      ],
+      "conditional_residual_second_moment": [
+        0.08678306021341463,
+        0.0028293611146290977
+      ],
+      "fixed_mean": 0.35536079826719935,
+      "fixed_variance": 0.01727339055489882,
+      "solution": {
+        "q": [
+          1.0,
+          0.4933146287227615
+        ],
+        "A": -0.012447389802310017,
+        "variance": 0.019248594912534764,
+        "cost": 6.622449146840008,
+        "cost_variance": 0.12747284095638478,
+        "ratio_to_fixed": 0.9224653995349572,
+        "face": [
+          "upper",
+          "free"
+        ],
+        "candidate_count": 6,
+        "all_one_global_condition": false,
+        "kkt_residual": 6.938893903907228e-18
+      }
+    },
+    {
+      "p": 0.5,
+      "ddof": 0,
+      "class_order": [
+        "homogeneous",
+        "mixed"
+      ],
+      "class_probability": [
+        0.125,
+        0.875
+      ],
+      "conditional_residual_second_moment": [
+        0.17187500000000006,
+        0.001962229590500607
+      ],
+      "fixed_mean": 0.46391398740233336,
+      "fixed_variance": 0.0035338122924678285,
+      "solution": {
+        "q": [
+          1.0,
+          1.0
+        ],
+        "A": -0.01966751359922021,
+        "variance": 0.0035338122924678285,
+        "cost": 8.0,
+        "cost_variance": 0.028270498339742628,
+        "ratio_to_fixed": 1.0,
+        "face": [
+          "upper",
+          "upper"
+        ],
+        "candidate_count": 5,
+        "all_one_global_condition": true,
+        "kkt_residual": 0.0
+      }
+    },
+    {
+      "p": 0.5,
+      "ddof": 1,
+      "class_order": [
+        "homogeneous",
+        "mixed"
+      ],
+      "class_probability": [
+        0.125,
+        0.875
+      ],
+      "conditional_residual_second_moment": [
+        0.150390625,
+        0.003345749033584779
+      ],
+      "fixed_mean": 0.4339517994479234,
+      "fixed_variance": 0.003092085755909353,
+      "solution": {
+        "q": [
+          1.0,
+          1.0
+        ],
+        "A": -0.018634272773477328,
+        "variance": 0.003092085755909353,
+        "cost": 8.0,
+        "cost_variance": 0.024736686047274824,
+        "ratio_to_fixed": 1.0,
+        "face": [
+          "upper",
+          "upper"
+        ],
+        "candidate_count": 5,
+        "all_one_global_condition": true,
+        "kkt_residual": 0.0
+      }
+    },
+    {
+      "p": 0.75,
+      "ddof": 0,
+      "class_order": [
+        "homogeneous",
+        "mixed"
+      ],
+      "class_probability": [
+        0.3203125,
+        0.6796875
+      ],
+      "conditional_residual_second_moment": [
+        0.09918064024390244,
+        0.003245055926597037
+      ],
+      "fixed_mean": 0.37989667308752884,
+      "fixed_variance": 0.019741017777027227,
+      "solution": {
+        "q": [
+          1.0,
+          0.49430123828032946
+        ],
+        "A": -0.014233405001206699,
+        "variance": 0.02199749867169327,
+        "cost": 6.6251314915746455,
+        "cost_variance": 0.14573632118570654,
+        "ratio_to_fixed": 0.9228014661641522,
+        "face": [
+          "upper",
+          "free"
+        ],
+        "candidate_count": 6,
+        "all_one_global_condition": false,
+        "kkt_residual": 1.3877787807814457e-17
+      }
+    },
+    {
+      "p": 0.75,
+      "ddof": 1,
+      "class_order": [
+        "homogeneous",
+        "mixed"
+      ],
+      "class_probability": [
+        0.3203125,
+        0.6796875
+      ],
+      "conditional_residual_second_moment": [
+        0.08678306021341463,
+        0.0028293611146290986
+      ],
+      "fixed_mean": 0.3553607982671994,
+      "fixed_variance": 0.017273390554898824,
+      "solution": {
+        "q": [
+          1.0,
+          0.49331462872276144
+        ],
+        "A": -0.012447389802310013,
+        "variance": 0.019248594912534767,
+        "cost": 6.622449146840008,
+        "cost_variance": 0.12747284095638478,
+        "ratio_to_fixed": 0.9224653995349571,
+        "face": [
+          "upper",
+          "free"
+        ],
+        "candidate_count": 6,
+        "all_one_global_condition": false,
+        "kkt_residual": 6.938893903907228e-18
+      }
+    },
+    {
+      "p": 0.9,
+      "ddof": 0,
+      "class_order": [
+        "homogeneous",
+        "mixed"
+      ],
+      "class_probability": [
+        0.6562000000000002,
+        0.3438
+      ],
+      "conditional_residual_second_moment": [
+        0.041905478512648565,
+        0.0064044036949053446
+      ],
+      "fixed_mean": 0.20949201468964573,
+      "fixed_variance": 0.034863095781273244,
+      "solution": {
+        "q": [
+          1.0,
+          0.5698745477068782
+        ],
+        "A": 0.005162886790964789,
+        "variance": 0.03652497881283992,
+        "cost": 7.4084914780065,
+        "cost_variance": 0.2705949942692925,
+        "ratio_to_fixed": 0.9702057010619914,
+        "face": [
+          "upper",
+          "free"
+        ],
+        "candidate_count": 7,
+        "all_one_global_condition": false,
+        "kkt_residual": 0.0
+      }
+    },
+    {
+      "p": 0.9,
+      "ddof": 1,
+      "class_order": [
+        "homogeneous",
+        "mixed"
+      ],
+      "class_probability": [
+        0.6562000000000002,
+        0.3438
+      ],
+      "conditional_residual_second_moment": [
+        0.03666729369856749,
+        0.0030658816945031576
+      ],
+      "fixed_mean": 0.19596183605841702,
+      "fixed_variance": 0.030505208808614095,
+      "solution": {
+        "q": [
+          1.0,
+          0.41522442609366744
+        ],
+        "A": 0.005390080557043913,
+        "variance": 0.031989665716628646,
+        "cost": 7.195816630764012,
+        "cost_variance": 0.23019176857629778,
+        "ratio_to_fixed": 0.9432477991729726,
+        "face": [
+          "upper",
+          "free"
+        ],
+        "candidate_count": 6,
+        "all_one_global_condition": false,
+        "kkt_residual": 0.0
+      }
+    },
+    {
+      "p": 0.95,
+      "ddof": 0,
+      "class_order": [
+        "homogeneous",
+        "mixed"
+      ],
+      "class_probability": [
+        0.8145124999999998,
+        0.18548750000000014
+      ],
+      "conditional_residual_second_moment": [
+        0.021407976492840822,
+        0.008191247281365834
+      ],
+      "fixed_mean": 0.11747047522186349,
+      "fixed_variance": 0.027763187451149578,
+      "solution": {
+        "q": [
+          1.0,
+          0.7525606903773884
+        ],
+        "A": 0.008806749017922225,
+        "variance": 0.02826275227496007,
+        "cost": 7.8164124042255025,
+        "cost_variance": 0.22091332745955045,
+        "ratio_to_fixed": 0.9946324059883981,
+        "face": [
+          "upper",
+          "free"
+        ],
+        "candidate_count": 7,
+        "all_one_global_condition": false,
+        "kkt_residual": 6.938893903907228e-18
+      }
+    },
+    {
+      "p": 0.95,
+      "ddof": 1,
+      "class_order": [
+        "homogeneous",
+        "mixed"
+      ],
+      "class_probability": [
+        0.8145124999999998,
+        0.18548750000000014
+      ],
+      "conditional_residual_second_moment": [
+        0.018731979431235724,
+        0.00353638265438887
+      ],
+      "fixed_mean": 0.10988356783543271,
+      "fixed_variance": 0.02429278901975588,
+      "solution": {
+        "q": [
+          1.0,
+          0.5210326673204497
+        ],
+        "A": 0.008379402845665542,
+        "variance": 0.02489578558771407,
+        "cost": 7.644630187518407,
+        "cost_variance": 0.19031907404582465,
+        "ratio_to_fixed": 0.9792981874737061,
+        "face": [
+          "upper",
+          "free"
+        ],
+        "candidate_count": 7,
+        "all_one_global_condition": false,
+        "kkt_residual": 3.469446951953614e-18
+      }
+    },
+    {
+      "p": 0.99,
+      "ddof": 0,
+      "class_order": [
+        "homogeneous",
+        "mixed"
+      ],
+      "class_probability": [
+        0.96059602,
+        0.03940398000000003
+      ],
+      "conditional_residual_second_moment": [
+        0.004356252550499846,
+        0.009966950114525726
+      ],
+      "fixed_mean": 0.025827736210842767,
+      "fixed_variance": 0.007995428042223123,
+      "solution": {
+        "q": [
+          1.0,
+          1.0
+        ],
+        "A": 0.003418091677124352,
+        "variance": 0.007995428042223123,
+        "cost": 8.0,
+        "cost_variance": 0.06396342433778499,
+        "ratio_to_fixed": 1.0,
+        "face": [
+          "upper",
+          "upper"
+        ],
+        "candidate_count": 6,
+        "all_one_global_condition": true,
+        "kkt_residual": 0.0
+      }
+    },
+    {
+      "p": 0.99,
+      "ddof": 1,
+      "class_order": [
+        "homogeneous",
+        "mixed"
+      ],
+      "class_probability": [
+        0.96059602,
+        0.03940398000000003
+      ],
+      "conditional_residual_second_moment": [
+        0.003811720981687366,
+        0.004126873894104213
+      ],
+      "fixed_mean": 0.024159634994237168,
+      "fixed_variance": 0.006995999536945233,
+      "solution": {
+        "q": [
+          1.0,
+          1.0
+        ],
+        "A": 0.003171860276200052,
+        "variance": 0.006995999536945233,
+        "cost": 8.0,
+        "cost_variance": 0.055967996295561866,
+        "ratio_to_fixed": 1.0,
+        "face": [
+          "upper",
+          "upper"
+        ],
+        "candidate_count": 6,
+        "all_one_global_condition": true,
+        "kkt_residual": 0.0
+      }
+    }
+  ],
+  "best_two_class_posthoc_grid_row": {
+    "p": 0.75,
+    "ddof": 1,
+    "class_order": [
+      "homogeneous",
+      "mixed"
+    ],
+    "class_probability": [
+      0.3203125,
+      0.6796875
+    ],
+    "conditional_residual_second_moment": [
+      0.08678306021341463,
+      0.0028293611146290986
+    ],
+    "fixed_mean": 0.3553607982671994,
+    "fixed_variance": 0.017273390554898824,
+    "solution": {
+      "q": [
+        1.0,
+        0.49331462872276144
+      ],
+      "A": -0.012447389802310013,
+      "variance": 0.019248594912534767,
+      "cost": 6.622449146840008,
+      "cost_variance": 0.12747284095638478,
+      "ratio_to_fixed": 0.9224653995349571,
+      "face": [
+        "upper",
+        "free"
+      ],
+      "candidate_count": 6,
+      "all_one_global_condition": false,
+      "kkt_residual": 6.938893903907228e-18
+    }
+  },
+  "optimizer_implications": {
+    "sgd_smooth_bound": "If J has L-Lipschitz gradient on the relevant segment and theta+=theta+eta*Z, then |E J(theta+eta*Z)-E J(theta+eta*G)| <= L*eta^2/2 * E||Z-G||^2. Expand at theta+eta*G and use path-conditional mean zero of Z-G.",
+    "concavity": "For concave J, conditional Jensen gives E J(theta+eta*Z) <= E J(theta+eta*G) for the same group. More groups at equal expected cost is a separate comparison.",
+    "usual_ascent_bound": "E J(theta+eta*Z) >= J(theta)+eta*grad J(theta)^T E G-(L*eta^2/2)*E||Z||^2. E G is not assumed equal to grad J.",
+    "nonlinear_warning": "Preserving E G does not preserve expected gradient clipping, normalized/Adam steps, clipping of policy ratios with different targets, or the distribution of future iterates.",
+    "generic_clipping_counterexample": {
+      "G_constant": 0.25,
+      "H": -1.0,
+      "q": 0.25,
+      "Z": [
+        -1.0,
+        4.0
+      ],
+      "probability": [
+        0.75,
+        0.25
+      ],
+      "mean_Z": 0.25,
+      "mean_clipped_Z": -0.5,
+      "first_adam_epsilon": 1e-08,
+      "mean_first_adam_direction": -0.49999999312500015,
+      "fixed_first_adam_direction": 0.9999999600000016
+    },
+    "exact_quadratic_check": {
+      "eta": 0.1,
+      "curvature": 2.0,
+      "extra_variance": 4.6875,
+      "expected_reward_difference": -0.04687499999999996
+    },
+    "real_cost_limit": "V*C is the asymptotic variance per expected independent-group budget. It omits token lengths, GPU batching, optimizer state and hard-cap stopping effects."
+  },
+  "novelty_audit": {
+    "Lazy_ABC": {
+      "url": "https://arxiv.org/pdf/1405.7867",
+      "sections": "Section 3, Appendix B, Appendix C Theorem 2",
+      "overlap": "Conditional randomized continuation, inverse-probability preservation, second-moment/cost square-root tuning and multiple stopping decisions are prior ideas."
+    },
+    "randomized_telescopes": {
+      "url": "https://proceedings.mlr.press/v97/beatson19a/beatson19a.pdf",
+      "sections": "Sections 2, 5, 6",
+      "overlap": "Unbiased gradient telescopes and computation-aware estimator tuning are prior ideas. Optimality statements there have specific covariance assumptions."
+    },
+    "candidate_gate": "No substantive new theoretical contribution established. A GRPO-specific attainable variance-cost advantage plus optimizer-aware learning benefit is still required; the identities and this small oracle optimization do not meet that bar."
+  }
+}

@@ -1,0 +1,624 @@
+{
+  "status": "completed",
+  "tolerance": 1e-07,
+  "source_sha256": "245706ec34c754b07df73c731a65a3c9c343181635e21dcbc6ab99288cf10018",
+  "analysis_source_sha256": "1cef619413ec3b73dea64fb3355af6109c94a12c76d07ac0a93ed06db1ff8064",
+  "counts": {
+    "all": {
+      "cases": 17,
+      "alarm_with_optimal_control_matches_full": 8,
+      "alarm_with_simple_control_matches_full": 0,
+      "alarm_with_simple_control_beats_private_mixture": 7,
+      "alarm_and_stop_optimal_values_match": 17,
+      "alarm_and_stop_simple_values_match": 17
+    },
+    "existing": {
+      "cases": 8,
+      "alarm_with_optimal_control_matches_full": 2,
+      "alarm_with_simple_control_matches_full": 0,
+      "alarm_with_simple_control_beats_private_mixture": 1,
+      "alarm_and_stop_optimal_values_match": 8,
+      "alarm_and_stop_simple_values_match": 8
+    },
+    "new_parameters": {
+      "cases": 9,
+      "alarm_with_optimal_control_matches_full": 6,
+      "alarm_with_simple_control_matches_full": 0,
+      "alarm_with_simple_control_beats_private_mixture": 6,
+      "alarm_and_stop_optimal_values_match": 9,
+      "alarm_and_stop_simple_values_match": 9
+    }
+  },
+  "strongest_case": {
+    "case_id": "h3_p10_delayed_c1_b1",
+    "split": "existing",
+    "spec": {
+      "horizon": 3,
+      "p": 0.1,
+      "weights": [
+        0.2,
+        0.2,
+        1.0
+      ],
+      "attack_budget": 1,
+      "query_budget": 1,
+      "control_cost": 0.05,
+      "initial_support": null,
+      "initial_observation": null
+    },
+    "full": 0.0587904761904762,
+    "private_mixture": 0.06820000000000001,
+    "alarm__optimal_control": 0.05879047619047621,
+    "alarm__simple_certificate_control": 0.059650000000000016,
+    "alarm__simple_drop_certificate": 0.21355000000000005,
+    "late_alarm__optimal_control": 0.067202226487524,
+    "late_alarm__simple_certificate_control": 0.06820000000000002,
+    "late_alarm__simple_drop_certificate": 0.1461,
+    "alarm_stop_certified__optimal_control": 0.05879047619047621,
+    "alarm_stop_certified__simple_certificate_control": 0.059650000000000016,
+    "alarm_stop_certified__simple_drop_certificate": 0.21355000000000005,
+    "alarm_optimal_excess_fraction": 2.360550331800612e-16,
+    "simple_gap_recovery": 0.9086538461538454
+  },
+  "largest_alarm_relative_excess": {
+    "case_id": "h3_p35_early10_c1_b1",
+    "split": "new_parameters",
+    "spec": {
+      "horizon": 3,
+      "p": 0.35,
+      "weights": [
+        0.1,
+        0.1,
+        1.0
+      ],
+      "attack_budget": 1,
+      "query_budget": 1,
+      "control_cost": 0.05,
+      "initial_support": null,
+      "initial_observation": null
+    },
+    "full": 0.104825,
+    "private_mixture": 0.10482499999999999,
+    "alarm__optimal_control": 0.28739375,
+    "alarm__simple_certificate_control": 0.28739374999999995,
+    "alarm__simple_drop_certificate": 0.5075,
+    "late_alarm__optimal_control": 0.22653749999999997,
+    "late_alarm__simple_certificate_control": 0.22653749999999997,
+    "late_alarm__simple_drop_certificate": 0.40774999999999995,
+    "alarm_stop_certified__optimal_control": 0.28739375,
+    "alarm_stop_certified__simple_certificate_control": 0.28739374999999995,
+    "alarm_stop_certified__simple_drop_certificate": 0.5075,
+    "alarm_optimal_excess_fraction": 1.741652754590985,
+    "simple_gap_recovery": null
+  },
+  "interpretation": "Finite known models; no statistical confidence intervals or universal policy claim. LP control retains full history.",
+  "rows": [
+    {
+      "case_id": "h3_p10_uniform_c1_b1",
+      "split": "existing",
+      "spec": {
+        "horizon": 3,
+        "p": 0.1,
+        "weights": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "attack_budget": 1,
+        "query_budget": 1,
+        "control_cost": 0.05,
+        "initial_support": null,
+        "initial_observation": null
+      },
+      "full": 0.2007599934584025,
+      "private_mixture": 0.20138396624472577,
+      "alarm__optimal_control": 0.20355238095238098,
+      "alarm__simple_certificate_control": 0.21165000000000003,
+      "alarm__simple_drop_certificate": 0.3655500000000001,
+      "late_alarm__optimal_control": 0.2761348119369643,
+      "late_alarm__simple_certificate_control": 0.29220000000000007,
+      "late_alarm__simple_drop_certificate": 0.3701000000000001,
+      "alarm_stop_certified__optimal_control": 0.20355238095238098,
+      "alarm_stop_certified__simple_certificate_control": 0.21165000000000003,
+      "alarm_stop_certified__simple_drop_certificate": 0.3655500000000001,
+      "alarm_optimal_excess_fraction": 0.013909083407880562,
+      "simple_gap_recovery": -16.452694701265095
+    },
+    {
+      "case_id": "h3_p10_uniform_c1_b2",
+      "split": "existing",
+      "spec": {
+        "horizon": 3,
+        "p": 0.1,
+        "weights": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "attack_budget": 1,
+        "query_budget": 2,
+        "control_cost": 0.05,
+        "initial_support": null,
+        "initial_observation": null
+      },
+      "full": 0.09472592612934978,
+      "private_mixture": 0.0958984374999999,
+      "alarm__optimal_control": 0.11400000000000002,
+      "alarm__simple_certificate_control": 0.11400000000000003,
+      "alarm__simple_drop_certificate": 0.12255000000000003,
+      "late_alarm__optimal_control": 0.11400000000000002,
+      "late_alarm__simple_certificate_control": 0.11400000000000003,
+      "late_alarm__simple_drop_certificate": 0.11400000000000003,
+      "alarm_stop_certified__optimal_control": 0.11400000000000005,
+      "alarm_stop_certified__simple_certificate_control": 0.11400000000000003,
+      "alarm_stop_certified__simple_drop_certificate": 0.3570000000000001,
+      "alarm_optimal_excess_fraction": 0.20347200242023683,
+      "simple_gap_recovery": -15.43828311870728
+    },
+    {
+      "case_id": "h3_p10_delayed_c1_b1",
+      "split": "existing",
+      "spec": {
+        "horizon": 3,
+        "p": 0.1,
+        "weights": [
+          0.2,
+          0.2,
+          1.0
+        ],
+        "attack_budget": 1,
+        "query_budget": 1,
+        "control_cost": 0.05,
+        "initial_support": null,
+        "initial_observation": null
+      },
+      "full": 0.0587904761904762,
+      "private_mixture": 0.06820000000000001,
+      "alarm__optimal_control": 0.05879047619047621,
+      "alarm__simple_certificate_control": 0.059650000000000016,
+      "alarm__simple_drop_certificate": 0.21355000000000005,
+      "late_alarm__optimal_control": 0.067202226487524,
+      "late_alarm__simple_certificate_control": 0.06820000000000002,
+      "late_alarm__simple_drop_certificate": 0.1461,
+      "alarm_stop_certified__optimal_control": 0.05879047619047621,
+      "alarm_stop_certified__simple_certificate_control": 0.059650000000000016,
+      "alarm_stop_certified__simple_drop_certificate": 0.21355000000000005,
+      "alarm_optimal_excess_fraction": 2.360550331800612e-16,
+      "simple_gap_recovery": 0.9086538461538454
+    },
+    {
+      "case_id": "h3_p10_delayed_c1_b2",
+      "split": "existing",
+      "spec": {
+        "horizon": 3,
+        "p": 0.1,
+        "weights": [
+          0.2,
+          0.2,
+          1.0
+        ],
+        "attack_budget": 1,
+        "query_budget": 2,
+        "control_cost": 0.05,
+        "initial_support": null,
+        "initial_observation": null
+      },
+      "full": 0.03227872266574107,
+      "private_mixture": 0.03283171521035598,
+      "alarm__optimal_control": 0.034,
+      "alarm__simple_certificate_control": 0.03400000000000001,
+      "alarm__simple_drop_certificate": 0.04255000000000001,
+      "late_alarm__optimal_control": 0.034,
+      "late_alarm__simple_certificate_control": 0.03400000000000001,
+      "late_alarm__simple_drop_certificate": 0.03400000000000001,
+      "alarm_stop_certified__optimal_control": 0.034,
+      "alarm_stop_certified__simple_certificate_control": 0.03400000000000001,
+      "alarm_stop_certified__simple_drop_certificate": 0.20500000000000004,
+      "alarm_optimal_excess_fraction": 0.05332544760470977,
+      "simple_gap_recovery": -2.1126592049402606
+    },
+    {
+      "case_id": "h3_p25_uniform_c1_b1",
+      "split": "existing",
+      "spec": {
+        "horizon": 3,
+        "p": 0.25,
+        "weights": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "attack_budget": 1,
+        "query_budget": 1,
+        "control_cost": 0.05,
+        "initial_support": null,
+        "initial_observation": null
+      },
+      "full": 0.46688988095238093,
+      "private_mixture": 0.47577380952380954,
+      "alarm__optimal_control": 0.46688988095238093,
+      "alarm__simple_certificate_control": 0.50859375,
+      "alarm__simple_drop_certificate": 0.77578125,
+      "late_alarm__optimal_control": 0.5656666743841453,
+      "late_alarm__simple_certificate_control": 0.646875,
+      "late_alarm__simple_drop_certificate": 0.7953125000000001,
+      "alarm_stop_certified__optimal_control": 0.46688988095238093,
+      "alarm_stop_certified__simple_certificate_control": 0.50859375,
+      "alarm_stop_certified__simple_drop_certificate": 0.77578125,
+      "alarm_optimal_excess_fraction": 0.0,
+      "simple_gap_recovery": -3.6943048576214164
+    },
+    {
+      "case_id": "h3_p25_uniform_c1_b2",
+      "split": "existing",
+      "spec": {
+        "horizon": 3,
+        "p": 0.25,
+        "weights": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "attack_budget": 1,
+        "query_budget": 2,
+        "control_cost": 0.05,
+        "initial_support": null,
+        "initial_observation": null
+      },
+      "full": 0.1977245169968897,
+      "private_mixture": 0.20221774193548392,
+      "alarm__optimal_control": 0.28125000000000006,
+      "alarm__simple_certificate_control": 0.28125000000000006,
+      "alarm__simple_drop_certificate": 0.32578125,
+      "late_alarm__optimal_control": 0.28125000000000006,
+      "late_alarm__simple_certificate_control": 0.28125000000000006,
+      "late_alarm__simple_drop_certificate": 0.28125000000000006,
+      "alarm_stop_certified__optimal_control": 0.28125000000000006,
+      "alarm_stop_certified__simple_certificate_control": 0.28125000000000006,
+      "alarm_stop_certified__simple_drop_certificate": 0.73125,
+      "alarm_optimal_excess_fraction": 0.4224336175995021,
+      "simple_gap_recovery": -17.5892057808356
+    },
+    {
+      "case_id": "h3_p25_delayed_c1_b1",
+      "split": "existing",
+      "spec": {
+        "horizon": 3,
+        "p": 0.25,
+        "weights": [
+          0.2,
+          0.2,
+          1.0
+        ],
+        "attack_budget": 1,
+        "query_budget": 1,
+        "control_cost": 0.05,
+        "initial_support": null,
+        "initial_observation": null
+      },
+      "full": 0.14687499999999937,
+      "private_mixture": 0.146875,
+      "alarm__optimal_control": 0.18203125000000003,
+      "alarm__simple_certificate_control": 0.18203125000000003,
+      "alarm__simple_drop_certificate": 0.4375,
+      "late_alarm__optimal_control": 0.1703125,
+      "late_alarm__simple_certificate_control": 0.1703125,
+      "late_alarm__simple_drop_certificate": 0.31875000000000003,
+      "alarm_stop_certified__optimal_control": 0.18203125000000003,
+      "alarm_stop_certified__simple_certificate_control": 0.18203125000000003,
+      "alarm_stop_certified__simple_drop_certificate": 0.4375,
+      "alarm_optimal_excess_fraction": 0.23936170212766514,
+      "simple_gap_recovery": null
+    },
+    {
+      "case_id": "h3_p25_delayed_c1_b2",
+      "split": "existing",
+      "spec": {
+        "horizon": 3,
+        "p": 0.25,
+        "weights": [
+          0.2,
+          0.2,
+          1.0
+        ],
+        "attack_budget": 1,
+        "query_budget": 2,
+        "control_cost": 0.05,
+        "initial_support": null,
+        "initial_observation": null
+      },
+      "full": 0.07270710059171598,
+      "private_mixture": 0.0752450980392157,
+      "alarm__optimal_control": 0.08125,
+      "alarm__simple_certificate_control": 0.08124999999999999,
+      "alarm__simple_drop_certificate": 0.14140625,
+      "late_alarm__optimal_control": 0.08125,
+      "late_alarm__simple_certificate_control": 0.08124999999999999,
+      "late_alarm__simple_drop_certificate": 0.08124999999999999,
+      "alarm_stop_certified__optimal_control": 0.08125,
+      "alarm_stop_certified__simple_certificate_control": 0.08124999999999999,
+      "alarm_stop_certified__simple_drop_certificate": 0.39687500000000003,
+      "alarm_optimal_excess_fraction": 0.11749745676500509,
+      "simple_gap_recovery": -2.365999999999984
+    },
+    {
+      "case_id": "h3_p05_early10_c1_b1",
+      "split": "new_parameters",
+      "spec": {
+        "horizon": 3,
+        "p": 0.05,
+        "weights": [
+          0.1,
+          0.1,
+          1.0
+        ],
+        "attack_budget": 1,
+        "query_budget": 1,
+        "control_cost": 0.05,
+        "initial_support": null,
+        "initial_observation": null
+      },
+      "full": 0.018911309523809525,
+      "private_mixture": 0.021275,
+      "alarm__optimal_control": 0.018911309523809525,
+      "alarm__simple_certificate_control": 0.019018750000000004,
+      "alarm__simple_drop_certificate": 0.10475625000000001,
+      "late_alarm__optimal_control": 0.02117973611111111,
+      "late_alarm__simple_certificate_control": 0.021275000000000002,
+      "late_alarm__simple_drop_certificate": 0.06426250000000001,
+      "alarm_stop_certified__optimal_control": 0.018911309523809525,
+      "alarm_stop_certified__simple_certificate_control": 0.019018750000000004,
+      "alarm_stop_certified__simple_drop_certificate": 0.10475625000000001,
+      "alarm_optimal_excess_fraction": 0.0,
+      "simple_gap_recovery": 0.954545454545453
+    },
+    {
+      "case_id": "h3_p05_early20_c1_b1",
+      "split": "new_parameters",
+      "spec": {
+        "horizon": 3,
+        "p": 0.05,
+        "weights": [
+          0.2,
+          0.2,
+          1.0
+        ],
+        "attack_budget": 1,
+        "query_budget": 1,
+        "control_cost": 0.05,
+        "initial_support": null,
+        "initial_observation": null
+      },
+      "full": 0.02843511904761905,
+      "private_mixture": 0.035775,
+      "alarm__optimal_control": 0.02843511904761905,
+      "alarm__simple_certificate_control": 0.028768749999999996,
+      "alarm__simple_drop_certificate": 0.11450625,
+      "late_alarm__optimal_control": 0.03534250914262495,
+      "late_alarm__simple_certificate_control": 0.035775,
+      "late_alarm__simple_drop_certificate": 0.07876250000000001,
+      "alarm_stop_certified__optimal_control": 0.02843511904761905,
+      "alarm_stop_certified__simple_certificate_control": 0.028768749999999996,
+      "alarm_stop_certified__simple_drop_certificate": 0.11450625,
+      "alarm_optimal_excess_fraction": 0.0,
+      "simple_gap_recovery": 0.9545454545454554
+    },
+    {
+      "case_id": "h3_p05_early50_c1_b1",
+      "split": "new_parameters",
+      "spec": {
+        "horizon": 3,
+        "p": 0.05,
+        "weights": [
+          0.5,
+          0.5,
+          1.0
+        ],
+        "attack_budget": 1,
+        "query_budget": 1,
+        "control_cost": 0.05,
+        "initial_support": null,
+        "initial_observation": null
+      },
+      "full": 0.05700654761904762,
+      "private_mixture": 0.07623832684824902,
+      "alarm__optimal_control": 0.05700654761904762,
+      "alarm__simple_certificate_control": 0.05801875000000001,
+      "alarm__simple_drop_certificate": 0.14375625,
+      "late_alarm__optimal_control": 0.07747261680368958,
+      "late_alarm__simple_certificate_control": 0.07927500000000001,
+      "late_alarm__simple_drop_certificate": 0.12226249999999998,
+      "alarm_stop_certified__optimal_control": 0.05700654761904762,
+      "alarm_stop_certified__simple_certificate_control": 0.05801875000000001,
+      "alarm_stop_certified__simple_drop_certificate": 0.14375625,
+      "alarm_optimal_excess_fraction": 0.0,
+      "simple_gap_recovery": 0.9473682404061989
+    },
+    {
+      "case_id": "h3_p15_early10_c1_b1",
+      "split": "new_parameters",
+      "spec": {
+        "horizon": 3,
+        "p": 0.15,
+        "weights": [
+          0.1,
+          0.1,
+          1.0
+        ],
+        "attack_budget": 1,
+        "query_budget": 1,
+        "control_cost": 0.05,
+        "initial_support": null,
+        "initial_observation": null
+      },
+      "full": 0.056925,
+      "private_mixture": 0.05692500000000001,
+      "alarm__optimal_control": 0.07891875000000001,
+      "alarm__simple_certificate_control": 0.07891875,
+      "alarm__simple_drop_certificate": 0.27749999999999997,
+      "late_alarm__optimal_control": 0.07158749999999997,
+      "late_alarm__simple_certificate_control": 0.0715875,
+      "late_alarm__simple_drop_certificate": 0.17775000000000002,
+      "alarm_stop_certified__optimal_control": 0.07891875000000001,
+      "alarm_stop_certified__simple_certificate_control": 0.07891875,
+      "alarm_stop_certified__simple_drop_certificate": 0.27749999999999997,
+      "alarm_optimal_excess_fraction": 0.38636363636363646,
+      "simple_gap_recovery": null
+    },
+    {
+      "case_id": "h3_p15_early20_c1_b1",
+      "split": "new_parameters",
+      "spec": {
+        "horizon": 3,
+        "p": 0.15,
+        "weights": [
+          0.2,
+          0.2,
+          1.0
+        ],
+        "attack_budget": 1,
+        "query_budget": 1,
+        "control_cost": 0.05,
+        "initial_support": null,
+        "initial_observation": null
+      },
+      "full": 0.09114107142857143,
+      "private_mixture": 0.09742500000000001,
+      "alarm__optimal_control": 0.09114107142857142,
+      "alarm__simple_certificate_control": 0.09200625,
+      "alarm__simple_drop_certificate": 0.29791875,
+      "late_alarm__optimal_control": 0.09650721569548872,
+      "late_alarm__simple_certificate_control": 0.097425,
+      "late_alarm__simple_drop_certificate": 0.20358749999999995,
+      "alarm_stop_certified__optimal_control": 0.09114107142857142,
+      "alarm_stop_certified__simple_certificate_control": 0.09200625,
+      "alarm_stop_certified__simple_drop_certificate": 0.29791875,
+      "alarm_optimal_excess_fraction": -1.522671128426516e-16,
+      "simple_gap_recovery": 0.8623188405797113
+    },
+    {
+      "case_id": "h3_p15_early50_c1_b1",
+      "split": "new_parameters",
+      "spec": {
+        "horizon": 3,
+        "p": 0.15,
+        "weights": [
+          0.5,
+          0.5,
+          1.0
+        ],
+        "attack_budget": 1,
+        "query_budget": 1,
+        "control_cost": 0.05,
+        "initial_support": null,
+        "initial_observation": null
+      },
+      "full": 0.16828392857142854,
+      "private_mixture": 0.20983762886597943,
+      "alarm__optimal_control": 0.1682839285714286,
+      "alarm__simple_certificate_control": 0.17525625,
+      "alarm__simple_drop_certificate": 0.38116875,
+      "late_alarm__optimal_control": 0.20732884767992943,
+      "late_alarm__simple_certificate_control": 0.218925,
+      "late_alarm__simple_drop_certificate": 0.32508750000000003,
+      "alarm_stop_certified__optimal_control": 0.1682839285714286,
+      "alarm_stop_certified__simple_certificate_control": 0.17525625,
+      "alarm_stop_certified__simple_drop_certificate": 0.38116875,
+      "alarm_optimal_excess_fraction": 3.298660288150807e-16,
+      "simple_gap_recovery": 0.8322093729523825
+    },
+    {
+      "case_id": "h3_p35_early10_c1_b1",
+      "split": "new_parameters",
+      "spec": {
+        "horizon": 3,
+        "p": 0.35,
+        "weights": [
+          0.1,
+          0.1,
+          1.0
+        ],
+        "attack_budget": 1,
+        "query_budget": 1,
+        "control_cost": 0.05,
+        "initial_support": null,
+        "initial_observation": null
+      },
+      "full": 0.104825,
+      "private_mixture": 0.10482499999999999,
+      "alarm__optimal_control": 0.28739375,
+      "alarm__simple_certificate_control": 0.28739374999999995,
+      "alarm__simple_drop_certificate": 0.5075,
+      "late_alarm__optimal_control": 0.22653749999999997,
+      "late_alarm__simple_certificate_control": 0.22653749999999997,
+      "late_alarm__simple_drop_certificate": 0.40774999999999995,
+      "alarm_stop_certified__optimal_control": 0.28739375,
+      "alarm_stop_certified__simple_certificate_control": 0.28739374999999995,
+      "alarm_stop_certified__simple_drop_certificate": 0.5075,
+      "alarm_optimal_excess_fraction": 1.741652754590985,
+      "simple_gap_recovery": null
+    },
+    {
+      "case_id": "h3_p35_early20_c1_b1",
+      "split": "new_parameters",
+      "spec": {
+        "horizon": 3,
+        "p": 0.35,
+        "weights": [
+          0.2,
+          0.2,
+          1.0
+        ],
+        "attack_budget": 1,
+        "query_budget": 1,
+        "control_cost": 0.05,
+        "initial_support": null,
+        "initial_observation": null
+      },
+      "full": 0.18532500000000002,
+      "private_mixture": 0.185325,
+      "alarm__optimal_control": 0.29964375,
+      "alarm__simple_certificate_control": 0.29964375,
+      "alarm__simple_drop_certificate": 0.5425,
+      "late_alarm__optimal_control": 0.2615375,
+      "late_alarm__simple_certificate_control": 0.2615375,
+      "late_alarm__simple_drop_certificate": 0.44275000000000003,
+      "alarm_stop_certified__optimal_control": 0.29964375,
+      "alarm_stop_certified__simple_certificate_control": 0.29964375,
+      "alarm_stop_certified__simple_drop_certificate": 0.5425,
+      "alarm_optimal_excess_fraction": 0.6168555240793199,
+      "simple_gap_recovery": null
+    },
+    {
+      "case_id": "h3_p35_early50_c1_b1",
+      "split": "new_parameters",
+      "spec": {
+        "horizon": 3,
+        "p": 0.35,
+        "weights": [
+          0.5,
+          0.5,
+          1.0
+        ],
+        "attack_budget": 1,
+        "query_budget": 1,
+        "control_cost": 0.05,
+        "initial_support": null,
+        "initial_observation": null
+      },
+      "full": 0.3819958333333333,
+      "private_mixture": 0.4242484727915763,
+      "alarm__optimal_control": 0.3819958333333333,
+      "alarm__simple_certificate_control": 0.39668124999999993,
+      "alarm__simple_drop_certificate": 0.67764375,
+      "late_alarm__optimal_control": 0.404215391090584,
+      "late_alarm__simple_certificate_control": 0.42682499999999995,
+      "late_alarm__simple_drop_certificate": 0.6080374999999999,
+      "alarm_stop_certified__optimal_control": 0.3819958333333333,
+      "alarm_stop_certified__simple_certificate_control": 0.39668124999999993,
+      "alarm_stop_certified__simple_drop_certificate": 0.67764375,
+      "alarm_optimal_excess_fraction": 0.0,
+      "simple_gap_recovery": 0.6524378866039889
+    }
+  ]
+}

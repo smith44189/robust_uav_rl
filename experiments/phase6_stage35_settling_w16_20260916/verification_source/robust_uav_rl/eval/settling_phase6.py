@@ -1,0 +1,172 @@
+"""Clean-flight settling diagnostics for selected Phase 6 policies.
+
+The diagnostic separates body yaw rotation, horizontal motion around the target,
+and failure to reduce translational speed.  It does not change or retrain a
+policy.  All quantities are computed from simulator truth.
+"""
+from __future__ import annotations
+
+import contextlib
+import io
+import math
+from pathlib import Path
+import time
+
+import numpy as np
+import torch
+
+from robust_uav_rl.envs import JammingDroneEnv
+from robust_uav_rl.eval.mission_phase6 import BASE_ENV, MISSION, load_actor, mission_metrics, sha256
+
+
+TAIL_SECONDS = 5.0
+ENTRY_RADIUS_M = 1.0
+ORBIT_MIN_RADIUS_M = 0.20
+BODY_SPIN_RATE_RADPS = 0.50
+BODY_SPIN_TURNS = 0.40
+ORBIT_TURNS = 0.25
+
+
+def _angular_travel_turns(xy: np.ndarray, min_radius: float) -> tuple[float, float]:
+    """Return absolute and net horizontal angular travel around the target."""
+    xy = np.asarray(xy, dtype=np.float64)
+    if len(xy) < 2:
+        return 0.0, 0.0
+    r = np.linalg.norm(xy, axis=1)
+    keep = (r[:-1] >= min_radius) & (r[1:] >= min_radius)
+    a, b = xy[:-1][keep], xy[1:][keep]
+    if not len(a):
+        return 0.0, 0.0
+    cross = a[:, 0] * b[:, 1] - a[:, 1] * b[:, 0]
+    dot = np.sum(a * b, axis=1)
+    increments = np.arctan2(cross, dot)
+    return (float(np.sum(np.abs(increments)) / (2.0 * np.pi)),
+            float(abs(np.sum(increments)) / (2.0 * np.pi)))
+
+
+def _transitions(mask: np.ndarray) -> tuple[int, int]:
+    if len(mask) < 2:
+        return 0, 0
+    delta = np.diff(mask.astype(np.int8))
+    return int(np.sum(delta == 1)), int(np.sum(delta == -1))
+
+
+def rollout_chunk(checkpoint: str, seeds: list[int], env_overrides: dict | None = None) -> dict:
+    """Evaluate a checkpoint on clean episodes and return episode diagnostics."""
+    torch.set_num_threads(1)
+    actor, ck = load_actor(checkpoint)
+    if actor.net[0].in_features != 52:
+        raise ValueError("Phase 6 settling diagnostic requires a 52-dimensional actor")
+    kw = dict(BASE_ENV, **(env_overrides or {}))
+    with contextlib.redirect_stdout(io.StringIO()):
+        env = JammingDroneEnv(target_pos=np.array([0., 0., 1.], np.float32), **kw)
+    rows = []
+    try:
+        for seed in seeds:
+            state, obs, info = env.reset(seed=int(seed))
+            del state, info
+            initial = env._getDroneStateVector(0)[:3].copy()
+            pos, vel, omega, rpy, actions, rpms, errors, inference_ns = ([] for _ in range(8))
+            term = trunc = False
+            for _ in range(int(kw["episode_len_sec"] * env.CTRL_FREQ) + 2):
+                t0 = time.perf_counter_ns()
+                with torch.no_grad():
+                    u = actor(torch.as_tensor(obs).unsqueeze(0)).numpy()[0]
+                inference_ns.append(time.perf_counter_ns() - t0)
+                _, obs, _, term, trunc, info = env.step(u, np.zeros(3, dtype=np.float32))
+                truth = env._getDroneStateVector(0)
+                p = truth[0:3].copy()
+                pos.append(p)
+                vel.append(truth[10:13].copy())
+                omega.append(truth[13:16].copy())
+                rpy.append(truth[7:10].copy())
+                rpms.append(truth[16:20].copy())
+                actions.append(np.asarray(u, dtype=np.float64).copy())
+                errors.append(float(np.linalg.norm(env.target_pos - p)))
+                if term or trunc:
+                    break
+            if not (term or trunc):
+                raise RuntimeError("episode exceeded its declared horizon")
+
+            pos = np.asarray(pos)
+            vel = np.asarray(vel)
+            omega = np.asarray(omega)
+            rpy = np.asarray(rpy)
+            actions = np.asarray(actions)
+            rpms = np.asarray(rpms)
+            errors = np.asarray(errors)
+            dt = float(env._ctrl_dt)
+            tail_n = max(1, min(len(pos), int(round(TAIL_SECONDS / dt))))
+            sl = slice(len(pos) - tail_n, len(pos))
+            speed = np.linalg.norm(vel, axis=1)
+            airborne = pos[:, 2] >= MISSION["min_altitude_m"]
+            inside_radius = (errors <= ENTRY_RADIUS_M) & airborne
+            entries, exits = _transitions(inside_radius)
+            indices = np.flatnonzero(inside_radius)
+            first_entry_s = None if not len(indices) else float((indices[0] + 1) * dt)
+            after = inside_radius[indices[0]:] if len(indices) else np.zeros(0, dtype=bool)
+
+            rel_xy = pos[sl, :2] - np.asarray(env.target_pos[:2])
+            radius_xy = np.linalg.norm(rel_xy, axis=1)
+            orbit_abs, orbit_net = _angular_travel_turns(rel_xy, ORBIT_MIN_RADIUS_M)
+            yaw_abs_turns = float(np.sum(np.abs(omega[sl, 2])) * dt / (2.0 * np.pi))
+            yaw_net_turns = float(abs(np.sum(omega[sl, 2])) * dt / (2.0 * np.pi))
+            yaw_angle_increments = np.angle(np.exp(1j * np.diff(rpy[sl, 2])))
+            yaw_angle_abs_turns = float(np.sum(np.abs(yaw_angle_increments)) / (2.0 * np.pi))
+            yaw_angle_net_turns = float(abs(np.sum(yaw_angle_increments)) / (2.0 * np.pi))
+            mean_abs_yaw_rate = float(np.mean(np.abs(omega[sl, 2])))
+            body_spin_like = bool(mean_abs_yaw_rate >= BODY_SPIN_RATE_RADPS or
+                                  yaw_abs_turns >= BODY_SPIN_TURNS)
+            position_orbit_like = bool(orbit_abs >= ORBIT_TURNS and
+                                       float(np.mean(radius_xy)) >= ORBIT_MIN_RADIUS_M)
+
+            base = mission_metrics(pos, vel, errors, initial, env.target_pos, dt, term, trunc)
+            operational_failure = bool(term or not base["took_off"])
+            if operational_failure:
+                failure_type = "operational_failure"
+            elif base["mission_success"]:
+                failure_type = "success"
+            elif not len(indices):
+                failure_type = "never_entered_1m"
+            elif errors[-1] > ENTRY_RADIUS_M:
+                failure_type = "left_after_entry"
+            elif float(np.mean(speed[sl])) > MISSION["speed_mps"]:
+                failure_type = "moving_near_target"
+            else:
+                failure_type = "intermittent_hold"
+
+            row = dict(base, seed=int(seed), target=env.target_pos.tolist(),
+                       operational_failure=operational_failure,
+                       failure_type=failure_type,
+                       entered_1m=bool(len(indices)), first_entry_s=first_entry_s,
+                       entries_1m=entries + int(bool(inside_radius[0])), exits_1m=exits,
+                       dwell_1m_s=float(np.sum(inside_radius) * dt),
+                       dwell_after_entry_fraction=float(np.mean(after)) if len(after) else 0.0,
+                       final5_error_m=float(np.mean(errors[sl])),
+                       final5_speed_mps=float(np.mean(speed[sl])),
+                       final5_speed_p95_mps=float(np.percentile(speed[sl], 95)),
+                       final5_within_1m_fraction=float(np.mean(inside_radius[sl])),
+                       final5_below_speed_fraction=float(np.mean(speed[sl] <= MISSION["speed_mps"])),
+                       final5_xy_radius_m=float(np.mean(radius_xy)),
+                       final5_xy_radius_std_m=float(np.std(radius_xy)),
+                       final5_path_length_m=float(np.sum(np.linalg.norm(np.diff(pos[sl], axis=0), axis=1))),
+                       final5_orbit_abs_turns=orbit_abs, final5_orbit_net_turns=orbit_net,
+                       final5_mean_abs_yaw_rate_radps=mean_abs_yaw_rate,
+                       final5_yaw_abs_turns=yaw_abs_turns, final5_yaw_net_turns=yaw_net_turns,
+                       final5_yaw_angle_abs_turns=yaw_angle_abs_turns,
+                       final5_yaw_angle_net_turns=yaw_angle_net_turns,
+                       final5_mean_abs_roll_pitch_rate_radps=float(np.mean(np.linalg.norm(omega[sl, :2], axis=1))),
+                       final5_mean_abs_roll_pitch_rad=float(np.mean(np.linalg.norm(rpy[sl, :2], axis=1))),
+                       final5_action_motor_spread=float(np.mean(np.std(actions[sl], axis=1))),
+                       final5_action_variation=float(np.mean(np.linalg.norm(np.diff(actions[sl], axis=0), axis=1))) if tail_n > 1 else 0.0,
+                       final5_rpm_motor_spread=float(np.mean(np.std(rpms[sl], axis=1))),
+                       final5_rpm_variation=float(np.mean(np.linalg.norm(np.diff(rpms[sl], axis=0), axis=1))) if tail_n > 1 else 0.0,
+                       body_spin_like=body_spin_like, position_orbit_like=position_orbit_like,
+                       both_spin_and_orbit=bool(body_spin_like and position_orbit_like),
+                       inference_p50_ms=float(np.median(inference_ns) / 1e6),
+                       inference_p95_ms=float(np.percentile(inference_ns, 95) / 1e6))
+            rows.append(row)
+    finally:
+        env.close()
+    return dict(checkpoint=str(Path(checkpoint).resolve()), checkpoint_sha256=sha256(checkpoint),
+                training_updates=ck.get("total_it"), seeds=list(map(int, seeds)), episodes=rows)

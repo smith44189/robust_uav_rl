@@ -1,0 +1,37 @@
+{
+  "date": "2026-10-13",
+  "status": "mathematically_valid_with_scope_restrictions",
+  "claim": "Evaluating same-hidden-reward worst-case regret of a fixed uniform reference policy is NP-hard in exact decision form for known contextual bandits and an exactly specified positive correlation supplied with the instance. This audit does not establish novelty.",
+  "construction": {
+    "input": "Positive integer PARTITION instance a_1,...,a_n; B=1+sum_i a_i; m=n+1; a'=(a_1,...,a_n,B).",
+    "bandit": "There are m observed contexts sampled uniformly, two actions +/- in each context, and a fixed reference that chooses each action with probability 1/2. No dynamics estimation or learning is involved.",
+    "policy": "A comparator is represented by t_i in [-1,1], with probability (1+t_i)/2 of action +.",
+    "reference_measure": "q(i,+)=q(i,-)=1/(2m), hence full support.",
+    "raw_proxy": "P(i,+)=a'_i and P(i,-)=-a'_i. Its reference mean is zero and variance is sigma^2=(sum_i a'^2_i)/m.",
+    "reward_class_rational_encoding": "All rewards R satisfying E_q R=0, E_q R^2=1, and E_q[P R]=B/m. These constraints have rational coefficients and imply corr_q(P,R)=r=B/(m sigma). No floating-point encoding of an irrational correlation is required.",
+    "nonempty_reward_class": "0<r<1. For m>=2 the mean-zero reward space has dimension 2m-1, with an orthogonal-to-proxy subspace of dimension 2m-2>=2. Thus every required correlation is feasible."
+  },
+  "derivation": [
+    "Let z=(mu-q)/sqrt(q). Then ||z||^2=(sum_i t_i^2)/m <=1, x=E_mu[P/sigma]=(sum_i a'_i t_i)/(m sigma), and y=||projection_orthogonal_to_mean_and_proxy z||=sqrt(||z||^2-x^2).",
+    "Same-hidden-reward regret at q is sup_R[max_mu E_mu R-E_q R]. Both extrema are maxima over compact sets and can be interchanged. Since E_q R=0, maximizing over the reward class for any mu gives r*x+sqrt(1-r^2)*y.",
+    "By Cauchy-Schwarz, r*x+sqrt(1-r^2)*y <=sqrt(x^2+y^2)=||z||<=1.",
+    "Equality with 1 requires ||z||=1 and (x,y)=(r,sqrt(1-r^2)). Norm equality requires every t_i in {-1,+1}; x=r then requires sum_i a'_i t_i=B.",
+    "Because B>sum_i a_i, the last sign must be +1. The remaining equality is exactly sum_i a_i t_i=0, equivalent to PARTITION.",
+    "Conversely, any partition signs together with last sign +1 yield ||z||=1 and x=r, hence regret exactly 1. Therefore regret>=1 if and only if the original instance is a yes-instance.",
+    "Compactness ensures a no-instance has maximum strictly less than 1, including over stochastic comparators. Independently, the objective is linear plus a nonnegative multiple of a norm of a linear transformation of t, hence convex on the box and admits a vertex maximizer."
+  ],
+  "scope_restrictions": [
+    "The correlation is fixed and known within each constructed instance but varies across instances. This is not a proof for one universal positive correlation constant: the present r is at most 1/sqrt(m).",
+    "The proof is for evaluation of a given reference policy, not directly for optimizing the minimum-regret policy. It does not establish NP membership of a general real-input evaluation problem.",
+    "The reduction is from PARTITION and supports weak NP-hardness. It does not establish strong NP-hardness, constant-additive approximation hardness, or a polynomial separation gap.",
+    "The reward class has exact equality constraints on mean, variance, and correlation, with unrestricted finite reward coordinates. Inequality correlation constraints, bounded rewards, or a restricted feature class require a separate proof.",
+    "The claim concerns same-hidden-reward regret sup_R[max_mu J(mu,R)-J(q,R)]. It does not concern the difference of separate worst-case robust values max_mu inf_R J(mu,R)-inf_R J(q,R), for which the endpoint argument applies.",
+    "This argument and the earlier endpoint reduction can show a structural distinction in specified tractability settings. Novelty and the closest complexity prior remain unverified; no publishability conclusion follows."
+  ],
+  "verification": {
+    "script": "reward_regret_partition_probe.py",
+    "result": "reward_regret_partition_probe_results.json",
+    "method": "Exact Fraction algebra and sign enumeration on nine small instances; no sampling or optimizer.",
+    "actual_policy_responses_generated": 0
+  }
+}

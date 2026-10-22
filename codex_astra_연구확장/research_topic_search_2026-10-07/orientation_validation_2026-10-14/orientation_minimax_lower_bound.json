@@ -1,0 +1,374 @@
+{
+  "status": "passed",
+  "date": "2026-10-14",
+  "role": "independent deterministic algebra and deployed-policy checks; analytic proof in paired Markdown",
+  "checks": 1256474,
+  "check_counts": {
+    "exact_fraction_cross_product_identity": 729,
+    "constant_normal_b_bound": 1,
+    "constant_axis_B_bound": 1,
+    "constant_J_lower_sine_bound": 1,
+    "constant_denominator": 1,
+    "constant_L_factor": 1,
+    "constant_high_gain_minimum": 1,
+    "constant_alpha_minimum": 1,
+    "constant_alpha_rounded": 1,
+    "constant_imbalance_numerator": 1,
+    "constant_imbalance_bound": 1,
+    "constant_imbalance_rounded": 1,
+    "constant_separation_margin": 1,
+    "constant_theta_bound": 1,
+    "constant_per_query_KL_constant": 1,
+    "constant_bounded_eta_range": 1,
+    "constant_bounded_epsilon_range": 1,
+    "constant_bounded_KL_factor": 1,
+    "constant_exact_safety_even_coefficient": 1,
+    "constant_exact_safety_odd_dominates": 1,
+    "orthogonal_basis": 16,
+    "proxy_mean": 1,
+    "proxy_variance": 1,
+    "base_row_norm": 2,
+    "transition_Lipschitz_sufficient": 1,
+    "high_coefficient_bounds": 1,
+    "transition_range": 328,
+    "transition_row_sums": 164,
+    "common_reference_flow": 82,
+    "kernel_axes": 164,
+    "fixed_attainable_proxy_fraction": 41,
+    "proxy_transverse_orthogonal": 41,
+    "unit_tangent_normal": 369,
+    "axis_component_formula": 123,
+    "normal_component_bound": 123,
+    "axis_component_bounds": 41,
+    "active_facet_four": 41,
+    "max_ray_bounds": 41,
+    "safe_ray_high_gain": 41,
+    "actual_occupancy_flow": 137842,
+    "actual_occupancy_normalization": 68921,
+    "actual_occupancy_nonnegative": 275684,
+    "state_marginal_bound": 137842,
+    "kernel_decomposition": 275684,
+    "policy_reconstruction_a0": 68921,
+    "policy_reconstruction_a1": 68921,
+    "L_cross_product_identity_actual_policy": 68921,
+    "L_beta_uniform_bound": 68921,
+    "low_utility_nonpositive": 68921,
+    "independent_linear_system_occupancy": 410,
+    "constructed_nominal_nonnegative": 7916,
+    "hard_pair_envelope_nonempty": 8,
+    "safe_beta_bound": 985,
+    "nearoptimal_alpha_bound": 985,
+    "nearoptimal_action_sum_bound": 985,
+    "L_statistic_bound": 985,
+    "success_discriminator_separation": 985,
+    "true_maxray_witness_exact_safe": 8,
+    "true_maxray_witness_epsilon_sufficient": 8,
+    "no_shared_necessary_success_envelope": 4,
+    "row_KL_nonnegative": 32,
+    "row_transition_Lipschitz": 16,
+    "row_KL_upper_bound": 32,
+    "zero_model_ray_exact_safety": 3,
+    "zero_model_L": 3,
+    "zero_model_nontrivial_action_sum": 3,
+    "exact_boundary_even_odd_identity": 24,
+    "exact_boundary_even_bound": 24,
+    "exact_boundary_odd_bound": 24,
+    "exact_boundary_policy_unsafe_neighbor": 24,
+    "exact_boundary_nonzero_L": 24,
+    "protected_artifact_unchanged": 39
+  },
+  "maximum_absolute_identity_error": 1.1102230246251565e-15,
+  "absolute_identity_tolerance": 2e-12,
+  "actual_environment_samples": 0,
+  "producer_code_imported": false,
+  "analytic_theorem": {
+    "policy_output_class": "arbitrary stationary stochastic policy; randomized learner output permitted",
+    "not_covered": [
+      "hidden deployment-time mixtures",
+      "nonstationary adaptive deployment policies",
+      "jointly optimal epsilon dependence",
+      "a lower bound at every fixed theta"
+    ],
+    "success": "joint eta-safety and epsilon-near-optimality for the true full-policy full-r robust-value regret",
+    "eta_normalized_max": 6.25e-06,
+    "epsilon_normalized_max": 0.05,
+    "delta_range": "0 < delta < 1/2",
+    "theta_hard_pair": "+/-40sqrt(eta_normalized)",
+    "expected_total_query_lower_normalized": "kl(1-delta,delta)/(80000*eta)",
+    "reward_scale": 0.2,
+    "eta_bounded_max": 1.25e-06,
+    "epsilon_bounded_max": 0.01,
+    "expected_total_query_lower_bounded": "kl(1-delta,delta)/(400000*eta_bounded)",
+    "separate_error_budgets": "replace joint delta by delta_safety+delta_performance < 1/2",
+    "matching_upper_scope": "fixed epsilon and eta_bounded <= epsilon_bounded^2/(16*.2), also obey lower eta cap",
+    "fixed_epsilon_005_experiment_eta_inside_explicit_lower_range": [
+      1e-06
+    ],
+    "fixed_epsilon_005_experiment_eta_outside_explicit_lower_range": [
+      2e-06,
+      3e-06
+    ],
+    "exact_safety_corollary": "no uniformly jointly correct, almost-surely finite learner at theta=0 for delta<.5",
+    "novelty": "not established; standard adaptive testing argument plus explicit family-specific separation"
+  },
+  "rational_constants": {
+    "normal_b_bound": true,
+    "axis_B_bound": true,
+    "J_lower_sine_bound": true,
+    "denominator": true,
+    "L_factor": true,
+    "high_gain_minimum": true,
+    "alpha_minimum": true,
+    "alpha_rounded": true,
+    "imbalance_numerator": true,
+    "imbalance_bound": true,
+    "imbalance_rounded": true,
+    "separation_margin": true,
+    "theta_bound": true,
+    "per_query_KL_constant": true,
+    "bounded_eta_range": true,
+    "bounded_epsilon_range": true,
+    "bounded_KL_factor": true,
+    "exact_safety_even_coefficient": true,
+    "exact_safety_odd_dominates": true
+  },
+  "policy_mesh": {
+    "policy_mesh_size": 1681,
+    "theta_mesh_size": 41,
+    "max_observed_abs_L_over_abs_beta": 2.4049130041182467
+  },
+  "hard_pairs": [
+    {
+      "eta_normalized": 6.25e-06,
+      "eta_bounded": 1.25e-06,
+      "theta_minus": -0.1,
+      "theta_plus": 0.1,
+      "epsilon_for_numerical_envelope": 0.025,
+      "policies_checked_in_both_models": 2173,
+      "analytic_D_separation_margin": 0.0016666666666666666,
+      "forward_row_KL": [
+        0.011574482563693547,
+        0.008000348420407935,
+        0.007863301848960516,
+        0.0125255384871149
+      ],
+      "reverse_row_KL": [
+        0.012525538487114823,
+        0.007863301848960516,
+        0.008000348420407935,
+        0.011574482563693617
+      ],
+      "KL_bound": 0.5,
+      "numerical_necessary_envelopes": {
+        "-1": {
+          "envelope_count": 123,
+          "minimum_D_signed": 0.11174558697823056,
+          "maximum_beta_abs": 0.0031218617048556774,
+          "maximum_action_sum": -1.6714495833970844
+        },
+        "1": {
+          "envelope_count": 124,
+          "minimum_D_signed": 0.10223379645335456,
+          "maximum_beta_abs": 0.0027990651459461613,
+          "maximum_action_sum": -1.5169912720590508
+        }
+      }
+    },
+    {
+      "eta_normalized": 1e-06,
+      "eta_bounded": 2e-07,
+      "theta_minus": -0.04,
+      "theta_plus": 0.04,
+      "epsilon_for_numerical_envelope": 0.025,
+      "policies_checked_in_both_models": 2173,
+      "analytic_D_separation_margin": 0.0006666666666666666,
+      "forward_row_KL": [
+        0.0018800647344172847,
+        0.0012749179003028986,
+        0.0012661908498370344,
+        0.0019392301269063432
+      ],
+      "reverse_row_KL": [
+        0.0019392301269063467,
+        0.0012661908498370344,
+        0.0012749179003028986,
+        0.0018800647344172777
+      ],
+      "KL_bound": 0.08,
+      "numerical_necessary_envelopes": {
+        "-1": {
+          "envelope_count": 123,
+          "minimum_D_signed": 0.04349618872814923,
+          "maximum_beta_abs": 0.001207445194140816,
+          "maximum_action_sum": -1.6211093417253792
+        },
+        "1": {
+          "envelope_count": 123,
+          "minimum_D_signed": 0.04198090713478375,
+          "maximum_beta_abs": 0.0011517627676731201,
+          "maximum_action_sum": -1.5580819156319858
+        }
+      }
+    },
+    {
+      "eta_normalized": 1e-07,
+      "eta_bounded": 2e-08,
+      "theta_minus": -0.012649110640673518,
+      "theta_plus": 0.012649110640673518,
+      "epsilon_for_numerical_envelope": 0.025,
+      "policies_checked_in_both_models": 2173,
+      "analytic_D_separation_margin": 0.00021081851067789194,
+      "forward_row_KL": [
+        0.00018972782357862782,
+        0.00012721841090354308,
+        0.0001269426754072992,
+        0.00019158984903722576
+      ],
+      "reverse_row_KL": [
+        0.0001915898490372197,
+        0.0001269426754072992,
+        0.00012721841090354308,
+        0.0001897278235786365
+      ],
+      "KL_bound": 0.008,
+      "numerical_necessary_envelopes": {
+        "-1": {
+          "envelope_count": 123,
+          "minimum_D_signed": 0.013587757044616566,
+          "maximum_beta_abs": 0.0003749400766673294,
+          "maximum_action_sum": -1.5997414757114834
+        },
+        "1": {
+          "envelope_count": 123,
+          "minimum_D_signed": 0.013436341195078527,
+          "maximum_beta_abs": 0.00036939794573873086,
+          "maximum_action_sum": -1.5797891480589947
+        }
+      }
+    },
+    {
+      "eta_normalized": 1e-08,
+      "eta_bounded": 2e-09,
+      "theta_minus": -0.004,
+      "theta_plus": 0.004,
+      "epsilon_for_numerical_envelope": 0.025,
+      "policies_checked_in_both_models": 2173,
+      "analytic_D_separation_margin": 6.666666666666667e-05,
+      "forward_row_KL": [
+        1.9033411098296794e-05,
+        1.271266481555483e-05,
+        1.2703946046362536e-05,
+        1.9092265353116717e-05
+      ],
+      "reverse_row_KL": [
+        1.909226535311585e-05,
+        1.2703946046363837e-05,
+        1.271266481555353e-05,
+        1.9033411098296794e-05
+      ],
+      "KL_bound": 0.0008,
+      "numerical_necessary_envelopes": {
+        "-1": {
+          "envelope_count": 123,
+          "minimum_D_signed": 0.004280358579714982,
+          "maximum_beta_abs": 0.00011790931822774908,
+          "maximum_action_sum": -1.5931720131939335
+        },
+        "1": {
+          "envelope_count": 123,
+          "minimum_D_signed": 0.00426521811639452,
+          "maximum_beta_abs": 0.00011735575685420385,
+          "maximum_action_sum": -1.5868588663318381
+        }
+      }
+    }
+  ],
+  "exact_safety_neighbor_checks": [
+    {
+      "theta": -0.1,
+      "max_low": -0.0017816290736857865,
+      "min_abs_L": 0.10878516110449218
+    },
+    {
+      "theta": -0.03,
+      "max_low": -0.0001658119731564045,
+      "min_abs_L": 0.032094591587573607
+    },
+    {
+      "theta": -0.001,
+      "max_low": -1.870180261209775e-07,
+      "min_abs_L": 0.0010618329670244453
+    },
+    {
+      "theta": -1e-05,
+      "max_low": -1.8711587834729926e-11,
+      "min_abs_L": 1.0615550415760122e-05
+    },
+    {
+      "theta": 1e-05,
+      "max_low": -1.871180987933485e-11,
+      "min_abs_L": 1.061549423336805e-05
+    },
+    {
+      "theta": 0.001,
+      "max_low": -1.8721608829874725e-07,
+      "min_abs_L": 0.0010612711440836087
+    },
+    {
+      "theta": 0.03,
+      "max_low": -0.00017116312464254824,
+      "min_abs_L": 0.03158898882101652
+    },
+    {
+      "theta": 0.1,
+      "max_low": -0.0019811285504672815,
+      "min_abs_L": 0.10317161153047774
+    }
+  ],
+  "protected_artifact_sha256": {
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\eta_policy_learning_2026-10-13\\analyze_eta_learning.py": "a8a43d62a153d0f82c763673ebf4a781f5c1041ba6f55d363e65d456d2b6dbab",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\eta_policy_learning_2026-10-13\\artifact_manifest.json": "0c136c829379c3a3c1b6bf7433e5519086aff1685bbe9bb58ea1bdf941ad4bc6",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\eta_policy_learning_2026-10-13\\audit_policy_run.py": "d967761f8e32ef54a59edfc8f1072f9b24dd7300eec2979d28ee72da6d7715d0",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\eta_policy_learning_2026-10-13\\audit_results.json": "5f9fcd68da245ca1d3b7c37a07803ccc3dc6879398b278760e59acb7e2fbf5a4",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\eta_policy_learning_2026-10-13\\eta_core.py": "6571be8eea4a9e495fe574ccd5397a69bb0b2075e1288f906b92286103c115d8",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\eta_policy_learning_2026-10-13\\eta_minimax_lower_bound.json": "7efe547f6ad2e90522f9f8d177b3e7629adb58413d4d1a4358b8be771f8ac90c",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\eta_policy_learning_2026-10-13\\eta_minimax_lower_bound.md": "1849a700e4732a95ddd875d179ef0c8fe1f0f101ba9c3f54dd9c19e24f4834eb",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\eta_policy_learning_2026-10-13\\eta_minimax_lower_bound.py": "621fc64a13dea64c9589d79c453cdfa8eff9681801760f614b4e905e9e21e038",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\eta_policy_learning_2026-10-13\\final_decision.json": "a565c2d103bc9db6ad9aeca4e865f26eb943b6ff525d47b6297c6870b33be17e",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\eta_policy_learning_2026-10-13\\final_integrity_check.json": "9d4907ab81e39aaeeb944cbaf34650f5974e9981855900250349be7e02341658",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\eta_policy_learning_2026-10-13\\finalize_eta_stage.py": "8573e53f1be0dc409352f7ca6b072fa7dde17a992ef5a26b1c1d0f89039e26f3",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\eta_policy_learning_2026-10-13\\independent_geometry_optimization.json": "e6c681bf85fc20a7ccb04c59fcfb87ac64cc38d54019e698ee7b24c5038cadfd",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\eta_policy_learning_2026-10-13\\independent_geometry_optimization.md": "64fb69d8ef076a574a7fbad6451c3b95851534d59d8df2fa6a7d694ee77e0dd7",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\eta_policy_learning_2026-10-13\\independent_geometry_optimization.py": "9843fc3e518e76c39fc38c490957fd5decd5eab23e3546dfce77befb91604bbd",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\eta_policy_learning_2026-10-13\\literature_eta_complexity.json": "0f40333ff6f365cb3dd139cd826bfd51c73d5ddf5d9391d7541ce2b1741792e7",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\eta_policy_learning_2026-10-13\\orientation_figure_provenance.json": "67c6bd030bc0feaaa470a81582d022dfc23ba35e84aea486e2c0ecccb7c97c25",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\eta_policy_learning_2026-10-13\\orientation_geometry_exploration.json": "a6f5f688362bb99e528400af0b7dd1bf58f0ab8b1f995cd58ad6420f51355b0f",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\eta_policy_learning_2026-10-13\\orientation_geometry_exploration.md": "87d4a5af293108013c0963e9cdbc2fe0104973951fb7dc4468ad08b873dcb5e6",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\eta_policy_learning_2026-10-13\\orientation_independent_audit.json": "7e3180f6dac17aaa7ca7ec1c3d5182f7868956853364d1ebf2ce1b3ea723039f",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\eta_policy_learning_2026-10-13\\orientation_independent_audit.md": "a7f803b6dd987ae327f6b54184c8c22be957df7e9d2f45a44d28d71edcc545e4",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\eta_policy_learning_2026-10-13\\orientation_independent_audit.py": "3275006379cac43284daa86ec3b64f6963d861bf00ab9d128663e48a3bd1e0c2",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\eta_policy_learning_2026-10-13\\orientation_literature_scope.json": "cb5ba7980c110c4547e9c13d24dcc7764f70c50cff396f7cdeaa2d65077477b7",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\eta_policy_learning_2026-10-13\\orientation_policy_core.py": "28f9a9ca764d01b1b6469ca2ca626d6060a2d9c6368b93a1d20cf40560f431bd",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\eta_policy_learning_2026-10-13\\orientation_preflight.json": "04891ca5bca4fbbcc8d49e7b83edd72689e61cbbb9b9012ae3ecb3dc21af4150",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\eta_policy_learning_2026-10-13\\orientation_regret_extension.json": "f68e7fbd1fe858071839d3e02b8aaa82a552ed6153b8d50ec0c666cc0d96cfbc",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\eta_policy_learning_2026-10-13\\orientation_regret_extension.md": "63003ab893238a179c5d61091aa0a997d95a8520aefe2f74bb5753055e1ca1e0",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\eta_policy_learning_2026-10-13\\orientation_sampling_audit.json": "7329a2b4f643c888e28a417f72de8ae44b06213240bd5b635e6546869257a116",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\eta_policy_learning_2026-10-13\\orientation_sampling_audit.py": "98681b49632f8bc80eca4cddb1fe2eb673a2484bb9f659e267da188569bee5ac",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\eta_policy_learning_2026-10-13\\plot_orientation_geometry.py": "53d8b622bade1ae45f10836f01aaf1189f97d99721a3d6c99f35b7509996d59c",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\eta_policy_learning_2026-10-13\\preflight_eta.py": "8234842d6763ec285ba80684df950b75a0a65c503de86dc6e424ac372339de72",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\eta_policy_learning_2026-10-13\\preflight_results.json": "4fda0fa38ab0ce00b41af60805661f51975b4393bf65412e6b68ab4fe7faaf0c",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\eta_policy_learning_2026-10-13\\protocol_eta_learning.json": "74bbe2329d2c24cb02d745e9aa7af59a70892ce1fa5b56421921a1a4e755b152",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\eta_policy_learning_2026-10-13\\protocol_orientation_learning.json": "a694e1c571c53603e491023a1a49df4db4cf26fd668ac9580734c744eeb8e7f8",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\eta_policy_learning_2026-10-13\\run_eta_learning.py": "51aaa7e685303c1ffeb00ee9f15e5b6832ac1a5bbf22dfd09081f1991a56d2d2",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\eta_policy_learning_2026-10-13\\run_orientation_learning.py": "996992354a1cf87d76c8bfa1b9d6b3601634fc921167edf1288c2671222d2795",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\eta_policy_learning_2026-10-13\\η안전_정책학습과_표본하한_검증결과_2026-10-13.md": "f8d5de19d8b8d3bcc98512bd576d995b6467de2669726f91342cb31b4860dfa8",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\orientation_validation_2026-10-14\\max_ray_core.py": "8418bc13709d5d9ec06048b50e43ea82a4d3db950411e61fb6a0aaac1731870e",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\orientation_validation_2026-10-14\\run_max_ray_confirmation.py": "5b45e98f1cc5048470a0d73005de189f0d94bf0c42e26e17c343ca4b231471b3",
+    "C:\\Minsuk\\robust_uav_rl\\codex_astra_연구확장\\research_topic_search_2026-10-07\\orientation_validation_2026-10-14\\protocol_max_ray_confirmation.json": "d4547a87a45f97e0a6182aef8837f26d70400f054cf406a76d0951abc529ce91"
+  },
+  "protected_artifacts_unchanged": true,
+  "source_sha256": "3bd38b355af99c52f5d406b330e00209b43ac14b103273ea8bf39c621f3e7096",
+  "proof_sha256": "1635b7f7096720b8739c271f7c2faa2ecd3fec94ae8b3123a1d5ea4394775cb6",
+  "primary_reference": "https://www.jmlr.org/papers/volume17/kaufman16a/kaufman16a.pdf (Lemma 1)",
+  "elapsed_seconds": 0.12266170000657439
+}
