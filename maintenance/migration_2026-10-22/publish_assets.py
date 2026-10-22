@@ -21,6 +21,7 @@ ROOT=Path(__file__).resolve().parents[2]
 HERE=Path(__file__).resolve().parent
 REPOSITORY='smith44189/robust_uav_rl'
 TAG='research-archive-2026-10-22'
+BRANCH='research-backup-2026-10-22'
 
 
 def write_json(path,obj):
@@ -72,9 +73,11 @@ def main():
     if not repo['private'] or not repo.get('permissions',{}).get('push'):
         raise RuntimeError('Repository is not private or lacks push access')
     commit=git('rev-parse','HEAD')
-    remote=request('GET',f'/repos/{REPOSITORY}/git/ref/heads/main',token=token)
+    if git('branch','--show-current')!=BRANCH:
+        raise RuntimeError('Use the separate archive branch, never the default main branch')
+    remote=request('GET',f'/repos/{REPOSITORY}/git/ref/heads/{BRANCH}',token=token)
     if remote['object']['sha']!=commit:
-        raise RuntimeError('Push and verify the prepared main commit before uploading assets')
+        raise RuntimeError('Push and verify the prepared archive branch commit before uploading assets')
     state_file=stage/'upload_state.json'
     previous=json.loads(state_file.read_text(encoding='utf-8')) if state_file.exists() else None
     if previous:
@@ -98,7 +101,7 @@ def main():
     release_id=release['id']
     existing=release_assets(release_id,token)
     state=previous if previous else {
-        'date':'2026-10-22','repo':REPOSITORY,'tag':TAG,'commit':commit,
+        'date':'2026-10-22','repo':REPOSITORY,'tag':TAG,'branch':BRANCH,'commit':commit,
         'release_id':release_id,'status':'uploading','parts':{}}
     if state['release_id']!=release_id or state['commit']!=commit:
         raise RuntimeError('Resume state belongs to another release/commit')
@@ -185,7 +188,7 @@ def main():
     bundle_server=verified_server_asset(bundle_asset,bundle_record)
 
     manifest={'format':'robust-uav-rl-archive-v1','status':'complete','date':'2026-10-22',
-              'repository':REPOSITORY,'base_commit':commit,'release_tag':TAG,
+              'repository':REPOSITORY,'branch':BRANCH,'base_commit':commit,'release_tag':TAG,
               'parts':[records[name] for name in sorted(records)],
               'source_file_count':len(all_paths),
               'source_bytes':sum(part['source_bytes'] for part in records.values()),
@@ -224,7 +227,7 @@ def main():
                  elapsed_seconds=round(time.monotonic()-started,1))
     write_json(state_file,state)
     summary={'date':'2026-10-22','status':'complete','repository':REPOSITORY,
-             'private':True,'base_commit':commit,'release_url':result['html_url'],
+             'private':True,'branch':BRANCH,'base_commit':commit,'release_url':result['html_url'],
              'release_id':release_id,'zip_parts':len(records),'archive_files':len(all_paths),
              'source_bytes':manifest['source_bytes'],'uploaded_bytes':state['uploaded_bytes'],
              'manifest_asset':manifest_server,'git_history_bundle':bundle_server,

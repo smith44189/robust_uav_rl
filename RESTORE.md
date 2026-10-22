@@ -6,11 +6,13 @@
 ## 1. 코드·문서 받기
 
 ```powershell
-git clone https://github.com/smith44189/robust_uav_rl.git
+git clone --branch research-backup-2026-10-22 https://github.com/smith44189/robust_uav_rl.git
 cd robust_uav_rl
 ```
 
 비공개 저장소이므로 본인 GitHub 계정으로 인증해야 한다.
+최신 보관본은 `research-backup-2026-10-22` 브랜치다. 기본 `main`에 대한 대량 직접
+반영은 자동 승인 심사에서 거부되어, 기존 기본 브랜치를 변경하지 않는 보관 브랜치를 사용한다.
 
 ## 2. 모델·큰 원자료 받기
 
