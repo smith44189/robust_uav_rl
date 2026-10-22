@@ -36,7 +36,14 @@ def main():
     release=request('GET',f'/repos/{REPOSITORY}/releases/tags/'+quote(args.tag,safe=''),token=token)
     if release['draft']:
         raise RuntimeError('Archive release is not complete/published yet')
-    assets={a['name']:a for a in release['assets']}
+    assets={}
+    page=1
+    while True:
+        batch=request('GET',f'/repos/{REPOSITORY}/releases/{release["id"]}/assets?per_page=100&page={page}',token=token)
+        assets.update({a['name']:a for a in batch})
+        if len(batch)<100:
+            break
+        page+=1
     asset=assets.get('archive_manifest.json')
     if not asset:
         raise RuntimeError('Archive manifest not present')

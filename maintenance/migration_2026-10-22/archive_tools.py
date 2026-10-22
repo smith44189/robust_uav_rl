@@ -21,8 +21,14 @@ def safe_path(root,relative):
     parts=PurePosixPath(relative)
     if parts.is_absolute() or '..' in parts.parts or '\\' in relative or ':' in relative:
         raise ValueError('Unsafe archive path: '+relative)
-    result=Path(root).joinpath(*parts.parts)
-    if not result.resolve().is_relative_to(Path(root).resolve()):
+    root=Path(root).resolve()
+    if os.name=='nt':
+        text=str(root)
+        if not text.startswith('\\\\?\\'):
+            text=('\\\\?\\UNC\\'+text[2:]) if text.startswith('\\\\') else ('\\\\?\\'+text)
+            root=Path(text)
+    result=root.joinpath(*parts.parts)
+    if not result.resolve().is_relative_to(root.resolve()):
         raise ValueError('Archive path leaves destination: '+relative)
     return result
 

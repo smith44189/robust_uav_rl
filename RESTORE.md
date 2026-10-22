@@ -6,7 +6,7 @@
 ## 1. 코드·문서 받기
 
 ```powershell
-git clone --branch research-backup-2026-10-22 https://github.com/smith44189/robust_uav_rl.git
+git clone -c core.longpaths=true --branch research-backup-2026-10-22 https://github.com/smith44189/robust_uav_rl.git
 cd robust_uav_rl
 ```
 
@@ -32,6 +32,15 @@ python -B -X utf8 maintenance/migration_2026-10-22/restore_assets.py
 특정 ZIP만 필요하면 `--part models-001.zip`처럼 이름을 지정한다. 실제 이름은
 Release의 manifest에서 확인한다. 수동으로 내려받을 경우 같은 프로젝트 루트에
 각 ZIP을 풀되, 현재 파일을 무조건 덮어쓰지 말고 SHA-256 목록을 함께 확인한다.
+
+큰 전송의 연결 끊김을 줄이기 위해 일부 모델 ZIP은 약 100MB 이하로 나눴다.
+`models-002-s001.zip` 등도 각각 독립된 ZIP이므로 ZIP끼리 이어 붙이지 않는다.
+모든 ZIP의 전체 파일 목록과 SHA-256은 manifest에 있다.
+
+별도 `git-history.bundle.part001` 등의 첨부는 사용자 Git 이력을 추가 보관한 파일이다.
+필요할 때 숫자 순서로 바이트를 이어 붙여 `git-history.bundle`을 만들고, manifest의
+`git_history_bundle.sha256` 및 `git bundle verify git-history.bundle`로 확인한다.
+일반 연구 자료 복원은 위의 clone과 ZIP 복원으로 진행하며 이 파일을 합칠 필요는 없다.
 
 ## 3. 환경 설치와 대표 결과 확인
 

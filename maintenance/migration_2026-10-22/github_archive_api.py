@@ -7,6 +7,7 @@ import hashlib
 import json
 import os
 import ssl
+import socket
 import subprocess
 import sys
 import time
@@ -119,9 +120,11 @@ def upload_asset(repository,release_id,path,token,stream=None,size=None):
     request_headers.update({'Content-Type':'application/octet-stream',
                             'Content-Length':str(size if size is not None else path.stat().st_size)})
     conn=http.client.HTTPSConnection('uploads.github.com',timeout=180,
-                                     context=ssl.create_default_context())
+                                     context=ssl.create_default_context(),blocksize=1024*1024)
     reader=ProgressReader(path,stream=stream,size=size)
     try:
+        conn.connect()
+        conn.sock.setsockopt(socket.SOL_SOCKET,socket.SO_SNDBUF,4*1024*1024)
         conn.request('POST',f'/repos/{repository}/releases/{release_id}/assets?name='+quote(path.name),
                      body=reader,headers=request_headers)
         response=conn.getresponse()

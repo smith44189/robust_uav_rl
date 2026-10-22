@@ -6,6 +6,11 @@
 최신 보관본은 **`research-backup-2026-10-22` 브랜치**와 아래 Release에 있다.
 새 PC에서는 `RESTORE.md`의 브랜치를 명시한 clone 명령을 사용한다.
 
+보관 완료: 대용량 연구 파일 15,485개(체크포인트 5,906개)를 91개 ZIP으로 보존했고,
+Git 이력 백업과 파일별 SHA-256 목록도 같은 Release에 있다. 서버 파일 크기·해시를
+대조했다. 상세 범위와 실제 다운로드·복원 검사는
+[완료 기록](maintenance/migration_2026-10-22/publication_result.json)에 있다.
+
 ## 현재 읽을 자료
 
 | 연구 | 시작점 | 상태 |

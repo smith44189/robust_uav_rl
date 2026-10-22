@@ -16,6 +16,7 @@ from urllib.parse import quote
 
 from archive_tools import file_hash, pack
 from github_archive_api import GitHubError, github_token, request, upload_asset
+from history_bundle import publish_history
 
 ROOT=Path(__file__).resolve().parents[2]
 HERE=Path(__file__).resolve().parent
@@ -60,7 +61,7 @@ def main():
         if hasattr(stream,'reconfigure'):
             stream.reconfigure(encoding='utf-8',errors='backslashreplace')
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--workers',type=int,choices=range(1,5),default=3)
+    parser.add_argument('--workers',type=int,choices=range(1,9),default=3)
     parser.add_argument('--memory',action='store_true',help='Keep at most workers ZIPs in RAM instead of filling the staging drive')
     args=parser.parse_args()
     plan=json.loads((HERE/'publication_plan.json').read_text(encoding='utf-8'))
@@ -154,7 +155,14 @@ def main():
                         asset=found
                         break
                     if found:
-                        raise RuntimeError('Incomplete remote asset needs review: '+name) from exc
+                        if (name not in existing and found.get('state')=='starter'
+                            and found.get('digest') is None and found['size']==record['bytes']):
+                            fresh_release=request('GET',f'/repos/{REPOSITORY}/releases/{release_id}',token=token)
+                            if not fresh_release['draft']:
+                                raise RuntimeError('Do not remove temporary assets after publication') from exc
+                            request('DELETE',f'/repos/{REPOSITORY}/releases/assets/{found["id"]}',token=token)
+                        else:
+                            raise RuntimeError('Incomplete remote asset needs review: '+name) from exc
                     if attempt==3:
                         raise
                     print(f'RETRY {name}, attempt {attempt+1}',flush=True)
@@ -192,15 +200,7 @@ def main():
 
     # User branches/tags are also retained as a portable Git bundle. Codex internal
     # recovery refs and credential-containing external repository histories are excluded.
-    bundle=stage/'git-history.bundle'
-    if not bundle.exists():
-        git('-c','pack.threads=2','-c','pack.windowMemory=32m','-c','pack.deltaCacheSize=32m',
-            'bundle','create',str(bundle),'--branches','--tags')
-    git('bundle','verify',str(bundle))
-    bundle_record={'name':bundle.name,'bytes':bundle.stat().st_size,'sha256':file_hash(bundle)}
-    assets=release_assets(release_id,token)
-    bundle_asset=assets.get(bundle.name) or upload_asset(REPOSITORY,release_id,bundle,token)
-    bundle_server=verified_server_asset(bundle_asset,bundle_record)
+    bundle_record=publish_history(REPOSITORY,release_id,stage,ROOT,token)
 
     manifest={'format':'robust-uav-rl-archive-v1','status':'complete','date':'2026-10-22',
               'repository':REPOSITORY,'branch':BRANCH,'base_commit':commit,'release_tag':TAG,
@@ -219,19 +219,20 @@ def main():
     manifest_server=verified_server_asset(manifest_asset,manifest_record)
 
     assets=release_assets(release_id,token)
-    expected=set(records)|{bundle.name,manifest_path.name}
+    expected=set(records)|{p['name'] for p in bundle_record['parts']}|{manifest_path.name}
     if set(assets)!=expected:
         raise RuntimeError('Remote release has missing/unexpected assets')
     for name,record in records.items():
         verified_server_asset(assets[name],record)
-    verified_server_asset(assets[bundle.name],bundle_record)
+    for part in bundle_record['parts']:
+        verified_server_asset(assets[part['name']],part)
     verified_server_asset(assets[manifest_path.name],manifest_record)
     body=('Private research archive of the source snapshot '+commit+'.\n\n'
           f'- {len(records)} independent ZIP parts: all {len(all_paths):,} archived research files.\n'
           '- All 5,906 model checkpoints are retained; failed/superseded runs remain historical evidence.\n'
           '- ZIP member SHA-256 values were checked locally; server asset SHA-256 and sizes match.\n'
           '- archive_manifest.json records original relative paths and file hashes.\n'
-          '- git-history.bundle retains user branches/tags.\n'
+          '- git-history.bundle.partNNN files reassemble the verified user Git history bundle.\n'
           '- Clone the repository, then follow RESTORE.md to restore data.\n'
           '- Cache files and credential-bearing external launch settings are excluded.\n')
     result=request('PATCH',f'/repos/{REPOSITORY}/releases/{release_id}',
@@ -245,7 +246,7 @@ def main():
              'private':True,'branch':BRANCH,'base_commit':commit,'release_url':result['html_url'],
              'release_id':release_id,'zip_parts':len(records),'archive_files':len(all_paths),
              'source_bytes':manifest['source_bytes'],'uploaded_bytes':state['uploaded_bytes'],
-             'manifest_asset':manifest_server,'git_history_bundle':bundle_server,
+             'manifest_asset':manifest_server,'git_history_bundle':bundle_record,
              'assets':[servers[name] for name in sorted(servers)],
              'local_zip_member_hashes_verified':True,'all_server_digests_verified':True,
              'research_source_files_removed':0,'elapsed_seconds':state['elapsed_seconds']}
